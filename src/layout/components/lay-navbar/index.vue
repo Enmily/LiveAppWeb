@@ -162,6 +162,15 @@ const isProduction = import.meta.env.VITE_BUILD_MODE === 'production'
     height: 48px;
     color: #000000d9;
 
+    .alert-production {
+      position: absolute;
+      left: 40%;
+      font-size: 22px;
+      font-weight: bold;
+      color: red;
+      transform: translateX(-50%);
+    }
+
     .el-dropdown-link {
       display: flex;
       align-items: center;

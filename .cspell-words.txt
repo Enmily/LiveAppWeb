@@ -1,11 +1,14 @@
 adha
 axios
 backtop
+cascader
 iconfont
 iconify
 intlify
 kiti
 pureadmin
+svgaplayerweb
+svip
 unplugin
 vite
 vueuse

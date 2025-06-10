@@ -44,7 +44,7 @@ import { usePermissionStoreHook } from '@/store/modules/permission'
  * 如何排除文件请看：https://cn.vitejs.dev/guide/features.html#negative-patterns
  */
 const modules: Record<string, any> = import.meta.glob(
-  ['./modules/**/*.ts', '!./modules/**/{remaining,}.ts'],
+  ['./modules/**/*.ts', '!./modules/**/{remaining,gift,}.ts'],
   {
     eager: true
   }

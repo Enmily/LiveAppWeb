@@ -1,0 +1,60 @@
+const COUNTRY_VALUE_LIST = [
+  // 排除中东 ME
+  'SA',
+  'AE',
+  'KW',
+  'IQ',
+  'QA',
+  'EG',
+  'BH',
+  'YE',
+  'OM',
+  'JO',
+  'SY',
+  'LB',
+  'LY',
+  'TN',
+  'DZ',
+  'MA',
+  'SD',
+  'MR',
+  'SO',
+  'DJ',
+  'KM',
+  'PS',
+  'IR',
+  'IL',
+  'TR',
+  'OTHER',
+  'ALL'
+]
+
+const FILTER_LANG_OPTIONS = [
+  { label: '英语 EN', value: 'EN' },
+  { label: '土耳其语 TR', value: 'TR' },
+  { label: '阿拉伯语 AR', value: 'AR' },
+  { label: '简体中文 CN', value: 'CN' }
+]
+
+const GIFT_TYPE_OPTIONS = [
+  { label: '普通礼物', value: 0 },
+  { label: '专属礼物', value: 4 }
+]
+
+const GIFT_EXCLUSIVE_TYPE_OPTIONS = [
+  {
+    label: '用户荣誉等级',
+    value: 1
+  },
+  {
+    label: 'SVIP 等级',
+    value: 2
+  }
+]
+
+export {
+  COUNTRY_VALUE_LIST,
+  FILTER_LANG_OPTIONS,
+  GIFT_TYPE_OPTIONS,
+  GIFT_EXCLUSIVE_TYPE_OPTIONS
+}

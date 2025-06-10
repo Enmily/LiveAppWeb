@@ -9,6 +9,7 @@ import EpHomeFilled from '~icons/ep/home-filled?raw'
 import RiInformationLine from '~icons/ri/information-line?raw'
 import RiSearchLine from '~icons/ri/search-line?raw'
 
+import RiGift2Line from '~icons/ri/gift-2-line?raw'
 import RiMessage2Line from '~icons/ri/message-2-line?raw'
 
 const icons = [
@@ -17,7 +18,8 @@ const icons = [
   // Remix Icon: https://github.com/Remix-Design/RemixIcon
   ['ri/search-line', RiSearchLine],
   ['ri/information-line', RiInformationLine],
-  ['ri/message-2-line', RiMessage2Line]
+  ['ri/message-2-line', RiMessage2Line],
+  ['ri/gift-2-line', RiGift2Line]
 ]
 
 // 本地菜单图标，后端在路由的 icon 中返回对应的图标字符串并且前端在此处使用 addIcon 添加即可渲染菜单图标

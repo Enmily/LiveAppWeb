@@ -1,3 +1,4 @@
+import { $t } from '@/plugins/i18n'
 import { http } from '@/utils/http'
 import { message } from '@/utils/message'
 import { useUserStoreHook } from '@/store/modules/user'
@@ -59,11 +60,31 @@ export const getAsyncRoutes = (token: string) =>
       const menuList = res.result.menu
       const targetRoutes = ['/platform,/gift/GiftList'] // 目标路由(父子路由逗号拼接)
       const routeMap = {
-        '/gift/GiftList': {}
+        '/gift/GiftList': {
+          path: '/gift',
+          name: 'Gift',
+          redirect: '/gift/config',
+          meta: {
+            icon: 'ri/gift-2-line',
+            title: $t('menus.gift'),
+            rank: 10
+          },
+          children: [
+            {
+              path: '/gift/config',
+              name: 'GiftConfig',
+              // component: () => import('@/views/gift/config/index.vue'),
+              component: 'gift/config/index',
+              meta: {
+                title: $t('menus.giftConfig')
+              }
+            }
+          ]
+        }
       }
 
       for (const route of targetRoutes) {
-        const [parent, child] = route
+        const [parent, child] = route.split(',')
         const parentRoute = menuList.find(i => i.path === parent)
 
         if (parentRoute) {

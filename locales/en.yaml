@@ -49,6 +49,8 @@ menus:
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
+  gift: Gift
+  giftConfig: Gift Config
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
   home: Home
@@ -58,6 +60,7 @@ menus:
   permissionButtonLogin: Login interface return button permission
   permissionButtonRouter: Route return button permission
   permissionPage: Page Permission
+  systemMessage: System Message
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page

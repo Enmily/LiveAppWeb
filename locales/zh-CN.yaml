@@ -49,6 +49,8 @@ menus:
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
+  gift: 礼物
+  giftConfig: 礼物配置
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
   home: 首页
@@ -58,6 +60,7 @@ menus:
   permissionButtonLogin: 登录接口返回按钮权限
   permissionButtonRouter: 路由返回按钮权限
   permissionPage: 页面权限
+  systemMessage: 系统消息
 panel:
   clearCache: 清空缓存
   clearCacheAndToLogin: 清空缓存并返回登录页
