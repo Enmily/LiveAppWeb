@@ -30,6 +30,11 @@ buttons:
   openText: Open
   reload: Reload
   switch: Switch
+captcha:
+  fetchFailed: Fetch Captcha Error
+  loading: Captcha Loading...
+  reg: Please Input Captcha
+  title: Captcha
 login:
   login: Login
   loginFail: Login Fail
@@ -104,3 +109,5 @@ status:
 submit:
   failed: Submit Failed
   success: Submit Success
+validator:
+  failed: Validate Failed!

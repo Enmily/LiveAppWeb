@@ -64,14 +64,20 @@ export const useUserStore = defineStore('pure-user', {
       this.loginDay = Number(value)
     },
     /** 登入 */
-    async loginByUsername(data) {
+    async loginByUsername(data: {
+      username: string
+      password: string
+      code: string
+    }) {
       return new Promise<UserResult>((resolve, reject) => {
         getLogin(data)
-          .then(data => {
-            if (data?.success) {
-              setToken(data.data)
+          .then(res => {
+            if (res?.success) {
+              const token = res.result.token
+
+              setToken({ ...res.result.userInfo, token })
             }
-            resolve(data)
+            resolve(res)
           })
           .catch(error => {
             reject(error)

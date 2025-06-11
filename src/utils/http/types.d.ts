@@ -6,6 +6,7 @@ import type {
 } from 'axios'
 
 export type resultType = {
+  token?: string
   accessToken?: string
 }
 

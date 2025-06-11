@@ -30,6 +30,11 @@ buttons:
   openText: 开
   reload: 重新加载
   switch: 切换
+captcha:
+  fetchFailed: 获取验证码失败
+  loading: 验证码加载中
+  reg: 请输入验证码
+  title: 验证码
 login:
   login: 登录
   loginFail: 登录失败
@@ -104,3 +109,5 @@ status:
 submit:
   failed: 提交失败
   success: 提交成功
+validator:
+  failed: 验证失败！

@@ -52,6 +52,7 @@ class PureHttp {
     return new Promise(resolve => {
       PureHttp.requests.push((token: string) => {
         config.headers['Authorization'] = formatToken(token)
+        config.headers['token'] = token
         resolve(config)
       })
     })
@@ -91,9 +92,10 @@ class PureHttp {
                     useUserStoreHook()
                       .handRefreshToken({ refreshToken: data.refreshToken })
                       .then(res => {
-                        const token = res.data.accessToken
+                        const token = res.data.token
 
                         config.headers['Authorization'] = formatToken(token)
+                        config.headers['Token'] = token
                         PureHttp.requests.forEach(cb => cb(token))
                         PureHttp.requests = []
                       })
@@ -103,9 +105,8 @@ class PureHttp {
                   }
                   resolve(PureHttp.retryOriginalRequest(config))
                 } else {
-                  config.headers['Authorization'] = formatToken(
-                    data.accessToken
-                  )
+                  config.headers['Authorization'] = formatToken(data.token)
+                  config.headers['Token'] = data.token
                   resolve(config)
                 }
               } else {

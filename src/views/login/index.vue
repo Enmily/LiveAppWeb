@@ -24,6 +24,8 @@ import Check from '~icons/ep/check'
 import Lock from '~icons/ri/lock-fill'
 import User from '~icons/ri/user-3-fill'
 
+import CaptchaModal from '@/components/login/CaptchaModal.vue'
+
 defineOptions({
   name: 'Login'
 })
@@ -43,21 +45,27 @@ const { title, getDropdownItemStyle, getDropdownItemClass } = useNav()
 const { locale, translationCh, translationEn } = useTranslationLang()
 
 const ruleForm = reactive({
-  username: 'admin',
-  password: 'admin123'
+  username: '',
+  password: ''
 })
 
-const onLogin = async (formEl: ElFormInstance | undefined) => {
+const onLogin = async (formEl: ElFormInstance | undefined, code: string) => {
   if (!formEl) {
     return
   }
-  await formEl.validate(valid => {
+  await formEl.validate(async valid => {
     if (valid) {
       loading.value = true
+
+      /*
+        旧后台后端接口返回的登录结果里，只有 token 和 username，
+        没有 avatar 和 nickname 等其他信息，需要在 src/api/user.ts、src/utils/auth.ts 中对应修改 ts 类型
+      */
       useUserStoreHook()
         .loginByUsername({
           username: ruleForm.username,
-          password: ruleForm.password
+          password: ruleForm.password,
+          code
         })
         .then(res => {
           if (res.success) {
@@ -69,17 +77,35 @@ const onLogin = async (formEl: ElFormInstance | undefined) => {
                 .then(() => {
                   message(t('login.loginSuccess'), { type: 'success' })
                 })
-                .finally(() => (disabled.value = false))
+                .finally(() => {
+                  disabled.value = false
+                })
             })
           }
-          message(t('login.loginFail'), { type: 'error' })
+          message(`${t('login.loginFail')}! ${res.message || ''}`, {
+            type: 'error'
+          })
         })
         .finally(() => (loading.value = false))
     }
   })
 }
 
-const immediateDebounce: any = debounce(formRef => onLogin(formRef), 1000, true)
+const captchaRef = ref()
+const onCorrect = (code: string) => {
+  onLogin(ruleFormRef.value, code)
+}
+const beforeSubmit = async () => {
+  try {
+    if (await ruleFormRef.value.validate()) {
+      captchaRef.value.show()
+    }
+  } catch (error) {
+    // ignore
+  }
+}
+
+const immediateDebounce: any = debounce(() => beforeSubmit(), 1000, true)
 
 useEventListener(document, 'keydown', ({ code }) => {
   if (
@@ -178,6 +204,7 @@ useEventListener(document, 'keydown', ({ code }) => {
                 <el-input
                   v-model="ruleForm.username"
                   clearable
+                  autocomplete="on"
                   :placeholder="t('login.username')"
                   :prefix-icon="useRenderIcon(User)"
                 />
@@ -190,6 +217,7 @@ useEventListener(document, 'keydown', ({ code }) => {
                   v-model="ruleForm.password"
                   clearable
                   show-password
+                  autocomplete="on"
                   :placeholder="t('login.password')"
                   :prefix-icon="useRenderIcon(Lock)"
                 />
@@ -203,7 +231,7 @@ useEventListener(document, 'keydown', ({ code }) => {
                 type="primary"
                 :loading="loading"
                 :disabled="disabled"
-                @click="onLogin(ruleFormRef)"
+                @click="beforeSubmit"
               >
                 {{ t('login.login') }}
               </el-button>
@@ -213,6 +241,11 @@ useEventListener(document, 'keydown', ({ code }) => {
       </div>
     </div>
   </div>
+
+  <CaptchaModal
+    ref="captchaRef"
+    @correct="onCorrect"
+  />
 </template>
 
 <style scoped>
