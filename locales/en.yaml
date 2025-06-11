@@ -1,0 +1,106 @@
+action:
+  cancel: Cancel
+  close: Close
+  confirm: Confirm
+  search: Search
+  submit: Submit
+app:
+  alertProduction: Attention! Production environment!
+  development: Development
+  production: Production
+  title: pure-admin-template
+  welcome: Welcome To
+buttons:
+  backTop: BackTop
+  clickCollapse: Collapse
+  clickExpand: Expand
+  close: Close
+  closeAllTabs: Close AllTabs
+  closeCurrentTab: Close CurrentTab
+  closeLeftTabs: Close LeftTabs
+  closeOtherTabs: Close OtherTabs
+  closeRightTabs: Close RightTabs
+  closeText: Close
+  confirm: Confirm
+  contentExitFullScreen: Content ExitFullScreen
+  contentFullScreen: Content FullScreen
+  login: Login
+  loginOut: LoginOut
+  openSystemSet: Open System Configs
+  openText: Open
+  reload: Reload
+  switch: Switch
+login:
+  login: Login
+  loginFail: Login Fail
+  loginSuccess: Login Success
+  password: Password
+  passwordReg: Please enter password
+  passwordRuleReg: The password format should be any combination of 8-18 digits
+  username: Username
+  usernameReg: Please enter username
+menus:
+  abnormal: Abnormal Page
+  five: '500'
+  fourZeroFour: '404'
+  fourZeroOne: '403'
+  home: Home
+  login: Login
+  permission: Permission Manage
+  permissionButton: Button Permission
+  permissionButtonLogin: Login interface return button permission
+  permissionButtonRouter: Route return button permission
+  permissionPage: Page Permission
+panel:
+  clearCache: Clear Cache
+  clearCacheAndToLogin: Clear cache and return to login page
+  closeSystemSet: Close System Configs
+  greyModel: Grey Model
+  hiddenFooter: Hidden Footer
+  hiddenTags: Hidden Tags
+  horizontalTip: Top menu, concise overview
+  interfaceDisplay: Interface Display
+  layoutModel: Layout Model
+  mixTip: Mixed menu, flexible
+  multiTagsCache: MultiTags Cache
+  overallStyle: Overall Style
+  overallStyleDark: Dark
+  overallStyleDarkTip: Moonlight Overture, indulge in the tranquility and elegance of the night
+  overallStyleLight: Light
+  overallStyleLightTip: Set sail freshly and light up the comfortable work interface
+  overallStyleSystem: Auto
+  overallStyleSystemTip: Synchronize time, the interface naturally responds to morning and dusk
+  stretch: Stretch Page
+  stretchCustom: Custom
+  stretchCustomTip: Minimum 1280, maximum 1600
+  stretchFixed: Fixed
+  stretchFixedTip: Compact pages make it easy to find the information you need
+  systemSet: System Configs
+  tagsStyle: Tags Style
+  tagsStyleCard: Card
+  tagsStyleCardTip: Card tags for efficient browsing
+  tagsStyleChrome: Chrome
+  tagsStyleChromeTip: Chrome style is classic and elegant
+  tagsStyleSmart: Smart
+  tagsStyleSmartTip: Smart tags add fun and brilliance
+  themeColor: Theme Color
+  verticalTip: The menu on the left is familiar and friendly
+  weakModel: Weak Model
+search:
+  collect: Collect
+  dragSort: （Drag Sort）
+  empty: Empty
+  history: History
+  placeholder: Search Menu
+  total: Total
+status:
+  load: Loading...
+  message: Message
+  noMessage: No Message
+  noNotify: No Notify
+  noTodo: No Todo
+  notify: Notify
+  todo: Todo
+submit:
+  failed: Submit Failed
+  success: Submit Success
