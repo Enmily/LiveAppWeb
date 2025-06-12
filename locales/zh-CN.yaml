@@ -8,7 +8,7 @@ app:
   alertProduction: 生产环境，请保持头脑清醒，注意行为！
   development: 开发环境
   production: 生产环境
-  title: pure-admin-template
+  title: Kiti 运营后台
   welcome: 欢迎使用
 buttons:
   backTop: 回到顶部

@@ -8,7 +8,7 @@ app:
   alertProduction: Attention! Production environment!
   development: Development
   production: Production
-  title: pure-admin-template
+  title: Kiti Operation Management
   welcome: Welcome To
 buttons:
   backTop: BackTop
