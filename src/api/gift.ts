@@ -6,23 +6,8 @@ interface GiftListParams extends FilterParams {
   pageSize: number
 }
 
-interface GiftListResult {
-  records: Array<unknown>
-  total: number
-  size: number
-  current: number
-  pages: number
-  orders: Array<unknown>
-  searchCount: boolean
-}
-
-interface AddOrEditResult {
-  code: number
-  msg: string
-}
-
 export const getList = (data: GiftListParams) =>
-  http.request<ApiBaseResponse<GiftListResult>>(
+  http.request<ApiBaseResponse<BaseListResponse>>(
     'post',
     '/zhongben-admin/gift/gift/listByPage',
     {
@@ -31,11 +16,11 @@ export const getList = (data: GiftListParams) =>
   )
 
 export const add = (data: object) =>
-  http.request<AddOrEditResult>('post', '/zhongben-admin/gift/gift/add', {
+  http.request<BaseAddOrEditResult>('post', '/zhongben-admin/gift/gift/add', {
     data
   })
 
 export const edit = (data: object) =>
-  http.request<AddOrEditResult>('put', '/zhongben-admin/gift/gift/edit', {
+  http.request<BaseAddOrEditResult>('put', '/zhongben-admin/gift/gift/edit', {
     data
   })

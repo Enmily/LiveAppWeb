@@ -46,6 +46,7 @@ login:
   usernameReg: Please enter username
 menus:
   abnormal: Abnormal Page
+  appConfig: App Config
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
@@ -60,6 +61,7 @@ menus:
   permissionButtonLogin: Login interface return button permission
   permissionButtonRouter: Route return button permission
   permissionPage: Page Permission
+  systemConfig: System Config
   systemMessage: System Message
 panel:
   clearCache: Clear Cache

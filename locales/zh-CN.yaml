@@ -46,6 +46,7 @@ login:
   usernameReg: 请输入账号
 menus:
   abnormal: 异常页面
+  appConfig: App 配置
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
@@ -60,6 +61,7 @@ menus:
   permissionButtonLogin: 登录接口返回按钮权限
   permissionButtonRouter: 路由返回按钮权限
   permissionPage: 页面权限
+  systemConfig: 系统配置
   systemMessage: 系统消息
 panel:
   clearCache: 清空缓存
