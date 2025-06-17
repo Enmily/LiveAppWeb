@@ -1,0 +1,23 @@
+import type {
+  BaseResponse,
+  GetRankInfoData,
+  GetRankInfoReq
+} from '../types/GrafanaRank'
+import { http } from '@/utils/http'
+
+/** 获取榜单列表 */
+export const getRankList = (data: GetRankInfoReq) =>
+  http.request<BaseResponse<GetRankInfoData>>(
+    'post',
+    '/zhongben-admin/rank/getRankInfo',
+    {
+      data
+    }
+  )
+
+/** 导出榜单数据 */
+export const exportRankList = (data: GetRankInfoReq) =>
+  http.request<Blob>('post', '/zhongben-admin/rank/exportXls', {
+    data,
+    responseType: 'blob'
+  })

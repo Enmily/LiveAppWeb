@@ -49,6 +49,8 @@ menus:
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
+  grafanaRank: Grafana Rank
+  grafanaRankList: Grafana Rank List
   home: Home
   login: Login
   permission: Permission Manage
