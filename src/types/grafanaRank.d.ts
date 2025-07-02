@@ -20,7 +20,7 @@ export interface GetRankInfoReq {
 export interface RankInfoItem {
   /** 排名 */
   rank: number
-  /** 用户ID */
+  /** 用户 ID */
   userId: string
   /** 昵称 */
   nickname: string

@@ -63,6 +63,7 @@ menus:
   permissionPage: 页面权限
   systemConfig: 系统配置
   systemMessage: 系统消息
+  userList: 用户列表
 panel:
   clearCache: 清空缓存
   clearCacheAndToLogin: 清空缓存并返回登录页

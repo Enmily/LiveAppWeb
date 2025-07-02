@@ -63,6 +63,7 @@ menus:
   permissionPage: Page Permission
   systemConfig: System Config
   systemMessage: System Message
+  userList: User List
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page

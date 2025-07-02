@@ -8,6 +8,7 @@ import { useI18n } from '@/plugins/i18n'
 // import { useEcharts } from '@/plugins/echarts'
 import { type Directive, createApp } from 'vue'
 import { useElementPlus } from '@/plugins/elementPlus'
+import { usePlusProComponents } from '@/plugins/plusSearch'
 
 import Table from '@pureadmin/table'
 // import PureDescriptions from '@pureadmin/descriptions'
@@ -20,6 +21,10 @@ import './style/index.scss'
 // 防止vite每次hmr都会请求src/style/index.scss整体css文件导致热更新慢的问题
 import './style/tailwind.css'
 import 'element-plus/dist/index.css'
+
+// 引入plus-pro-components的search组件样式
+import 'plus-pro-components/es/components/search/style/css'
+
 // 导入字体图标
 import './assets/iconfont/iconfont.js'
 import './assets/iconfont/iconfont.css'
@@ -59,7 +64,12 @@ getPlatformConfig(app).then(async config => {
   app.use(router)
   await router.isReady()
   injectResponsiveStorage(app, config)
-  app.use(MotionPlugin).use(useI18n).use(useElementPlus).use(Table)
+  app
+    .use(MotionPlugin)
+    .use(useI18n)
+    .use(useElementPlus)
+    .use(Table)
+    .use(usePlusProComponents)
   // .use(PureDescriptions)
   // .use(useEcharts);
   app.mount('#app')

@@ -5,7 +5,7 @@
  * @param valueKey value 字段名，默认 'value'
  * @param labelKey label 字段名，默认 'label'
  */
-export const optionArrayToMap = <T extends Record<string, any>>(
+const optionArrayToMap = <T extends Record<string, any>>(
   arr: T[],
   valueKey: string = 'value',
   labelKey: string = 'label'
@@ -19,3 +19,32 @@ export const optionArrayToMap = <T extends Record<string, any>>(
     return acc
   }, map)
 }
+
+/**
+ * downloadBlob
+ * 下载二进制文件
+ * @param blob 二进制文件
+ * @param filename 文件名
+ */
+const downloadBlob = (blob: Blob, filename: string) => {
+  try {
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+
+    link.href = url
+    link.setAttribute('download', filename)
+    link.style.display = 'none'
+
+    document.body.appendChild(link)
+    link.click()
+
+    // 清理
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(url)
+  } catch (error) {
+    console.error('文件下载失败:', error)
+    throw new Error('文件下载失败')
+  }
+}
+
+export { optionArrayToMap, downloadBlob }

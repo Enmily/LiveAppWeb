@@ -1,0 +1,107 @@
+import type {
+  ModesItem,
+  UserLevel,
+  UserListSearchParams,
+  VipInfo
+} from '@/types/user'
+import { downloadBlob } from '@/utils/common'
+import { http } from '@/utils/http'
+
+/** 获取用户列表 */
+export const getListData = (data: UserListSearchParams) =>
+  http.request<ApiBaseResponse<BaseListResponse>>(
+    'get',
+    'zhongben-admin/user/user/list',
+    {
+      params: data
+    }
+  )
+
+export const addUserContraband = (data: object) =>
+  http.request<ApiBaseResponse>(
+    'post',
+    'zhongben-admin/userContraband/userContraband/add',
+    {
+      params: data
+    }
+  )
+
+export const editUserContraband = (data: object) =>
+  http.request<ApiBaseResponse>(
+    'put',
+    'zhongben-admin/userContraband/userContraband/edit',
+    {
+      data
+    }
+  )
+
+export const queryLevelConfigList = () =>
+  http.request<ApiBaseResponse<UserLevel[]>>(
+    'get',
+    'zhongben-admin/levelConfig/levelConfig/queryAllLevelConfigList'
+  )
+
+export const updateUserLevel = (data: object) =>
+  http.request<ApiBaseResponse>(
+    'put',
+    'zhongben-admin/userLevel/userLevel/updateUserLevel',
+    {
+      data
+    }
+  )
+
+export const editSex = (data: object) =>
+  http.request<ApiBaseResponse>('put', 'zhongben-admin/user/user/editSex', {
+    data
+  })
+
+export const updateAi = (data: object) =>
+  http.request<ApiBaseResponse>('put', 'zhongben-admin/user/user/updateAi', {
+    data
+  })
+
+export const queryModes = () =>
+  http.request<ApiBaseResponse<ModesItem[]>>(
+    'get',
+    'zhongben-admin/user/user/getModes'
+  )
+
+export const editInviteRecord = (data: object) =>
+  http.request<ApiBaseResponse>(
+    'put',
+    'zhongben-admin/inviteRecord/inviteRecord/editInviteRecord',
+    {
+      data
+    }
+  )
+
+export const updateUserVip = (data: object) =>
+  http.request<ApiBaseResponse>(
+    'post',
+    'zhongben-admin/user/user/updateUserVip',
+    {
+      data
+    }
+  )
+
+export const queryVipList = () =>
+  http.request<ApiBaseResponse<VipInfo[]>>(
+    'get',
+    'zhongben-admin/room/roomVipSet/selectList'
+  )
+
+export const downloadFile = (data: object) =>
+  http
+    .request<Blob>('get', 'zhongben-admin/user/user/exportXls', {
+      params: data,
+      responseType: 'blob'
+    })
+    .then(res => {
+      // 处理文件下载
+      downloadBlob(res, '用户列表.xls')
+    })
+
+export const updateEmail = (data: object) =>
+  http.request<ApiBaseResponse>('post', 'zhongben-admin/userEmail/change', {
+    data
+  })

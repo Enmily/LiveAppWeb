@@ -10,7 +10,18 @@ import { ElConfigProvider } from 'element-plus'
 import { ReDialog } from '@/components/ReDialog'
 import { defineComponent } from 'vue'
 import en from 'element-plus/es/locale/lang/en'
+import plusEn from 'plus-pro-components/es/locale/lang/en'
+import plusZhCn from 'plus-pro-components/es/locale/lang/zh-cn'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
+
+const zhCnLocales = {
+  ...zhCn,
+  ...plusZhCn
+}
+const enLocales = {
+  ...en,
+  ...plusEn
+}
 
 export default defineComponent({
   name: 'app',
@@ -20,7 +31,7 @@ export default defineComponent({
   },
   computed: {
     currentLocale() {
-      return this.$storage.locale?.locale === 'zh' ? zhCn : en
+      return this.$storage.locale?.locale === 'zh' ? zhCnLocales : enLocales
     }
   }
 })
