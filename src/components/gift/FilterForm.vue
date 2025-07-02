@@ -2,17 +2,19 @@
 import { FILTER_LANG_OPTIONS, GIFT_TYPE_OPTIONS } from '@/constants/gift'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import type { FilterParams } from '@/types/gift'
+import { ref } from 'vue'
 
 defineOptions({
   name: 'FilterForm'
 })
 
 const filter = defineModel<FilterParams>()
-const countries = defineModel<string[][]>('countries')
 const emit = defineEmits<{
   search: []
   reset: []
 }>()
+
+const countries = ref<string[][]>([])
 </script>
 
 <template>

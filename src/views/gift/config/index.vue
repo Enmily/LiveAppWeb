@@ -75,11 +75,11 @@ const columns: TableColumnList = [
         return '-'
       }
 
-      const countries = row.availableCountries.map(
+      const list = row.availableCountries.map(
         (x: { country: string }) => x.country
       )
 
-      return countries.join(', ')
+      return list.join(', ')
     }
   },
   {
@@ -162,7 +162,6 @@ const listTable = () => {
     })
 }
 
-const countries = ref<string[][]>(undefined)
 const filterDefaults = (): FilterParams => ({
   id: undefined,
   translation: undefined,
@@ -194,7 +193,6 @@ onMounted(() => {
   <div class="gift-config-page bg-white p-4 rounded-lg">
     <FilterForm
       v-model="filter"
-      v-model:countries="countries"
       @search="listTable"
       @reset="onReset"
     />

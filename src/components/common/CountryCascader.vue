@@ -5,6 +5,9 @@ defineOptions({
   name: 'CountryCascader'
 })
 
+// 拷贝一份，避免多个地方同时使用一个源
+const countryOptions = COUNTRY_OPTIONS.map(x => ({ ...x }))
+
 withDefaults(
   defineProps<{
     label?: string
@@ -34,21 +37,22 @@ const emit = defineEmits(['change'])
 const handleCountryChange = (val: string[][]) => {
   const flatSet = new Set(val.flat(2))
   const hasAll = flatSet.has('ALL')
+  let result = [...flatSet].filter(item => item !== 'ME')
+
   const handleAll = (item: any, flag: boolean) => {
     if (flag) {
       countries.value = [['ALL']]
+      result = ['ALL'] // 设置返回值
     }
+
     if (item.value !== 'ALL') {
       item.disabled = flag
     }
   }
 
-  COUNTRY_OPTIONS.forEach(item => handleAll(item, hasAll))
+  countryOptions.forEach(item => handleAll(item, hasAll))
 
-  emit(
-    'change',
-    [...flatSet].filter(item => item !== 'ME')
-  )
+  emit('change', result)
 }
 
 defineExpose({
@@ -73,7 +77,7 @@ defineExpose({
       :max-collapse-tags="maxTags"
       :show-all-levels="false"
       :props="{ multiple: true }"
-      :options="COUNTRY_OPTIONS"
+      :options="countryOptions"
       @change="handleCountryChange"
     />
   </el-form-item>

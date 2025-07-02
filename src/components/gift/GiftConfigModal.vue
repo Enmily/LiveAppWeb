@@ -308,7 +308,6 @@ defineExpose({
       <el-form-item
         label="礼物名称 EN"
         prop="giftName"
-        required
       >
         <el-input
           v-model="form.giftName"
@@ -330,7 +329,6 @@ defineExpose({
       <el-form-item
         label="礼物价格"
         prop="giftPrice"
-        required
       >
         <el-input-number
           v-model="form.giftPrice"
@@ -347,7 +345,6 @@ defineExpose({
       <el-form-item
         label="主播收入积分"
         prop="giftScore"
-        required
       >
         <el-input-number
           v-model="form.giftScore"
@@ -364,7 +361,6 @@ defineExpose({
       <el-form-item
         label="礼物类型"
         prop="giftType"
-        required
       >
         <el-select
           v-model="form.giftType"
@@ -384,7 +380,6 @@ defineExpose({
         v-if="form.giftType === 4"
         label="专属类型"
         prop="exclusiveLevel"
-        required
       >
         <el-select
           v-model="form.giftExclusiveType"
@@ -419,7 +414,6 @@ defineExpose({
       <el-form-item
         label="礼物排序"
         prop="sort"
-        required
       >
         <el-input-number
           v-model="form.sort"
