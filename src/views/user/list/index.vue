@@ -190,8 +190,10 @@ provide('fetchData', fetchData)
           </div>
         </template>
       </PlusSearch>
+    </el-card>
 
-      <el-space style="float: right; margin: 10px 20px 10px 0">
+    <el-card style="margin: 10px 0">
+      <el-space style="float: right; margin: -5px 20px 10px">
         <el-button
           type="primary"
           @click="handleDownload"

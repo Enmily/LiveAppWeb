@@ -20,7 +20,7 @@ export const searchColumns: PlusColumnsType = [
     prop: 'idNum',
     valueType: 'copy',
     fieldProps: {
-      placeholder: '请输入手机号'
+      placeholder: '请输入会员 ID'
     }
   },
   {

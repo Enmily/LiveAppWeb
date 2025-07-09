@@ -28,7 +28,7 @@ const renderValue = (item, record) => {
 
   switch (item.type) {
     case 'sex':
-      return value === '0' ? '女' : '男'
+      return value === 0 ? '女' : '男'
     case 'status':
       return STATUS_FILTER_MAP[value] || '未知'
     case 'zhenren':
@@ -38,7 +38,7 @@ const renderValue = (item, record) => {
     case 'vipLevel':
       return VIP_LEVEL_MAP[value] || '未知'
     case 'isNotFilter':
-      return value === '1' ? '是' : '否'
+      return value === 1 ? '是' : '否'
     case 'shiming':
       return REAL_NAME_AUTH_MAP[value] || '未知'
     default:
@@ -53,10 +53,13 @@ defineExpose({ open })
   <el-dialog
     v-model="visible"
     title="详情"
-    :width="800"
+    width="80%"
   >
     <div style="margin-bottom: 20px">
-      <el-descriptions border>
+      <el-descriptions
+        border
+        label-width="125px"
+      >
         <el-descriptions-item
           v-for="item in USER_DETAIL_COLUMNS"
           :key="item.label"
