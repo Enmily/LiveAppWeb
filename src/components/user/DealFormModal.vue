@@ -2,7 +2,7 @@
 import { inject, reactive, ref } from 'vue'
 import { HANDLE_TYPES } from '@/constants/user'
 import { UserListTableRow } from '@/types/user'
-import { editUserContraband } from '@/api/UserList'
+import { editUserContraband } from '@/api/userList'
 import { message } from '@/utils/message'
 
 const formRef = ref()
@@ -23,14 +23,14 @@ const rules = {
 }
 
 const visible = ref(false)
-const record = ref<UserListTableRow>()
-const edit = recordVal => {
+const record = ref<UserListTableRow>(null)
+const edit = (recordVal: UserListTableRow) => {
   record.value = recordVal
   formModel.handleType = null
   visible.value = true
 }
 
-const handleFetchData: () => Promise<void> = inject('fetchData')
+const handleFetchData = inject<() => Promise<void>>('fetchData')
 
 const handleSubmit = async (formEl: ElFormInstance) => {
   if (!formEl) {

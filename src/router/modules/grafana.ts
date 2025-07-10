@@ -3,10 +3,10 @@ import { $t } from '@/plugins/i18n'
 const Layout = () => import('@/layout/index.vue')
 
 export default {
-  path: '/grafanaRank',
-  name: 'GrafanaRank',
+  path: '/grafana',
+  name: 'Grafana',
   component: Layout,
-  redirect: '/grafanaRank/list',
+  redirect: '/grafana/rank-list',
   meta: {
     title: $t('menus.grafanaRank'),
     icon: 'ep:memo',
@@ -14,9 +14,9 @@ export default {
   },
   children: [
     {
-      path: '/grafanaRank/list',
+      path: '/grafana/rank-list',
       name: 'GrafanaRankList',
-      component: () => import('@/views/GrafanaRank/index.vue'),
+      component: () => import('@/views/grafana/rank/index.vue'),
       meta: {
         title: $t('menus.grafanaRankList')
       }

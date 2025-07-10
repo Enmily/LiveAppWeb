@@ -1,5 +1,6 @@
 import type { FormInstance, FormRules } from 'element-plus'
 import type { ECharts } from 'echarts'
+import type PureTable from '@pureadmin/table'
 import type { TableColumns } from '@pureadmin/table'
 
 /**
@@ -193,9 +194,10 @@ declare global {
     }
   }
 
-  /**
-   * 将 Element Plus 的常用组件类型暴露到全局
-   */
+  /** 将 Element Plus 的常用组件类型暴露到全局 */
   type ElFormInstance = FormInstance
   type ElFormRules = FormRules
+
+  /** 暴露 PureTable 类型 */
+  type PureTableInstance = typeof PureTable
 }

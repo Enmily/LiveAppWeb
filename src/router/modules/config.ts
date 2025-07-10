@@ -3,7 +3,7 @@ import { $t } from '@/plugins/i18n'
 export default {
   path: '/config',
   name: 'Config',
-  redirect: '/config/appConfig',
+  redirect: '/config/app',
   meta: {
     icon: 'ri/settings-5-line',
     title: $t('menus.systemConfig'),
@@ -11,9 +11,9 @@ export default {
   },
   children: [
     {
-      path: '/config/appConfig',
-      name: 'AppConfig',
-      component: () => import('@/views/config/AppConfig/index.vue'),
+      path: '/config/app',
+      name: 'ConfigApp',
+      component: () => import('@/views/config/app/index.vue'),
       meta: {
         title: $t('menus.appConfig')
       }

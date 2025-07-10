@@ -1,17 +1,26 @@
-<script setup lang="tsx">
+<script setup lang="ts">
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
-import { UserListSearchParams, UserListTableRow } from '@/types/user'
-import { downloadFile, getListData } from '@/api/UserList'
+import type { UserListSearchParams, UserListTableRow } from '@/types/user'
+import { downloadFile, getListData } from '@/api/userList'
 import { onMounted, provide, reactive, ref } from 'vue'
 import { searchColumns, tableColumns } from './columnsConfig'
-import DealFormModal from './DealFormModal.vue'
-import DetailInfoModal from './DetailInfoModal.vue'
-import SetSexModal from './SetSexModal.vue'
-import SetUserDistributionModal from './SetUserDistributionModal.vue'
-import SetUserEmailModal from './SetUserEmailModal.vue'
-import SetUserLevelModal from './SetUserLevelModal.vue'
-import SetUserVipModal from './SetUserVipModal.vue'
+import DealFormModal from '@/components/user/DealFormModal.vue'
+import DetailInfoModal from '@/components/user/DetailInfoModal.vue'
+import SetSexModal from '@/components/user/SetSexModal.vue'
+import SetUserDistributionModal from '@/components/user/SetUserDistributionModal.vue'
+import SetUserEmailModal from '@/components/user/SetUserEmailModal.vue'
+import SetUserLevelModal from '@/components/user/SetUserLevelModal.vue'
+import SetUserVipModal from '@/components/user/SetUserVipModal.vue'
 import { message } from '@/utils/message'
+
+const tableRef = ref<PureTableInstance>()
+const dealFormRef = ref<typeof DealFormModal>()
+const setUserLevelRef = ref<typeof SetUserLevelModal>()
+const setSexRef = ref<typeof SetSexModal>()
+const setUserVipRef = ref<typeof SetUserVipModal>()
+const setUserDistributionRef = ref<typeof SetUserDistributionModal>()
+const setEmailRef = ref<typeof SetUserEmailModal>()
+const detailInfoRef = ref<typeof DetailInfoModal>()
 
 const tableData = ref([])
 const loading = ref(false)
@@ -25,83 +34,33 @@ const multipleSelection = ref<UserListTableRow[]>([])
 const pagination = reactive<PaginationProps>({
   pageSize: 20,
   currentPage: 1,
-  pageSizes: [20, 40, 60],
-  total: 0
+  pageSizes: [20, 40, 60, 100],
+  total: 0,
+  align: 'right',
+  background: true,
+  size: 'default'
 })
+const onPageChange = (page: number) => {
+  pagination.currentPage = page
+  fetchData()
+}
+const onPageSizeChange = (val: number) => {
+  pagination.pageSize = val
+  fetchData()
+}
+const onSelectionChange = (rows: UserListTableRow[]) => {
+  multipleSelection.value = rows
+}
+const clearSelection = () => {
+  multipleSelection.value = []
+  tableRef.value.getTableRef().clearSelection()
+}
+
 const searchForm = ref<UserListSearchParams>({
   status: '0',
   minAge: null,
   maxAge: null
 })
-
-const tableRef = ref()
-const dealFormRef = ref<typeof DealFormModal>()
-const setUserLevelRef = ref<typeof SetUserLevelModal>()
-const setSexRef = ref<typeof SetSexModal>()
-const setUserVipRef = ref<typeof SetUserVipModal>()
-const setUserDistributionRef = ref<typeof SetUserDistributionModal>()
-const setEmailRef = ref<typeof SetUserEmailModal>()
-const detailInfoRef = ref<typeof DetailInfoModal>()
-
-const handleSearch = () => {
-  pagination.currentPage = 1
-  fetchData()
-}
-const handleReset = () => {
-  searchForm.value.name = ''
-  searchForm.value.age = null
-  pagination.currentPage = 1
-  fetchData()
-}
-
-const handleDownload = () => {
-  downloadFile({
-    ...searchForm.value,
-    selections: multipleSelection.value.map(item => item.id).join(',')
-  }).catch(err => {
-    console.error('文件下载失败:', err)
-    message('文件下载失败', { type: 'error' })
-  })
-}
-
-const handleDetail = (row: UserListTableRow) => {
-  detailInfoRef.value?.open(row)
-}
-
-const handleDealUser = (row: UserListTableRow) => {
-  dealFormRef.value?.edit(row)
-}
-
-const handleUseLevel = (row: UserListTableRow) => {
-  if (setUserLevelRef.value) {
-    setUserLevelRef.value.edit(row)
-  }
-}
-
-const handleEditSex = (row: UserListTableRow) => {
-  setSexRef.value?.open(row)
-}
-
-const handleEditLevel = (row: UserListTableRow) => {
-  setUserDistributionRef.value?.open(row)
-}
-
-const handleEditEmail = (row: UserListTableRow) => {
-  if (setEmailRef.value) {
-    setEmailRef.value.open(row)
-  }
-}
-
-const handleSetUserVip = () => {
-  if (setUserVipRef.value) {
-    const ids = multipleSelection.value.map(item => item.id).join(',')
-    const nicknames = multipleSelection.value
-      .map(item => item.nickname)
-      .join('、')
-
-    setUserVipRef.value.open(ids, nicknames)
-  }
-}
 
 const fetchData = async () => {
   loading.value = true
@@ -127,25 +86,69 @@ const fetchData = async () => {
   }
 }
 
+const onSearch = () => {
+  pagination.currentPage = 1
+  fetchData()
+}
+const onReset = () => {
+  searchForm.value.name = ''
+  searchForm.value.age = null
+  pagination.currentPage = 1
+  fetchData()
+}
+
+const handleDownload = () => {
+  downloadFile({
+    ...searchForm.value,
+    selections: multipleSelection.value.map(item => item.id).join(',')
+  }).catch(err => {
+    console.error('文件下载失败:', err)
+    message('文件下载失败', { type: 'error' })
+  })
+}
+
+const handleDetail = (row: UserListTableRow) => {
+  detailInfoRef.value.open(row)
+}
+
+const handleDealUser = (row: UserListTableRow) => {
+  dealFormRef.value.edit(row)
+}
+
+const handleUseLevel = (row: UserListTableRow) => {
+  if (setUserLevelRef.value) {
+    setUserLevelRef.value.edit(row)
+  }
+}
+
+const handleEditSex = (row: UserListTableRow) => {
+  setSexRef.value.open(row)
+}
+
+const handleEditLevel = (row: UserListTableRow) => {
+  setUserDistributionRef.value.open(row)
+}
+
+const handleEditEmail = (row: UserListTableRow) => {
+  if (setEmailRef.value) {
+    setEmailRef.value.open(row)
+  }
+}
+
+const handleSetUserVip = () => {
+  if (setUserVipRef.value) {
+    const ids = multipleSelection.value.map(item => item.id).join(',')
+    const nicknames = multipleSelection.value
+      .map(item => item.nickname)
+      .join('、')
+
+    setUserVipRef.value.open(ids, nicknames)
+  }
+}
+
 onMounted(() => {
   fetchData()
 })
-
-const onPageChange = (page: number) => {
-  pagination.currentPage = page
-  fetchData()
-}
-
-const handleSelectionChange = (vals: UserListTableRow[]) => {
-  multipleSelection.value = vals
-}
-
-const clearSelection = () => {
-  multipleSelection.value = []
-  const { clearSelection } = tableRef.value.getTableRef()
-
-  clearSelection()
-}
 
 const headerCellStyle = {
   background: 'var(--el-fill-color-light)',
@@ -164,8 +167,8 @@ provide('fetchData', fetchData)
         :show-number="12"
         label-width="100"
         label-position="right"
-        @search="handleSearch"
-        @reset="handleReset"
+        @search="onSearch"
+        @reset="onReset"
       >
         <!-- 自定义年龄区间字段 -->
         <template #plus-field-ageRange>
@@ -222,8 +225,9 @@ provide('fetchData', fetchData)
         :pagination="pagination"
         :loading="loading"
         :loading-config="loadingConfig"
-        @selection-change="handleSelectionChange"
+        @selection-change="onSelectionChange"
         @page-current-change="onPageChange"
+        @page-size-change="onPageSizeChange"
       >
         <template #avatar="{ row }">
           <el-avatar

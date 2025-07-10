@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { AppConfigRow, FilterParams } from '@/types/AppConfig'
+import type { AppConfigRow, FilterParams } from '@/types/appConfig'
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
 import { onMounted, reactive, ref } from 'vue'
-import AppConfigModal from '@/components/config/AppConfig/AppConfigModal.vue'
-import DeleteAppConfigModal from '@/components/config/AppConfig/DeleteAppConfigModal.vue'
-import FilterForm from '@/components/config/AppConfig/FilterForm.vue'
-import { getList } from '@/api/AppConfig'
+import AppConfigModal from '@/components/config/app/AppConfigModal.vue'
+import DeleteAppConfigModal from '@/components/config/app/DeleteAppConfigModal.vue'
+import FilterForm from '@/components/config/app/FilterForm.vue'
+import { getList } from '@/api/appConfig'
 import { message } from '@/utils/message'
 
 defineOptions({
@@ -171,7 +171,6 @@ onMounted(() => {
     </el-form>
 
     <PureTable
-      ref="tableRef"
       class="table-app-config"
       min-height="50vh"
       max-height="68vh"

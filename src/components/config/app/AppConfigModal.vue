@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { AppConfigData, AppConfigRow } from '@/types/AppConfig'
+import type { AppConfigData, AppConfigRow } from '@/types/appConfig'
 import { computed, ref } from 'vue'
-import { addOrUpdate } from '@/api/AppConfig'
+import { addOrUpdate } from '@/api/appConfig'
 import { message } from '@/utils/message'
 
 defineOptions({

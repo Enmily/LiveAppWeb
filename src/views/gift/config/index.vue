@@ -213,7 +213,6 @@ onMounted(() => {
     </el-form>
 
     <PureTable
-      ref="tableRef"
       class="table-gift-config"
       min-height="50vh"
       max-height="68vh"

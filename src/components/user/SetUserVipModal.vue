@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject, onMounted, reactive, ref } from 'vue'
-import { queryVipList, updateUserVip } from '@/api/UserList'
+import { queryVipList, updateUserVip } from '@/api/userList'
 import { VipInfo } from '@/types/user'
 import { message } from '@/utils/message'
 
@@ -12,7 +12,7 @@ const vipConfigList = ref<VipInfo[]>([])
 const formModel = reactive({ vipId: '' })
 const formRef = ref<ElFormInstance>()
 
-const handleFetchData: () => Promise<void> = inject('fetchData')
+const handleFetchData = inject<() => Promise<void>>('fetchData')
 
 const props = defineProps<{
   clearSelection: () => void

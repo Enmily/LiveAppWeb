@@ -3,9 +3,9 @@ import {
   RANK_CATEGORY_OPTIONS,
   RANK_CYCLE_TYPE_OPTIONS,
   REGION_OPTIONS
-} from './enums'
+} from '@/constants/grafana'
 import { computed, ref } from 'vue'
-import type { GetRankInfoReq } from '@/types/GrafanaRank'
+import type { GetRankInfoReq } from '@/types/grafana'
 
 const props = defineProps<{
   form: Partial<GetRankInfoReq>

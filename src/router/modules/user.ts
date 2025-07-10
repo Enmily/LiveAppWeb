@@ -6,7 +6,7 @@ export default {
   path: '/user',
   name: 'User',
   component: Layout,
-  redirect: '/user/list/index',
+  redirect: '/user/list',
   meta: {
     title: $t('menus.userList'),
     icon: 'ep:user',
@@ -14,7 +14,7 @@ export default {
   },
   children: [
     {
-      path: '/user/list/index',
+      path: '/user/list',
       name: 'UserList',
       component: () => import('@/views/user/list/index.vue'),
       meta: {

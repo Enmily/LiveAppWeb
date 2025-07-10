@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FilterParams } from '@/types/AppConfig'
+import type { FilterParams } from '@/types/appConfig'
 
 defineOptions({
   name: 'FilterForm'

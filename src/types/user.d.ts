@@ -1,4 +1,4 @@
-// createImage 接口返回的数据结构
+/** createImage 接口返回的数据结构 */
 export interface CreateImageResult {
   bigImage: string // base64 编码的大图片
   code: string // 验证码
@@ -6,6 +6,20 @@ export interface CreateImageResult {
   yHeight: number // 小图片的垂直位置
 }
 
+/** 用户额外信息 */
+export interface UserExtraInfo {
+  id: string
+  userId: string
+  countryCode: string
+  regionCode: string
+  lang: string
+  createTime: string
+  createBy: string
+  updateTime: string
+  email: string
+}
+
+/** 用户列表项 */
 export interface UserListTableRow {
   id: string
   idNum: number
@@ -87,17 +101,7 @@ export interface UserListTableRow {
   aiConfigPrompt: string
   aiConfigModel: string
   roomVipName: string
-  userExtraInfo: {
-    id: string
-    userId: string
-    countryCode: string
-    regionCode: string
-    lang: string
-    createTime: string
-    createBy: string
-    updateTime: string
-    email: string
-  }
+  userExtraInfo: UserExtraInfo
   isIntervene: number
   idNum: string
   nickname: string
@@ -154,22 +158,21 @@ export interface UserLevel {
   updateTime: string
 }
 
-export interface VipInfo {
-  id: string
-  vipTitle: string
-  nameplate: string
-  entryDynamic: string
-  avatarFrame: string
-  microAperture: string
-  sort: number
-  createTime: string
-  createBy: string
-  updateTime: string
-  updateBy: string
-  delFlag: number
-}
-
 export interface ModesItem {
   value: string
   key: string
+}
+
+/** 处理类型选项 */
+export interface HandleTypeOption {
+  label: string
+  value: number
+}
+
+/** 用户详情列表项 */
+export interface UserDetailColumn {
+  label: string
+  field: string
+  type?: string
+  computed?: boolean
 }

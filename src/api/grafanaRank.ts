@@ -2,7 +2,7 @@ import type {
   BaseResponse,
   GetRankInfoData,
   GetRankInfoReq
-} from '../types/GrafanaRank'
+} from '@/types/grafana'
 import { http } from '@/utils/http'
 
 /** 获取榜单列表 */

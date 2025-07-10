@@ -1,29 +1,25 @@
 <script setup lang="ts">
 import { inject, reactive, ref } from 'vue'
 import { UserListTableRow } from '@/types/user'
+import { editSex } from '@/api/userList'
 import { message } from '@/utils/message'
-import { updateEmail } from '@/api/UserList'
 
 const visible = ref(false)
 const confirmLoading = ref(false)
 const formRef = ref<ElFormInstance>()
 const userInfo = ref<UserListTableRow>()
-const originEmail = ref('')
 
 const formModel = reactive({
-  newEmail: null
+  sex: '' as string
 })
 
 const formRules = reactive<ElFormRules>({
-  newEmail: [
-    { required: true, message: '请输入新账号ID', trigger: 'change' },
-    { type: 'number', message: '只能输出数字' }
-  ]
+  sex: [{ required: true, message: '请选择性别', trigger: 'change' }]
 })
 
-const open = record => {
+const open = (record: UserListTableRow) => {
   userInfo.value = { ...record }
-  originEmail.value = record?.idNum || '-'
+  formModel.sex = record.sex?.toString() || ''
   visible.value = true
 }
 
@@ -32,7 +28,7 @@ const handleCancel = () => {
   visible.value = false
 }
 
-const handleFetchData = inject('fetchData', () => {})
+const handleFetchData = inject<() => Promise<void>>('fetchData')
 
 const handleOk = async () => {
   if (!formRef.value) {
@@ -43,20 +39,19 @@ const handleOk = async () => {
     await formRef.value.validate()
 
     const params = {
-      sourceIdNum: userInfo.value.idNum,
-      targetIdNum: Number(formModel.newEmail)
+      ...userInfo.value,
+      sex: formModel.sex
     }
 
     confirmLoading.value = true
-
-    const res = await updateEmail(params)
+    const res = await editSex(params)
 
     if (res.success) {
-      message('修改成功', { type: 'success' })
+      message('性别修改成功', { type: 'success' })
       handleCancel()
       await handleFetchData()
     } else {
-      message('修改失败', { type: 'warning' })
+      message('性别修改失败', { type: 'warning' })
     }
   } catch (error) {
     //
@@ -72,9 +67,10 @@ defineExpose({ open })
 <template>
   <el-dialog
     v-model="visible"
-    title="修改邮箱"
+    title="修改用户性别"
     width="600px"
     :close-on-click-modal="false"
+    @close="handleCancel"
   >
     <el-form
       ref="formRef"
@@ -83,20 +79,25 @@ defineExpose({ open })
       label-width="100px"
       class="gender-form"
     >
-      <el-form-item label="旧账号ID">
-        {{ originEmail }}
-      </el-form-item>
       <el-form-item
-        label="新账号ID"
-        prop="newEmail"
+        label="选择性别"
+        prop="sex"
       >
-        <el-input
-          v-model.number="formModel.newEmail"
-          placeholder="请输入新账号ID"
-        />
+        <el-select
+          v-model="formModel.sex"
+          placeholder="请选择"
+        >
+          <el-option
+            label="女"
+            value="0"
+          />
+          <el-option
+            label="男"
+            value="1"
+          />
+        </el-select>
       </el-form-item>
     </el-form>
-
     <template #footer>
       <div class="dialog-footer">
         <el-button

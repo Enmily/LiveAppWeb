@@ -1,5 +1,7 @@
-export const HANDLE_TYPES = [
-  { label: '解封 Unban', value: 1 },
+import type { HandleTypeOption, UserDetailColumn } from '@/types/user'
+
+export const HANDLE_TYPES: HandleTypeOption[] = [
+  { label: '解封 UnBan', value: 1 },
   { label: '禁言 Mute', value: 2 },
   { label: '禁言一周 Mute for a week', value: 3 },
   { label: '永久禁言 Mute permanently', value: 4 },
@@ -48,7 +50,7 @@ export const REAL_NAME_AUTH_MAP = {
   2: '已认证'
 }
 
-export const USER_DETAIL_COLUMNS = [
+export const USER_DETAIL_COLUMNS: UserDetailColumn[] = [
   { label: '头像', field: 'avatar', type: 'avatar' },
   { label: '用户昵称', field: 'nickname' },
   { label: '生日', field: 'birthday', computed: true },

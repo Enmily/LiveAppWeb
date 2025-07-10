@@ -3,19 +3,19 @@ import type {
   ErrorResponse,
   GetRankInfoReq,
   RankInfoItem
-} from '@/types/GrafanaRank'
+} from '@/types/grafana'
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
 import {
+  RANK_CATEGORY_ENUM,
   RANK_CATEGORY_MAP,
+  RANK_CYCLE_TYPE_ENUM,
   RANK_CYCLE_TYPE_MAP,
-  RankCategoryEnum,
-  RankCycleTypeEnum,
-  RegionEnum
-} from './enums'
-import { exportRankList, getRankList } from '@/api/GrafanaRank'
+  REGION_ENUM
+} from '@/constants/grafana'
+import { exportRankList, getRankList } from '@/api/grafanaRank'
 import { onMounted, reactive, ref } from 'vue'
 import { AxiosError } from 'axios'
-import SearchForm from './SearchForm.vue'
+import SearchForm from '@/components/grafana/SearchForm.vue'
 import dayjs from 'dayjs'
 import { message } from '@/utils/message'
 
@@ -26,9 +26,9 @@ defineOptions({
 // 设置默认值（枚举的第一个值）
 const form = reactive<Partial<GetRankInfoReq>>({
   startDate: '',
-  rankCategory: RankCategoryEnum.LIVE_GIFT, // 默认：直播收礼
-  rankCycleType: RankCycleTypeEnum.WEEK, // 默认：周榜
-  region: RegionEnum.TR, // 默认：TR
+  rankCategory: RANK_CATEGORY_ENUM.LIVE_GIFT, // 默认：直播收礼
+  rankCycleType: RANK_CYCLE_TYPE_ENUM.WEEK, // 默认：周榜
+  region: REGION_ENUM.TR, // 默认：TR
   unionId: '',
   pageNo: 1,
   pageSize: 10
@@ -154,9 +154,9 @@ const onSearch = () => {
 const onReset = () => {
   Object.assign(form, {
     startDate: '',
-    rankCategory: RankCategoryEnum.LIVE_GIFT, // 重置为默认值
-    rankCycleType: RankCycleTypeEnum.WEEK, // 重置为默认值
-    region: RegionEnum.TR, // 重置为默认值
+    rankCategory: RANK_CATEGORY_ENUM.LIVE_GIFT, // 重置为默认值
+    rankCycleType: RANK_CYCLE_TYPE_ENUM.WEEK, // 重置为默认值
+    region: REGION_ENUM.TR, // 重置为默认值
     unionId: ''
   })
   onSearch()
@@ -230,7 +230,6 @@ onMounted(() => {
       </el-form>
 
       <PureTable
-        ref="tableRef"
         class="table-grafana-rank"
         min-height="50vh"
         max-height="68vh"

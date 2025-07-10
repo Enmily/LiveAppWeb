@@ -1,4 +1,4 @@
-import type { AppConfigData, FilterParams } from '@/types/AppConfig'
+import type { AppConfigData, FilterParams } from '@/types/appConfig'
 import { http } from '@/utils/http'
 
 /** 获取列表 */

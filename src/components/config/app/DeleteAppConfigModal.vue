@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import type { AppConfigData } from '@/types/AppConfig'
-import { addOrUpdate } from '@/api/AppConfig'
+import type { AppConfigData } from '@/types/appConfig'
+import { addOrUpdate } from '@/api/appConfig'
 import { message } from '@/utils/message'
 
 defineOptions({

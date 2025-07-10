@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import {
   AUTH_STATUS_MAP,
   REAL_NAME_AUTH_MAP,
@@ -8,25 +8,30 @@ import {
   VIDEO_STATUS_MAP,
   VIP_LEVEL_MAP
 } from '@/constants/user'
+import type { UserDetailColumn, UserListTableRow } from '@/types/user'
 import { ref } from 'vue'
 
 const visible = ref(false)
-const record = ref({})
+const record = ref<UserListTableRow>(null)
 
-const open = recordVal => {
+const open = (recordVal: UserListTableRow) => {
   record.value = recordVal
   visible.value = true
 }
 
-const splitTags = tags => tags?.split(',').filter(tag => tag.trim()) || []
+const splitTags = (tags: string) =>
+  tags?.split(',').filter(tag => tag.trim()) || []
 
-const getValueByPath = (obj, path) =>
+const getValueByPath = (obj: UserListTableRow, path: string) =>
   path.split('.').reduce((acc, part) => acc?.[part], obj)
 
-const renderValue = (item, record) => {
-  const value = getValueByPath(record, item.field)
+const renderValue = (
+  columnItem: UserDetailColumn,
+  recordItem: UserListTableRow
+) => {
+  const value = getValueByPath(recordItem, columnItem.field)
 
-  switch (item.type) {
+  switch (columnItem.type) {
     case 'sex':
       return value === 0 ? '女' : '男'
     case 'status':
@@ -64,7 +69,6 @@ defineExpose({ open })
           v-for="item in USER_DETAIL_COLUMNS"
           :key="item.label"
           :label="item.label"
-          :rowspan="item.rowspan || 1"
         >
           <!-- avatar 特殊处理 -->
           <template v-if="item.type === 'avatar'">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, onMounted, reactive, ref } from 'vue'
-import { queryLevelConfigList, updateUserLevel } from '@/api/UserList'
+import { queryLevelConfigList, updateUserLevel } from '@/api/userList'
 import { message } from '@/utils/message'
 
 const record = ref({})
@@ -60,7 +60,7 @@ const handleCancel = () => {
   visible.value = false
 }
 
-const handleFetchData: () => Promise<void> = inject('fetchData')
+const handleFetchData = inject<() => Promise<void>>('fetchData')
 
 const handleOk = async (formEl: ElFormInstance) => {
   if (!formEl) {
