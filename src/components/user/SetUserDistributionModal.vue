@@ -19,7 +19,7 @@ const queryParam = reactive({
   notId: ''
 })
 
-const searchColumns: PlusColumnsType = [
+const searchColumns: SearchColumns = [
   {
     label: '会员 ID',
     prop: 'idNum',

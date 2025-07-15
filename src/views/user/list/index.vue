@@ -32,8 +32,8 @@ const loadingConfig = reactive<LoadingConfig>({
 const multipleSelection = ref<UserListTableRow[]>([])
 
 const pagination = reactive<PaginationProps>({
-  pageSize: 20,
   currentPage: 1,
+  pageSize: 20,
   pageSizes: [20, 40, 60, 100],
   total: 0,
   align: 'right',
@@ -160,7 +160,7 @@ provide('fetchData', fetchData)
 
 <template>
   <div class="user-list-page">
-    <el-card class="mb-2">
+    <el-card>
       <PlusSearch
         v-model="searchForm"
         :columns="searchColumns"
@@ -195,111 +195,126 @@ provide('fetchData', fetchData)
       </PlusSearch>
     </el-card>
 
-    <el-card style="margin: 10px 0">
-      <el-space style="float: right; margin: -5px 20px 10px">
-        <el-button
-          type="primary"
-          @click="handleDownload"
-        >
-          导出
-        </el-button>
-        <el-button
-          v-if="multipleSelection.length > 0"
-          type="primary"
-          @click="handleSetUserVip"
-        >
-          设置用户 VIP
-        </el-button>
-      </el-space>
-    </el-card>
-
-    <el-card>
-      <PureTable
-        ref="tableRef"
-        border
-        :header-cell-style="headerCellStyle"
-        row-key="id"
-        alignWhole="center"
-        :data="tableData"
+    <el-card class="mt-1">
+      <PureTableBar
+        title="用户列表"
         :columns="tableColumns"
-        :pagination="pagination"
-        :loading="loading"
-        :loading-config="loadingConfig"
-        @selection-change="onSelectionChange"
-        @page-current-change="onPageChange"
-        @page-size-change="onPageSizeChange"
+        @refresh="fetchData"
       >
-        <template #avatar="{ row }">
-          <el-avatar
-            shape="square"
-            :src="row.avatar"
-          />
+        <template #buttons>
+          <el-button
+            v-if="multipleSelection.length > 0"
+            type="primary"
+            @click="handleSetUserVip"
+          >
+            设置用户 VIP
+          </el-button>
+
+          <el-button
+            type="primary"
+            @click="handleDownload"
+          >
+            导出
+          </el-button>
         </template>
 
-        <template #operation="{ row }">
-          <el-space>
-            <el-button
-              link
-              type="primary"
-              @click="handleDetail(row)"
-            >
-              详情
-            </el-button>
-            <el-button
-              link
-              type="primary"
-              @click="handleDealUser(row)"
-            >
-              处理
-            </el-button>
+        <template v-slot="{ size, dynamicColumns }">
+          <PureTable
+            ref="tableRef"
+            min-height="50vh"
+            max-height="68vh"
+            align-whole="center"
+            row-key="idNum"
+            border
+            :header-cell-style="headerCellStyle"
+            :size="size"
+            :data="tableData"
+            :columns="dynamicColumns"
+            :pagination="pagination"
+            :loading="loading"
+            :loading-config="loadingConfig"
+            @selection-change="onSelectionChange"
+            @page-current-change="onPageChange"
+            @page-size-change="onPageSizeChange"
+          >
+            <template #avatar="{ row }">
+              <el-avatar
+                shape="square"
+                :src="row.avatar"
+              />
+            </template>
 
-            <el-dropdown trigger="click">
-              <el-button
-                type="primary"
-                link
-              >
-                更多...
-              </el-button>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item>
-                    <el-button
-                      link
-                      @click="handleUseLevel(row)"
-                    >
-                      配置等级
-                    </el-button>
-                  </el-dropdown-item>
-                  <el-dropdown-item>
-                    <el-button
-                      link
-                      @click="handleEditSex(row)"
-                    >
-                      修改性别
-                    </el-button>
-                  </el-dropdown-item>
-                  <el-dropdown-item>
-                    <el-button
-                      link
-                      @click="handleEditLevel(row)"
-                    >
-                      修改上级
-                    </el-button>
-                  </el-dropdown-item>
-                  <el-dropdown-item>
-                    <el-button
-                      link
-                      @click="handleEditEmail(row)"
-                    >
-                      邮箱修改
-                    </el-button>
-                  </el-dropdown-item>
-                </el-dropdown-menu>
-              </template>
-            </el-dropdown>
-          </el-space>
+            <template #operation="{ row }">
+              <el-space>
+                <el-button
+                  link
+                  type="primary"
+                  @click="handleDetail(row)"
+                >
+                  详情
+                </el-button>
+
+                <el-button
+                  link
+                  type="primary"
+                  @click="handleDealUser(row)"
+                >
+                  处理
+                </el-button>
+
+                <el-dropdown trigger="click">
+                  <el-button
+                    type="primary"
+                    link
+                  >
+                    更多...
+                  </el-button>
+
+                  <template #dropdown>
+                    <el-dropdown-menu>
+                      <el-dropdown-item>
+                        <el-button
+                          link
+                          @click="handleUseLevel(row)"
+                        >
+                          配置等级
+                        </el-button>
+                      </el-dropdown-item>
+
+                      <el-dropdown-item>
+                        <el-button
+                          link
+                          @click="handleEditSex(row)"
+                        >
+                          修改性别
+                        </el-button>
+                      </el-dropdown-item>
+
+                      <el-dropdown-item>
+                        <el-button
+                          link
+                          @click="handleEditLevel(row)"
+                        >
+                          修改上级
+                        </el-button>
+                      </el-dropdown-item>
+
+                      <el-dropdown-item>
+                        <el-button
+                          link
+                          @click="handleEditEmail(row)"
+                        >
+                          邮箱修改
+                        </el-button>
+                      </el-dropdown-item>
+                    </el-dropdown-menu>
+                  </template>
+                </el-dropdown>
+              </el-space>
+            </template>
+          </PureTable>
         </template>
-      </PureTable>
+      </PureTableBar>
     </el-card>
 
     <DetailInfoModal ref="detailInfoRef" />

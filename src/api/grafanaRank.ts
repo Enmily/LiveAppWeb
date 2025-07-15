@@ -10,9 +10,7 @@ export const getRankList = (data: GetRankInfoReq) =>
   http.request<BaseResponse<GetRankInfoData>>(
     'post',
     '/zhongben-admin/rank/getRankInfo',
-    {
-      data
-    }
+    { data }
   )
 
 /** 导出榜单数据 */

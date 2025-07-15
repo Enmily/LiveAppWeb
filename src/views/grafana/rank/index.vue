@@ -40,7 +40,7 @@ const loadingConfig = reactive<LoadingConfig>({
   background: 'rgba(240, 240, 240, 0.5)'
 })
 const exportLoading = ref(false)
-const dataList = ref<RankInfoItem[]>([])
+const tableData = ref<RankInfoItem[]>([])
 
 const paginationDefaults = (): PaginationProps => ({
   total: 0,
@@ -133,7 +133,7 @@ const getList = () => {
 
   getRankList(filteredParams)
     .then(res => {
-      dataList.value = res?.data?.weekRankVoList || []
+      tableData.value = res?.data?.weekRankVoList || []
       pagination.total = res?.data?.total || 0
     })
     .catch((err: AxiosError<ErrorResponse>) => {
@@ -145,12 +145,12 @@ const getList = () => {
       loading.value = false
     })
 }
+
 const onSearch = () => {
   // 搜索时重置页码为1
   pagination.currentPage = 1
   getList()
 }
-
 const onReset = () => {
   Object.assign(form, {
     startDate: '',
@@ -235,7 +235,7 @@ onMounted(() => {
         max-height="68vh"
         alignWhole="center"
         border
-        :data="dataList"
+        :data="tableData"
         :columns="columns"
         :pagination="pagination"
         :loading="loading"

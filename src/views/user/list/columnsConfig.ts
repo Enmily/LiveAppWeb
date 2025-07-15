@@ -1,4 +1,4 @@
-export const searchColumns: PlusColumnsType = [
+export const searchColumns: SearchColumns = [
   {
     label: '手机号',
     prop: 'mobile',
@@ -83,6 +83,10 @@ export const searchColumns: PlusColumnsType = [
         value: '2'
       }
     ]
+  },
+  {
+    label: '年龄区间',
+    prop: 'ageRange'
   }
 ]
 

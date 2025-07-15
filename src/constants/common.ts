@@ -1,5 +1,6 @@
 import type { CountryOptionsItem } from '@/types/common'
 
+/** 国家选项，ME、TR、OTHER、ALL */
 const COUNTRY_OPTIONS: CountryOptionsItem[] = [
   {
     label: '中东 ME',
