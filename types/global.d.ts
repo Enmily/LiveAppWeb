@@ -1,6 +1,7 @@
 import type { FormInstance, FormRules } from 'element-plus'
+import type { PlusColumn, PlusSearch } from 'plus-pro-components'
+import type PureTable, { TableColumns } from '@pureadmin/table'
 import type { ECharts } from 'echarts'
-import type { TableColumns } from '@pureadmin/table'
 
 /**
  * 全局类型声明，无需引入直接在 `.vue` 、`.ts` 、`.tsx` 文件使用即可获得类型提示
@@ -73,10 +74,28 @@ declare global {
     VITE_COMPRESSION: ViteCompression
   }
 
-  /**
-   *  继承 `@pureadmin/table` 的 `TableColumns` ，方便全局直接调用
-   */
+  /** 继承 `@pureadmin/table` 的 `TableColumns` ，方便全局直接调用 */
   type TableColumnList = Array<TableColumns>
+  /** `@pureadmin/table` 的 `PureTable` 实例类型 */
+  type PureTableInstance = typeof PureTable
+
+  /** `plus-pro-components` 的 `PlusSearch` 实例类型 */
+  type PlusSearchInstance = typeof PlusSearch
+  /**
+   * SearchColumn 搜索栏单个列定义类型;
+   * 集成 `plus-pro-components` 的 `PlusColumn` ，方便全局直接调用
+   */
+  type SearchColumn = PlusColumn
+  /**
+   * SearchColumns 搜索栏列数组类型;
+   * 集成 `plus-pro-components` 的 `PlusColumn[]` ，方便全局直接调用
+   */
+  type SearchColumns = PlusColumn[]
+  /**
+   * PlusSearchOptions 搜索选项类型;
+   * 集成 `plus-pro-components` 的 `PlusSearch` 里的 `options` ，方便全局直接调用
+   */
+  type PlusSearchOptions = Parameters<typeof PlusSearch>[0]['options']
 
   /**
    * 对应 `public/platform-config.json` 文件的类型声明
