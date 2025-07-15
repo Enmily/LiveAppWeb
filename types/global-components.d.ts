@@ -8,6 +8,14 @@ declare module 'vue' {
     FontIcon: (typeof import('../src/components/ReIcon'))['FontIcon']
     Auth: (typeof import('../src/components/ReAuth'))['Auth']
     Perms: (typeof import('../src/components/RePerms'))['Perms']
+    PureTableBar: (typeof import('../src/components/RePureTableBar'))['PureTableBar']
+  }
+}
+
+/** 全局组件 Volar 提示 */
+declare module 'vue' {
+  export interface GlobalComponents {
+    PlusSearch: (typeof import('plus-pro-components'))['PlusSearch']
   }
 }
 
