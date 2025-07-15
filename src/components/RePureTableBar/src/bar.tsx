@@ -45,6 +45,10 @@ const props = {
     type: Boolean,
     default: true
   },
+  isDrag: {
+    type: Boolean,
+    default: false
+  },
   tableKey: {
     type: [String, Number] as PropType<string | number>,
     default: '0'
@@ -63,6 +67,7 @@ export default defineComponent({
     const isIndeterminate = ref(false)
     const instance = getCurrentInstance()!
     const isExpandAll = ref(props.isExpandAll)
+    const isDrag = ref(props.isDrag)
     const filterColumns = cloneDeep(props?.columns).filter(column =>
       isBoolean(column?.hide)
         ? !column.hide
@@ -338,6 +343,9 @@ export default defineComponent({
                         {checkColumnList.map((item, index) => (
                           <div class="flex items-center">
                             <DragIcon
+                              style={
+                                isDrag.value ? {} : { visibility: 'hidden' }
+                              }
                               class={[
                                 'drag-btn w-[16px] mr-2',
                                 isFixedColumn(item)

@@ -53,6 +53,10 @@ import { Perms } from '@/components/RePerms'
 app.component('Auth', Auth)
 app.component('Perms', Perms)
 
+// 全局注册 PureTableBar
+import { PureTableBar } from '@/components/RePureTableBar'
+app.component('PureTableBar', PureTableBar)
+
 // 全局注册vue-tippy
 import 'tippy.js/dist/tippy.css'
 import 'tippy.js/themes/light.css'
@@ -71,6 +75,6 @@ getPlatformConfig(app).then(async config => {
     .use(Table)
     .use(usePlusProComponents)
   // .use(PureDescriptions)
-  // .use(useEcharts);
+  // .use(useEcharts)
   app.mount('#app')
 })

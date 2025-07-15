@@ -10,9 +10,10 @@ import { ElConfigProvider } from 'element-plus'
 import { ReDialog } from '@/components/ReDialog'
 import { defineComponent } from 'vue'
 import en from 'element-plus/es/locale/lang/en'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
+
 import plusEn from 'plus-pro-components/es/locale/lang/en'
 import plusZhCn from 'plus-pro-components/es/locale/lang/zh-cn'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
 
 const zhCnLocales = {
   ...zhCn,
