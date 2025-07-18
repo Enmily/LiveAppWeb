@@ -1,20 +1,25 @@
 {
   "*.{js,jsx,ts,tsx}": [
     "prettier --cache --ignore-unknown  --write",
-    "eslint --cache --fix"
+    "eslint --cache --fix",
+    "cspell lint --no-progress --color --relative --no-summary"
   ],
   "{!(package)*.json,*.code-snippets,.!({browserslist,npm,nvm})*rc}": [
-    "prettier --cache --write--parser json"
+    "prettier --cache --write--parser json",
+    "cspell lint --no-progress --color --relative --no-summary"
   ],
   "package.json": ["prettier --cache --write"],
   "*.vue": [
     "prettier --write",
     "eslint --cache --fix",
-    "stylelint --fix --allow-empty-input"
+    "stylelint --fix --allow-empty-input",
+    "cspell lint --no-progress --color --relative --no-summary"
   ],
   "*.{css,scss,html}": [
     "prettier --cache --ignore-unknown --write",
-    "stylelint --fix --allow-empty-input"
+    "stylelint --fix --allow-empty-input",
+    "cspell lint --no-progress --color --relative --no-summary"
   ],
-  "*.md": ["prettier --cache --ignore-unknown --write"]
+  "*.md": ["prettier --cache --ignore-unknown --write"],
+  "*.yaml": ["cspell lint --no-progress --color --relative --no-summary"]
 }
