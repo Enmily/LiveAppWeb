@@ -99,6 +99,7 @@ watch(
             fit="fill"
           />
         </template>
+
         <template v-else-if="/\.mp4$/i.test(model)">
           <video
             :src="model"
@@ -106,6 +107,7 @@ watch(
             controls
           />
         </template>
+
         <template v-else-if="/\.svga$/i.test(model)">
           <canvas
             :id="canvasId"
@@ -114,6 +116,7 @@ watch(
             style="vertical-align: middle"
           />
         </template>
+
         <template v-else>
           <span>{{ model }}</span>
         </template>

@@ -91,6 +91,7 @@ defineExpose({ open })
       <el-form-item label="操作用户">
         {{ userNicknames }}
       </el-form-item>
+
       <el-form-item label="VIP等级">
         <el-select
           v-model="formModel.vipId"
@@ -106,6 +107,7 @@ defineExpose({ open })
         </el-select>
       </el-form-item>
     </el-form>
+
     <template #footer>
       <el-button
         type="info"
@@ -113,6 +115,7 @@ defineExpose({ open })
       >
         关闭
       </el-button>
+
       <el-button
         type="primary"
         :loading="confirmLoading"

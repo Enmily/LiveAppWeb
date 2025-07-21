@@ -100,6 +100,7 @@ defineExpose({ open })
                 {{ renderValue(item, record) }}
               </el-tag>
             </template>
+
             <template v-else>
               {{ renderValue(item, record) }}
             </template>
@@ -107,6 +108,7 @@ defineExpose({ open })
         </el-descriptions-item>
       </el-descriptions>
     </div>
+
     <template #footer>
       <el-button
         type="info"

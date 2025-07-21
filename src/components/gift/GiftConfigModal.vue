@@ -317,6 +317,7 @@ defineExpose({
           placeholder="请输入礼物名称"
           show-word-limit
         />
+
         <el-button
           style="width: 25%; margin-left: 5%"
           type="primary"
@@ -501,6 +502,7 @@ defineExpose({
       >
         关闭
       </el-button>
+
       <el-button
         type="primary"
         @click="handleSubmit"

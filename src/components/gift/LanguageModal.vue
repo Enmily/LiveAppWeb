@@ -141,6 +141,7 @@ defineExpose({
             maxlength="20"
             placeholder="请输入字段(如 CN)"
           />
+
           <el-input
             v-model="item.value"
             class="lang-custom-value"
@@ -148,6 +149,7 @@ defineExpose({
             maxlength="20"
             placeholder="请输入翻译内容"
           />
+
           <el-button
             type="danger"
             size="small"
@@ -175,6 +177,7 @@ defineExpose({
       >
         关闭
       </el-button>
+
       <el-button
         type="primary"
         @click="isShow = false"

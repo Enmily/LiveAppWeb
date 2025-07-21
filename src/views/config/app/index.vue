@@ -200,6 +200,7 @@ onMounted(() => {
         >
           编辑
         </el-button>
+
         <el-button
           type="danger"
           @click="deleteConfig(row)"

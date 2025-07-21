@@ -105,6 +105,7 @@ defineExpose({ edit })
           />
         </el-select>
       </el-form-item>
+
       <el-form-item
         v-if="formModel.handleType === 6"
         label="封禁到期时间"
@@ -118,6 +119,7 @@ defineExpose({ edit })
           value-format="YYYY-MM-DD HH:mm:ss"
         />
       </el-form-item>
+
       <el-form-item
         v-if="formModel.handleType === 2"
         label="禁言时长（小时）"
@@ -129,6 +131,7 @@ defineExpose({ edit })
         />
       </el-form-item>
     </el-form>
+
     <template #footer>
       <el-button
         type="info"
@@ -136,6 +139,7 @@ defineExpose({ edit })
       >
         关闭
       </el-button>
+
       <el-button
         type="primary"
         :loading="confirmLoading"

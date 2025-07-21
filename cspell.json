@@ -7,6 +7,11 @@
       "path": "./.cspell-words.txt",
       "addWords": true
     },
+    {
+      "name": "blocked-words",
+      "path": "./.blocked-words.txt",
+      "addWords": true
+    }
   ],
   "ignoreRegExpList": ["/.* eslint-disable .*/g"],
   "ignorePaths": [

@@ -86,6 +86,7 @@ defineExpose({ open })
       <el-form-item label="旧账号ID">
         {{ originEmail }}
       </el-form-item>
+
       <el-form-item
         label="新账号ID"
         prop="newEmail"
@@ -105,6 +106,7 @@ defineExpose({ open })
         >
           关闭
         </el-button>
+
         <el-button
           type="primary"
           :loading="confirmLoading"

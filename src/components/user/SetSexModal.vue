@@ -91,6 +91,7 @@ defineExpose({ open })
             label="女"
             value="0"
           />
+
           <el-option
             label="男"
             value="1"
@@ -98,6 +99,7 @@ defineExpose({ open })
         </el-select>
       </el-form-item>
     </el-form>
+
     <template #footer>
       <div class="dialog-footer">
         <el-button
@@ -106,6 +108,7 @@ defineExpose({ open })
         >
           关闭
         </el-button>
+
         <el-button
           type="primary"
           :loading="confirmLoading"

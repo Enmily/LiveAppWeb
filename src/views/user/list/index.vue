@@ -181,7 +181,9 @@ provide('fetchData', fetchData)
               controls-position="right"
               class="flex-1"
             />
+
             <span class="px-1 text-gray-500">-</span>
+
             <el-input-number
               v-model="searchForm.maxAge"
               placeholder="最大值"
@@ -318,14 +320,20 @@ provide('fetchData', fetchData)
     </el-card>
 
     <DetailInfoModal ref="detailInfoRef" />
+
     <DealFormModal ref="dealFormRef" />
+
     <SetUserLevelModal ref="setUserLevelRef" />
+
     <SetSexModal ref="setSexRef" />
+
     <SetUserDistributionModal ref="setUserDistributionRef" />
+
     <SetUserVipModal
       ref="setUserVipRef"
       :clearSelection="clearSelection"
     />
+
     <SetUserEmailModal ref="setEmailRef" />
   </div>
 </template>

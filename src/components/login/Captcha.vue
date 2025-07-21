@@ -190,6 +190,7 @@ defineExpose({
           <span class="slider-icon" />
         </div>
       </div>
+
       <span class="slider-text">向右滑动滑块填充拼图</span>
     </div>
   </div>
