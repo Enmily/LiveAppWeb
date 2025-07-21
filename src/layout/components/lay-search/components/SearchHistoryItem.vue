@@ -29,15 +29,18 @@ function handleDelete(item) {
 
 <template>
   <component :is="useRenderIcon(item.meta?.icon)" />
+
   <span class="history-item-title">
     {{ t(item.meta?.title) }}
   </span>
+
   <IconifyIconOffline
     v-show="item.type === 'history'"
     :icon="StarIcon"
     class="w-[18px] h-[18px] mr-2 hover:text-[#d7d5d4]"
     @click.stop="handleCollect(item)"
   />
+
   <IconifyIconOffline
     :icon="CloseIcon"
     class="w-[18px] h-[18px] hover:text-[#d7d5d4] cursor-pointer"

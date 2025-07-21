@@ -126,6 +126,7 @@ const transitionMain = defineComponent({
               >
                 <BackTopIcon />
               </el-backtop>
+
               <div class="grow">
                 <transitionMain :route="route">
                   <keep-alive
@@ -139,6 +140,7 @@ const transitionMain = defineComponent({
                       class="main-content"
                     />
                   </keep-alive>
+
                   <component
                     :is="Comp"
                     v-else
@@ -148,8 +150,10 @@ const transitionMain = defineComponent({
                   />
                 </transitionMain>
               </div>
+
               <LayFooter v-if="!hideFooter" />
             </el-scrollbar>
+
             <div
               v-else
               class="grow"
@@ -166,6 +170,7 @@ const transitionMain = defineComponent({
                     class="main-content"
                   />
                 </keep-alive>
+
                 <component
                   :is="Comp"
                   v-else

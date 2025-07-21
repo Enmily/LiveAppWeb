@@ -49,6 +49,7 @@ onBeforeUnmount(() => {
 <template>
   <div :class="{ show }">
     <div class="right-panel-background" />
+
     <div
       ref="target"
       class="right-panel bg-bg_color"
@@ -59,6 +60,7 @@ onBeforeUnmount(() => {
         <h4 class="dark:text-white">
           {{ t('panel.systemSet') }}
         </h4>
+
         <span
           v-tippy="{
             content: t('panel.closeSystemSet'),
@@ -76,6 +78,7 @@ onBeforeUnmount(() => {
           />
         </span>
       </div>
+
       <el-scrollbar>
         <slot />
       </el-scrollbar>

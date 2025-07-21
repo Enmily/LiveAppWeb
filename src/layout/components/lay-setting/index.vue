@@ -318,6 +318,7 @@ onUnmounted(() => removeMatchMedia)
   <LayPanel>
     <div class="p-5">
       <p :class="pClass">{{ t('panel.overallStyle') }}</p>
+
       <Segmented
         resize
         class="select-none"
@@ -336,6 +337,7 @@ onUnmounted(() => removeMatchMedia)
       />
 
       <p :class="['mt-5!', pClass]">{{ t('panel.themeColor') }}</p>
+
       <ul class="theme-color">
         <li
           v-for="(item, index) in themeColors"
@@ -355,6 +357,7 @@ onUnmounted(() => removeMatchMedia)
       </ul>
 
       <p :class="['mt-5!', pClass]">{{ t('panel.layoutModel') }}</p>
+
       <ul class="pure-theme">
         <li
           ref="verticalRef"
@@ -366,8 +369,10 @@ onUnmounted(() => removeMatchMedia)
           @click="setLayoutModel('vertical')"
         >
           <div />
+
           <div />
         </li>
+
         <li
           v-if="device !== 'mobile'"
           ref="horizontalRef"
@@ -379,8 +384,10 @@ onUnmounted(() => removeMatchMedia)
           @click="setLayoutModel('horizontal')"
         >
           <div />
+
           <div />
         </li>
+
         <li
           v-if="device !== 'mobile'"
           ref="mixRef"
@@ -392,12 +399,14 @@ onUnmounted(() => removeMatchMedia)
           @click="setLayoutModel('mix')"
         >
           <div />
+
           <div />
         </li>
       </ul>
 
       <span v-if="useAppStoreHook().getViewportWidth > 1280">
         <p :class="['mt-5!', pClass]">{{ t('panel.stretch') }}</p>
+
         <Segmented
           resize
           class="mb-2 select-none"
@@ -405,6 +414,7 @@ onUnmounted(() => removeMatchMedia)
           :options="stretchTypeOptions"
           @change="stretchTypeChange"
         />
+
         <el-input-number
           v-if="isNumber(settings.stretch)"
           v-model="settings.stretch as number"
@@ -413,6 +423,7 @@ onUnmounted(() => removeMatchMedia)
           controls-position="right"
           @change="value => setStretch(value)"
         />
+
         <button
           v-else
           v-ripple="{ class: 'text-gray-300' }"
@@ -427,10 +438,12 @@ onUnmounted(() => removeMatchMedia)
             <IconifyIconOffline
               :icon="settings.stretch ? RightArrow : LeftArrow"
             />
+
             <div
               class="grow border-0 border-b border-dashed"
               style="border-color: var(--el-color-primary)"
             />
+
             <IconifyIconOffline
               :icon="settings.stretch ? LeftArrow : RightArrow"
             />
@@ -439,6 +452,7 @@ onUnmounted(() => removeMatchMedia)
       </span>
 
       <p :class="['mt-4!', pClass]">{{ t('panel.tagsStyle') }}</p>
+
       <Segmented
         resize
         class="select-none"
@@ -450,9 +464,11 @@ onUnmounted(() => removeMatchMedia)
       <p class="mt-5! font-medium text-sm dark:text-white">
         {{ t('panel.interfaceDisplay') }}
       </p>
+
       <ul class="setting">
         <li>
           <span class="dark:text-white">{{ t('panel.greyModel') }}</span>
+
           <el-switch
             v-model="settings.greyVal"
             inline-prompt
@@ -461,8 +477,10 @@ onUnmounted(() => removeMatchMedia)
             @change="greyChange"
           />
         </li>
+
         <li>
           <span class="dark:text-white">{{ t('panel.weakModel') }}</span>
+
           <el-switch
             v-model="settings.weakVal"
             inline-prompt
@@ -471,8 +489,10 @@ onUnmounted(() => removeMatchMedia)
             @change="weekChange"
           />
         </li>
+
         <li>
           <span class="dark:text-white">{{ t('panel.hiddenTags') }}</span>
+
           <el-switch
             v-model="settings.tabsVal"
             inline-prompt
@@ -481,8 +501,10 @@ onUnmounted(() => removeMatchMedia)
             @change="tagsChange"
           />
         </li>
+
         <li>
           <span class="dark:text-white">{{ t('panel.hiddenFooter') }}</span>
+
           <el-switch
             v-model="settings.hideFooter"
             inline-prompt
@@ -491,8 +513,10 @@ onUnmounted(() => removeMatchMedia)
             @change="hideFooterChange"
           />
         </li>
+
         <li>
           <span class="dark:text-white">Logo</span>
+
           <el-switch
             v-model="logoVal"
             inline-prompt
@@ -503,10 +527,12 @@ onUnmounted(() => removeMatchMedia)
             @change="logoChange"
           />
         </li>
+
         <li>
           <span class="dark:text-white">
             {{ t('panel.multiTagsCache') }}
           </span>
+
           <el-switch
             v-model="settings.multiTagsCache"
             inline-prompt

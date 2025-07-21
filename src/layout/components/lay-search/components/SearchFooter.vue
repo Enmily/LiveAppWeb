@@ -20,21 +20,25 @@ const { device } = useNav()
       <EnterOutlined class="icon" />
       {{ t('buttons.confirm') }}
     </span>
+
     <span class="search-footer-item">
       <IconifyIconOffline
         :icon="ArrowUpLine"
         class="icon"
       />
+
       <IconifyIconOffline
         :icon="ArrowDownLine"
         class="icon"
       />
       {{ t('buttons.switch') }}
     </span>
+
     <span class="search-footer-item">
       <MdiKeyboardEsc class="icon" />
       {{ t('buttons.close') }}
     </span>
+
     <p
       v-if="device !== 'mobile' && total > 0"
       class="search-footer-total"

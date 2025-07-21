@@ -165,12 +165,14 @@ const LayHeader = defineComponent({
       class="app-mask"
       @click="useAppStoreHook().toggleSideBar()"
     />
+
     <NavVertical
       v-show="
         !pureSetting.hiddenSideBar &&
         (layout.includes('vertical') || layout.includes('mix'))
       "
     />
+
     <div
       :class="[
         'main-container',
@@ -182,6 +184,7 @@ const LayHeader = defineComponent({
         <!-- 主体内容 -->
         <LayContent :fixed-header="set.fixedHeader" />
       </div>
+
       <el-scrollbar v-else>
         <el-backtop
           :title="t('buttons.backTop')"
@@ -189,6 +192,7 @@ const LayHeader = defineComponent({
         >
           <BackTopIcon />
         </el-backtop>
+
         <LayHeader />
         <!-- 主体内容 -->
         <LayContent :fixed-header="set.fixedHeader" />

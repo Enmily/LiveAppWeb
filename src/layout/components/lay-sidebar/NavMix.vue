@@ -89,15 +89,18 @@ watch(
               :is="useRenderIcon(route.meta && toRaw(route.meta.icon))"
             />
           </div>
+
           <div :style="getDivStyle">
             <span class="select-none">
               {{ t(route.meta.title) }}
             </span>
+
             <LaySidebarExtraIcon :extraIcon="route.meta.extraIcon" />
           </div>
         </template>
       </el-menu-item>
     </el-menu>
+
     <div class="horizontal-header-right">
       <!-- 菜单搜索 -->
       <LaySearch id="header-search" />
@@ -109,6 +112,7 @@ watch(
         <GlobalizationIcon
           class="navbar-bg-hover w-[40px] h-[48px] p-[11px] cursor-pointer outline-hidden"
         />
+
         <template #dropdown>
           <el-dropdown-menu class="translation">
             <el-dropdown-item
@@ -124,6 +128,7 @@ watch(
               </span>
               简体中文
             </el-dropdown-item>
+
             <el-dropdown-item
               :style="getDropdownItemStyle(locale, 'en')"
               :class="['dark:text-white!', getDropdownItemClass(locale, 'en')]"
@@ -151,6 +156,7 @@ watch(
             :src="userAvatar"
             :style="avatarsStyle"
           />
+
           <p
             v-if="username"
             class="dark:text-white"
@@ -158,6 +164,7 @@ watch(
             {{ username }}
           </p>
         </span>
+
         <template #dropdown>
           <el-dropdown-menu class="logout">
             <el-dropdown-item @click="logout">
@@ -170,6 +177,7 @@ watch(
           </el-dropdown-menu>
         </template>
       </el-dropdown>
+
       <span
         class="set-icon navbar-bg-hover"
         :title="t('buttons.openSystemSet')"

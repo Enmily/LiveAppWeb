@@ -594,6 +594,7 @@ onBeforeUnmount(() => {
         @click="handleScroll(200)"
       />
     </span>
+
     <div
       ref="scrollbarDom"
       class="scroll-container"
@@ -626,6 +627,7 @@ onBeforeUnmount(() => {
             >
               {{ t(item.meta.title) }}
             </span>
+
             <span
               v-if="
                 isFixedTag(item)
@@ -638,12 +640,14 @@ onBeforeUnmount(() => {
             >
               <IconifyIconOffline :icon="Close" />
             </span>
+
             <span
               v-if="showModel !== 'card'"
               :ref="'schedule' + index"
               :class="[scheduleIsActive(item)]"
             />
           </template>
+
           <div
             v-else
             class="chrome-tab"
@@ -651,9 +655,11 @@ onBeforeUnmount(() => {
             <div class="chrome-tab__bg">
               <TagChrome />
             </div>
+
             <span class="tag-title">
               {{ t(item.meta.title) }}
             </span>
+
             <span
               v-if="isFixedTag(item) ? false : index !== 0"
               class="chrome-close-btn"
@@ -661,11 +667,13 @@ onBeforeUnmount(() => {
             >
               <IconifyIconOffline :icon="Close" />
             </span>
+
             <span class="chrome-tab-divider" />
           </div>
         </div>
       </div>
     </div>
+
     <span
       v-show="isShowArrow"
       class="arrow-right"
@@ -711,6 +719,7 @@ onBeforeUnmount(() => {
           class="dark:text-white"
         />
       </span>
+
       <template #dropdown>
         <el-dropdown-menu>
           <el-dropdown-item

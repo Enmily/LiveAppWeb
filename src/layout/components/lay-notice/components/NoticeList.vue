@@ -24,6 +24,7 @@ defineProps({
       :noticeItem="item"
     />
   </div>
+
   <el-empty
     v-else
     :description="t(emptyText)"

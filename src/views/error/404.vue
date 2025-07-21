@@ -12,6 +12,7 @@ const router = useRouter()
 <template>
   <div class="flex justify-center items-center h-[640px]">
     <noExist />
+
     <div class="ml-12">
       <p
         v-motion
@@ -30,6 +31,7 @@ const router = useRouter()
       >
         404
       </p>
+
       <p
         v-motion
         class="mb-4! text-gray-500"
@@ -47,6 +49,7 @@ const router = useRouter()
       >
         抱歉，你访问的页面不存在
       </p>
+
       <el-button
         v-motion
         type="primary"

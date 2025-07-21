@@ -152,6 +152,7 @@ defineExpose({ handleScroll })
       <div :style="titleStyle">
         {{ t('search.history') }}
       </div>
+
       <div
         v-for="(item, index) in historyList"
         :key="item.path"
@@ -168,12 +169,14 @@ defineExpose({ handleScroll })
         />
       </div>
     </template>
+
     <template v-if="collectList.length">
       <div :style="titleStyle">
         {{
           `${t('search.collect')}${collectList.length > 1 ? t('search.dragSort') : ''}`
         }}
       </div>
+
       <div class="collect-container">
         <div
           v-for="(item, index) in collectList"

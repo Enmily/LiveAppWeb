@@ -140,6 +140,7 @@ useEventListener(document, 'keydown', ({ code }) => {
         <globalization
           class="hover:text-primary hover:bg-[transparent]! w-[20px] h-[20px] ml-1.5 cursor-pointer outline-hidden duration-300"
         />
+
         <template #dropdown>
           <el-dropdown-menu class="translation">
             <el-dropdown-item
@@ -154,6 +155,7 @@ useEventListener(document, 'keydown', ({ code }) => {
               />
               简体中文
             </el-dropdown-item>
+
             <el-dropdown-item
               :style="getDropdownItemStyle(locale, 'en')"
               :class="['dark:text-white!', getDropdownItemClass(locale, 'en')]"
@@ -180,6 +182,7 @@ useEventListener(document, 'keydown', ({ code }) => {
       <div class="login-box">
         <div class="login-form">
           <avatar class="avatar" />
+
           <Motion>
             <h2 class="outline-hidden">{{ title }}</h2>
           </Motion>

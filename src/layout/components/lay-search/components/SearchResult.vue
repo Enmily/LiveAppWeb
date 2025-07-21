@@ -84,9 +84,11 @@ defineExpose({ handleScroll })
       @mouseenter="handleMouse(item)"
     >
       <component :is="useRenderIcon(item.meta?.icon)" />
+
       <span class="result-item-title">
         {{ t(item.meta?.title) }}
       </span>
+
       <EnterOutlined />
     </div>
   </div>

@@ -201,6 +201,10 @@ export default defineConfig([
           singleline: { max: 1 },
           multiline: { max: 1 }
         }
+      ],
+      'vue/padding-line-between-tags': [
+        'error',
+        [{ blankLine: 'always', prev: '*', next: '*' }]
       ]
     }
   }

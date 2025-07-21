@@ -133,6 +133,7 @@ function handleClose(
           :class="titleClass"
           >{{ options?.title }}</span
         >
+
         <i
           v-if="!options?.fullscreen"
           :class="fullscreenClass"
@@ -160,11 +161,13 @@ function handleClose(
           />
         </i>
       </div>
+
       <component
         :is="options?.headerRenderer({ close, titleId, titleClass })"
         v-else
       />
     </template>
+
     <component
       v-bind="options?.props"
       :is="options.contentRenderer({ options, index })"
@@ -178,6 +181,7 @@ function handleClose(
       <template v-if="options?.footerRenderer">
         <component :is="options?.footerRenderer({ options, index })" />
       </template>
+
       <span v-else>
         <template
           v-for="(btn, key) in footerButtons(options)"
@@ -197,6 +201,7 @@ function handleClose(
               <el-button v-bind="btn">{{ btn?.label }}</el-button>
             </template>
           </el-popconfirm>
+
           <el-button
             v-else
             v-bind="btn"

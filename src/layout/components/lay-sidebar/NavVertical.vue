@@ -104,6 +104,7 @@ onBeforeUnmount(() => {
       v-if="showLogo"
       :collapse="isCollapse"
     />
+
     <el-scrollbar
       wrap-class="scrollbar-wrapper"
       :class="[device === 'mobile' ? 'mobile' : 'pc']"
@@ -127,11 +128,13 @@ onBeforeUnmount(() => {
         />
       </el-menu>
     </el-scrollbar>
+
     <LaySidebarCenterCollapse
       v-if="device !== 'mobile' && (isShow || isCollapse)"
       :is-active="pureApp.sidebar.opened"
       @toggleClick="toggleSideBar"
     />
+
     <LaySidebarLeftCollapse
       v-if="device !== 'mobile'"
       :is-active="pureApp.sidebar.opened"

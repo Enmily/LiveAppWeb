@@ -150,6 +150,7 @@ function resolvePath(routePath) {
           "
         />
       </div>
+
       <el-text
         v-if="
           (!item?.meta.icon &&
@@ -178,11 +179,13 @@ function resolvePath(routePath) {
           >
             {{ t(onlyOneChild.meta.title) }}
           </ReText>
+
           <SidebarExtraIcon :extraIcon="onlyOneChild.meta.extraIcon" />
         </div>
       </template>
     </el-menu-item>
   </SidebarLinkItem>
+
   <el-sub-menu
     v-else
     ref="subMenu"
@@ -198,6 +201,7 @@ function resolvePath(routePath) {
       >
         <component :is="useRenderIcon(item.meta && toRaw(item.meta.icon))" />
       </div>
+
       <ReText
         v-if="
           layout === 'mix' && toRaw(item.meta.icon)
@@ -217,6 +221,7 @@ function resolvePath(routePath) {
       >
         {{ t(item.meta.title) }}
       </ReText>
+
       <SidebarExtraIcon
         v-if="!isCollapse"
         :extraIcon="item.meta.extraIcon"

@@ -40,6 +40,7 @@ const getLabel = computed(
         </span>
       </el-badge>
     </span>
+
     <template #dropdown>
       <el-dropdown-menu>
         <el-tabs
@@ -53,6 +54,7 @@ const getLabel = computed(
             :description="t('status.noMessage')"
             :image-size="60"
           />
+
           <span v-else>
             <template
               v-for="item in notices"
