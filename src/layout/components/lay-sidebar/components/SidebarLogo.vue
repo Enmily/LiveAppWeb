@@ -26,8 +26,10 @@ const { title, getLogo } = useNav()
           :src="getLogo()"
           alt="logo"
         />
+
         <span class="sidebar-title">{{ title }}</span>
       </router-link>
+
       <router-link
         v-else
         key="expand"
@@ -39,6 +41,7 @@ const { title, getLogo } = useNav()
           :src="getLogo()"
           alt="logo"
         />
+
         <span class="sidebar-title">{{ title }}</span>
       </router-link>
     </transition>

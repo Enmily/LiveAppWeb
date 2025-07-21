@@ -12,6 +12,7 @@ defineOptions({
 <template>
   <div>
     <p class="mb-2!">当前拥有的code列表：{{ permissions }}</p>
+
     <p
       v-show="permissions?.[0] === '*:*:*'"
       class="mb-2!"
@@ -26,6 +27,7 @@ defineOptions({
       <template #header>
         <div class="card-header">组件方式判断权限</div>
       </template>
+
       <el-space wrap>
         <Perms value="permission:btn:add">
           <el-button
@@ -35,6 +37,7 @@ defineOptions({
             拥有code：'permission:btn:add' 权限可见
           </el-button>
         </Perms>
+
         <Perms :value="['permission:btn:edit']">
           <el-button
             plain
@@ -43,6 +46,7 @@ defineOptions({
             拥有code：['permission:btn:edit'] 权限可见
           </el-button>
         </Perms>
+
         <Perms
           :value="[
             'permission:btn:add',
@@ -68,6 +72,7 @@ defineOptions({
       <template #header>
         <div class="card-header">函数方式判断权限</div>
       </template>
+
       <el-space wrap>
         <el-button
           v-if="hasPerms('permission:btn:add')"
@@ -76,6 +81,7 @@ defineOptions({
         >
           拥有code：'permission:btn:add' 权限可见
         </el-button>
+
         <el-button
           v-if="hasPerms(['permission:btn:edit'])"
           plain
@@ -83,6 +89,7 @@ defineOptions({
         >
           拥有code：['permission:btn:edit'] 权限可见
         </el-button>
+
         <el-button
           v-if="
             hasPerms([
@@ -106,6 +113,7 @@ defineOptions({
           指令方式判断权限（该方式不能动态修改权限）
         </div>
       </template>
+
       <el-space wrap>
         <el-button
           v-perms="'permission:btn:add'"
@@ -114,6 +122,7 @@ defineOptions({
         >
           拥有code：'permission:btn:add' 权限可见
         </el-button>
+
         <el-button
           v-perms="['permission:btn:edit']"
           plain
@@ -121,6 +130,7 @@ defineOptions({
         >
           拥有code：['permission:btn:edit'] 权限可见
         </el-button>
+
         <el-button
           v-perms="[
             'permission:btn:add',

@@ -12,6 +12,7 @@ const router = useRouter()
 <template>
   <div class="flex justify-center items-center h-[640px]">
     <noServer />
+
     <div class="ml-12">
       <p
         v-motion
@@ -30,6 +31,7 @@ const router = useRouter()
       >
         500
       </p>
+
       <p
         v-motion
         class="mb-4! text-gray-500"
@@ -47,6 +49,7 @@ const router = useRouter()
       >
         抱歉，服务器出错了
       </p>
+
       <el-button
         v-motion
         type="primary"

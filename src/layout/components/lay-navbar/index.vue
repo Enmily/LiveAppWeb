@@ -70,6 +70,7 @@ const isProduction = import.meta.env.VITE_BUILD_MODE === 'production'
         <GlobalizationIcon
           class="navbar-bg-hover w-[40px] h-[48px] p-[11px] cursor-pointer outline-hidden"
         />
+
         <template #dropdown>
           <el-dropdown-menu class="translation">
             <el-dropdown-item
@@ -84,6 +85,7 @@ const isProduction = import.meta.env.VITE_BUILD_MODE === 'production'
               />
               简体中文
             </el-dropdown-item>
+
             <el-dropdown-item
               :style="getDropdownItemStyle(locale, 'en')"
               :class="['dark:text-white!', getDropdownItemClass(locale, 'en')]"
@@ -111,6 +113,7 @@ const isProduction = import.meta.env.VITE_BUILD_MODE === 'production'
             :src="userAvatar"
             :style="avatarsStyle"
           />
+
           <p
             v-if="username"
             class="dark:text-white"
@@ -118,6 +121,7 @@ const isProduction = import.meta.env.VITE_BUILD_MODE === 'production'
             {{ username }}
           </p>
         </span>
+
         <template #dropdown>
           <el-dropdown-menu class="logout">
             <el-dropdown-item @click="logout">
@@ -130,6 +134,7 @@ const isProduction = import.meta.env.VITE_BUILD_MODE === 'production'
           </el-dropdown-menu>
         </template>
       </el-dropdown>
+
       <span
         class="set-icon navbar-bg-hover"
         :title="t('buttons.openSystemSet')"

@@ -331,6 +331,7 @@ onKeyStroke('ArrowDown', handleDown)
         />
       </template>
     </el-input>
+
     <div class="search-content">
       <el-scrollbar
         ref="scrollbarRef"
@@ -340,6 +341,7 @@ onKeyStroke('ArrowDown', handleDown)
           v-if="showEmpty"
           :description="t('search.empty')"
         />
+
         <SearchHistory
           v-if="showSearchHistory"
           ref="historyRef"
@@ -350,6 +352,7 @@ onKeyStroke('ArrowDown', handleDown)
           @collect="handleCollect"
           @drag="handleDrag"
         />
+
         <SearchResult
           v-if="showSearchResult"
           ref="resultRef"
@@ -359,6 +362,7 @@ onKeyStroke('ArrowDown', handleDown)
         />
       </el-scrollbar>
     </div>
+
     <template #footer>
       <SearchFooter :total="resultOptions.length" />
     </template>

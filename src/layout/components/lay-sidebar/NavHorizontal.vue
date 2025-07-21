@@ -68,8 +68,10 @@ onMounted(() => {
         :src="getLogo()"
         alt="logo"
       />
+
       <span>{{ title }}</span>
     </div>
+
     <el-menu
       ref="menuRef"
       mode="horizontal"
@@ -84,6 +86,7 @@ onMounted(() => {
         :base-path="route.path"
       />
     </el-menu>
+
     <div class="horizontal-header-right">
       <!-- 菜单搜索 -->
       <LaySearch id="header-search" />
@@ -95,6 +98,7 @@ onMounted(() => {
         <GlobalizationIcon
           class="navbar-bg-hover w-[40px] h-[48px] p-[11px] cursor-pointer outline-hidden"
         />
+
         <template #dropdown>
           <el-dropdown-menu class="translation">
             <el-dropdown-item
@@ -110,6 +114,7 @@ onMounted(() => {
               </span>
               简体中文
             </el-dropdown-item>
+
             <el-dropdown-item
               :style="getDropdownItemStyle(locale, 'en')"
               :class="['dark:text-white!', getDropdownItemClass(locale, 'en')]"
@@ -137,6 +142,7 @@ onMounted(() => {
             :src="userAvatar"
             :style="avatarsStyle"
           />
+
           <p
             v-if="username"
             class="dark:text-white"
@@ -144,6 +150,7 @@ onMounted(() => {
             {{ username }}
           </p>
         </span>
+
         <template #dropdown>
           <el-dropdown-menu class="logout">
             <el-dropdown-item @click="logout">
@@ -156,6 +163,7 @@ onMounted(() => {
           </el-dropdown-menu>
         </template>
       </el-dropdown>
+
       <span
         class="set-icon navbar-bg-hover"
         :title="t('buttons.openSystemSet')"

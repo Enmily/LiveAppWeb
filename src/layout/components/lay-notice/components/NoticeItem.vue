@@ -59,6 +59,7 @@ function hoverDescription(event, description) {
       :src="noticeItem.avatar"
       class="notice-container-avatar"
     />
+
     <div class="notice-container-text">
       <div class="notice-text-title text-[#000000d9] dark:text-white">
         <el-tooltip
@@ -77,6 +78,7 @@ function hoverDescription(event, description) {
             {{ noticeItem.title }}
           </div>
         </el-tooltip>
+
         <el-tag
           v-if="noticeItem?.extra"
           :type="noticeItem?.status"
@@ -102,6 +104,7 @@ function hoverDescription(event, description) {
           {{ noticeItem.description }}
         </div>
       </el-tooltip>
+
       <div class="notice-text-datetime text-[#00000073] dark:text-white">
         {{ noticeItem.datetime }}
       </div>
