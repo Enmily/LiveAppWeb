@@ -9,13 +9,13 @@ declare interface ApiBaseResponse<T = unknown> {
 }
 
 /** 基础 List 响应体 */
-declare interface BaseListResponse {
-  records: Array<unknown>
+declare interface BaseListResponse<T = unknown, U = T> {
+  records: Array<T>
   total: number
   size: number
   current: number
   pages: number
-  orders: Array<unknown>
+  orders: Array<U>
   searchCount: boolean
 }
 
