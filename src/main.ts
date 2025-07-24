@@ -57,6 +57,10 @@ app.component('Perms', Perms)
 import { PureTableBar } from '@/components/RePureTableBar'
 app.component('PureTableBar', PureTableBar)
 
+// 全局注册 ListModal
+import ListModal from './components/ListModal'
+app.component('ListModal', ListModal)
+
 // 全局注册vue-tippy
 import 'tippy.js/dist/tippy.css'
 import 'tippy.js/themes/light.css'
