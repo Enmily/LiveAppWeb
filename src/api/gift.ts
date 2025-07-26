@@ -1,12 +1,7 @@
 import type { FilterParams } from '@/types/gift'
 import { http } from '@/utils/http'
 
-interface GiftListParams extends FilterParams {
-  pageNo: number
-  pageSize: number
-}
-
-export const getList = (data: GiftListParams) =>
+export const getList = (data: FilterParams) =>
   http.request<ApiBaseResponse<BaseListResponse>>(
     'post',
     '/zhongben-admin/gift/gift/listByPage',

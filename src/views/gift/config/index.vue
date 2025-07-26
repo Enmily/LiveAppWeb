@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import type { FilterParams, GiftConfigRow } from '@/types/gift'
-import { GIFT_BUS_TYPE_OPTIONS, GIFT_TYPE_OPTIONS } from '@/constants/gift'
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
-import { formatNumberWithCommas, optionArrayToMap } from '@/utils/common'
+import {
+  filterEmptyParams,
+  formatNumberWithCommas,
+  optionArrayToMap
+} from '@/utils/common'
 import { onMounted, reactive, ref } from 'vue'
 import FilterForm from '@/components/gift/FilterForm.vue'
+import { GIFT_BUS_TYPE_OPTIONS } from '@/constants/gift'
 import GiftConfigModal from '@/components/gift/GiftConfigModal.vue'
 import { getList } from '@/api/gift'
 import { message } from '@/utils/message'
@@ -128,18 +132,10 @@ const listTable = () => {
   loading.value = true
 
   const params = {
+    ...filterEmptyParams(filter.value),
     pageNo: pagination.currentPage,
-    pageSize: pagination.pageSize,
-    ...filter.value
-  }
-
-  for (const key in params) {
-    if (Object.prototype.hasOwnProperty.call(params, key)) {
-      if (!params[key] && params[key] !== 0) {
-        delete params[key]
-      }
-    }
-  }
+    pageSize: pagination.pageSize
+  } as FilterParams
 
   if (!params.translation) {
     delete params.language

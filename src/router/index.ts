@@ -45,9 +45,7 @@ import { usePermissionStoreHook } from '@/store/modules/permission'
  */
 const modules: Record<string, any> = import.meta.glob(
   ['./modules/**/{error,home,system}.ts'],
-  {
-    eager: true
-  }
+  { eager: true }
 )
 
 /** 原始静态路由（未做任何处理） */

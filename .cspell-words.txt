@@ -3,6 +3,7 @@ axios
 backtop
 cascader
 cssinject
+datetimerange
 daterange
 datetimerange
 demi
@@ -19,12 +20,17 @@ kiti
 localecollectkey
 localehistorykey
 longpress
+mena
 msgbox
 nofixed
+officedocument
+openxmlformats
 parenet
 popconfirm
 pureadmin
 qing
+rbga
+spreadsheetml
 sroll
 svgaplayerweb
 svgfont
@@ -35,9 +41,5 @@ validable
 vite
 vueuse
 websql
+zxcvbn
 zhongben
-datetimerange
-openxmlformats
-officedocument
-spreadsheetml
-

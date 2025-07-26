@@ -35,14 +35,12 @@ export const downloadFile = (data: DownloadFileParams) =>
     .request(
       'post',
       'zhongben-admin/gift/luckGift/winPageList/exportXls',
-      {
-        data
-      },
+      { data },
       { responseType: 'blob' }
     )
-    .then(res => {
+    .then((res: Blob) => {
       // 处理文件下载
-      downloadBlob(res as Blob, '中奖记录列表.xls')
+      downloadBlob(res, '中奖记录列表.xls')
     })
 
 export const getGiftList = (data: GetGiftListParams) =>

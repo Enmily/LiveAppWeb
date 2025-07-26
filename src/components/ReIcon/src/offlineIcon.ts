@@ -6,21 +6,33 @@ import { getSvgInfo } from '@pureadmin/utils'
 import EpHomeFilled from '~icons/ep/home-filled?raw'
 
 // https://icon-sets.iconify.design/ri/?keyword=ri
+import RiAdminFill from '~icons/ri/admin-fill?raw'
+import RiAdminLine from '~icons/ri/admin-line?raw'
 import RiGift2Line from '~icons/ri/gift-2-line?raw'
+import RiGroupLine from '~icons/ri/group-line?raw'
 import RiInformationLine from '~icons/ri/information-line?raw'
+import RiMenuLine from '~icons/ri/menu-line?raw'
 import RiMessage2Line from '~icons/ri/message-2-line?raw'
 import RiSearchLine from '~icons/ri/search-line?raw'
 import RiSettings5Line from '~icons/ri/settings-5-line?raw'
+import RiUserLine from '~icons/ri/user-line?raw'
+import RiUserSettingsLine from '~icons/ri/user-settings-line?raw'
 
 const icons = [
   // Element Plus Icon: https://github.com/element-plus/element-plus-icons
   ['ep/home-filled', EpHomeFilled],
   // Remix Icon: https://github.com/Remix-Design/RemixIcon
+  ['ri/admin-fill', RiAdminFill],
+  ['ri/admin-line', RiAdminLine],
   ['ri/gift-2-line', RiGift2Line],
+  ['ri/group-line', RiGroupLine],
   ['ri/information-line', RiInformationLine],
+  ['ri/menu-line', RiMenuLine],
   ['ri/message-2-line', RiMessage2Line],
   ['ri/search-line', RiSearchLine],
-  ['ri/settings-5-line', RiSettings5Line]
+  ['ri/settings-5-line', RiSettings5Line],
+  ['ri/user-line', RiUserLine],
+  ['ri/user-settings-line', RiUserSettingsLine]
 ]
 
 // 本地菜单图标，后端在路由的 icon 中返回对应的图标字符串并且前端在此处使用 addIcon 添加即可渲染菜单图标

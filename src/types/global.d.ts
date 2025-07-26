@@ -45,8 +45,8 @@ declare interface BaseListResponse<T = unknown, U = T> {
   size: number
   current: number
   pages: number
-  orders: Array<U>
-  searchCount: boolean
+  orders?: Array<U>
+  searchCount?: boolean
 }
 
 /** 基础增改响应体 */

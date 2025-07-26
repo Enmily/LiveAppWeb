@@ -78,10 +78,12 @@ common:
   orderNum: Order Num
   parentMerchant: Parent Merchant
   payType: Pay Type
+  permissions: Permissions
   pleaseInput: Please Input
   price: Price
   rechargeNum: Recharge Num
   region: Region
+  regions: Regions
   registerTime: Register Time
   remark: Remark
   select: Select
@@ -100,6 +102,12 @@ common:
   userId: User ID
   userNickname: User Nickname
   'yes': 'Yes'
+field:
+  role: Role
+  roleKey: Role Key
+  roleName: Role Name
+  sorting: Sorting
+  username: Username
 gift:
   luckyGiftConfig:
     addRow: Add Row
@@ -155,6 +163,7 @@ menus:
   home: Home
   login: Login
   luckyGiftList: Lucky Gift Prize Records
+  menu: Menu Manage
   permission: Permission Manage
   permissionButton: Button Permission
   permissionButtonLogin: Login interface return button permission
@@ -162,8 +171,11 @@ menus:
   permissionPage: Page Permission
   purchaseTransfer: Purchase & Transfer Records
   rechargeAndCoin: Recharge & Coin
+  role: Role Manage
+  system: System Manage
   systemConfig: System Config
   systemMessage: System Message
+  user: User Manage
   userList: User List
   wallet: Payment & Currency
   withdrawAndPoint: Withdrawal & Points
@@ -202,6 +214,8 @@ panel:
   themeColor: Theme Color
   verticalTip: The menu on the left is familiar and friendly
   weakModel: Weak Model
+permissions:
+  menu: Menu Permissions
 search:
   collect: Collect
   dragSort: （Drag Sort）
@@ -211,6 +225,8 @@ search:
   total: Total
 status:
   activate: Activate
+  disabled: Disabled
+  enabled: Enabled
   freeze: Freeze
   load: Loading...
   logout: Logout
@@ -241,10 +257,15 @@ table:
 tips:
   confirmDelete: Confirm Delete?
   confirmWithdraw: Confirm to withdraw?
+  deleteFailed: Deleted Failed
+  deleteSuccess: Deleted successfully
   exportFailed: Export Failed
   getRoutesError: Failed to get routing permissions, please login again!
+  loadMenuFailed: Failed to load menu list
   loadUserInfoFailed: Failed to get user information, please login again
+  noChange: No change
   operateFailed: Operate Failed
+  searchFailed: Search failed
   withdrawFailed: withdrawFailed
   withdrawSuccess: Withdraw successful
 validator:

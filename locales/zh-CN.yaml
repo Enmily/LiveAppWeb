@@ -23,7 +23,7 @@ buttons:
   contentExitFullScreen: 内容区退出全屏
   contentFullScreen: 内容区全屏
   delete: 删除
-  edit: 编辑
+  edit: 修改
   export: 导出
   import: 导入
   login: 登录
@@ -78,10 +78,12 @@ common:
   orderNum: 排序
   parentMerchant: 上级币商
   payType: 支付类型
+  permissions: 权限
   pleaseInput: 请输入
   price: 价格
   rechargeNum: 充值金币
   region: 地区
+  regions: 区域
   registerTime: 注册时间
   remark: 备注
   select: 请选择
@@ -100,6 +102,12 @@ common:
   userId: 用户 ID
   userNickname: 用户昵称
   'yes': 是
+field:
+  role: 角色
+  roleKey: 角色标识
+  roleName: 角色名称
+  sorting: 排序
+  username: 用户名
 gift:
   luckyGiftConfig:
     addRow: 添加一行数据
@@ -155,6 +163,7 @@ menus:
   home: 首页
   login: 登录
   luckyGiftList: 幸运礼物出奖记录
+  menu: 菜单管理
   permission: 权限管理
   permissionButton: 按钮权限
   permissionButtonLogin: 登录接口返回按钮权限
@@ -162,8 +171,11 @@ menus:
   permissionPage: 页面权限
   purchaseTransfer: 收购 & 转赠记录
   rechargeAndCoin: 充值 & 金币管理
+  role: 角色管理
+  system: 系统管理
   systemConfig: 系统配置
   systemMessage: 系统消息
+  user: 用户管理
   userList: 用户列表
   wallet: 支付 & 货币相关
   withdrawAndPoint: 提现 & 积分管理
@@ -202,6 +214,8 @@ panel:
   themeColor: 主题色
   verticalTip: 左侧菜单，亲切熟悉
   weakModel: 色弱模式
+permissions:
+  menu: 菜单权限
 search:
   collect: 收藏
   dragSort: （可拖拽排序）
@@ -211,6 +225,8 @@ search:
   total: 共
 status:
   activate: 激活
+  disabled: 禁用
+  enabled: 启用
   freeze: 冻结
   load: 加载中...
   logout: 注销
@@ -241,10 +257,15 @@ table:
 tips:
   confirmDelete: 确认删除吗？
   confirmWithdraw: 确认撤回吗？
+  deleteFailed: 删除失败
+  deleteSuccess: 删除成功
   exportFailed: 导出失败
   getRoutesError: 获取路由权限失败，请重新登录！
+  loadMenuFailed: 查询菜单列表失败
   loadUserInfoFailed: 获取用户信息失败，请重新登录
+  noChange: 无变化
   operateFailed: 操作失败
+  searchFailed: 搜索失败
   withdrawFailed: 撤回失败
   withdrawSuccess: 撤回成功
 validator:

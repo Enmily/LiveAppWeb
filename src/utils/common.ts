@@ -1,9 +1,11 @@
 /**
- * 将 [{ label1: 'xxx', value1: 'xxx' }, ...] 格式的数组
- * 转换为 { value1: label1, value2: label2 } 的对象
+ * @name optionArrayToMap
+ * @description 将 [{ label1: 'xxx', value1: 'xxx' }, ...] 格式的数组
+ * 转换为 { value1: label1, value2: label2 } 的 map 对象
  * @param arr 源数组
  * @param valueKey value 字段名，默认 'value'
  * @param labelKey label 字段名，默认 'label'
+ * @returns 转换后的 map 对象
  */
 const optionArrayToMap = <T extends Record<string, any>>(
   arr: T[],
@@ -21,8 +23,8 @@ const optionArrayToMap = <T extends Record<string, any>>(
 }
 
 /**
- * downloadBlob
- * 下载二进制文件
+ * @name downloadBlob
+ * @description 下载二进制文件
  * @param blob 二进制文件
  * @param filename 文件名
  */
@@ -93,9 +95,31 @@ const filterEmptyParams = (
   return newParams
 }
 
+/**
+ * @name isObjChange
+ * @description 检查两个对象是否有差异
+ * @param obj1 源对象
+ * @param obj2 目标对象
+ * @returns {boolean} 如果两个对象有差异则返回 true，否则返回 false
+ */
+const isObjChange = (
+  obj1: Record<string, any>,
+  obj2: Record<string, any>
+): boolean => {
+  const keys1 = Object.keys(obj1)
+  const keys2 = Object.keys(obj2)
+
+  if (keys1.length !== keys2.length) {
+    return true
+  }
+
+  return JSON.stringify(obj1) !== JSON.stringify(obj2)
+}
+
 export {
   optionArrayToMap,
   downloadBlob,
   formatNumberWithCommas,
-  filterEmptyParams
+  filterEmptyParams,
+  isObjChange
 }

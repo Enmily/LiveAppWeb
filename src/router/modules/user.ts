@@ -8,8 +8,8 @@ export default {
   component: Layout,
   redirect: '/user/list',
   meta: {
-    title: $t('menus.userList'),
-    icon: 'ep:user',
+    title: $t('menus.user'),
+    icon: 'ri/group-line',
     rank: 2
   },
   children: [

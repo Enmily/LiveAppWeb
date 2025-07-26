@@ -69,7 +69,7 @@ const columns: TableColumnList = [
   },
   {
     label: '昵称',
-    prop: 'nickName',
+    prop: 'nickname',
     showOverflowTooltip: true,
     sortable: true
   },

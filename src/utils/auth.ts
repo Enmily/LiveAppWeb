@@ -1,37 +1,7 @@
 import { isIncludeAllChildren, isString, storageLocal } from '@pureadmin/utils'
 import Cookies from 'js-cookie'
+import type { UserInfo } from '@/store/types'
 import { useUserStoreHook } from '@/store/modules/user'
-
-export interface UserInfo {
-  /** 用户id */
-  userId: string
-  /** 企微用户账号 */
-  weComUsername: string
-  /** 用户账号 */
-  username: string
-  /** 昵称 */
-  nickname: string
-  /** 邮箱 */
-  email: string
-  /** 手机号 */
-  phone: string
-  /** 性别 */
-  sex: number
-  /** 头像 */
-  avatar: string
-  /** 账号状态 */
-  status: number
-  /** 上次登录 IP */
-  loginIp: string
-  /** 上次登录时间 */
-  loginDate: Date
-  /** 当前登录用户的角色 */
-  roles: Array<string>
-  /** 区域 */
-  regions: Array<string>
-  /** 当前登录用户的按钮级别权限 */
-  permissions: Array<string>
-}
 
 export interface DataInfo<T> {
   /** token */

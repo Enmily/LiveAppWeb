@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { AppConfigRow, FilterParams } from '@/types/appConfig'
-import { onMounted, ref } from 'vue'
 import { searchColumns, tableColumns } from './columnsConfig'
 import AppConfigModal from '@/components/config/app/AppConfigModal.vue'
 import DeleteAppConfigModal from '@/components/config/app/DeleteAppConfigModal.vue'
 import { getList } from '@/api/appConfig'
 import { message } from '@/utils/message'
+import { ref } from 'vue'
 import { useTable } from '@/hooks/useTable'
 
 defineOptions({
@@ -56,10 +56,6 @@ const tableEdit = (row: AppConfigRow) => {
 const deleteConfig = (row: AppConfigRow) => {
   deleteAppConfigModalRef.value.showDelete(row)
 }
-
-onMounted(() => {
-  fetchData()
-})
 </script>
 
 <template>

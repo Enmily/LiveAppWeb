@@ -14,6 +14,8 @@ interface FilterParams {
   comboGift: boolean
   giftType: 0
   giftBusType: 0 | 1 | 4
+  pageNo?: number
+  pageSize?: number
 }
 
 /** 礼物配置表单数据 */
