@@ -76,6 +76,7 @@ export default {
     // },
     {
       path: '/wallet/gold-merchant-manage',
+      name: 'GoldMerchantManage',
       meta: {
         title: $t('menus.goldMerchantManage')
       },

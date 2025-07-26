@@ -19,10 +19,11 @@ export {
   deviceDetection
 } from '@pureadmin/utils'
 export type {
-  setType,
-  appType,
-  userType,
-  multiType,
-  cacheType,
-  positionType
+  SetType,
+  AppType,
+  UserInfo,
+  UserType,
+  MultiType,
+  CacheType,
+  PositionType
 } from './types'

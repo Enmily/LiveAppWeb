@@ -1,5 +1,5 @@
 import {
-  type appType,
+  type AppType,
   deviceDetection,
   getConfig,
   responsiveStorageNameSpace,
@@ -9,7 +9,7 @@ import {
 import { defineStore } from 'pinia'
 
 export const useAppStore = defineStore('pure-app', {
-  state: (): appType => ({
+  state: (): AppType => ({
     sidebar: {
       opened:
         storageLocal().getItem<StorageConfigs>(

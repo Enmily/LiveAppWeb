@@ -1,6 +1,6 @@
 import {
   ascending,
-  type cacheType,
+  type CacheType,
   constantMenus,
   debounce,
   filterNoPermissionTree,
@@ -33,7 +33,7 @@ export const usePermissionStore = defineStore('pure-permission', {
         this.constantMenus.concat(routes) as any
       )
     },
-    cacheOperate({ mode, name }: cacheType) {
+    cacheOperate({ mode, name }: CacheType) {
       const delIndex = this.cachePageList.findIndex(v => v === name)
 
       switch (mode) {

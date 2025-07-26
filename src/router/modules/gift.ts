@@ -26,7 +26,7 @@ export default {
       name: 'LuckyGiftList',
       component: () => import('@/views/gift/luckyGiftList/index.vue'),
       meta: {
-        title: $t('menus.giftLuckyGiftList')
+        title: $t('menus.luckyGiftList')
       }
     }
   ]

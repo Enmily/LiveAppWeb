@@ -17,7 +17,7 @@ import {
   useGlobal,
   useResizeObserver
 } from '@pureadmin/utils'
-import { setType } from './types'
+import { SetType } from './types'
 import { useAppStoreHook } from '@/store/modules/app'
 import { useDataThemeChange } from '@/layout/hooks/useDataThemeChange'
 import { useI18n } from 'vue-i18n'
@@ -40,7 +40,7 @@ const isMobile = deviceDetection()
 const pureSetting = useSettingStoreHook()
 const { $storage } = useGlobal<GlobalPropertiesApi>()
 
-const set: setType = reactive({
+const set: SetType = reactive({
   sidebar: computed(() => useAppStoreHook().sidebar),
 
   device: computed(() => useAppStoreHook().device),

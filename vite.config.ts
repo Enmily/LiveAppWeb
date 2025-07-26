@@ -26,7 +26,7 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
       host: '0.0.0.0',
       // 本地跨域代理 https://cn.vitejs.dev/config/server-options.html#server-proxy
       proxy: {
-        '/zhongben-admin': {
+        '/kiti-newadmin': {
           target: 'https://operation-manage.test.4dim.ai/',
           changeOrigin: true
         }

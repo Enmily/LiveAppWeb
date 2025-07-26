@@ -8,8 +8,10 @@ buttons:
   add: 新增
   backTop: 回到顶部
   cancel: 取消
+  changePassword: 修改密码
   clickCollapse: 点击折叠
   clickExpand: 点击展开
+  clickRefresh: 点击刷新
   close: 关闭
   closeAllTabs: 关闭全部标签页
   closeCurrentTab: 关闭当前标签页
@@ -20,6 +22,7 @@ buttons:
   confirm: 确认
   contentExitFullScreen: 内容区退出全屏
   contentFullScreen: 内容区全屏
+  delete: 删除
   edit: 编辑
   export: 导出
   import: 导入
@@ -32,7 +35,6 @@ buttons:
   submit: 提交
   switch: 切换
   withdraw: 撤回
-  delete: 删除
 captcha:
   fetchFailed: 获取验证码失败
   loading: 验证码加载中
@@ -55,6 +57,8 @@ common:
   createTime: 创建时间
   credits: 积分
   decrease: 减少
+  editFailed: 修改失败
+  editSuccess: 修改成功
   endTime: 结束时间
   female: 女
   fileDownloadFailed: 文件下载失败
@@ -116,12 +120,17 @@ gift:
     winAmount: 出奖金额
     winMultiplier: 出奖倍数
 login:
+  confirmPassword: 确认密码
+  confirmPasswordReg: 请输入确认密码
   login: 登录
   loginFail: 登录失败
   loginSuccess: 登录成功
+  newPassword: 新密码
+  newPasswordReg: 请输入新密码
   password: 密码
+  passwordNotSame: 两次密码输入不一致
   passwordReg: 请输入密码
-  passwordRuleReg: 密码格式应为8-18位数字、字母、符号的任意两种组合
+  passwordRuleReg: 密码长度不能少于6位
   username: 账号
   usernameReg: 请输入账号
 menus:
@@ -141,11 +150,11 @@ menus:
   goldMerchantTransRecord: 币商交易记录
   goldRechargeOrderList: 充值记录查询
   goldRecord: 金币发放
-  giftLuckyGiftList: 幸运礼物出奖记录
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
   home: 首页
   login: 登录
+  luckyGiftList: 幸运礼物出奖记录
   permission: 权限管理
   permissionButton: 按钮权限
   permissionButtonLogin: 登录接口返回按钮权限
@@ -201,27 +210,20 @@ search:
   placeholder: 搜索菜单（支持拼音搜索）
   total: 共
 status:
+  activate: 激活
+  freeze: 冻结
   load: 加载中...
   logout: 注销
   message: 消息
   noMessage: 暂无消息
   noNotify: 暂无通知
   noTodo: 暂无待办
+  normal: 正常
   notify: 通知
   todo: 待办
-  normal: 正常
-  freeze: 冻结
-  activate: 激活
 submit:
   failed: 提交失败
   success: 提交成功
-tips:
-  confirmDelete: 确认删除吗？
-  confirmWithdraw: 确认撤回吗？
-  exportFailed: 导出失败
-  operateFailed: 操作失败
-  withdrawFailed: 撤回失败
-  withdrawSuccess: 撤回成功
 table:
   collapse: 折叠
   columnDisplay: 列展示
@@ -236,6 +238,15 @@ table:
   setting: 列设置
   small: 紧凑
   title: 列表
+tips:
+  confirmDelete: 确认删除吗？
+  confirmWithdraw: 确认撤回吗？
+  exportFailed: 导出失败
+  getRoutesError: 获取路由权限失败，请重新登录！
+  loadUserInfoFailed: 获取用户信息失败，请重新登录
+  operateFailed: 操作失败
+  withdrawFailed: 撤回失败
+  withdrawSuccess: 撤回成功
 validator:
   failed: 验证失败！
   onlyNumber: 只允许输入数字

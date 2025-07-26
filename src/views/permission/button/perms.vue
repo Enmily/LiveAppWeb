@@ -2,7 +2,7 @@
 import { hasPerms } from '@/utils/auth'
 import { useUserStoreHook } from '@/store/modules/user'
 
-const { permissions } = useUserStoreHook()
+const permissions = useUserStoreHook().user?.permissions || []
 
 defineOptions({
   name: 'PermissionButtonLogin'

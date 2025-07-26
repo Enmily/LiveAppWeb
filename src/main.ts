@@ -81,4 +81,9 @@ getPlatformConfig(app).then(async config => {
   // .use(PureDescriptions)
   // .use(useEcharts)
   app.mount('#app')
+
+  // 检查登录状态并启动用户信息轮询
+  const { useUserStoreHook } = await import('@/store/modules/user')
+
+  useUserStoreHook().checkLoginStatusAndStartPolling()
 })

@@ -1,7 +1,5 @@
 import { type CSSProperties, computed } from 'vue'
-import { isAllEmpty, useGlobal } from '@pureadmin/utils'
 import { remainingPaths, router } from '@/router'
-import Avatar from '@/assets/user.jpg'
 import ExitFullscreen from '~icons/ri/fullscreen-exit-fill'
 import Fullscreen from '~icons/ri/fullscreen-fill'
 import { emitter } from '@/utils/mitt'
@@ -13,6 +11,7 @@ import { t } from '@/plugins/i18n'
 import { useAppStoreHook } from '@/store/modules/app'
 import { useEpThemeStoreHook } from '@/store/modules/epTheme'
 import { useFullscreen } from '@vueuse/core'
+import { useGlobal } from '@pureadmin/utils'
 import { usePermissionStoreHook } from '@/store/modules/permission'
 import { useRouter } from 'vue-router'
 import { useUserStoreHook } from '@/store/modules/user'
@@ -39,16 +38,18 @@ export function useNav() {
   )
 
   /** 头像（如果头像为空则使用 src/assets/user.jpg ） */
-  const userAvatar = computed(() =>
-    isAllEmpty(useUserStoreHook()?.avatar) ? Avatar : useUserStoreHook()?.avatar
-  )
+  const userAvatar = computed(() => {
+    const user = useUserStoreHook().user
+
+    return user?.avatar || 'default_avatar.png'
+  })
 
   /** 昵称（如果昵称为空则显示用户名） */
-  const username = computed(() =>
-    isAllEmpty(useUserStoreHook()?.nickname)
-      ? useUserStoreHook()?.username
-      : useUserStoreHook()?.nickname
-  )
+  const username = computed(() => {
+    const user = useUserStoreHook().user
+
+    return user?.nickname || user?.username
+  })
 
   /** 设置国际化选中后的样式 */
   const getDropdownItemStyle = computed(() => (locale, t) => ({

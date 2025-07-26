@@ -4,6 +4,7 @@ import { useTranslationLang } from '@/layout/hooks/useTranslationLang'
 
 import LayNavMix from '../lay-sidebar/NavMix.vue'
 // import LayNotice from '../lay-notice/index.vue'
+import LayPassword from '../lay-password/index.vue'
 import LaySearch from '../lay-search/index.vue'
 import LaySidebarBreadCrumb from '../lay-sidebar/components/SidebarBreadCrumb.vue'
 import LaySidebarFullScreen from '../lay-sidebar/components/SidebarFullScreen.vue'
@@ -123,7 +124,10 @@ const isProduction = import.meta.env.VITE_BUILD_MODE === 'production'
         </span>
 
         <template #dropdown>
-          <el-dropdown-menu class="logout">
+          <el-dropdown-menu
+            class="logout"
+            :style="locale === 'en' ? 'width: 175px' : ''"
+          >
             <el-dropdown-item @click="logout">
               <IconifyIconOffline
                 :icon="LogoutCircleRLine"
@@ -131,6 +135,8 @@ const isProduction = import.meta.env.VITE_BUILD_MODE === 'production'
               />
               {{ t('buttons.loginOut') }}
             </el-dropdown-item>
+
+            <LayPassword />
           </el-dropdown-menu>
         </template>
       </el-dropdown>

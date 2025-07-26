@@ -17,7 +17,9 @@ import { useUserStoreHook } from '@/store/modules/user'
 // 相关配置请参考：www.axios-js.com/zh-cn/docs/#axios-request-config-1
 const defaultConfig: AxiosRequestConfig = {
   // 请求超时时间
-  timeout: 10000,
+  timeout: 50000,
+  // Base Prefix URL
+  baseURL: '/kiti-newadmin',
   headers: {
     Accept: 'application/json, text/plain, */*',
     'Content-Type': 'application/json',
@@ -52,7 +54,6 @@ class PureHttp {
     return new Promise(resolve => {
       PureHttp.requests.push((token: string) => {
         config.headers['Authorization'] = formatToken(token)
-        config.headers['token'] = token
         resolve(config)
       })
     })
@@ -90,12 +91,9 @@ class PureHttp {
                     PureHttp.isRefreshing = true
                     // token过期刷新
                     useUserStoreHook()
-                      .handRefreshToken({ refreshToken: data.refreshToken })
-                      .then(res => {
-                        const token = res.data.token
-
+                      .handRefreshToken()
+                      .then(token => {
                         config.headers['Authorization'] = formatToken(token)
-                        config.headers['Token'] = token
                         PureHttp.requests.forEach(cb => cb(token))
                         PureHttp.requests = []
                       })
@@ -106,7 +104,6 @@ class PureHttp {
                   resolve(PureHttp.retryOriginalRequest(config))
                 } else {
                   config.headers['Authorization'] = formatToken(data.token)
-                  config.headers['Token'] = data.token
                   resolve(config)
                 }
               } else {

@@ -1,116 +1,122 @@
-import { $t } from '@/plugins/i18n'
+import { checkResponse } from './utils'
+import { handleTree } from '@/utils/tree'
 import { http } from '@/utils/http'
 import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 import { useUserStoreHook } from '@/store/modules/user'
 
-type PermissionResult = {
-  success: string
-  message: string
-  code: number
-  timestamp: number
-  /** `allAuth` 所有权限; `auth` 当前用户权限; `menu` 当前用户菜单 */
-  result: {
-    allAuth: any[]
-    auth: any[]
-    menu: any[]
-  }
+/** 菜单 */
+interface MenuItem {
+  /** 菜单 ID */
+  id: string
+  /** 父菜单 ID */
+  parentId: string
+  /** 菜单类型（0 代表菜单、1 代表按钮）*/
+  menuType: number
+  /** 菜单标题 `menus.home` */
+  title: string
+  /** 路由名称 `Home` */
+  name: string
+  /** 路由路径 `/home` */
+  path: string
+  /** 组件路径 `home/index` */
+  component: string
+  /** 菜单排序 */
+  menuRank: number
+  /** 重定向路径 `/home` */
+  redirect: string
+  /** 菜单图标 `ep:lollipop` */
+  icon: string
+  /** 按钮权限 `permission:btn:add` */
+  auths: string
+  /** 多语言模块 */
+  i18nModule: string
+  /** 菜单是否显示链接 */
+  showLink: boolean
+  /** 菜单是否显示父级 */
+  showParent: boolean
 }
-// 后台路由封装参考
-/*
-const permissionRouter = {
-  path: '/permission',
-  name: 'Permission',
-  meta: {
-    title: 'menus.permission',
-    icon: 'ep:lollipop',
-    showLink: false,
-    rank: 10
-  },
-  children: [
-    {
-      path: '/permission/button',
-      component: 'permission/button/perms',
-      name: 'PermissionButton',
-      meta: {
-        title: 'menus.permissionButton',
-        roles: ['admin', 'common'],
-        auths: [
-          'permission:btn:add',
-          'permission:btn:edit',
-          'permission:btn:delete'
-        ]
-      }
-    }
-  ]
-} */
 
-export const getAsyncRoutes = (token: string) =>
-  // http.request<Result>('get', '/get-async-routes')
+/** 菜单树结构 */
+interface MenuTreeItem extends MenuItem {
+  children?: MenuTreeItem[]
+}
+
+export const getAsyncRoutes = () =>
   http
-    .request<PermissionResult>(
-      'get',
-      '/zhongben-admin/sys/permission/getUserPermissionByToken',
-      {
-        params: { token, _t: Date.parse(new Date().toString()) / 1000 }
-      }
-    )
+    .request<BaseResponse<MenuItem[]>>('get', '/api/menu/list')
+    .then(checkResponse)
     .then(res => {
-      const permissionRoutes = []
-      const menuList = res.result.menu
-      const targetRoutes = ['/platform,/gift/GiftList'] // 目标路由(父子路由逗号拼接)
-      const routeMap = {
-        '/gift/GiftList': {
-          path: '/gift',
-          name: 'Gift',
-          redirect: '/gift/config',
-          meta: {
-            icon: 'ri/gift-2-line',
-            title: $t('menus.gift'),
-            rank: 10
-          },
-          children: [
-            {
-              path: '/gift/config',
-              name: 'GiftConfig',
-              // component: () => import('@/views/gift/config/index.vue'),
-              component: 'gift/config/index',
-              meta: {
-                title: $t('menus.giftConfig')
-              }
-            },
-            {
-              path: '/gift/lucky-gift-list',
-              name: 'LuckyGiftList',
-              component: 'gift/luckyGiftList/index',
-              meta: {
-                title: $t('menus.giftLuckyGiftList'),
-                showParent: true
-              }
-            }
-          ]
+      const routes = []
+      const menuList: MenuTreeItem[] = handleTree(res.result)
+      const formatRoute = (route: MenuTreeItem) => {
+        if (route.menuType === 1) {
+          return route.auths
         }
+
+        const {
+          path,
+          name,
+          component,
+          redirect,
+          icon,
+          title,
+          menuRank: rank,
+          i18nModule,
+          showParent,
+          showLink
+        } = route
+        const routeItem = {
+          path,
+          name,
+          ...(component ? { component } : {}),
+          ...(redirect ? { redirect } : {}),
+          meta: {
+            icon,
+            title,
+            rank,
+            ...(i18nModule ? { i18nModule } : {}),
+            ...(showParent !== undefined ? { showParent } : {}),
+            ...(showLink !== undefined ? { showLink } : {}),
+            auths: []
+          },
+          children: []
+        }
+
+        if (route.children?.length) {
+          route.children.forEach(item => {
+            const child = formatRoute(item)
+
+            if (typeof child === 'string') {
+              routeItem.meta.auths.push(child)
+            } else {
+              routeItem.children.push(child)
+            }
+          })
+        }
+
+        if (!routeItem.children.length) {
+          delete routeItem.children
+        }
+        if (!routeItem.meta.auths.length) {
+          delete routeItem.meta.auths
+        }
+
+        return routeItem
       }
 
-      for (const route of targetRoutes) {
-        const [parent, child] = route.split(',')
-        const parentRoute = menuList.find(i => i.path === parent)
-
-        if (parentRoute) {
-          const childRoute = parentRoute.children.find(i => i.path === child)
-
-          if (childRoute) {
-            permissionRoutes.push(routeMap[child])
-          }
-        }
+      for (const menu of menuList) {
+        routes.push(formatRoute(menu))
       }
 
       return {
         success: true,
-        data: permissionRoutes
+        data: routes
       }
     })
-    .catch(() => {
-      message('获取路由权限失败，请重新登录', { type: 'error' })
+    .catch(err => {
+      console.error(err)
+      message(t('tips.getRoutesError'), { type: 'error' })
       useUserStoreHook().logOut()
       return {
         success: false,

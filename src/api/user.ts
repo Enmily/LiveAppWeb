@@ -1,59 +1,6 @@
-import type { CreateImageResult } from '@/types/user'
+import type { UserInfo } from '@/store/types'
+import { checkResponse } from './utils'
 import { http } from '@/utils/http'
-
-// export type UserResult = {
-//   success: boolean
-//   data: {
-//     /** 头像 */
-//     avatar: string
-//     /** 用户名 */
-//     username: string
-//     /** 昵称 */
-//     nickname: string
-//     /** 当前登录用户的角色 */
-//     roles: Array<string>
-//     /** 按钮级别权限 */
-//     permissions: Array<string>
-//     /** `token` */
-//     accessToken: string
-//     /** 用于调用刷新`accessToken`的接口时所需的`token` */
-//     refreshToken: string
-//     /** `accessToken`的过期时间（格式'xxxx/xx/xx xx:xx:xx'） */
-//     expires: Date
-//   }
-// }
-
-export type UserResult = {
-  success: boolean
-  message: string
-  code: number
-  result: {
-    multi_depart: number
-    userInfo: {
-      id: string
-      /** 用户名 */
-      username: string
-      /** 实名 */
-      realname: string
-      /** 头像 */
-      avatar: string
-      /** 组织机构 */
-      orgCode: string
-      status: number
-      delFlag: string
-      createBy: string
-      /** 创建时间 '2025-04-27T07:54:30.000+00:00' */
-      createTime: string
-      updateBy: string
-      updateTime: string
-      activitiSync: string
-      areaCode: string
-    }
-    departs: []
-    token: string
-  }
-  timestamp: number
-}
 
 export type RefreshTokenResult = {
   success: boolean
@@ -67,28 +14,44 @@ export type RefreshTokenResult = {
   }
 }
 
-/** 登录 */
-export const getLogin = (data?: object) =>
-  // http.request<UserResult>('post', '/login', { data })
-  http.request<UserResult>('post', '/zhongben-admin/sys/login', {
-    data
-  })
+type LoginResult = {
+  token: string
+  expiresIn: number
+  userInfo: UserInfo
+}
 
-/** 刷新`token` */
+export type LoginParams = {
+  username: string
+  password: string
+  captcha: string
+  captchaId: string
+}
+
+/** 登录 */
+export const postLogin = (data: LoginParams) =>
+  http
+    .request<BaseResponse<LoginResult>>('post', '/api/auth/login', { data })
+    .then(checkResponse)
+
+/** 更新当前用户信息 */
+export const getUserInfo = () =>
+  http.request<BaseResponse<UserInfo>>('get', '/api/auth/user/info')
+
+/** 刷新用户信息`token` */
 export const refreshTokenApi = (data?: object) =>
   http.request<RefreshTokenResult>('post', '/refresh-token', { data })
 
-/** 创建验证码图片 */
-export const createImage = () =>
-  http.request<ApiBaseResponse<CreateImageResult>>(
-    'get',
-    '/zhongben-admin/sys/createImage'
-  )
+export type CaptchaResult = {
+  captchaId: string
+  captchaImage: string
+}
 
-export const verifyImage = ({ code, width }) =>
-  http.request<ApiBaseResponse>('post', '/zhongben-admin/sys/verifyImage', {
-    params: {
-      code,
-      width
-    }
+/** 获取验证码 */
+export const fetchCaptcha = () =>
+  http.request<BaseResponse<CaptchaResult>>('get', '/api/auth/captcha')
+
+/** 更改当前用户密码 */
+export const updatePassword = (data: { password: string }) =>
+  http.request<BaseResponse<void>>('post', '/api/auth/user/password/reset', {
+    data
   })

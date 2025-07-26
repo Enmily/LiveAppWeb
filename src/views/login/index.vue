@@ -2,6 +2,7 @@
 import { avatar, bg, illustration } from './utils/static'
 import { getTopMenu, initRouter } from '@/router/utils'
 import { reactive, ref, toRaw } from 'vue'
+import Captcha from './components/Captcha.vue'
 import Motion from './utils/motion'
 import { debounce } from '@pureadmin/utils'
 import { loginRules } from './utils/rule'
@@ -24,8 +25,6 @@ import Check from '~icons/ep/check'
 import Lock from '~icons/ri/lock-fill'
 import User from '~icons/ri/user-3-fill'
 
-import CaptchaModal from '@/components/login/CaptchaModal.vue'
-
 defineOptions({
   name: 'Login'
 })
@@ -46,10 +45,12 @@ const { locale, translationCh, translationEn } = useTranslationLang()
 
 const ruleForm = reactive({
   username: '',
-  password: ''
+  password: '',
+  captcha: ''
 })
 
-const onLogin = async (formEl: ElFormInstance | undefined, code: string) => {
+const captchaRef = ref<typeof Captcha>()
+const onLogin = async (formEl: ElFormInstance | undefined) => {
   if (!formEl) {
     return
   }
@@ -57,55 +58,45 @@ const onLogin = async (formEl: ElFormInstance | undefined, code: string) => {
     if (valid) {
       loading.value = true
 
-      /*
-        旧后台后端接口返回的登录结果里，只有 token 和 username，
-        没有 avatar 和 nickname 等其他信息，需要在 src/api/user.ts、src/utils/auth.ts 中对应修改 ts 类型
-      */
       useUserStoreHook()
         .loginByUsername({
           username: ruleForm.username,
           password: ruleForm.password,
-          code
+          captcha: ruleForm.captcha,
+          captchaId: captchaId.value
         })
-        .then(res => {
-          if (res.success) {
-            // 获取后端路由
-            return initRouter().then(() => {
-              disabled.value = true
-              router
-                .push(getTopMenu(true).path)
-                .then(() => {
-                  message(t('login.loginSuccess'), { type: 'success' })
-                })
-                .finally(() => {
-                  disabled.value = false
-                })
-            })
-          }
-          message(`${t('login.loginFail')}! ${res.message || ''}`, {
-            type: 'error'
+        .then(() =>
+          // 获取后端路由
+          initRouter().then(() => {
+            disabled.value = true
+            router
+              .push(getTopMenu(true).path)
+              .then(() => {
+                message(t('login.loginSuccess'), { type: 'success' })
+              })
+              .finally(() => {
+                disabled.value = false
+              })
           })
+        )
+        .catch(err => {
+          console.error(err)
+          captchaRef.value.refreshCaptcha()
+          message(t('login.loginFail'), { type: 'error' })
         })
-        .finally(() => (loading.value = false))
+        .finally(() => {
+          loading.value = false
+        })
     }
   })
 }
 
-const captchaRef = ref()
-const onCorrect = (code: string) => {
-  onLogin(ruleFormRef.value, code)
-}
-const beforeSubmit = async () => {
-  try {
-    if (await ruleFormRef.value.validate()) {
-      captchaRef.value.show()
-    }
-  } catch (error) {
-    // ignore
-  }
+const captchaId = ref('')
+const refreshCaptcha = (id: string) => {
+  captchaId.value = id
 }
 
-const immediateDebounce: any = debounce(() => beforeSubmit(), 1000, true)
+const immediateDebounce: any = debounce(formRef => onLogin(formRef), 1000, true)
 
 useEventListener(document, 'keydown', ({ code }) => {
   if (
@@ -190,20 +181,11 @@ useEventListener(document, 'keydown', ({ code }) => {
           <el-form
             ref="ruleFormRef"
             :model="ruleForm"
-            :rules="loginRules"
+            :rules="loginRules()"
             size="large"
           >
             <Motion :delay="100">
-              <el-form-item
-                :rules="[
-                  {
-                    required: true,
-                    message: t('login.usernameReg'),
-                    trigger: 'blur'
-                  }
-                ]"
-                prop="username"
-              >
+              <el-form-item prop="username">
                 <el-input
                   v-model="ruleForm.username"
                   clearable
@@ -227,6 +209,16 @@ useEventListener(document, 'keydown', ({ code }) => {
               </el-form-item>
             </Motion>
 
+            <Motion :delay="200">
+              <el-form-item prop="captcha">
+                <Captcha
+                  ref="captchaRef"
+                  v-model="ruleForm.captcha"
+                  @refresh="refreshCaptcha"
+                />
+              </el-form-item>
+            </Motion>
+
             <Motion :delay="250">
               <el-button
                 class="w-full mt-4!"
@@ -234,7 +226,7 @@ useEventListener(document, 'keydown', ({ code }) => {
                 type="primary"
                 :loading="loading"
                 :disabled="disabled"
-                @click="beforeSubmit"
+                @click="onLogin(ruleFormRef)"
               >
                 {{ t('login.login') }}
               </el-button>
@@ -244,11 +236,6 @@ useEventListener(document, 'keydown', ({ code }) => {
       </div>
     </div>
   </div>
-
-  <CaptchaModal
-    ref="captchaRef"
-    @correct="onCorrect"
-  />
 </template>
 
 <style scoped>

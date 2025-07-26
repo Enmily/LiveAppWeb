@@ -1,59 +1,45 @@
-import { type DataInfo, removeToken, setToken, userKey } from '@/utils/auth'
 import {
-  type RefreshTokenResult,
-  type UserResult,
-  getLogin,
-  refreshTokenApi
-} from '@/api/user'
+  type DataInfo,
+  getToken,
+  removeToken,
+  setToken,
+  userKey
+} from '@/utils/auth'
+import { type LoginParams, getUserInfo, postLogin } from '@/api/user'
 import {
+  type UserInfo,
+  type UserType,
   resetRouter,
   router,
   routerArrays,
   storageLocal,
-  store,
-  type userType
+  store
 } from '../utils'
 import { defineStore } from 'pinia'
+import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 import { useMultiTagsStoreHook } from './multiTags'
 
 export const useUserStore = defineStore('pure-user', {
-  state: (): userType => ({
-    // 头像
-    avatar: storageLocal().getItem<DataInfo<number>>(userKey)?.avatar ?? '',
-    // 用户名
-    username: storageLocal().getItem<DataInfo<number>>(userKey)?.username ?? '',
-    // 昵称
-    nickname: storageLocal().getItem<DataInfo<number>>(userKey)?.nickname ?? '',
-    // 页面级别权限
-    roles: storageLocal().getItem<DataInfo<number>>(userKey)?.roles ?? [],
-    // 按钮级别权限
-    permissions:
-      storageLocal().getItem<DataInfo<number>>(userKey)?.permissions ?? [],
-    // 是否勾选了登录页的免登录
-    isRemembered: false,
-    // 登录页的免登录存储几天，默认7天
-    loginDay: 7
-  }),
+  state: (): UserType => {
+    const userInfo: UserInfo =
+      storageLocal().getItem<DataInfo<number>>(userKey)?.userInfo
+
+    return {
+      // 当前用户信息
+      user: userInfo || null,
+      // 是否勾选了登录页的免登录
+      isRemembered: false,
+      // 登录页的免登录存储几天，默认7天
+      loginDay: 7,
+      // 用户信息轮询定时器
+      userInfoPollingTimer: null
+    }
+  },
   actions: {
-    /** 存储头像 */
-    SET_AVATAR(avatar: string) {
-      this.avatar = avatar
-    },
-    /** 存储用户名 */
-    SET_USERNAME(username: string) {
-      this.username = username
-    },
-    /** 存储昵称 */
-    SET_NICKNAME(nickname: string) {
-      this.nickname = nickname
-    },
-    /** 存储角色 */
-    SET_ROLES(roles: Array<string>) {
-      this.roles = roles
-    },
-    /** 存储按钮级别权限 */
-    SET_PERMS(permissions: Array<string>) {
-      this.permissions = permissions
+    /** 存储用户信息 */
+    SET_USER(user: UserInfo) {
+      this.user = user
     },
     /** 存储是否勾选了登录页的免登录 */
     SET_IS_REMEMBERED(bool: boolean) {
@@ -64,50 +50,73 @@ export const useUserStore = defineStore('pure-user', {
       this.loginDay = Number(value)
     },
     /** 登入 */
-    async loginByUsername(data: {
-      username: string
-      password: string
-      code: string
-    }) {
-      return new Promise<UserResult>((resolve, reject) => {
-        getLogin(data)
-          .then(res => {
-            if (res?.success) {
-              const token = res.result.token
+    async loginByUsername(data: LoginParams) {
+      return postLogin(data).then(res => {
+        const { token, userInfo } = res.result
 
-              setToken({ ...res.result.userInfo, token })
-            }
-            resolve(res)
-          })
-          .catch(error => {
-            reject(error)
-          })
+        // expiresIn,
+        setToken({
+          token,
+          userInfo
+        })
+
+        // 登录成功后启动用户信息轮询
+        this.startUserInfoPolling()
       })
     },
     /** 前端登出（不调用接口） */
     logOut() {
-      this.username = ''
-      this.roles = []
-      this.permissions = []
+      this.user = null
       removeToken()
+      // 停止用户信息轮询
+      this.stopUserInfoPolling()
       useMultiTagsStoreHook().handleTags('equal', [...routerArrays])
       resetRouter()
       router.push('/login')
     },
+    /** 登录后获取最新用户信息 */
+    async getNewUserInfo() {
+      return getUserInfo()
+        .then(res => {
+          this.SET_USER(res.result)
+        })
+        .catch(() => {
+          message(t('tips.loadUserInfoFailed'))
+          this.logOut()
+        })
+    },
     /** 刷新`token` */
-    async handRefreshToken(data) {
-      return new Promise<RefreshTokenResult>((resolve, reject) => {
-        refreshTokenApi(data)
-          .then(data => {
-            if (data) {
-              setToken(data.data)
-              resolve(data)
-            }
-          })
-          .catch(error => {
-            reject(error)
-          })
-      })
+    async handRefreshToken() {
+      return Promise.resolve(getToken().token)
+    },
+    /** 启动用户信息轮询 */
+    startUserInfoPolling() {
+      // 清除之前的定时器
+      this.stopUserInfoPolling()
+      // 设置新的定时器，每 10 分钟轮询一次
+      this.userInfoPollingTimer = setInterval(
+        this.getNewUserInfo,
+        10 * 60 * 1000
+      )
+    },
+    /** 停止用户信息轮询 */
+    stopUserInfoPolling() {
+      if (this.userInfoPollingTimer) {
+        clearInterval(this.userInfoPollingTimer)
+        this.userInfoPollingTimer = null
+      }
+    },
+    /** 检查登录状态并启动轮询 */
+    checkLoginStatusAndStartPolling() {
+      const userInfo =
+        storageLocal().getItem<DataInfo<number>>(userKey)?.userInfo
+
+      // 如果用户已登录且有有效的token，启动轮询
+      if (userInfo && getToken()?.token) {
+        // 立即执行一次
+        this.getNewUserInfo()
+        this.startUserInfoPolling()
+      }
     }
   }
 })

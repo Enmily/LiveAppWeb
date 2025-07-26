@@ -2,7 +2,37 @@ import { isIncludeAllChildren, isString, storageLocal } from '@pureadmin/utils'
 import Cookies from 'js-cookie'
 import { useUserStoreHook } from '@/store/modules/user'
 
-// export type DataInfo<T> = UserResult['result']
+export interface UserInfo {
+  /** 用户id */
+  userId: string
+  /** 企微用户账号 */
+  weComUsername: string
+  /** 用户账号 */
+  username: string
+  /** 昵称 */
+  nickname: string
+  /** 邮箱 */
+  email: string
+  /** 手机号 */
+  phone: string
+  /** 性别 */
+  sex: number
+  /** 头像 */
+  avatar: string
+  /** 账号状态 */
+  status: number
+  /** 上次登录 IP */
+  loginIp: string
+  /** 上次登录时间 */
+  loginDate: Date
+  /** 当前登录用户的角色 */
+  roles: Array<string>
+  /** 区域 */
+  regions: Array<string>
+  /** 当前登录用户的按钮级别权限 */
+  permissions: Array<string>
+}
+
 export interface DataInfo<T> {
   /** token */
   token: string
@@ -10,19 +40,11 @@ export interface DataInfo<T> {
   expires?: T
   /** 用于调用刷新accessToken的接口时所需的token */
   refreshToken?: string
-  /** 头像 */
-  avatar?: string
-  /** 用户名 */
-  username?: string
-  /** 昵称 */
-  nickname?: string
-  /** 当前登录用户的角色 */
-  roles?: Array<string>
-  /** 当前登录用户的按钮级别权限 */
-  permissions?: Array<string>
+  /** 用户数据 */
+  userInfo: UserInfo
 }
 
-export const userKey = 'user-info'
+export const userKey = 'kiti-operation-user-info'
 export const TokenKey = 'authorized-token'
 /**
  * 通过`multiple-tabs`是否在`cookie`中，判断用户是否已经登录系统，
@@ -44,11 +66,11 @@ export function getToken(): DataInfo<number> {
  * @description 设置`token`以及一些必要信息并采用无感刷新`token`方案
  * 无感刷新：后端返回`token`（访问接口使用的`token`）、`refreshToken`（用于调用刷新`token`的接口时所需的`token`，`refreshToken`的过期时间（比如30天）应大于`token`的过期时间（比如2小时））、`expires`（`token`的过期时间）
  * 将`token`、`expires`、`refreshToken`这三条信息放在key值为authorized-token的cookie里（过期自动销毁）
- * 将`avatar`、`username`、`nickname`、`roles`、`permissions`、`refreshToken`、`expires`这七条信息放在key值为`user-info`的localStorage里（利用`multipleTabsKey`当浏览器完全关闭后自动销毁）
+ * 将`avatar`、`username`、`nickname`、`roles`、`permissions`、`refreshToken`、`expires`这七条信息放在key值为`kiti-operation-user-info`的localStorage里（利用`multipleTabsKey`当浏览器完全关闭后自动销毁）
  */
 export function setToken(data: DataInfo<Date>) {
   let expires = 0
-  const { token, refreshToken } = data
+  const { token, refreshToken, userInfo } = data
   const { isRemembered, loginDay } = useUserStoreHook()
 
   expires = new Date(data.expires).getTime() // 如果后端直接设置时间戳，将此处代码改为expires = data.expires，然后把上面的DataInfo<Date>改成DataInfo<number>即可
@@ -72,61 +94,18 @@ export function setToken(data: DataInfo<Date>) {
       : {}
   )
 
-  function setUserKey({ avatar, username, nickname, roles, permissions }) {
-    useUserStoreHook().SET_AVATAR(avatar)
-    useUserStoreHook().SET_USERNAME(username)
-    useUserStoreHook().SET_NICKNAME(nickname)
-    useUserStoreHook().SET_ROLES(roles)
-    useUserStoreHook().SET_PERMS(permissions)
-    storageLocal().setItem(userKey, {
-      refreshToken,
-      expires,
-      avatar,
-      username,
-      nickname,
-      roles,
-      permissions
-    })
-  }
+  const info =
+    userInfo || storageLocal().getItem<DataInfo<number>>(userKey)?.userInfo
 
-  if (data.username) {
-    const { username, roles } = data
-    let avatar: string = data?.avatar
-
-    if (!avatar || avatar === '[]') {
-      // 默认头像
-      avatar = 'default_avatar.png'
-    }
-
-    setUserKey({
-      avatar,
-      username,
-      nickname: data?.nickname ?? '',
-      roles,
-      permissions: data?.permissions ?? []
-    })
-  } else {
-    const avatar =
-      storageLocal().getItem<DataInfo<number>>(userKey)?.avatar ?? ''
-    const username =
-      storageLocal().getItem<DataInfo<number>>(userKey)?.username ?? ''
-    const nickname =
-      storageLocal().getItem<DataInfo<number>>(userKey)?.nickname ?? ''
-    const roles = storageLocal().getItem<DataInfo<number>>(userKey)?.roles ?? []
-    const permissions =
-      storageLocal().getItem<DataInfo<number>>(userKey)?.permissions ?? []
-
-    setUserKey({
-      avatar,
-      username,
-      nickname,
-      roles,
-      permissions
-    })
-  }
+  useUserStoreHook().SET_USER(info)
+  storageLocal().setItem(userKey, {
+    refreshToken,
+    expires,
+    userInfo: info
+  })
 }
 
-/** 删除`token`以及key值为`user-info`的localStorage信息 */
+/** 删除`token`以及key值为`kiti-operation-user-info`的localStorage信息 */
 export function removeToken() {
   Cookies.remove(TokenKey)
   Cookies.remove(multipleTabsKey)
@@ -142,7 +121,7 @@ export const hasPerms = (value: string | Array<string>): boolean => {
     return false
   }
   const allPerms = '*:*:*'
-  const { permissions } = useUserStoreHook()
+  const permissions = useUserStoreHook().user?.permissions || []
 
   if (!permissions) {
     return false

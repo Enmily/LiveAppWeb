@@ -43,7 +43,7 @@ import { getQueryMap, subBefore } from '@pureadmin/utils'
     setToken(params)
 
     // 删除不需要显示在 url 的参数
-    delete params.roles
+    delete params.userInfo.roles
     delete params.token
 
     const newUrl = `${location.origin}${location.pathname}${subBefore(

@@ -44,7 +44,7 @@ import { usePermissionStoreHook } from '@/store/modules/permission'
  * 如何排除文件请看：https://cn.vitejs.dev/guide/features.html#negative-patterns
  */
 const modules: Record<string, any> = import.meta.glob(
-  ['./modules/**/*.ts', '!./modules/**/{remaining,gift,}.ts'],
+  ['./modules/**/{error,home,system}.ts'],
   {
     eager: true
   }
@@ -125,7 +125,7 @@ router.beforeEach(async (to: ToRouteType, _from, next) => {
       handleAliveRoute(to)
     }
   }
-  const userInfo = storageLocal().getItem<DataInfo<number>>(userKey)
+  const userInfo = storageLocal().getItem<DataInfo<number>>(userKey)?.userInfo
 
   NProgress.start()
   const externalLink = isUrl(to?.name as string)

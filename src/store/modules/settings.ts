@@ -1,9 +1,9 @@
-import { getConfig, type setType, store } from '../utils'
+import { getConfig, type SetType, store } from '../utils'
 import { defineStore } from 'pinia'
 import { t } from '@/plugins/i18n'
 
 export const useSettingStore = defineStore('pure-setting', {
-  state: (): setType => ({
+  state: (): SetType => ({
     title: t(getConfig().Title),
     fixedHeader: getConfig().FixedHeader,
     hiddenSideBar: getConfig().HiddenSideBar

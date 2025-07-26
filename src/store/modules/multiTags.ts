@@ -4,8 +4,8 @@ import {
   isEqual,
   isNumber,
   isUrl,
-  type multiType,
-  type positionType,
+  type MultiType,
+  type PositionType,
   responsiveStorageNameSpace,
   routerArrays,
   storageLocal,
@@ -56,8 +56,8 @@ export const useMultiTagsStore = defineStore('pure-multiTags', {
     },
     handleTags<T>(
       mode: string,
-      value?: T | multiType,
-      position?: positionType
+      value?: T | MultiType,
+      position?: PositionType
     ): T {
       switch (mode) {
         case 'equal':
@@ -66,7 +66,7 @@ export const useMultiTagsStore = defineStore('pure-multiTags', {
           break
         case 'push':
           {
-            const tagVal = value as multiType
+            const tagVal = value as MultiType
 
             // 不添加到标签页
             if (tagVal?.meta?.hiddenTag) {

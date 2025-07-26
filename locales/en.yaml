@@ -8,8 +8,10 @@ buttons:
   add: Add
   backTop: BackTop
   cancel: Cancel
+  changePassword: Change Password
   clickCollapse: Collapse
   clickExpand: Expand
+  clickRefresh: Click Refresh
   close: Close
   closeAllTabs: Close AllTabs
   closeCurrentTab: Close CurrentTab
@@ -20,6 +22,7 @@ buttons:
   confirm: Confirm
   contentExitFullScreen: Content ExitFullScreen
   contentFullScreen: Content FullScreen
+  delete: Delete
   edit: Edit
   export: Export
   import: Import
@@ -32,7 +35,6 @@ buttons:
   submit: Submit
   switch: Switch
   withdraw: Withdraw
-  delete: Delete
 captcha:
   fetchFailed: Fetch Captcha Error
   loading: Captcha Loading...
@@ -55,6 +57,8 @@ common:
   createTime: Create Time
   credits: Credits
   decrease: Decrease
+  editFailed: Modification failed
+  editSuccess: Modification successful
   endTime: End Time
   female: Female
   fileDownloadFailed: File Download Failed
@@ -77,8 +81,8 @@ common:
   pleaseInput: Please Input
   price: Price
   rechargeNum: Recharge Num
-  registerTime: Register Time
   region: Region
+  registerTime: Register Time
   remark: Remark
   select: Select
   selectUser: Select User
@@ -116,12 +120,17 @@ gift:
     winAmount: Win Amount
     winMultiplier: Win Multiplier
 login:
+  confirmPassword: Confirm Password
+  confirmPasswordReg: Please enter confirm password
   login: Login
   loginFail: Login Fail
   loginSuccess: Login Success
+  newPassword: New Password
+  newPasswordReg: Please enter new password
   password: Password
+  passwordNotSame: The two passwords you entered do not match
   passwordReg: Please enter password
-  passwordRuleReg: The password format should be any combination of 8-18 digits
+  passwordRuleReg: Password length cannot be less than 6 characters
   username: Username
   usernameReg: Please enter username
 menus:
@@ -141,11 +150,11 @@ menus:
   goldMerchantTransRecord: Transaction Records
   goldRechargeOrderList: Recharge Record Query
   goldRecord: Coin Distribution
-  giftLuckyGiftList: Lucky Gift Prize Records
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
   home: Home
   login: Login
+  luckyGiftList: Lucky Gift Prize Records
   permission: Permission Manage
   permissionButton: Button Permission
   permissionButtonLogin: Login interface return button permission
@@ -201,27 +210,20 @@ search:
   placeholder: Search Menu
   total: Total
 status:
+  activate: Activate
+  freeze: Freeze
   load: Loading...
   logout: Logout
   message: Message
   noMessage: No Message
   noNotify: No Notify
   noTodo: No Todo
+  normal: Normal
   notify: Notify
   todo: Todo
-  normal: Normal
-  freeze: Freeze
-  activate: Activate
 submit:
   failed: Submit Failed
   success: Submit Success
-tips:
-  confirmDelete: Confirm Delete?
-  confirmWithdraw: Confirm to withdraw?
-  exportFailed: Export Failed
-  operateFailed: Operate Failed
-  withdrawFailed: withdrawFailed
-  withdrawSuccess: Withdraw successful
 table:
   collapse: Collapse
   columnDisplay: Column Display
@@ -236,6 +238,15 @@ table:
   setting: Column Setting
   small: Small
   title: List
+tips:
+  confirmDelete: Confirm Delete?
+  confirmWithdraw: Confirm to withdraw?
+  exportFailed: Export Failed
+  getRoutesError: Failed to get routing permissions, please login again!
+  loadUserInfoFailed: Failed to get user information, please login again
+  operateFailed: Operate Failed
+  withdrawFailed: withdrawFailed
+  withdrawSuccess: Withdraw successful
 validator:
   failed: Validate Failed!
   onlyNumber: Numbers only, please.

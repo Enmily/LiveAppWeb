@@ -1,4 +1,4 @@
-import { type DataInfo, getToken, userKey } from '@/utils/auth'
+import { type DataInfo, userKey } from '@/utils/auth'
 import {
   type RouteComponent,
   type RouteRecordRaw,
@@ -89,7 +89,7 @@ function isOneOfArray(a: Array<string>, b: Array<string>) {
 /** 从localStorage里取出当前登录用户的角色roles，过滤无权限的菜单 */
 function filterNoPermissionTree(data: RouteComponent[]) {
   const currentRoles =
-    storageLocal().getItem<DataInfo<number>>(userKey)?.roles ?? []
+    storageLocal().getItem<DataInfo<number>>(userKey)?.userInfo?.roles ?? []
   const newTree = cloneDeep(data).filter((v: any) =>
     isOneOfArray(v.meta?.roles, currentRoles)
   )
@@ -204,8 +204,6 @@ function handleAsyncRoutes(routeList) {
 
 /** 初始化路由（`new Promise` 写法防止在异步请求中造成无限循环）*/
 function initRouter() {
-  const token = getToken().token
-
   if (getConfig()?.CachingAsyncRoutes) {
     // 开启动态路由缓存本地 localStorage
     const key = 'async-routes'
@@ -218,7 +216,7 @@ function initRouter() {
       })
     }
     return new Promise(resolve => {
-      getAsyncRoutes(token).then(({ data }) => {
+      getAsyncRoutes().then(({ data }) => {
         handleAsyncRoutes(cloneDeep(data))
         storageLocal().setItem(key, data)
         resolve(router)
@@ -226,7 +224,7 @@ function initRouter() {
     })
   }
   return new Promise(resolve => {
-    getAsyncRoutes(token).then(({ data }) => {
+    getAsyncRoutes().then(({ data }) => {
       handleAsyncRoutes(cloneDeep(data))
       resolve(router)
     })
