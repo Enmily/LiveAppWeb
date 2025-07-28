@@ -1,4 +1,4 @@
-import listModal from './ListModal.vue'
+import listModal from './src/index.vue'
 import { withInstall } from '@pureadmin/utils'
 
 /** 列表弹窗组件 */
