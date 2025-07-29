@@ -30,7 +30,7 @@ const props = {
   /** 头部最左边的标题 */
   title: {
     type: String,
-    default: '列表'
+    default: t('table.title')
   },
   /** 对于树形表格，如果想启用展开和折叠功能，传入当前表格的ref即可 */
   tableRef: {
@@ -165,19 +165,19 @@ export default defineComponent({
             style={getDropdownItemStyle.value('large')}
             onClick={() => (size.value = 'large')}
           >
-            宽松
+            {t('table.large')}
           </el-dropdown-item>
           <el-dropdown-item
             style={getDropdownItemStyle.value('default')}
             onClick={() => (size.value = 'default')}
           >
-            默认
+            {t('table.default')}
           </el-dropdown-item>
           <el-dropdown-item
             style={getDropdownItemStyle.value('small')}
             onClick={() => (size.value = 'small')}
           >
-            紧凑
+            {t('table.small')}
           </el-dropdown-item>
         </el-dropdown-menu>
       )
@@ -241,7 +241,7 @@ export default defineComponent({
       reference: () => (
         <SettingIcon
           class={['w-[16px]', iconClass.value]}
-          v-tippy={rendTippyProps('列设置')}
+          v-tippy={rendTippyProps(t('table.setting'))}
         />
       )
     }
@@ -278,7 +278,9 @@ export default defineComponent({
                       transform: isExpandAll.value ? 'none' : 'rotate(-90deg)'
                     }}
                     v-tippy={rendTippyProps(
-                      isExpandAll.value ? '折叠' : '展开'
+                      isExpandAll.value
+                        ? t('table.collapse')
+                        : t('table.expand')
                     )}
                     onClick={() => onExpand()}
                   />
@@ -291,14 +293,14 @@ export default defineComponent({
                   iconClass.value,
                   loading.value ? 'animate-spin' : ''
                 ]}
-                v-tippy={rendTippyProps('刷新')}
+                v-tippy={rendTippyProps(t('table.refresh'))}
                 onClick={() => onReFresh()}
               />
               <el-divider direction="vertical" />
               <el-dropdown
                 v-slots={dropdown}
                 trigger="click"
-                v-tippy={rendTippyProps('密度')}
+                v-tippy={rendTippyProps(t('table.density'))}
               >
                 <CollapseIcon class={['w-[16px]', iconClass.value]} />
               </el-dropdown>
@@ -314,7 +316,7 @@ export default defineComponent({
                 <div class={[topClass.value]}>
                   <el-checkbox
                     class="-mr-1!"
-                    label="列展示"
+                    label={t('table.columnDisplay')}
                     v-model={checkAll.value}
                     indeterminate={isIndeterminate.value}
                     onChange={value => handleCheckAllChange(value)}
@@ -324,7 +326,7 @@ export default defineComponent({
                     link
                     onClick={() => onReset()}
                   >
-                    重置
+                    {t('table.reset')}
                   </el-button>
                 </div>
 
@@ -383,7 +385,11 @@ export default defineComponent({
               <iconifyIconOffline
                 class={['w-[16px]', iconClass.value]}
                 icon={isFullscreen.value ? ExitFullscreen : Fullscreen}
-                v-tippy={isFullscreen.value ? '退出全屏' : '全屏'}
+                v-tippy={
+                  isFullscreen.value
+                    ? t('table.exitFullscreen')
+                    : t('table.fullscreen')
+                }
                 onClick={() => onFullscreen()}
               />
             </div>
