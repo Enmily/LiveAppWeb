@@ -1,9 +1,3 @@
-action:
-  cancel: Cancel
-  close: Close
-  confirm: Confirm
-  search: Search
-  submit: Submit
 app:
   alertProduction: Attention! Production environment!
   development: Development
@@ -12,6 +6,7 @@ app:
   welcome: Welcome To
 buttons:
   backTop: BackTop
+  cancel: Cancel
   clickCollapse: Collapse
   clickExpand: Expand
   close: Close
@@ -29,6 +24,8 @@ buttons:
   openSystemSet: Open System Configs
   openText: Open
   reload: Reload
+  search: Search
+  submit: Submit
   switch: Switch
 captcha:
   fetchFailed: Fetch Captcha Error
@@ -117,5 +114,19 @@ status:
 submit:
   failed: Submit Failed
   success: Submit Success
+table:
+  collapse: Collapse
+  columnDisplay: Column Display
+  default: Default
+  density: Density
+  exitFullscreen: Exit Fullscreen
+  expand: Expand
+  fullscreen: Fullscreen
+  large: Large
+  refresh: Refresh
+  reset: Reset
+  setting: Column Setting
+  small: Small
+  title: List
 validator:
   failed: Validate Failed!
