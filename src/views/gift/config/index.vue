@@ -101,12 +101,6 @@ const columns: TableColumnList = [
     formatter: (row, column, value) => value || '-'
   },
   {
-    label: '礼物类型',
-    prop: 'giftType',
-    formatter: (row, column, value: number) =>
-      optionArrayToMap(GIFT_TYPE_OPTIONS)[value] || '-'
-  },
-  {
     label: '业务礼物类型',
     prop: 'giftBusType',
     formatter: (row, column, value: number) =>
