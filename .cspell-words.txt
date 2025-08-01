@@ -34,3 +34,8 @@ vite
 vueuse
 websql
 zhongben
+datetimerange
+openxmlformats
+officedocument
+spreadsheetml
+

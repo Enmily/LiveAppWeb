@@ -12,7 +12,8 @@ interface FilterParams {
   country: string[]
   useFlag: 0 | 1
   comboGift: boolean
-  giftType: 0 | 4
+  giftType: 0
+  giftBusType: 0 | 1 | 4
 }
 
 /** 礼物配置表单数据 */
@@ -21,8 +22,7 @@ interface GiftConfigData {
   giftName: string
   giftPrice: number
   giftScore: number
-  /** 礼物类型，0:普通 4:专属 */
-  giftType: 0 | 4
+  giftBusType: 0 | 1 | 4
   /** 礼物专属类型，1:用户荣誉等级 2:SVIP 等级 */
   giftExclusiveType: number
   /** 礼物专属等级，用户荣誉等级:0~120 SVIP 等级:0~5 */

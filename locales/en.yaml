@@ -19,6 +19,7 @@ buttons:
   confirm: Confirm
   contentExitFullScreen: Content ExitFullScreen
   contentFullScreen: Content FullScreen
+  export: Export
   login: Login
   loginOut: LoginOut
   openSystemSet: Open System Configs
@@ -32,6 +33,25 @@ captcha:
   loading: Captcha Loading...
   reg: Please Input Captcha
   title: Captcha
+gift:
+  luckyGiftConfig:
+    addRow: Add Row
+    bigLuckMultiplier: Big Luck Multiplier
+    luckyGiftConfigTitle: Lucky Gift Config
+    multiplier: Multiplier
+    sendCount: Send Count
+    totalCost: Total Cost
+    totalCostRate: Cost Rate
+    totalWinProbability: Total Probability
+    winMultiplier: Win Multiplier
+  luckyGiftList:
+    giftId: Gift ID
+    receiveUserId: Receiver ID
+    sendCount: Send Count
+    sendTime: Send Time
+    sendUserId: Sender ID
+    winAmount: Win Amount
+    winMultiplier: Win Multiplier
 login:
   login: Login
   loginFail: Login Fail
@@ -49,6 +69,7 @@ menus:
   fourZeroOne: '403'
   gift: Gift
   giftConfig: Gift Config
+  giftLuckyGiftList: Lucky Gift Prize Records
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
   home: Home

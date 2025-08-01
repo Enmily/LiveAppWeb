@@ -19,7 +19,6 @@ export const add = (data: object) =>
   http.request<BaseAddOrEditResult>('post', '/zhongben-admin/gift/gift/add', {
     data
   })
-
 export const edit = (data: object) =>
   http.request<BaseAddOrEditResult>('put', '/zhongben-admin/gift/gift/edit', {
     data

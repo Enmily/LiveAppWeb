@@ -19,6 +19,7 @@ buttons:
   confirm: 确认
   contentExitFullScreen: 内容区退出全屏
   contentFullScreen: 内容区全屏
+  export: 导出
   login: 登录
   loginOut: 退出系统
   openSystemSet: 打开系统配置
@@ -32,6 +33,25 @@ captcha:
   loading: 验证码加载中
   reg: 请输入验证码
   title: 验证码
+gift:
+  luckyGiftConfig:
+    addRow: 添加一行数据
+    bigLuckMultiplier: 大奖倍数
+    luckyGiftConfigTitle: 幸运礼物配置
+    multiplier: 倍数
+    sendCount: 单次送礼个数
+    totalCost: 总成本
+    totalCostRate: 成本率
+    totalWinProbability: 总概率
+    winMultiplier: 出奖倍数
+  luckyGiftList:
+    giftId: 礼物ID
+    receiveUserId: 收礼ID
+    sendCount: 送礼个数
+    sendTime: 送礼时间
+    sendUserId: 送礼ID
+    winAmount: 出奖金额
+    winMultiplier: 出奖倍数
 login:
   login: 登录
   loginFail: 登录失败
@@ -49,6 +69,7 @@ menus:
   fourZeroOne: '403'
   gift: 礼物
   giftConfig: 礼物配置
+  giftLuckyGiftList: 幸运礼物出奖记录
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
   home: 首页

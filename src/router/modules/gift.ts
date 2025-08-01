@@ -15,8 +15,18 @@ export default {
       path: '/gift/config',
       name: 'GiftConfig',
       component: () => import('@/views/gift/config/index.vue'),
+
       meta: {
-        title: $t('menus.giftConfig')
+        title: $t('menus.giftConfig'),
+        showParent: true
+      }
+    },
+    {
+      path: '/gift/lucky-gift-list',
+      name: 'LuckyGiftList',
+      component: () => import('@/views/gift/luckyGiftList/index.vue'),
+      meta: {
+        title: $t('menus.giftLuckyGiftList')
       }
     }
   ]

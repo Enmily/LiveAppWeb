@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { FILTER_LANG_OPTIONS, GIFT_TYPE_OPTIONS } from '@/constants/gift'
+import {
+  FILTER_LANG_OPTIONS,
+  GIFT_BUS_TYPE_OPTIONS,
+  GIFT_TYPE_OPTIONS
+} from '@/constants/gift'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import type { FilterParams } from '@/types/gift'
 import { ref } from 'vue'
@@ -115,6 +119,22 @@ const countries = ref<string[][]>([])
       >
         <el-option
           v-for="item in GIFT_TYPE_OPTIONS"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+        />
+      </el-select>
+    </el-form-item>
+
+    <el-form-item label="业务礼物类型">
+      <el-select
+        v-model="filter.giftBusType"
+        class="filter-select-gift-type"
+        style="width: 200px"
+        placeholder="请选择业务礼物类型"
+      >
+        <el-option
+          v-for="item in GIFT_BUS_TYPE_OPTIONS"
           :key="item.value"
           :label="item.label"
           :value="item.value"

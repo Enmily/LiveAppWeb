@@ -36,9 +36,20 @@ const FILTER_LANG_OPTIONS = [
   { label: '简体中文 CN', value: 'CN' }
 ]
 
-const GIFT_TYPE_OPTIONS = [
-  { label: '普通礼物', value: 0 },
-  { label: '专属礼物', value: 4 }
+const GIFT_TYPE_OPTIONS = [{ label: '普通礼物', value: 0 }]
+const GIFT_BUS_TYPE_OPTIONS = [
+  {
+    label: '普通礼物',
+    value: 0
+  },
+  {
+    label: '专属礼物',
+    value: 4
+  },
+  {
+    label: '幸运礼物',
+    value: 1
+  }
 ]
 
 const GIFT_EXCLUSIVE_TYPE_OPTIONS = [
@@ -56,5 +67,6 @@ export {
   COUNTRY_VALUE_LIST,
   FILTER_LANG_OPTIONS,
   GIFT_TYPE_OPTIONS,
-  GIFT_EXCLUSIVE_TYPE_OPTIONS
+  GIFT_EXCLUSIVE_TYPE_OPTIONS,
+  GIFT_BUS_TYPE_OPTIONS
 }

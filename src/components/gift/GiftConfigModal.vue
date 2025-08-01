@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   COUNTRY_VALUE_LIST,
+  GIFT_BUS_TYPE_OPTIONS,
   GIFT_EXCLUSIVE_TYPE_OPTIONS,
   GIFT_TYPE_OPTIONS
 } from '@/constants/gift'
@@ -11,6 +12,8 @@ import EffectsUpload from '@/components/gift/EffectsUpload.vue'
 import type { GiftConfigData } from '@/types/gift'
 import ImageUpload from '@/components/common/ImageUpload.vue'
 import LanguageModal from './LanguageModal.vue'
+import type { LuckGiftConfigVo } from '@/types/luckyGiftConfigModal'
+import LuckyGiftConfigModal from './LuckyGiftConfigModal.vue'
 import { message } from '@/utils/message'
 
 defineOptions({
@@ -18,11 +21,13 @@ defineOptions({
 })
 
 const emit = defineEmits(['submit'])
+let isFirstOpenLuckyGiftConfigModal = true
+let isSaveLuckyGiftConfig = false
 const defaultForm = (): GiftConfigData => ({
   giftName: '',
   giftPrice: 1,
   giftScore: 1,
-  giftType: 0,
+  giftBusType: 0,
   giftExclusiveType: 1,
   exclusiveLevel: undefined,
   sort: 3,
@@ -39,11 +44,16 @@ const defaultForm = (): GiftConfigData => ({
 const formRef = ref<ElFormInstance>()
 const languageModalRef = ref<typeof LanguageModal>()
 const countryCascaderRef = ref<typeof CountryCascader>()
+const luckyGiftConfigModalRef = ref<typeof LuckyGiftConfigModal>()
 
 let origin: any = null
 const form = ref(defaultForm())
 const isShow = ref(false)
 const isEdit = ref(false)
+const isLocked = ref(false)
+const luckGiftConfigVo = ref<LuckGiftConfigVo>({
+  luckConfigList: []
+})
 
 const rules: ElFormRules = {
   giftName: [
@@ -79,11 +89,11 @@ const rules: ElFormRules = {
       trigger: 'change'
     }
   ],
-  giftType: [
+  giftBusType: [
     // 类型必选
     {
       required: true,
-      message: '请选择礼物类型',
+      message: '请选择业务礼物类型',
       trigger: 'change'
     }
   ],
@@ -144,6 +154,12 @@ const reset = () => {
   countryResult = []
   isEdit.value = false
   isShow.value = true
+  isFirstOpenLuckyGiftConfigModal = true
+  isSaveLuckyGiftConfig = false
+  luckGiftConfigVo.value = {
+    luckConfigList: []
+  }
+  isLocked.value = false
 
   nextTick(() => {
     countryCascaderRef.value.handleCountryChange(form.value.countries)
@@ -156,6 +172,12 @@ const showEdit = (row: any) => {
   reset()
   origin = row
   isEdit.value = true
+  luckGiftConfigVo.value = row.luckGiftConfigVo ?? {
+    luckConfigList: []
+  }
+  if (Number(row.giftBusType) === 1) {
+    isLocked.value = true
+  }
 
   // 必填且键名一致
   for (const key in form.value) {
@@ -163,7 +185,7 @@ const showEdit = (row: any) => {
       [
         'giftPrice',
         'giftScore',
-        'giftType',
+        'giftBusType',
         'sort',
         'comboGift',
         'giftImg',
@@ -175,7 +197,7 @@ const showEdit = (row: any) => {
     }
   }
 
-  if (row.giftType === 4) {
+  if (row.giftBusType === 4) {
     // 专属礼物选项
     form.value.giftExclusiveType = row.giftExclusiveType
     form.value.exclusiveLevel = row.exclusiveLevel
@@ -238,7 +260,8 @@ const handleSubmit = (): void => {
         ], // 配置多语言
         giftPrice: form.value.giftPrice, // 价格
         giftScore: form.value.giftScore, // 收入积分
-        giftType: form.value.giftType, // 礼物类型
+        giftType: 0, // 礼物类型
+        giftBusType: form.value.giftBusType, // 业务礼物类型
         giftExclusiveType: form.value.giftExclusiveType, // 专属类型
         exclusiveLevel: form.value.exclusiveLevel, // 专属等级
         sort: form.value.sort, // 礼物排序
@@ -251,11 +274,21 @@ const handleSubmit = (): void => {
         giftEffects: form.value.effectsLow, // 低配动效
         giftEffectsMiddle: form.value.effectsMiddle, // 中配动效
         giftEffectsHigh: form.value.effectsHigh, // 高配动效
-        useFlag: form.value.useFlag // 是否上架
+        useFlag: form.value.useFlag, // 是否上架
+        luckGiftConfigVo: luckGiftConfigVo.value // 幸运礼物配置信息
+      }
+
+      // 校验：giftBusType为1时，luckGiftConfigVo必须填写
+      if (
+        Number(data.giftBusType) === 1 &&
+        data?.luckGiftConfigVo?.luckConfigList?.length <= 0
+      ) {
+        message('请先配置出奖，再提交礼物', { type: 'error' })
+        return
       }
 
       // 删除无需的数据
-      if (data.giftType !== 4) {
+      if (data.giftBusType !== 4) {
         delete data.giftExclusiveType
         delete data.exclusiveLevel
       }
@@ -280,6 +313,42 @@ const postSubmit = (data: any) => {
     isShow.value = false
   })
 }
+const showLuckyGiftConfigModal = () => {
+  if (isEdit.value) {
+    if (origin.giftBusType !== 1 && form.value.giftBusType === 1) {
+      luckyGiftConfigModalRef.value.showAdd()
+    } else {
+      luckyGiftConfigModalRef.value.showEdit()
+    }
+    return
+  }
+  if (isFirstOpenLuckyGiftConfigModal) {
+    luckyGiftConfigModalRef.value.showAdd()
+    isFirstOpenLuckyGiftConfigModal = false
+  } else {
+    luckyGiftConfigModalRef.value.show()
+  }
+}
+const handleLuckyGiftConfigModalSave = (data: LuckGiftConfigVo) => {
+  luckGiftConfigVo.value = data
+  isLocked.value = true
+  isSaveLuckyGiftConfig = true
+}
+const handleClose = () => {
+  isShow.value = false
+  if (isLocked.value && isSaveLuckyGiftConfig) {
+    emit('submit')
+  }
+  isLocked.value = false
+}
+const handleGiftBusTypeChange = (value: number) => {
+  if (value !== 1) {
+    isLocked.value = false
+    luckGiftConfigVo.value = {
+      luckConfigList: []
+    }
+  }
+}
 
 defineExpose({
   showAdd,
@@ -296,6 +365,8 @@ defineExpose({
     destroy-on-close
     :title="title"
     :close-on-click-modal="false"
+    @close="handleClose"
+    @click.stop
   >
     <el-form
       ref="formRef"
@@ -304,6 +375,7 @@ defineExpose({
       class="gift-config-modal-form"
       style="max-width: 500px; margin: 0 auto"
       label-width="auto"
+      @click.stop
     >
       <el-form-item
         label="礼物名称 EN"
@@ -340,6 +412,7 @@ defineExpose({
           :max="999999999999"
           :step="1"
           :step-strictly="true"
+          :disabled="isLocked"
         />
       </el-form-item>
 
@@ -356,20 +429,22 @@ defineExpose({
           :max="999999999999"
           :step="1"
           :step-strictly="true"
+          :disabled="isLocked"
         />
       </el-form-item>
 
       <el-form-item
-        label="礼物类型"
-        prop="giftType"
+        label="业务礼物类型"
+        prop="giftBusType"
       >
         <el-select
-          v-model="form.giftType"
-          class="gift-config-modal-form-gift-type"
-          placeholder="请选择礼物类型"
+          v-model="form.giftBusType"
+          class="gift-config-modal-form-gift-bus-type"
+          placeholder="请选择业务礼物类型"
+          @change="handleGiftBusTypeChange"
         >
           <el-option
-            v-for="item in GIFT_TYPE_OPTIONS"
+            v-for="item in GIFT_BUS_TYPE_OPTIONS"
             :key="item.value"
             :label="item.label"
             :value="item.value"
@@ -378,7 +453,20 @@ defineExpose({
       </el-form-item>
 
       <el-form-item
-        v-if="form.giftType === 4"
+        v-if="form.giftBusType === 1"
+        label="出奖配置"
+      >
+        <el-button
+          style="width: 25%"
+          type="primary"
+          @click="showLuckyGiftConfigModal"
+        >
+          查看
+        </el-button>
+      </el-form-item>
+
+      <el-form-item
+        v-if="form.giftBusType === 4"
         label="专属类型"
         prop="exclusiveLevel"
       >
@@ -498,19 +586,27 @@ defineExpose({
     <template #footer>
       <el-button
         type="info"
-        @click="isShow = false"
+        @click.stop="handleClose"
       >
         关闭
       </el-button>
 
       <el-button
         type="primary"
-        @click="handleSubmit"
+        @click.stop="handleSubmit"
       >
         提交
       </el-button>
     </template>
 
     <LanguageModal ref="languageModalRef" />
+
+    <LuckyGiftConfigModal
+      ref="luckyGiftConfigModalRef"
+      :giftPrice="form.giftPrice"
+      :luckGiftConfigVo="luckGiftConfigVo"
+      :giftScore="form.giftScore"
+      @save="handleLuckyGiftConfigModalSave"
+    />
   </el-dialog>
 </template>

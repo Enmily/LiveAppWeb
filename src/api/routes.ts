@@ -15,7 +15,6 @@ type PermissionResult = {
     menu: any[]
   }
 }
-
 // 后台路由封装参考
 /*
 const permissionRouter = {
@@ -77,6 +76,15 @@ export const getAsyncRoutes = (token: string) =>
               component: 'gift/config/index',
               meta: {
                 title: $t('menus.giftConfig')
+              }
+            },
+            {
+              path: '/gift/lucky-gift-list',
+              name: 'LuckyGiftList',
+              component: 'gift/luckyGiftList/index',
+              meta: {
+                title: $t('menus.giftLuckyGiftList'),
+                showParent: true
               }
             }
           ]

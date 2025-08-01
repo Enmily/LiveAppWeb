@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { FilterParams, GiftConfigRow } from '@/types/gift'
+import { GIFT_BUS_TYPE_OPTIONS, GIFT_TYPE_OPTIONS } from '@/constants/gift'
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
 import { onMounted, reactive, ref } from 'vue'
 import FilterForm from '@/components/gift/FilterForm.vue'
-import { GIFT_TYPE_OPTIONS } from '@/constants/gift'
 import GiftConfigModal from '@/components/gift/GiftConfigModal.vue'
 import { getList } from '@/api/gift'
 import { message } from '@/utils/message'
@@ -107,6 +107,12 @@ const columns: TableColumnList = [
       optionArrayToMap(GIFT_TYPE_OPTIONS)[value] || '-'
   },
   {
+    label: '业务礼物类型',
+    prop: 'giftBusType',
+    formatter: (row, column, value: number) =>
+      optionArrayToMap(GIFT_BUS_TYPE_OPTIONS)[value] || '-'
+  },
+  {
     label: '是否上架',
     prop: 'useFlag',
     sortable: true,
@@ -169,7 +175,8 @@ const filterDefaults = (): FilterParams => ({
   country: undefined,
   useFlag: undefined,
   comboGift: undefined,
-  giftType: undefined
+  giftType: undefined,
+  giftBusType: undefined
 })
 const filter = ref(filterDefaults())
 const onReset = () => {
