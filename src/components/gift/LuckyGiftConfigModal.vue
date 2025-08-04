@@ -420,7 +420,7 @@ defineExpose({ show, showAdd, showEdit })
         type="info"
         @click="dialogVisible = false"
       >
-        {{ t('action.close') }}
+        {{ t('buttons.close') }}
       </el-button>
 
       <el-button
@@ -428,7 +428,7 @@ defineExpose({ show, showAdd, showEdit })
         :disabled="!canSave"
         @click="handleSubmit"
       >
-        {{ t('action.submit') }}
+        {{ t('buttons.submit') }}
       </el-button>
     </template>
   </el-dialog>
