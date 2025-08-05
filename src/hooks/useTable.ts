@@ -15,7 +15,7 @@ export interface UseTableOptions<TParams = Record<string, any>, TData = any> {
   /**
    * 分页配置
    */
-  paginationConfig?: PaginationProps
+  paginationConfig?: Partial<PaginationProps>
   /**
    * loading配置
    */
@@ -39,7 +39,7 @@ export interface UseTableOptions<TParams = Record<string, any>, TData = any> {
   /**
    * 获取表格数据成功回调
    */
-  onSuccess?: (data: TData) => void
+  onSuccess?: (data: TData[]) => void
   /**
    * 获取表格数据失败回调
    */
@@ -56,7 +56,9 @@ export function useTable<TParams = Record<string, any>, TData = any>(
     paginationConfig = {},
     immediate = true,
     loadingConfig: outerLoadingConfig = {},
-    headerCellStyle: outerHeaderCellStyle = {}
+    headerCellStyle: outerHeaderCellStyle = {},
+    onSuccess,
+    onError
   } = options
 
   // 表格数据
@@ -112,10 +114,16 @@ export function useTable<TParams = Record<string, any>, TData = any>(
 
       tableData.value = responseData?.records || []
       pagination.value.total = responseData?.total || 0
+      if (onSuccess) {
+        onSuccess(responseData.records)
+      }
     } catch (error) {
       console.error('获取数据失败:', error)
       tableData.value = []
       pagination.value.total = 0
+      if (onError) {
+        onError(error)
+      }
     } finally {
       loading.value = false
     }
