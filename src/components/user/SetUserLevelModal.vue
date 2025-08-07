@@ -15,12 +15,12 @@ const formModel = reactive({
   wealthLevelId: null
 })
 
-const formRules = reactive<ElFormRules>({
+const formRules: ElFormRules = {
   levelId: [{ required: true, message: '请选择魅力等级', trigger: 'change' }],
   wealthLevelId: [
     { required: true, message: '请选择财富等级', trigger: 'change' }
   ]
-})
+}
 
 const levelConfigList = ref([])
 const beautyConfigList = computed(() =>
@@ -38,10 +38,11 @@ const getLevelConfigList = async () => {
     if (res.success && res.result) {
       levelConfigList.value = res.result
     } else {
-      message(res.message, { type: 'warning' })
+      message(res.message, { type: 'error' })
     }
   } catch (error) {
-    //
+    console.error(error)
+    message('查询失败', { type: 'error' })
   }
 }
 
@@ -86,10 +87,11 @@ const handleOk = async (formEl: ElFormInstance) => {
       handleCancel()
       await handleFetchData()
     } else {
-      message(res.message, { type: 'warning' })
+      message(res.message, { type: 'error' })
     }
   } catch (error) {
-    //
+    console.error(error)
+    message('操作失败', { type: 'error' })
   } finally {
     visible.value = false
     confirmLoading.value = false

@@ -17,14 +17,16 @@ import { onMounted, reactive, ref } from 'vue'
 import { AxiosError } from 'axios'
 import SearchForm from '@/components/grafana/SearchForm.vue'
 import dayjs from 'dayjs'
+import { downloadBlob } from '@/utils/common'
 import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 
 defineOptions({
   name: 'GrafanaRank'
 })
 
 // 设置默认值（枚举的第一个值）
-const form = reactive<Partial<GetRankInfoReq>>({
+const form = reactive<GetRankInfoReq>({
   startDate: '',
   rankCategory: RANK_CATEGORY_ENUM.LIVE_GIFT, // 默认：直播收礼
   rankCycleType: RANK_CYCLE_TYPE_ENUM.WEEK, // 默认：周榜
@@ -173,29 +175,19 @@ const onPageCurrentChange = (val: number) => {
 
 const onExport = () => {
   exportLoading.value = true
-  const params = {
+  const params: GetRankInfoReq = {
     ...form,
     pageNo: 1,
     pageSize: 10000 // 导出全部数据
-  } as GetRankInfoReq
+  }
 
   exportRankList(params)
     .then(res => {
-      // 创建下载链接
-      const blob = new Blob([res], {
-        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-      })
-      const url = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
-
-      link.href = url
-      link.download = `Grafana 榜单_${new Date().getTime()}.xlsx`
-      link.click()
-      window.URL.revokeObjectURL(url)
-      message('导出成功', { type: 'success' })
+      downloadBlob(res, `Grafana 榜单_${new Date().getTime()}.xlsx`)
     })
-    .catch(() => {
-      message('导出失败', { type: 'error' })
+    .catch(err => {
+      console.error(err)
+      message(t('tips.exportFailed'), { type: 'error' })
     })
     .finally(() => {
       exportLoading.value = false
@@ -224,7 +216,7 @@ onMounted(() => {
             :loading="exportLoading"
             @click="onExport"
           >
-            导出
+            {{ t('buttons.export') }}
           </el-button>
         </el-form-item>
       </el-form>
@@ -233,7 +225,7 @@ onMounted(() => {
         class="table-grafana-rank"
         min-height="50vh"
         max-height="68vh"
-        alignWhole="center"
+        align-whole="center"
         border
         :data="tableData"
         :columns="columns"

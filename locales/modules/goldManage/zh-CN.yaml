@@ -1,0 +1,8 @@
+wallet:
+  goldManage:
+    channelName: 渠道名称
+    firstChargeGiveNum: 首充赠送金币
+    firstChargeGiveNumTip: 首充赠送金币设置不正确
+    getGoldManageListFailed: 获取积分管理列表失败
+    inAppPurchaseID: 渠道内购 ID
+    isFirstCharge: 是否首充配置

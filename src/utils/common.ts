@@ -47,4 +47,22 @@ const downloadBlob = (blob: Blob, filename: string) => {
   }
 }
 
-export { optionArrayToMap, downloadBlob }
+/**
+ * 格式化数字，每 x 位数字用符号隔开
+ * @param number 要格式化的数字
+ * @param decimal 分组的数字位数，默认 3
+ * @param symbol 用于分隔的符号，默认 ','
+ * @returns 格式化后的数字字符串
+ */
+const formatNumberWithCommas = (
+  number: number | string,
+  decimal: number = 3,
+  symbol: string = ','
+) => {
+  const value = number + ''
+  const reg = new RegExp(`\\B(?=(\\d{${decimal}})+(?!\\d))`, 'g')
+
+  return value.replace(reg, symbol)
+}
+
+export { optionArrayToMap, downloadBlob, formatNumberWithCommas }

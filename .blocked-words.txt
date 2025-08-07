@@ -1,2 +1,3 @@
 shiming #实名
 zhenren #真人
+childs #src/types/wallet/goldMerchantManage.ts

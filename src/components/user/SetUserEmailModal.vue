@@ -14,12 +14,12 @@ const formModel = reactive({
 })
 
 const formRef = ref<ElFormInstance>()
-const formRules = reactive<ElFormRules>({
+const formRules: ElFormRules = {
   newEmail: [
     { required: true, message: '请输入新账号ID', trigger: 'change' },
     { type: 'number', message: '只能输出数字' }
   ]
-})
+}
 
 const open = (record: UserListTableRow) => {
   userInfo.value = { ...record }
@@ -56,10 +56,11 @@ const handleOk = async () => {
       handleCancel()
       await handleFetchData()
     } else {
-      message('修改失败', { type: 'warning' })
+      message('修改失败', { type: 'error' })
     }
   } catch (error) {
-    //
+    console.error(error)
+    message('修改失败', { type: 'error' })
   } finally {
     confirmLoading.value = false
     visible.value = false

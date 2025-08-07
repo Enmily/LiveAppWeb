@@ -1,0 +1,8 @@
+wallet:
+  goldManage:
+    channelName: Channel Name
+    firstChargeGiveNum: First Charge Give Num
+    firstChargeGiveNumTip: First deposit bonus gold coins setting is incorrect
+    getGoldManageListFailed: Get gold manage list failed
+    inAppPurchaseID: In App Purchase ID
+    isFirstCharge: Is First Charge

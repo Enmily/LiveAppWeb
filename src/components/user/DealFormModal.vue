@@ -57,7 +57,8 @@ const handleSubmit = async (formEl: ElFormInstance) => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
-    // 验证失败
+    console.error(error)
+    message('操作失败', { type: 'error' })
   } finally {
     visible.value = false
     confirmLoading.value = false

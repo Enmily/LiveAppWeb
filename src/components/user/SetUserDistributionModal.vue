@@ -3,6 +3,7 @@ import { editInviteRecord, getListData } from '@/api/userList'
 import { inject, reactive, ref } from 'vue'
 import { UserListTableRow } from '@/types/user'
 import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 
 const visible = ref(false)
 const loading = ref(false)
@@ -27,7 +28,7 @@ const searchColumns: SearchColumns = [
     align: 'center'
   },
   {
-    label: '用户昵称',
+    label: t('common.userNickname'),
     prop: 'nickname',
     width: 150,
     align: 'center'
@@ -52,7 +53,7 @@ const columns = [
     align: 'center'
   },
   {
-    label: '用户昵称',
+    label: t('common.userNickname'),
     prop: 'nickname',
     align: 'center'
   },

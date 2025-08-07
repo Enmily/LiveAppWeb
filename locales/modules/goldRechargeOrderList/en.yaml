@@ -1,0 +1,19 @@
+wallet:
+  goldRechargeOrderList:
+    getRechargeListFailed: Get Recharge List Failed
+    maxChargeNum: Max Charge Num
+    minChargeNum: Min Charge Num
+    notPay: Not Pay
+    officialRecharge: Official Recharge
+    orderStatus: Order Status
+    payMoney: Pay Money
+    payNo: Pay No
+    payStatus: Pay Status
+    paySuccess: Pay Success
+    payTime: Pay Time
+    platformRechargeAmount: Platform Recharge Amount
+    rechargeAmountRange: Amount Range
+    rechargeTimeRange: Time Range
+    refundSuccess: Refund Success
+    refundTime: Refund Time
+    subChannel: Sub Channel

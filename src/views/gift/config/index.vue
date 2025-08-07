@@ -2,12 +2,12 @@
 import type { FilterParams, GiftConfigRow } from '@/types/gift'
 import { GIFT_BUS_TYPE_OPTIONS, GIFT_TYPE_OPTIONS } from '@/constants/gift'
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
+import { formatNumberWithCommas, optionArrayToMap } from '@/utils/common'
 import { onMounted, reactive, ref } from 'vue'
 import FilterForm from '@/components/gift/FilterForm.vue'
 import GiftConfigModal from '@/components/gift/GiftConfigModal.vue'
 import { getList } from '@/api/gift'
 import { message } from '@/utils/message'
-import { optionArrayToMap } from '@/utils/common'
 
 defineOptions({
   name: 'GiftConfig'
@@ -86,8 +86,7 @@ const columns: TableColumnList = [
     label: '礼物价格',
     prop: 'giftPrice',
     sortable: true,
-    formatter: (row, column, value) =>
-      !!value ? value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') : ''
+    formatter: (row, column, value) => formatNumberWithCommas(value)
   },
   {
     label: '是否连击',
@@ -217,7 +216,7 @@ onMounted(() => {
       class="table-gift-config"
       min-height="50vh"
       max-height="68vh"
-      alignWhole="center"
+      align-whole="center"
       border
       :data="tableData"
       :columns="columns"

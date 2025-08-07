@@ -1,0 +1,12 @@
+wallet:
+  purchaseTransfer:
+    anchorConfirming: Pending confirmation by anchor
+    anchorReject: Anchor rejected
+    anchorTransfer: Anchor transfer
+    canceled: Order canceled
+    merchantPurchase: Merchant purchase
+    transactionGold: Transaction gold
+    transactionPoints: Transaction Points
+    withdraw: Officially withdrawn
+    withdrawOperator: Official Withdrawal Operator
+    withdrawTime: Official Withdrawal Time

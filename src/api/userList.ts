@@ -2,6 +2,7 @@ import type {
   ModesItem,
   UserLevel,
   UserListSearchParams,
+  UserListTableRow,
   VipInfo
 } from '@/types/user'
 import { downloadBlob } from '@/utils/common'
@@ -9,7 +10,7 @@ import { http } from '@/utils/http'
 
 /** 获取用户列表 */
 export const getListData = (data: UserListSearchParams) =>
-  http.request<ApiBaseResponse<BaseListResponse>>(
+  http.request<ApiBaseResponse<BaseListResponse<UserListTableRow>>>(
     'get',
     'zhongben-admin/user/user/list',
     {

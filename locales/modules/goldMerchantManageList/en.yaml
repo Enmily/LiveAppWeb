@@ -1,0 +1,27 @@
+wallet:
+  goldMerchantManageList:
+    activateFailed: Activate Failed
+    activateSuccess: Activate Success
+    authenticationDate: Authentication Date
+    confirmActivate: Confirm Activate {name}?
+    confirmFreeze: Confirm Freeze {name}?
+    delete: Delete
+    freezeFailed: Freeze Failed
+    freezeSuccess: Freeze Success
+    frozen: Frozen
+    goldMerchantAssistant: Gold Merchant Assistant
+    goldMerchantAssistantNum: Gold Merchant Assistant Num
+    level1Merchant: Level 1 Merchant
+    level2Merchant: Level 2 Merchant
+    logout: Logout
+    maxChildNum: Maximum Merchant Assistants
+    modifySuccess: Modify Success
+    normal: Normal
+    pleaseInputWhatsApp: Please Input WhatsApp Number
+    pleaseInputWhatsAppTip: Please Input Correct WhatsApp Number
+    pleaseSelectParentMerchant: Select Parent Merchant
+    pleaseSelectSellingCountry: Please Select Selling Country/Region
+    removeTestAccount: Remove Test Account
+    secondLevelMerchantMustSelectParentMerchant: Second Level Merchant Must Select Parent Merchant
+    sortPriority: Sort Priority
+    testAccount: Test Account

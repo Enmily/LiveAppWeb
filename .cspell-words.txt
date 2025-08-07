@@ -4,6 +4,7 @@ backtop
 cascader
 cssinject
 daterange
+datetimerange
 demi
 headerbtn
 iconfont
@@ -13,6 +14,7 @@ injectcss
 injectsvg
 intlify
 itembg
+keystyle
 kiti
 localecollectkey
 localehistorykey

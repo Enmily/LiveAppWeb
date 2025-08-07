@@ -29,12 +29,12 @@ import {
   storageLocal
 } from '@pureadmin/utils'
 // import '@/utils/sso'
+import { loadI18nModule, t } from '@/plugins/i18n'
 import Cookies from 'js-cookie'
 import NProgress from '@/utils/progress'
 import { buildHierarchyTree } from '@/utils/tree'
 import { getConfig } from '@/config'
 import remainingRouter from './modules/remaining'
-import { t } from '@/plugins/i18n'
 import { useMultiTagsStoreHook } from '@/store/modules/multiTags'
 import { usePermissionStoreHook } from '@/store/modules/permission'
 
@@ -112,7 +112,12 @@ const whiteList = ['/login']
 
 const { VITE_HIDE_HOME } = import.meta.env
 
-router.beforeEach((to: ToRouteType, _from, next) => {
+router.beforeEach(async (to: ToRouteType, _from, next) => {
+  // 根据路由加载对应模块的国际化
+  if (to.meta?.i18nModule) {
+    await loadI18nModule(to.meta.i18nModule)
+  }
+
   if (to.meta?.keepAlive) {
     handleAliveRoute(to, 'add')
     // 页面整体刷新和点击标签页刷新

@@ -1,38 +1,28 @@
-export const searchColumns: SearchColumns = [
+import { t } from '@/plugins/i18n'
+
+export const getSearchColumns = (): SearchColumns => [
   {
-    label: '手机号',
+    label: t('common.mobile'),
     prop: 'mobile',
-    valueType: 'copy',
-    fieldProps: {
-      placeholder: '请输入手机号'
-    }
+    valueType: 'copy'
   },
   {
-    label: '用户昵称',
+    label: t('common.userNickname'),
     prop: 'nickname',
-    valueType: 'copy',
-    fieldProps: {
-      placeholder: '请输入用户昵称'
-    }
+    valueType: 'copy'
   },
   {
-    label: '会员 ID',
+    label: t('common.memberID'),
     prop: 'idNum',
-    valueType: 'copy',
-    fieldProps: {
-      placeholder: '请输入会员 ID'
-    }
+    valueType: 'copy'
   },
   {
-    label: '用户 ID',
+    label: t('common.userId'),
     prop: 'id',
-    valueType: 'copy',
-    fieldProps: {
-      placeholder: '请输入用户 ID'
-    }
+    valueType: 'copy'
   },
   {
-    label: '性别',
+    label: t('common.sex'),
     prop: 'sex',
     valueType: 'select',
     fieldProps: {
@@ -40,52 +30,47 @@ export const searchColumns: SearchColumns = [
     },
     options: [
       {
-        label: '女',
+        label: t('common.female'),
         value: '0',
         color: 'red'
       },
       {
-        label: '男',
+        label: t('common.male'),
         value: '1',
         color: 'blue'
       }
     ]
   },
   {
-    label: '注册时间',
+    label: t('common.registerTime'),
     prop: 'endTime',
     valueType: 'date-picker',
     fieldProps: {
       type: 'daterange',
-      startPlaceholder: '注册开始时间',
-      endPlaceholder: '注册结束时间',
       valueFormat: 'YYYY-MM-DD'
     }
   },
   {
-    label: '状态',
+    label: t('common.status'),
     prop: 'status',
     valueType: 'select',
-    fieldProps: {
-      placeholder: '请选择状态'
-    },
     options: [
       {
-        label: '正常',
+        label: t('common.normal'),
         value: '0'
       },
       {
-        label: '冻结',
+        label: t('common.frozen'),
         value: '1'
       },
       {
-        label: '注销',
+        label: t('common.logout'),
         value: '2'
       }
     ]
   },
   {
-    label: '年龄区间',
+    label: t('common.ageRange'),
     prop: 'ageRange'
   }
 ]

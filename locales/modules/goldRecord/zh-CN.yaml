@@ -1,0 +1,18 @@
+wallet:
+  goldRecord:
+    balanceNotEnough: 余额不足
+    finished: 已结束
+    goldType: 发放类型
+    goldTypeLabel: 资产类型
+    interrupted: 中断
+    jumpToGoldMerchant: 跳转到金币发放页面
+    notStarted: 未开始
+    num: 数量
+    operateTime: 操作时间
+    operateTips: 注意：由于金币发放的重要性及安全性，发放金币暂时跳转至原金币发放页面进行操作！
+    started: 已开始
+    stop: 终止
+    stopConfirm: 确定终止吗
+    taskId: 任务 ID
+    type: 类型
+  

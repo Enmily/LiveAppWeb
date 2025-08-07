@@ -59,7 +59,7 @@ export interface UseTableOptions<TParams = Record<string, any>, TData = any> {
   onError?: (error: any) => void
 }
 
-export function useTable<TParams = Record<string, any>, TData = any>(
+export function useTable<TParams = any, TData = any>(
   options: UseTableOptions<TParams, TData>
 ) {
   const {

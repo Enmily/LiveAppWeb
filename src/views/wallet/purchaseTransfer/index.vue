@@ -1,0 +1,175 @@
+<script setup lang="ts">
+import {
+  exportTransactionXls,
+  getPurchaseTransferRecords,
+  withDrawTransaction
+} from '@/api/wallet/purchaseTransfer'
+import { FilterParams } from './types'
+import { getColumns } from './columns'
+import { message } from '@/utils/message'
+import { ref } from 'vue'
+import { t } from '@/plugins/i18n'
+import { useTable } from '@/hooks/useTable'
+
+defineOptions({
+  name: 'PurchaseTransfer'
+})
+
+const { searchColumns, tableColumns } = getColumns()
+
+const filterDefaults = (): FilterParams => ({
+  hostNickname: '',
+  hostId: '',
+  merchantNickname: '',
+  merchantId: '',
+  transactionStatus: '',
+  transactionType: '',
+  transactionTime: null,
+  startTime: '',
+  endTime: ''
+})
+const filter = ref<FilterParams>(filterDefaults())
+
+const {
+  loading,
+  loadingConfig,
+  headerCellStyle,
+  tableData,
+  pagination,
+  fetchData,
+  onPageCurrentChange,
+  onPageSizeChange
+} = useTable({
+  searchParams: filter,
+  fetchApi: getPurchaseTransferRecords,
+  onError: () => {
+    message('获取记录失败', { type: 'error' })
+  },
+  transformParams: (params, pagination) => {
+    const p = {
+      ...params,
+      pageNo: pagination.currentPage,
+      pageSize: pagination.pageSize
+    }
+
+    for (const key in p) {
+      if (!p[key] && p[key] !== 0) {
+        delete p[key]
+      }
+    }
+
+    if (p.transactionTime?.length) {
+      const [start, end] = p.transactionTime
+
+      delete p.transactionTime
+      p.startTime = start
+      p.endTime = end
+    }
+
+    return p
+  }
+})
+
+const onReset = () => {
+  filter.value = filterDefaults()
+  fetchData()
+}
+const onExport = () => {
+  exportTransactionXls(filter.value).catch(err => {
+    console.error(err)
+    message(t('tips.exportFailed'), { type: 'error' })
+  })
+}
+
+const withdrawLoading = ref(false)
+const handleWithdraw = async (data: { orderId: string }) => {
+  withdrawLoading.value = true
+
+  try {
+    const res = await withDrawTransaction(data)
+
+    if (!res.success) {
+      throw new Error(res.message)
+    }
+    message(t('tips.withdrawSuccess'), { type: 'success' })
+  } catch (err) {
+    console.error(err)
+    message(t('tips.withdrawFailed'), { type: 'error' })
+  } finally {
+    withdrawLoading.value = false
+    fetchData()
+  }
+}
+</script>
+
+<template>
+  <div class="purchase-transfer-page">
+    <el-card>
+      <PlusSearch
+        v-model="filter"
+        :columns="searchColumns"
+        :has-unfold="false"
+        label-width="auto"
+        label-position="right"
+        @search="fetchData"
+        @reset="onReset"
+      />
+    </el-card>
+
+    <el-card class="mt-2">
+      <PureTableBar
+        :title="t('menus.purchaseTransfer')"
+        :columns="tableColumns"
+        @refresh="fetchData"
+      >
+        <template #buttons>
+          <el-button
+            class="toolbar-button-export"
+            type="primary"
+            @click="onExport"
+          >
+            {{ t('buttons.export') }}
+          </el-button>
+        </template>
+
+        <template #default="{ size, dynamicColumns }">
+          <PureTable
+            class="table-purchase-transfer"
+            min-height="50vh"
+            max-height="68vh"
+            align-whole="center"
+            row-key="id"
+            border
+            :size="size"
+            :data="tableData"
+            :columns="dynamicColumns"
+            :pagination="pagination"
+            :loading="loading"
+            :loading-config="loadingConfig"
+            :header-cell-style="headerCellStyle"
+            @page-size-change="onPageSizeChange"
+            @page-current-change="onPageCurrentChange"
+          >
+            <template #action="{ row }">
+              <el-popconfirm
+                v-if="row.transactionStatus === 1"
+                :title="t('tips.confirmWithdraw')"
+                @confirm="handleWithdraw({ orderId: row.orderId })"
+              >
+                <template #reference>
+                  <el-button
+                    :loading="withdrawLoading"
+                    size="small"
+                    type="danger"
+                  >
+                    {{ t('buttons.withdraw') }}
+                  </el-button>
+                </template>
+              </el-popconfirm>
+            </template>
+          </PureTable>
+        </template>
+      </PureTableBar>
+    </el-card>
+  </div>
+</template>

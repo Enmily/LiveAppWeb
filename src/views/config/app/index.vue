@@ -100,7 +100,7 @@ onMounted(() => {
             class="table-app-config"
             min-height="50vh"
             max-height="68vh"
-            alignWhole="center"
+            align-whole="center"
             row-key="id"
             border
             :size="size"

@@ -5,6 +5,7 @@ app:
   title: Kiti Operation Management
   welcome: Welcome To
 buttons:
+  add: Add
   backTop: BackTop
   cancel: Cancel
   clickCollapse: Collapse
@@ -19,7 +20,9 @@ buttons:
   confirm: Confirm
   contentExitFullScreen: Content ExitFullScreen
   contentFullScreen: Content FullScreen
+  edit: Edit
   export: Export
+  import: Import
   login: Login
   loginOut: LoginOut
   openSystemSet: Open System Configs
@@ -28,11 +31,71 @@ buttons:
   search: Search
   submit: Submit
   switch: Switch
+  withdraw: Withdraw
+  delete: Delete
 captcha:
   fetchFailed: Fetch Captcha Error
   loading: Captcha Loading...
   reg: Please Input Captcha
   title: Captcha
+common:
+  ageRange: Age Range
+  all: All
+  anchorId: Anchor ID
+  anchorNickname: Anchor Nickname
+  apple: Apple
+  avatar: Avatar
+  birthday: Birthday
+  certificationTime: Certification Time
+  channel: Channel
+  coinSeller: Coin Seller
+  completeTime: Complete Time
+  count: Coins
+  country: Country
+  createTime: Create Time
+  credits: Credits
+  decrease: Decrease
+  endTime: End Time
+  female: Female
+  fileDownloadFailed: File Download Failed
+  giveNum: Give Num
+  gold: Gold
+  goldBalance: Gold Balance
+  google: Google
+  increase: Increase
+  male: Male
+  memberID: Member ID
+  merchantId: Merchant ID
+  merchantNickname: Merchant Nickname
+  merchantType: Merchant Type
+  mobile: Mobile
+  'no': 'No'
+  operate: Operate
+  orderNum: Order Num
+  parentMerchant: Parent Merchant
+  payType: Pay Type
+  pleaseInput: Please Input
+  price: Price
+  rechargeNum: Recharge Num
+  registerTime: Register Time
+  region: Region
+  remark: Remark
+  select: Select
+  selectUser: Select User
+  sex: Sex
+  shortCountryCode: Short Country Code
+  startTime: Start Time
+  status: Status
+  title: Title
+  transactionFailed: Transaction failed
+  transactionStatus: Transaction Status
+  transactionSuccess: Successful transaction
+  transactionTime: Transaction Time
+  transactionType: Transaction Type
+  usd: USD
+  userId: User ID
+  userNickname: User Nickname
+  'yes': 'Yes'
 gift:
   luckyGiftConfig:
     addRow: Add Row
@@ -63,12 +126,21 @@ login:
   usernameReg: Please enter username
 menus:
   abnormal: Abnormal Page
+  accountBillList: Points Flow Records
+  anchorList: Anchor List
   appConfig: App Config
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
   gift: Gift
   giftConfig: Gift Config
+  goldManage: Recharge Package Price
+  goldMerchantList: Reseller List
+  goldMerchantManage: Reseller Management
+  goldMerchantSuggestedSellingPrice: Recommended Selling Price
+  goldMerchantTransRecord: Transaction Records
+  goldRechargeOrderList: Recharge Record Query
+  goldRecord: Coin Distribution
   giftLuckyGiftList: Lucky Gift Prize Records
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
@@ -79,9 +151,13 @@ menus:
   permissionButtonLogin: Login interface return button permission
   permissionButtonRouter: Route return button permission
   permissionPage: Page Permission
+  purchaseTransfer: Purchase & Transfer Records
+  rechargeAndCoin: Recharge & Coin
   systemConfig: System Config
   systemMessage: System Message
   userList: User List
+  wallet: Payment & Currency
+  withdrawAndPoint: Withdrawal & Points
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page
@@ -126,15 +202,26 @@ search:
   total: Total
 status:
   load: Loading...
+  logout: Logout
   message: Message
   noMessage: No Message
   noNotify: No Notify
   noTodo: No Todo
   notify: Notify
   todo: Todo
+  normal: Normal
+  freeze: Freeze
+  activate: Activate
 submit:
   failed: Submit Failed
   success: Submit Success
+tips:
+  confirmDelete: Confirm Delete?
+  confirmWithdraw: Confirm to withdraw?
+  exportFailed: Export Failed
+  operateFailed: Operate Failed
+  withdrawFailed: withdrawFailed
+  withdrawSuccess: Withdraw successful
 table:
   collapse: Collapse
   columnDisplay: Column Display
@@ -151,3 +238,6 @@ table:
   title: List
 validator:
   failed: Validate Failed!
+  onlyNumber: Numbers only, please.
+  pleaseSelectCountry: Please select a country
+  required: Required

@@ -1,0 +1,19 @@
+wallet:
+  goldRechargeOrderList:
+    getRechargeListFailed: 获取充值列表失败
+    maxChargeNum: 最大值
+    minChargeNum: 最小值
+    notPay: 未支付
+    officialRecharge: 官方充值
+    orderStatus: 订单状态
+    payMoney: 支付金额
+    payNo: 付款编号
+    payStatus: 支付状态
+    paySuccess: 已支付
+    payTime: 支付时间
+    platformRechargeAmount: 平台充值金额
+    rechargeAmountRange: 充值金额区间
+    rechargeTimeRange: 充值时间区间
+    refundSuccess: 已退款
+    refundTime: 退款时间
+    subChannel: 子渠道

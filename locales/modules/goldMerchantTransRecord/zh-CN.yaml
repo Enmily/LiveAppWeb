@@ -1,0 +1,38 @@
+wallet: 
+  goldMerchantTransRecord:
+    activity: 活动
+    addGold: 币商发货
+    backgroundDeduction: 后台扣除
+    buy: 购入
+    changeTitle: 变动标题
+    coinSellToIdNum: 交易对象 ID
+    createTime: 时间
+    ext: 交易对象
+    fileDownloadFailed: 文件下载失败
+    getGoldMerchantListFailed: 获取币商列表失败
+    getGoldMerchantTransRecordListFailed: 获取币商交易列表失败
+    getType: 收支类型
+    gold: 交易金币
+    goldStatus: 金币状态
+    idNum: 币商 ID
+    ignoreTest: 去除测试帐号
+    inviteActivity: 邀请活动发放
+    maxChildNum: 币商助手数量
+    merchantBuyGoldType: 买入渠道
+    merchantStatus: 币商状态
+    merchantStatusNormal: 正常
+    merchantTypeLevel1: 一级币商
+    merchantTypeLevel2: 二级币商
+    middleEastArea: 中东区
+    onlyOneCountry: 只有一个国家的币商
+    parentMerchantId: 上级币商 ID
+    pleaseSelectGoldMerchant: 请选择币商！
+    pointConversion: 积分转换
+    rebate: 返利
+    receiveFromChildMerchant: 从子币商收回
+    russianArea: 俄语区
+    selectGoldMerchant: 选择币商
+    sell: 售出
+    transferToChildMerchant: 转给子币商
+    whatsapp: Whatsapp
+    withdrawOrder: 撤回订单

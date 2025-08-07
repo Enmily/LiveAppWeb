@@ -1,4 +1,5 @@
 import { type Ref, onBeforeMount, watch } from 'vue'
+import { clearModuleI18nCache } from '@/plugins/i18n'
 import { useI18n } from 'vue-i18n'
 import { useNav } from './useNav'
 import { useRoute } from 'vue-router'
@@ -12,6 +13,8 @@ export function useTranslationLang(ref?: Ref) {
     if (locale.value === 'zh') {
       return
     }
+    // 清除已缓存模块语言（避免语言残留）
+    clearModuleI18nCache()
     $storage.locale = { locale: 'zh' }
     locale.value = 'zh'
     ref && handleResize(ref.value)
@@ -23,6 +26,8 @@ export function useTranslationLang(ref?: Ref) {
     if (locale.value === 'en') {
       return
     }
+    // 清除已缓存模块语言（避免语言残留）
+    clearModuleI18nCache()
     $storage.locale = { locale: 'en' }
     locale.value = 'en'
     ref && handleResize(ref.value)

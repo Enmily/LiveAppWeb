@@ -13,9 +13,9 @@ const formModel = reactive({
   sex: '' as string
 })
 
-const formRules = reactive<ElFormRules>({
+const formRules: ElFormRules = {
   sex: [{ required: true, message: '请选择性别', trigger: 'change' }]
-})
+}
 
 const open = (record: UserListTableRow) => {
   userInfo.value = { ...record }
@@ -54,7 +54,8 @@ const handleOk = async () => {
       message('性别修改失败', { type: 'warning' })
     }
   } catch (error) {
-    //
+    console.error(error)
+    message('操作失败', { type: 'error' })
   } finally {
     confirmLoading.value = false
     visible.value = false

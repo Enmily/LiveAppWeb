@@ -1,0 +1,12 @@
+wallet:
+  purchaseTransfer:
+    anchorConfirming: 待主播确认
+    anchorReject: 主播已拒绝
+    anchorTransfer: 主播转赠
+    canceled: 订单已取消
+    merchantPurchase: 币商购入
+    transactionGold: 交易金币
+    transactionPoints: 交易积分
+    withdraw: 官方已撤回
+    withdrawOperator: 官方撤回操作人
+    withdrawTime: 官方撤回时间

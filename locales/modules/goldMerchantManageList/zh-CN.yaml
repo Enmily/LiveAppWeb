@@ -1,0 +1,27 @@
+wallet:
+  goldMerchantManageList:
+    activateFailed: 激活失败
+    activateSuccess: 激活成功
+    authenticationDate: 认证日期
+    confirmActivate: 确认激活 {name} 吗？
+    confirmFreeze: 确认冻结 {name} 吗？
+    delete: 删除
+    freezeFailed: 冻结失败
+    freezeSuccess: 冻结成功
+    frozen: 冻结
+    goldMerchantAssistant: 币商助手
+    goldMerchantAssistantNum: 币商助手数量
+    level1Merchant: 一级币商
+    level2Merchant: 二级币商
+    logout: 注销
+    maxChildNum: 最大币商助手数量
+    modifySuccess: 修改成功
+    normal: 正常
+    pleaseInputWhatsApp: 请输入WhatsApp号码
+    pleaseInputWhatsAppTip: 请输入正确的WhatsApp号码
+    pleaseSelectParentMerchant: 请选择上级币商
+    pleaseSelectSellingCountry: 请至少选择一个售卖国家/地区
+    removeTestAccount: 去除测试账号
+    secondLevelMerchantMustSelectParentMerchant: 二级币商必须选择上级币商
+    sortPriority: 排序优先级
+    testAccount: 测试账号

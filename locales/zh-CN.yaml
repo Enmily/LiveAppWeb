@@ -5,6 +5,7 @@ app:
   title: Kiti 运营后台
   welcome: 欢迎使用
 buttons:
+  add: 新增
   backTop: 回到顶部
   cancel: 取消
   clickCollapse: 点击折叠
@@ -19,7 +20,9 @@ buttons:
   confirm: 确认
   contentExitFullScreen: 内容区退出全屏
   contentFullScreen: 内容区全屏
+  edit: 编辑
   export: 导出
+  import: 导入
   login: 登录
   loginOut: 退出系统
   openSystemSet: 打开系统配置
@@ -28,11 +31,71 @@ buttons:
   search: 搜索
   submit: 提交
   switch: 切换
+  withdraw: 撤回
+  delete: 删除
 captcha:
   fetchFailed: 获取验证码失败
   loading: 验证码加载中
   reg: 请输入验证码
   title: 验证码
+common:
+  ageRange: 年龄区间
+  all: 全部
+  anchorId: 主播 ID
+  anchorNickname: 主播昵称
+  apple: 苹果
+  avatar: 头像
+  birthday: 生日
+  certificationTime: 认证时间
+  channel: 渠道
+  coinSeller: 币商
+  completeTime: 完成时间
+  count: 个
+  country: 国家
+  createTime: 创建时间
+  credits: 积分
+  decrease: 减少
+  endTime: 结束时间
+  female: 女
+  fileDownloadFailed: 文件下载失败
+  giveNum: 赠送金币
+  gold: 金币
+  goldBalance: 金币余额
+  google: 谷歌
+  increase: 增加
+  male: 男
+  memberID: 会员 ID
+  merchantId: 币商 ID
+  merchantNickname: 币商昵称
+  merchantType: 币商类型
+  mobile: 手机号
+  'no': 否
+  operate: 操作
+  orderNum: 排序
+  parentMerchant: 上级币商
+  payType: 支付类型
+  pleaseInput: 请输入
+  price: 价格
+  rechargeNum: 充值金币
+  region: 地区
+  registerTime: 注册时间
+  remark: 备注
+  select: 请选择
+  selectUser: 选择用户
+  sex: 性别
+  shortCountryCode: 售卖国家
+  startTime: 开始时间
+  status: 状态
+  title: 标题
+  transactionFailed: 交易失败
+  transactionStatus: 交易状态
+  transactionSuccess: 交易成功
+  transactionTime: 交易时间
+  transactionType: 交易类型
+  usd: 美元
+  userId: 用户 ID
+  userNickname: 用户昵称
+  'yes': 是
 gift:
   luckyGiftConfig:
     addRow: 添加一行数据
@@ -63,12 +126,21 @@ login:
   usernameReg: 请输入账号
 menus:
   abnormal: 异常页面
+  accountBillList: 积分流水记录
+  anchorList: 主播列表
   appConfig: App 配置
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
   gift: 礼物
   giftConfig: 礼物配置
+  goldManage: 充值套餐定价
+  goldMerchantList: 币商列表
+  goldMerchantManage: 币商管理
+  goldMerchantSuggestedSellingPrice: 币商建议卖价
+  goldMerchantTransRecord: 币商交易记录
+  goldRechargeOrderList: 充值记录查询
+  goldRecord: 金币发放
   giftLuckyGiftList: 幸运礼物出奖记录
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
@@ -79,9 +151,13 @@ menus:
   permissionButtonLogin: 登录接口返回按钮权限
   permissionButtonRouter: 路由返回按钮权限
   permissionPage: 页面权限
+  purchaseTransfer: 收购 & 转赠记录
+  rechargeAndCoin: 充值 & 金币管理
   systemConfig: 系统配置
   systemMessage: 系统消息
   userList: 用户列表
+  wallet: 支付 & 货币相关
+  withdrawAndPoint: 提现 & 积分管理
 panel:
   clearCache: 清空缓存
   clearCacheAndToLogin: 清空缓存并返回登录页
@@ -126,15 +202,26 @@ search:
   total: 共
 status:
   load: 加载中...
+  logout: 注销
   message: 消息
   noMessage: 暂无消息
   noNotify: 暂无通知
   noTodo: 暂无待办
   notify: 通知
   todo: 待办
+  normal: 正常
+  freeze: 冻结
+  activate: 激活
 submit:
   failed: 提交失败
   success: 提交成功
+tips:
+  confirmDelete: 确认删除吗？
+  confirmWithdraw: 确认撤回吗？
+  exportFailed: 导出失败
+  operateFailed: 操作失败
+  withdrawFailed: 撤回失败
+  withdrawSuccess: 撤回成功
 table:
   collapse: 折叠
   columnDisplay: 列展示
@@ -151,3 +238,6 @@ table:
   title: 列表
 validator:
   failed: 验证失败！
+  onlyNumber: 只允许输入数字
+  pleaseSelectCountry: 请选择国家
+  required: 必填

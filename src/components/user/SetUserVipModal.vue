@@ -18,9 +18,9 @@ const props = defineProps<{
   clearSelection: () => void
 }>()
 
-const formRules = reactive<ElFormRules>({
+const formRules: ElFormRules = {
   vipId: [{ required: true, message: '请选择VIP等级', trigger: 'change' }]
-})
+}
 
 const open = (ids: string, nicknames: string) => {
   userIds.value = ids
@@ -54,7 +54,8 @@ const handleOk = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
-    return
+    console.error(error)
+    message('操作失败', { type: 'error' })
   } finally {
     confirmLoading.value = false
   }
@@ -66,7 +67,8 @@ const getLevelConfigList = async () => {
 
     vipConfigList.value = res.result || []
   } catch (error) {
-    //
+    console.error(error)
+    message('查询失败', { type: 'error' })
   }
 }
 
@@ -92,7 +94,10 @@ defineExpose({ open })
         {{ userNicknames }}
       </el-form-item>
 
-      <el-form-item label="VIP等级">
+      <el-form-item
+        label="VIP等级"
+        prop="vipId"
+      >
         <el-select
           v-model="formModel.vipId"
           placeholder="请选择VIP等级"

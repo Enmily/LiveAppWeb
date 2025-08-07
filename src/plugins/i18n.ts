@@ -1,102 +1,139 @@
 // 多组件库的国际化和本地项目国际化兼容
 import type { App, WritableComputedRef } from 'vue'
-import { type I18n, createI18n } from 'vue-i18n'
-import { isObject, storageLocal } from '@pureadmin/utils'
+import { type Composer, type I18n, createI18n } from 'vue-i18n'
 import { responsiveStorageNameSpace } from '@/config'
+import { storageLocal } from '@pureadmin/utils'
 
 // element-plus国际化
 import enLocale from 'element-plus/es/locale/lang/en'
 import zhLocale from 'element-plus/es/locale/lang/zh-cn'
 
-const siphonI18n = (function () {
-  // 仅初始化一次国际化配置
-  const cache = Object.fromEntries(
-    Object.entries(
-      import.meta.glob('../../locales/*.y(a)?ml', { eager: true })
-    ).map(([key, value]: any) => {
-      const matched = key.match(/([A-Za-z0-9-_]+)\./i)[1]
+// 导入基础语言包
+const baseLocales = import.meta.glob('../../locales/*.y(a)?ml', { eager: true })
+const enCommonYaml =
+  (baseLocales['../../locales/en.yaml'] as any)?.default || {}
 
-      return [matched, value.default]
-    })
+// 预加载所有模块语言包
+const zhCommonYaml =
+  (baseLocales['../../locales/zh-CN.yaml'] as any)?.default || {}
+const moduleLocales = import.meta.glob('../../locales/modules/**/*.y(a)?ml')
+
+// 模块语言包缓存
+const moduleCache = new Map<string, Record<string, any>>()
+
+// 语言代码映射
+const localeMap = {
+  zh: 'zh-CN',
+  en: 'en'
+}
+
+// 获取当前语言
+function getCurrentLocale() {
+  return (
+    storageLocal().getItem<StorageConfigs>(
+      `${responsiveStorageNameSpace()}locale`
+    )?.locale ?? 'zh'
   )
+}
 
-  return (prefix = 'zh-CN') => cache[prefix]
-})()
+// 清除模块国际化缓存
+export function clearModuleI18nCache(moduleName?: string) {
+  if (moduleName) {
+    // 清除特定模块的缓存
+    const locales = Object.values(localeMap)
 
+    locales.forEach(locale => {
+      moduleCache.delete(`${moduleName}:${locale}`)
+    })
+  } else {
+    // 清除所有模块缓存
+    moduleCache.clear()
+  }
+}
+
+function getModuleCache(moduleName: string, locale: string) {
+  return moduleCache.get(`${moduleName}:${locale}`)
+}
+
+async function fetchModuleMessages(moduleName: string, locale: string) {
+  const path = `../../locales/modules/${moduleName}/${locale}.yaml`
+
+  if (!moduleLocales[path]) {
+    return null
+  }
+  try {
+    const mod = (await moduleLocales[path]()) as {
+      default: Record<string, any>
+    }
+
+    return mod?.default ?? null
+  } catch (err) {
+    console.error(`load ${moduleName}/${locale}`, err)
+    return null
+  }
+}
+
+// 动态加载i18n模块
+export async function loadI18nModule(moduleName: string) {
+  const currentLocale = getCurrentLocale()
+  const mappedLocale = localeMap[currentLocale]
+
+  // 检查缓存
+  const cacheKey = `${moduleName}:${mappedLocale}`
+
+  const cached = getModuleCache(moduleName, mappedLocale)
+
+  if (cached) {
+    i18n.global.mergeLocaleMessage(currentLocale, cached)
+    return true
+  }
+
+  const messages = await fetchModuleMessages(moduleName, mappedLocale)
+
+  if (messages) {
+    moduleCache.set(cacheKey, messages)
+    i18n.global.mergeLocaleMessage(currentLocale, messages)
+    return true
+  }
+
+  return false
+}
+
+// 初始化基础语言包配置
 export const localesConfigs = {
   zh: {
-    ...siphonI18n('zh-CN'),
+    ...zhCommonYaml,
     ...zhLocale
   },
   en: {
-    ...siphonI18n('en'),
+    ...enCommonYaml,
     ...enLocale
   }
 }
 
-/** 获取对象中所有嵌套对象的key键，并将它们用点号分割组成字符串 */
-function getObjectKeys(obj) {
-  const stack = []
-  const keys: Set<string> = new Set()
-
-  stack.push({ obj, key: '' })
-
-  while (stack.length > 0) {
-    const { obj, key } = stack.pop()
-
-    for (const k in obj) {
-      const newKey = key ? `${key}.${k}` : k
-
-      if (obj[k] && isObject(obj[k])) {
-        stack.push({ obj: obj[k], key: newKey })
-      } else {
-        keys.add(key)
-      }
-    }
-  }
-
-  return keys
-}
-
-/** 将展开的key缓存 */
-const keysCache: Map<string, Set<string>> = new Map()
-const flatI18n = (prefix = 'zh-CN') => {
-  let cache = keysCache.get(prefix)
-
-  if (!cache) {
-    cache = getObjectKeys(siphonI18n(prefix))
-    keysCache.set(prefix, cache)
-  }
-  return cache
-}
-
 /**
- * 国际化转换工具函数（自动读取根目录locales文件夹下文件进行国际化匹配）
+ * 国际化转换工具函数
  * @param message message
  * @returns 转化后的message
  */
-export function t(message: any = '') {
+export function t(message: any = '', options?: Record<string, any>): string {
   if (!message) {
     return ''
   }
 
   // 处理存储动态路由的title,格式 {zh:"",en:""}
   if (typeof message === 'object') {
-    const locale: string | WritableComputedRef<string> | any =
-      i18n.global.locale
+    const locale = (i18n.global.locale as WritableComputedRef<string>).value
 
-    return message[locale?.value]
+    return message[locale] ?? ''
   }
 
-  const key = message.match(/(\S*)\./)?.input
+  if ('te' in i18n.global && 't' in i18n.global) {
+    const composer = i18n.global as Composer
 
-  if (key && flatI18n('zh-CN').has(key)) {
-    return i18n.global.t.call(i18n.global.locale, message)
+    return composer.te(message) ? composer.t(message, options) : message
   }
-  if (!key && Object.hasOwn(siphonI18n('zh-CN'), message)) {
-    // 兼容非嵌套形式的国际化写法
-    return i18n.global.t.call(i18n.global.locale, message)
-  }
+
   return message
 }
 
@@ -105,10 +142,7 @@ export const $t = (key: string) => key
 
 export const i18n: I18n = createI18n({
   legacy: false,
-  locale:
-    storageLocal().getItem<StorageConfigs>(
-      `${responsiveStorageNameSpace()}locale`
-    )?.locale ?? 'zh',
+  locale: getCurrentLocale(),
   fallbackLocale: 'en',
   messages: localesConfigs
 })

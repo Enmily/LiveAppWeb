@@ -1,0 +1,17 @@
+wallet:
+  goldRecord:
+    balanceNotEnough: Balance Not Enough
+    finished: Finished
+    goldType: Gold Type
+    goldTypeLabel: Gold Type
+    interrupted: Interrupted
+    jumpToGoldMerchant: Jump to Gold Merchant
+    notStarted: Not Started
+    num: Num
+    operateTime: Operate Time
+    operateTips: 'Note: Since the importance and security of gold distribution, the gold distribution is temporarily jump to the original gold distribution page for operation!'
+    started: Started
+    stop: Stop
+    stopConfirm: Stop Confirm
+    taskId: Task ID
+    type: Type

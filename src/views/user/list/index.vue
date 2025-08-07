@@ -2,8 +2,8 @@
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
 import type { UserListSearchParams, UserListTableRow } from '@/types/user'
 import { downloadFile, getListData } from '@/api/userList'
+import { getSearchColumns, tableColumns } from './columnsConfig'
 import { onMounted, provide, reactive, ref } from 'vue'
-import { searchColumns, tableColumns } from './columnsConfig'
 import DealFormModal from '@/components/user/DealFormModal.vue'
 import DetailInfoModal from '@/components/user/DetailInfoModal.vue'
 import SetSexModal from '@/components/user/SetSexModal.vue'
@@ -12,6 +12,7 @@ import SetUserEmailModal from '@/components/user/SetUserEmailModal.vue'
 import SetUserLevelModal from '@/components/user/SetUserLevelModal.vue'
 import SetUserVipModal from '@/components/user/SetUserVipModal.vue'
 import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 
 const tableRef = ref<PureTableInstance>()
 const dealFormRef = ref<typeof DealFormModal>()
@@ -80,7 +81,8 @@ const fetchData = async () => {
     tableData.value = res.result.records || []
     pagination.total = res.result.total || 0
   } catch (e) {
-    //
+    console.error(e)
+    message('查询失败', { type: 'error' })
   } finally {
     loading.value = false
   }
@@ -163,7 +165,7 @@ provide('fetchData', fetchData)
     <el-card>
       <PlusSearch
         v-model="searchForm"
-        :columns="searchColumns"
+        :columns="getSearchColumns()"
         :show-number="12"
         label-width="100"
         label-position="right"
@@ -216,7 +218,7 @@ provide('fetchData', fetchData)
             type="primary"
             @click="handleDownload"
           >
-            导出
+            {{ t('buttons.export') }}
           </el-button>
         </template>
 
