@@ -56,15 +56,15 @@ export const getSearchColumns = (): SearchColumns => [
     valueType: 'select',
     options: [
       {
-        label: t('common.normal'),
+        label: t('status.normal'),
         value: '0'
       },
       {
-        label: t('common.frozen'),
+        label: t('status.freeze'),
         value: '1'
       },
       {
-        label: t('common.logout'),
+        label: t('status.logout'),
         value: '2'
       }
     ]
