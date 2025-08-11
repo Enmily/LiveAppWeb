@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import type { CustomizeRouteMeta } from './types'
 import { http } from '@/utils/http'
 import { useRoute } from 'vue-router'
 
@@ -22,7 +23,7 @@ const dashboardId = computed(() => {
 // 生成嵌入URL - 使用后端API获取JWT token
 const generateEmbedUrl = async () => {
   try {
-    const result = await http.request<any>(
+    const result = await http.request<ApiBaseResponse<CustomizeRouteMeta>>(
       'get',
       `/api/metabase/iframe?dashboard=${dashboardId.value}`
     )
