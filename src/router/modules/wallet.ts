@@ -11,17 +11,18 @@ export default {
     rank: 2
   },
   children: [
-    // 暂时去掉，后端y有bug，修复后上线
+    // 暂时去掉，后端有bug，修复后上线
     // {
-    //   path: '/wallet/rechargeAndCoin',
+    //   path: '/wallet/recharge-and-coin',
     //   meta: {
     //     title: $t('menus.rechargeAndCoin')
     //   },
     //   children: [
     //     {
-    //       path: '/wallet/gold-manage',
+    //       path: '/wallet/recharge-and-coin/gold-manage',
     //       name: 'GoldManage',
-    //       component: () => import('@/views/wallet/goldManage/index.vue'),
+    //       component: () =>
+    //         import('@/views/wallet/rechargeAndCoin/goldManage/index.vue'),
     //       meta: {
     //         title: $t('menus.goldManage'),
     //         showParent: true,
@@ -29,19 +30,22 @@ export default {
     //       }
     //     },
     //     {
-    //       path: '/wallet/gold-recharge-order-list',
+    //       path: '/wallet/recharge-and-coin/gold-recharge-order-list',
     //       name: 'GoldRecordDetail',
     //       component: () =>
-    //         import('@/views/wallet/goldRechargeOrderList/index.vue'),
+    //         import(
+    //           '@/views/wallet/rechargeAndCoin/goldRechargeOrderList/index.vue'
+    //         ),
     //       meta: {
     //         title: $t('menus.goldRechargeOrderList'),
     //         i18nModule: 'goldRechargeOrderList'
     //       }
     //     },
     //     {
-    //       path: '/wallet/gold-record',
+    //       path: '/wallet/recharge-and-coin/gold-record',
     //       name: 'GoldRecord',
-    //       component: () => import('@/views/wallet/goldRecord/index.vue'),
+    //       component: () =>
+    //         import('@/views/wallet/rechargeAndCoin/goldRecord/index.vue'),
     //       meta: {
     //         title: $t('menus.goldRecord'),
     //         i18nModule: 'goldRecord'
@@ -50,15 +54,18 @@ export default {
     //   ]
     // },
     // {
-    //   path: '/wallet/withdrawalAndPoint',
+    //   path: '/wallet/withdrawal-and-point',
     //   meta: {
     //     title: $t('menus.withdrawAndPoint')
     //   },
     //   children: [
     //     {
-    //       path: '/wallet/account-bill-list',
+    //       path: '/wallet/withdrawal-and-point/account-bill-list',
     //       name: 'AccountBillList',
-    //       component: () => import('@/views/wallet/accountBillList/index.vue'),
+    //       component: () =>
+    //         import(
+    //           '@/views/wallet/withdrawalAndPoint/accountBillList/index.vue'
+    //         ),
     //       meta: {
     //         title: $t('menus.accountBillList'),
     //         showParent: true,
@@ -68,7 +75,7 @@ export default {
     //   ]
     // },
     {
-      path: '/wallet/goldMerchantManage',
+      path: '/wallet/gold-merchant-manage',
       meta: {
         title: $t('menus.goldMerchantManage')
       },
@@ -107,9 +114,12 @@ export default {
           }
         },
         {
-          path: '/wallet/purchase-transfer',
-          name: 'PurchaseTransfer',
-          component: () => import('@/views/wallet/purchaseTransfer/index.vue'),
+          path: '/wallet/gold-merchant-manage/purchase-transfer',
+          name: 'GoldMerchantPurchaseTransfer',
+          component: () =>
+            import(
+              '@/views/wallet/goldMerchantManage/purchaseTransfer/index.vue'
+            ),
           meta: {
             title: $t('menus.purchaseTransfer'),
             i18nModule: 'purchaseTransfer'

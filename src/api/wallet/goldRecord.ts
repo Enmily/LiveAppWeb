@@ -1,4 +1,4 @@
-import type { GoldRecordFilter } from '@/views/wallet/goldRecord/types'
+import type { GoldRecordFilter } from '@/views/wallet/rechargeAndCoin/goldRecord/types'
 import { http } from '@/utils/http'
 
 export const deletePauseJob = (data: { id: string }) =>

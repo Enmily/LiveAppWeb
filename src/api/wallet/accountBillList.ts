@@ -1,7 +1,7 @@
 import type {
   AccountSearchBillFilter,
   AddAccountBillFilter
-} from '@/views/wallet/accountBillList/types'
+} from '@/views/wallet/withdrawalAndPoint/accountBillList/types'
 import { downloadBlob } from '@/utils/common'
 
 import { http } from '@/utils/http'

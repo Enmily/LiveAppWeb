@@ -8,9 +8,9 @@ import {
   addGoldMerchantSuggestedSellingPrice,
   updateGoldMerchantSuggestedSellingPrice
 } from '@/api/wallet/goldMerchantManage/suggest'
+import { computed, ref } from 'vue'
 import type { FormRules } from 'element-plus'
 import { message } from '@/utils/message'
-import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
 defineOptions({
@@ -95,6 +95,11 @@ const handleCancel = () => {
   emits('cancel')
 }
 
+const modalTitle = computed(
+  () =>
+    `${type.value === 'add' ? t('buttons.add') : t('buttons.edit')} ${t('menus.goldMerchantSuggestedSellingPrice')}`
+)
+
 defineExpose({
   open,
   close
@@ -105,7 +110,7 @@ defineExpose({
   <el-dialog
     v-model="visible"
     width="500px"
-    :title="`${t('buttons.add')} ${t('menus.goldMerchantSuggestedSellingPrice')}`"
+    :title="modalTitle"
     :close-on-click-modal="false"
     @closed="close"
   >

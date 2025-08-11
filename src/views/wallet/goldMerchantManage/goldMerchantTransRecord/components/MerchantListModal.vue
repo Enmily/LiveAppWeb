@@ -15,7 +15,8 @@ const filterDefaults = () => ({
   nickName: '',
   idNum: '',
   sellingCountryCodes: null,
-  forTest: 0
+  forTest: 0,
+  status: 0
 })
 
 const queryParam = ref(filterDefaults())
@@ -63,7 +64,15 @@ const searchColumns: SearchColumns = [
   },
   {
     label: t('wallet.goldMerchantTransRecord.ignoreTest'),
-    prop: 'forTest'
+    prop: 'forTest',
+    valueType: 'switch',
+    fieldProps: {
+      activeValue: 0,
+      inactiveValue: 1,
+      activeText: t('common.yes'),
+      inactiveText: t('common.no'),
+      inlinePrompt: true
+    }
   }
 ]
 
@@ -252,15 +261,7 @@ defineExpose({ open })
         label-position="right"
         @search="onSearch"
         @reset="searchReset"
-      >
-        <template #plus-field-forTest>
-          <el-switch
-            v-model="queryParam.forTest"
-            :inactiveValue="1"
-            :activeValue="0"
-          />
-        </template>
-      </PlusSearch>
+      />
     </el-card>
 
     <el-card class="mt-2">

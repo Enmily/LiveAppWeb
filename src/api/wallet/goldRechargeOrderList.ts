@@ -1,4 +1,4 @@
-import type { GoldRechargeOrderFilter } from '@/views/wallet/goldRechargeOrderList/types'
+import type { GoldRechargeOrderFilter } from '@/views/wallet/rechargeAndCoin/goldRechargeOrderList/types'
 import { downloadBlob } from '@/utils/common'
 import { http } from '@/utils/http'
 

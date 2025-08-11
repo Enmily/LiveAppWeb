@@ -1,7 +1,7 @@
 import type {
   AddGoldManageParams,
   GoldManageFilter
-} from '@/views/wallet/goldManage/types'
+} from '@/views/wallet/rechargeAndCoin/goldManage/types'
 import { http } from '@/utils/http'
 
 export const queryGoldManageList = (data: GoldManageFilter) =>

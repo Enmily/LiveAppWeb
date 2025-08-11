@@ -1,4 +1,4 @@
-import type { FilterParams } from '@/views/wallet/purchaseTransfer/types'
+import type { FilterParams } from '@/views/wallet/goldMerchantManage/purchaseTransfer/types'
 import { downloadBlob } from '@/utils/common'
 import { http } from '@/utils/http'
 import { t } from '@/plugins/i18n'

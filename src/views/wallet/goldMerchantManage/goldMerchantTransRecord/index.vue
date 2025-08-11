@@ -128,7 +128,6 @@ const rules = {
 
           <el-button
             type="primary"
-            :loading="exportConfirmLoading"
             @click="handleAddGold"
           >
             {{ t('wallet.goldMerchantTransRecord.addGold') }}
