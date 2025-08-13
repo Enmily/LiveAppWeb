@@ -23,11 +23,11 @@ export const getColumns = [
   },
   {
     label: t('gift.luckyGiftList.sendUserId'),
-    prop: 'sendUserId'
+    prop: 'sendUserIdNum'
   },
   {
     label: t('gift.luckyGiftList.receiveUserId'),
-    prop: 'receiveUserId'
+    prop: 'receiveUserIdNum'
   },
   {
     label: t('gift.luckyGiftList.sendTime'),
