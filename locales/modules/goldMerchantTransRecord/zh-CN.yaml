@@ -7,6 +7,7 @@ wallet:
     changeTitle: 变动标题
     coinSellToIdNum: 交易对象 ID
     createTime: 时间
+    custom: 其他发放
     ext: 交易对象
     fileDownloadFailed: 文件下载失败
     getGoldMerchantListFailed: 获取币商列表失败
@@ -24,6 +25,7 @@ wallet:
     merchantTypeLevel1: 一级币商
     merchantTypeLevel2: 二级币商
     middleEastArea: 中东区
+    officialWithdraw: 官方提现
     onlyOneCountry: 只有一个国家的币商
     parentMerchantId: 上级币商 ID
     pleaseSelectGoldMerchant: 请选择币商！
@@ -34,5 +36,6 @@ wallet:
     selectGoldMerchant: 选择币商
     sell: 售出
     transferToChildMerchant: 转给子币商
+    usdPurchase: USD 购买
     whatsapp: Whatsapp
     withdrawOrder: 撤回订单

@@ -18,7 +18,7 @@ const formModel = reactive<AddGoldMerchantBillFilter>({
   merchantBuyGoldType: null,
   title: ''
 })
-const { merchantBuyGoldTypeLabel2Value } = getPageConfig()
+const { merchantChannelType } = getPageConfig()
 const merchantListModalRef = ref<typeof MerchantListModal>()
 const merchantRef = ref<MerchantListTableRow>({
   userId: '',
@@ -245,7 +245,7 @@ defineExpose({ open })
           clearable
         >
           <el-option
-            v-for="item in merchantBuyGoldTypeLabel2Value"
+            v-for="item in merchantChannelType"
             :key="item.value"
             :label="item.label"
             :value="item.value"

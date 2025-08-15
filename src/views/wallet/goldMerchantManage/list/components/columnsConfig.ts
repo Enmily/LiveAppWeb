@@ -26,7 +26,7 @@ export const getColumnsConfig = () => {
       type: 'index',
       label: '#',
       width: 60,
-      align: 'center'
+      fixed: 'left'
     },
     {
       label: t('common.memberID'),

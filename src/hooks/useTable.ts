@@ -1,6 +1,7 @@
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
 import { type Ref, onMounted, ref } from 'vue'
 import type { CellStyle } from 'element-plus'
+import { filterEmptyParams } from '@/utils/common'
 
 // 类型适配器，用于适配不同的API响应格式
 export type ApiFunction<TParams, TData> = (
@@ -38,6 +39,10 @@ export interface UseTableOptions<TParams = Record<string, any>, TData = any> {
    */
   immediate?: boolean
   /**
+   * 过滤有效值，默认 [0]
+   */
+  filterValidValues?: any[]
+  /**
    * 获取数据的API函数（分页模式）
    */
   fetchApi?: ApiFunction<TParams, TData>
@@ -70,6 +75,7 @@ export function useTable<TParams = any, TData = any>(
     searchParams = ref<TParams>(Object.create(null)),
     paginationConfig = {},
     immediate = true,
+    filterValidValues = [0],
     loadingConfig: outerLoadingConfig = {},
     headerCellStyle: outerHeaderCellStyle = {},
     onSuccess,
@@ -86,6 +92,8 @@ export function useTable<TParams = any, TData = any>(
 
   // 表格数据
   const tableData = ref<TData[]>([])
+
+  const validValues = ref<any[]>(filterValidValues)
 
   // 分页配置
   const pagination = ref<PaginationProps>({
@@ -139,9 +147,11 @@ export function useTable<TParams = any, TData = any>(
     loading.value = true
 
     try {
+      const filterParams = filterEmptyParams(params, validValues.value)
+
       if (isPagination) {
         // 分页模式
-        const res = await fetchApi(params)
+        const res = await fetchApi(filterParams as TParams)
         const responseData = res.result || res.data
 
         tableData.value = responseData?.records || []
@@ -151,7 +161,7 @@ export function useTable<TParams = any, TData = any>(
         }
       } else {
         // 非分页模式
-        const res = await fetchNonPaginationApi(params)
+        const res = await fetchNonPaginationApi(filterParams as TParams)
         const responseData = res.result || res.data
 
         tableData.value = responseData || []

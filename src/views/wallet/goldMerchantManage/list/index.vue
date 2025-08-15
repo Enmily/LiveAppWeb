@@ -17,6 +17,7 @@ import Download from '~icons/ep/download'
 import GoldMerchantAddModal from './components/GoldMerchantAddModal.vue'
 import GoldMerchantEditModal from './components/GoldMerchantEditModal.vue'
 import Plus from '~icons/ep/plus'
+import { filterEmptyParams } from '@/utils/common'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
@@ -71,13 +72,15 @@ const handleCreate = () => {
 }
 
 const handleExport = () => {
-  exportGoldMerchantList({
+  const params = {
     ...searchParams.value,
     forTest: searchParams.value.forTest === 0 ? 0 : null,
     startTime: searchParams.value?.endTime?.[0],
     endTime: searchParams.value?.endTime?.[1]
-  }).catch(err => {
-    console.error('币商列表导出失败', err)
+  }
+
+  exportGoldMerchantList(filterEmptyParams(params)).catch(err => {
+    console.error(err)
     message(t('tips.exportFailed'), { type: 'error' })
   })
 }

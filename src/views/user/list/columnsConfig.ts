@@ -86,7 +86,8 @@ export const tableColumns: TableColumnList = [
     type: 'index',
     label: '序号',
     width: 60,
-    align: 'center'
+    align: 'center',
+    fixed: 'left'
   },
   {
     label: '会员 ID',

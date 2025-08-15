@@ -129,6 +129,21 @@ export const getPageConfig = () => {
       value: 26
     }
   ]
+
+  const merchantChannelType = [
+    {
+      label: t('wallet.goldMerchantTransRecord.usdPurchase'),
+      value: 1
+    },
+    {
+      label: t('wallet.goldMerchantTransRecord.officialWithdraw'),
+      value: 2
+    },
+    {
+      label: t('wallet.goldMerchantTransRecord.custom'),
+      value: 4
+    }
+  ]
   const searchColumns: SearchColumns = [
     {
       label: t('common.userNickname'),
@@ -269,6 +284,7 @@ export const getPageConfig = () => {
   return {
     merchantBuyGoldTypeLabel2Value,
     searchColumns,
-    tableColumns
+    tableColumns,
+    merchantChannelType
   }
 }

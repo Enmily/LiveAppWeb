@@ -6,6 +6,7 @@ import {
 } from '@/api/wallet/goldRechargeOrderList'
 import type { FormItemValueType } from 'plus-pro-components'
 import type { GoldRechargeOrderFilter } from './types'
+import { filterEmptyParams } from '@/utils/common'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
 import { optionArrayToMap } from '@/utils/common'
@@ -70,7 +71,7 @@ const handleDownload = async () => {
   exportConfirmLoading.value = true
   const params = handleFormatParams(searchForm.value, pagination.value)
 
-  downloadFile(params)
+  downloadFile(filterEmptyParams(params))
     .catch(err => {
       message(t('common.fileDownloadFailed'), { type: 'error' })
     })

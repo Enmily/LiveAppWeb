@@ -5,6 +5,7 @@ import {
 } from '@/api/wallet/goldMerchantManage/goldMerchantTransRecord'
 import { GoldMerchantTransRecordFilter } from './types'
 import SetMerchantBillModal from './components/SetMerchantBillModal.vue'
+import { filterEmptyParams } from '@/utils/common'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
 import { ref } from 'vue'
@@ -79,7 +80,7 @@ const handleDownload = async () => {
   exportConfirmLoading.value = true
   const params = handleFormatParams(searchForm.value, pagination.value)
 
-  downloadFile(params)
+  downloadFile(filterEmptyParams(params))
     .catch(err => {
       message(t('wallet.goldMerchantTransRecord.fileDownloadFailed'), {
         type: 'error'

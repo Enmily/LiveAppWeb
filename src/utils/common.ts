@@ -65,4 +65,37 @@ const formatNumberWithCommas = (
   return value.replace(reg, symbol)
 }
 
-export { optionArrayToMap, downloadBlob, formatNumberWithCommas }
+/**
+ * @name filterEmptyParams
+ * @description 返回一个新对象接收过滤对象中的合法的属性值，在有效值列表中的属性也会保留
+ * @param params 需要处理的参数对象
+ * @param validValues 有效值数组，默认为 [0]，这些值即使不合法也会保留在新对象中
+ * @returns 过滤后的新参数对象
+ * @example
+ * ```typescript
+ * const params = { a: 1, b: 0, c: null, d: undefined, e: '' }
+ * const validValues = [0]
+ * const result = filterEmptyParams(params)
+ * // 结果: { a: 1, b: 0 } (c d e 被移除)
+ * ```
+ */
+const filterEmptyParams = (
+  params: Record<string, any>,
+  validValues: Array<any> = [0]
+) => {
+  const newParams: Record<string, any> = {}
+
+  for (const [key, value] of Object.entries(params)) {
+    if (value || validValues.includes(value)) {
+      newParams[key] = value
+    }
+  }
+  return newParams
+}
+
+export {
+  optionArrayToMap,
+  downloadBlob,
+  formatNumberWithCommas,
+  filterEmptyParams
+}

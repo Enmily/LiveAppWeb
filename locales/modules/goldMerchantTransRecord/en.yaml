@@ -7,6 +7,7 @@ wallet:
     changeTitle: Change Title
     coinSellToIdNum: Coin Sell To ID Num
     createTime: Create Time
+    custom: Custom
     ext: Ext
     fileDownloadFailed: File Download Failed
     getGoldMerchantListFailed: Get Gold Merchant List Failed
@@ -24,6 +25,7 @@ wallet:
     merchantTypeLevel1: Merchant Type Level 1
     merchantTypeLevel2: Merchant Type Level 2
     middleEastArea: Middle East Area
+    officialWithdraw: Official Withdraw
     onlyOneCountry: Only One Country
     parentMerchantId: Parent Merchant ID
     pleaseSelectGoldMerchant: Please Select Gold Merchant
@@ -34,5 +36,6 @@ wallet:
     selectGoldMerchant: Select Gold Merchant
     sell: Sell
     transferToChildMerchant: Transfer To Child Merchant
+    usdPurchase: USD Purchase
     whatsapp: Whatsapp
     withdrawOrder: Withdraw Order
