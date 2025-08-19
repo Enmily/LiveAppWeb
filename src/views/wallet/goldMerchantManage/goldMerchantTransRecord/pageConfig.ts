@@ -89,44 +89,40 @@ export const getCountrySelectData = () => [
 export const getPageConfig = () => {
   const merchantBuyGoldTypeLabel2Value = [
     {
-      label: t('wallet.goldMerchantTransRecord.buy'),
-      value: 1
+      value: '6',
+      label: t('wallet.goldMerchantTransRecord.pointConversionGold')
     },
     {
-      label: t('wallet.goldMerchantTransRecord.sell'),
-      value: 2
+      value: '1',
+      label: t('wallet.goldMerchantTransRecord.officialGrantGold')
     },
     {
-      label: t('wallet.goldMerchantTransRecord.rebate'),
-      value: 3
+      value: '2',
+      label: t('wallet.goldMerchantTransRecord.sell')
     },
     {
-      label: t('wallet.goldMerchantTransRecord.backgroundDeduction'),
-      value: 4
+      value: '3',
+      label: t('wallet.goldMerchantTransRecord.rebate')
     },
     {
-      label: t('wallet.goldMerchantTransRecord.withdrawOrder'),
-      value: 5
+      value: '4',
+      label: t('wallet.goldMerchantTransRecord.backgroundDeduction')
     },
     {
-      label: t('wallet.goldMerchantTransRecord.pointConversion'),
-      value: 6
+      value: '5',
+      label: t('wallet.goldMerchantTransRecord.withdrawOrder')
     },
     {
-      label: t('wallet.goldMerchantTransRecord.transferToChildMerchant'),
-      value: 7
+      value: '23',
+      label: t('wallet.goldMerchantTransRecord.activity')
     },
     {
-      label: t('wallet.goldMerchantTransRecord.receiveFromChildMerchant'),
-      value: 8
+      value: '7',
+      label: t('wallet.goldMerchantTransRecord.transferToChildMerchant')
     },
     {
-      label: t('wallet.goldMerchantTransRecord.activity'),
-      value: 23
-    },
-    {
-      label: t('wallet.goldMerchantTransRecord.inviteActivity'),
-      value: 26
+      value: '8',
+      label: t('wallet.goldMerchantTransRecord.receiveFromChildMerchant')
     }
   ]
 

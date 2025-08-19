@@ -2,8 +2,7 @@ wallet:
   goldMerchantTransRecord:
     activity: 活动
     addGold: 币商发货
-    backgroundDeduction: 后台扣除
-    buy: 购入
+    backgroundDeduction: 扣除金额
     changeTitle: 变动标题
     coinSellToIdNum: 交易对象 ID
     createTime: 时间
@@ -17,7 +16,6 @@ wallet:
     goldStatus: 金币状态
     idNum: 币商 ID
     ignoreTest: 去除测试帐号
-    inviteActivity: 邀请活动发放
     maxChildNum: 币商助手数量
     merchantBuyGoldType: 买入渠道
     merchantStatus: 币商状态
@@ -25,11 +23,12 @@ wallet:
     merchantTypeLevel1: 一级币商
     merchantTypeLevel2: 二级币商
     middleEastArea: 中东区
+    officialGrantGold: 官方发放金币
     officialWithdraw: 官方提现
     onlyOneCountry: 只有一个国家的币商
     parentMerchantId: 上级币商 ID
     pleaseSelectGoldMerchant: 请选择币商！
-    pointConversion: 积分转换
+    pointConversionGold: 积分转币商金币
     rebate: 返利
     receiveFromChildMerchant: 从子币商收回
     russianArea: 俄语区
@@ -38,4 +37,4 @@ wallet:
     transferToChildMerchant: 转给子币商
     usdPurchase: USD 购买
     whatsapp: Whatsapp
-    withdrawOrder: 撤回订单
+    withdrawOrder: 撤回购入

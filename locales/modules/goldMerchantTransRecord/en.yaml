@@ -3,7 +3,6 @@ wallet:
     activity: Activity
     addGold: Add Gold
     backgroundDeduction: Background Deduction
-    buy: Buy
     changeTitle: Change Title
     coinSellToIdNum: Coin Sell To ID Num
     createTime: Create Time
@@ -17,7 +16,6 @@ wallet:
     goldStatus: Gold Status
     idNum: ID Num
     ignoreTest: Ignore Test
-    inviteActivity: Invite Activity
     maxChildNum: Max Child Num
     merchantBuyGoldType: Merchant Buy Gold Type
     merchantStatus: Merchant Status
@@ -25,11 +23,12 @@ wallet:
     merchantTypeLevel1: Merchant Type Level 1
     merchantTypeLevel2: Merchant Type Level 2
     middleEastArea: Middle East Area
+    officialGrantGold: Official Grant Gold
     officialWithdraw: Official Withdraw
     onlyOneCountry: Only One Country
     parentMerchantId: Parent Merchant ID
     pleaseSelectGoldMerchant: Please Select Gold Merchant
-    pointConversion: Point Conversion
+    pointConversionGold: Point Conversion Gold
     rebate: Rebate
     receiveFromChildMerchant: Receive From Child Merchant
     russianArea: Russian Area
