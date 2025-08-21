@@ -143,6 +143,8 @@ login:
   usernameReg: 请输入账号
 menus:
   abnormal: 异常页面
+  anchorManage: 主播管理
+  anchorPkList: PK 列表
   accountBillList: 积分流水记录
   anchorList: 主播列表
   appConfig: App 配置

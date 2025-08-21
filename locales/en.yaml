@@ -143,6 +143,8 @@ login:
   usernameReg: Please enter username
 menus:
   abnormal: Abnormal Page
+  anchorManage: Anchor Manage
+  anchorPkList: PK List
   accountBillList: Points Flow Records
   anchorList: Anchor List
   appConfig: App Config

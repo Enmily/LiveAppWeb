@@ -1,0 +1,14 @@
+anchorManage:
+  pkList:
+    pointRange: Point Range
+    downloadFailed: File download failed
+    time: Time (Beijing Time)
+    pkType: PK Type
+    pkOpponent1: PK Opponent 1
+    pkOpponent2: PK Opponent 2
+    1V1PK: 1V1 PK
+    teamPK: Team PK
+    getPkListFailed: Failed to get PK list
+    totalPoint: Total Point
+    pkPoint: PK Point
+  

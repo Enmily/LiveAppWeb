@@ -1,0 +1,14 @@
+anchorManage:
+  pkList:
+    pointRange: 积分区间
+    downloadFailed: 文件下载失败
+    time: 时间（北京时间）
+    pkType: PK 类型
+    pkOpponent1: PK 对手1
+    pkOpponent2: PK 对手2
+    1V1PK: 1V1 PK
+    teamPK: 团战 PK
+    getPkListFailed: 获取 PK 列表失败
+    totalPoint: 总积分
+    pkPoint: PK 积分
+  
