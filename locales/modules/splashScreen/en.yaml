@@ -1,0 +1,58 @@
+eventConfig:
+  splashScreen:
+    boolean:
+      fullScreen: Full Screen
+      'no': 'No'
+      noJump: No Jump
+      notFullScreen: Not Full Screen
+      notUsed: Not Used
+      'yes': 'Yes'
+    content: Content
+    effectiveRegion: Effective Region
+    error:
+      createFailed: Failed to create splash screen
+      fetchFailed: Failed to fetch splash screen list
+      updateFailed: Failed to update splash screen
+    image: Image
+    isFullScreen: Full Screen
+    isInnerBrowser: Inner Browser
+    jumpAddress: Jump Address
+    jumpType: Jump Type
+    jumpTypeValue:
+      actionBanner: Action Banner
+      bannedList: Banned List
+      fraudAlert: Fraud Alert
+      gameDailyRanking: Game Daily Ranking
+      gameWeeklyRanking: Game Weekly Ranking
+      imageTextDetail: Image Text Detail
+      liveBroadcastAgreement: Live Broadcast Agreement
+      liveDailyRanking: Live Daily Ranking
+      liveGiftDaily: Live Gift Daily
+      liveGiftWeekly: Live Gift Weekly
+      liveWeeklyPoints: Live Weekly Points
+      ramadanGiftWeekly: Ramadan Gift Weekly
+      rechargeWeekly: Recharge Weekly
+      starBattle: Star Battle
+      streamerRoom: Streamer Room
+      svipBenefits: SVIP Benefits
+      wealthRanking: Wealth Ranking
+    region:
+      all: All
+      ar: Middle East
+      other: Other
+      tr: Turkey
+    search:
+      jumpType: Jump Type
+      region: Effective Region
+      status: Status
+      title: Title
+    sort: Sort
+    status:
+      disabled: Disabled
+      enabled: Enabled
+    title: Splash Screen List
+    uploadImage:
+      ar: Image (Arabic)
+      default: Image (Default)
+      en: Image (English)
+      tr: Image (Turkish)

@@ -1,0 +1,58 @@
+eventConfig:
+  splashScreen:
+    boolean:
+      fullScreen: 全屏
+      'no': 否
+      noJump: 不跳转
+      notFullScreen: 不全屏
+      notUsed: 不使用
+      'yes': 是
+    content: 内容
+    effectiveRegion: 生效区域
+    error:
+      createFailed: 新增开屏页失败
+      fetchFailed: 获取开屏页列表失败
+      updateFailed: 更新开屏页失败
+    image: 图片
+    isFullScreen: 是否全屏
+    isInnerBrowser: 是否跳转内部浏览器
+    jumpAddress: 跳转地址
+    jumpType: 跳转类型
+    jumpTypeValue:
+      actionBanner: action类banner
+      bannedList: 违禁名单
+      fraudAlert: 诈骗提醒
+      gameDailyRanking: 游戏日榜
+      gameWeeklyRanking: 游戏周榜
+      imageTextDetail: 图文详情
+      liveBroadcastAgreement: 直播开播公约
+      liveDailyRanking: 直播日榜
+      liveGiftDaily: 直播间送礼日榜
+      liveGiftWeekly: 直播间送礼周榜
+      liveWeeklyPoints: 直播积分周榜单
+      ramadanGiftWeekly: 斋月礼物积分活动周榜单
+      rechargeWeekly: 充值周榜
+      starBattle: 球星争夺战
+      streamerRoom: 主播直播间
+      svipBenefits: SVIP权益页面
+      wealthRanking: 财富榜单
+    region:
+      all: 全部
+      ar: 中东
+      other: 其它
+      tr: 土耳其
+    search:
+      jumpType: 跳转类型
+      region: 生效区域
+      status: 状态
+      title: 标题
+    sort: 排序
+    status:
+      disabled: 禁用
+      enabled: 启用
+    title: 开屏页列表
+    uploadImage:
+      ar: 图片（阿拉伯语）
+      default: 图片（默认）
+      en: 图片（英语）
+      tr: 图片（土耳其语）

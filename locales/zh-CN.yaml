@@ -156,6 +156,7 @@ menus:
   anchorManage: 主播管理
   anchorPkList: PK 列表
   appConfig: App 配置
+  eventConfig: 活动配置
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
@@ -163,6 +164,7 @@ menus:
   gameManage: 游戏管理
   gift: 礼物
   giftConfig: 礼物配置
+  giftLuckyGiftList: 幸运礼物出奖记录
   goldManage: 充值套餐定价
   goldMerchantList: 币商列表
   goldMerchantManage: 币商管理
@@ -186,6 +188,7 @@ menus:
   pushList: push 列表
   rechargeAndCoin: 充值 & 金币管理
   role: 角色管理
+  splashScreen: 开屏页
   system: 系统管理
   systemConfig: 系统配置
   systemMessage: 系统消息

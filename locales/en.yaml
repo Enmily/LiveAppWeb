@@ -156,6 +156,7 @@ menus:
   anchorManage: Anchor Manage
   anchorPkList: PK List
   appConfig: App Config
+  eventConfig: Event Config
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
@@ -163,6 +164,7 @@ menus:
   gameManage: Game Manage
   gift: Gift
   giftConfig: Gift Config
+  giftLuckyGiftList: Lucky Gift Prize Records
   goldManage: Recharge Package Price
   goldMerchantList: Reseller List
   goldMerchantManage: Reseller Management
@@ -186,6 +188,7 @@ menus:
   pushList: Push List
   rechargeAndCoin: Recharge & Coin
   role: Role Manage
+  splashScreen: Splash Screen
   system: System Manage
   systemConfig: System Config
   systemMessage: System Message
