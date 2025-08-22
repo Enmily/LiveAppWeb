@@ -1,5 +1,5 @@
 import type { PkListFilter } from '@/views/anchorManage/pkList/types'
-import { downloadBlob } from '@/utils/common'
+import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 
 export const queryPkList = (data: PkListFilter) =>

@@ -17,7 +17,7 @@ import { onMounted, reactive, ref } from 'vue'
 import { AxiosError } from 'axios'
 import SearchForm from '@/components/grafana/SearchForm.vue'
 import dayjs from 'dayjs'
-import { downloadBlob } from '@/utils/common'
+import { downloadBlob } from '@kiti/utils'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 

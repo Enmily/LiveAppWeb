@@ -1,5 +1,5 @@
 import type { GoldRechargeOrderFilter } from '@/views/wallet/rechargeAndCoin/goldRechargeOrderList/types'
-import { downloadBlob } from '@/utils/common'
+import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 
 export const queryGoldRechargeOrder = (data: GoldRechargeOrderFilter) =>

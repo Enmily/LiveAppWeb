@@ -4,12 +4,11 @@ import {
   downloadFile,
   queryGoldRechargeOrder
 } from '@/api/wallet/goldRechargeOrderList'
+import { filterEmptyParams, optionArrayToMap } from '@kiti/utils'
 import type { FormItemValueType } from 'plus-pro-components'
 import type { GoldRechargeOrderFilter } from './types'
-import { filterEmptyParams } from '@/utils/common'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
-import { optionArrayToMap } from '@/utils/common'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 

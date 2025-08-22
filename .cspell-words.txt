@@ -43,7 +43,6 @@ validable
 vite
 vueuse
 websql
-zxcvbn
 zhongben
 datetimerange
 openxmlformats

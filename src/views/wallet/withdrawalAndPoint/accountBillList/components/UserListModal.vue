@@ -2,7 +2,7 @@
 import type { UserListTableRow } from '@/types/user'
 import { getListData } from '@/api/userList'
 import { message } from '@/utils/message'
-import { optionArrayToMap } from '@/utils/common'
+import { optionArrayToMap } from '@kiti/utils'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'

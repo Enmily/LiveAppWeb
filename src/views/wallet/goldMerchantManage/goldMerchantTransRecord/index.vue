@@ -5,7 +5,7 @@ import {
 } from '@/api/wallet/goldMerchantManage/goldMerchantTransRecord'
 import { GoldMerchantTransRecordFilter } from './types'
 import SetMerchantBillModal from './components/SetMerchantBillModal.vue'
-import { filterEmptyParams } from '@/utils/common'
+import { filterEmptyParams } from '@kiti/utils'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
 import { ref } from 'vue'

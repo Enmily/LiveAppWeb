@@ -1,6 +1,6 @@
 import { MerchantTypeEnum } from '../types'
 import dayjs from 'dayjs'
-import { optionArrayToMap } from '@/utils/common'
+import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
 export const getColumnsConfig = () => {

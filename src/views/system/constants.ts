@@ -1,7 +1,7 @@
 import type { RoleObj } from './types'
 import { getRoleList } from '@/api/system'
 import { message } from '@/utils/message'
-import { optionArrayToMap } from '@/utils/common'
+import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
 export function useConstants() {

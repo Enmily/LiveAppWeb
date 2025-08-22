@@ -2,7 +2,7 @@ import type {
   AccountSearchBillFilter,
   AddAccountBillFilter
 } from '@/views/wallet/withdrawalAndPoint/accountBillList/types'
-import { downloadBlob } from '@/utils/common'
+import { downloadBlob } from '@kiti/utils'
 
 import { http } from '@/utils/http'
 

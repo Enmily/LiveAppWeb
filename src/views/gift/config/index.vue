@@ -5,7 +5,7 @@ import {
   filterEmptyParams,
   formatNumberWithCommas,
   optionArrayToMap
-} from '@/utils/common'
+} from '@kiti/utils'
 import { onMounted, reactive, ref } from 'vue'
 import FilterForm from '@/components/gift/FilterForm.vue'
 import { GIFT_BUS_TYPE_OPTIONS } from '@/constants/gift'

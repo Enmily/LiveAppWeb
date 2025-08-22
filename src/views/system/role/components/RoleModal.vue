@@ -4,7 +4,7 @@ import { addRole, updateRole } from '@/api/system'
 import { ref, toRaw } from 'vue'
 import { ElInputTag } from 'element-plus'
 import ReCol from '@/components/ReCol'
-import { isObjChange } from '@/utils/common'
+import { isEqual } from '@kiti/utils'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 // import { useConstants } from '../../constants'
@@ -75,7 +75,7 @@ const submit = async () => {
     if (isEdit.value) {
       const data = { ...form.value }
 
-      if (!isObjChange(origin, data)) {
+      if (isEqual(origin, data)) {
         message(t('tips.noChange'))
         visible.value = false
         return

@@ -24,12 +24,12 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@kiti/utils": "^1.0.0",
     "@pureadmin/descriptions": "^1.2.1",
     "@pureadmin/table": "^3.2.1",
     "@pureadmin/utils": "^2.6.0",
     "@vueuse/core": "^13.1.0",
     "@vueuse/motion": "^3.0.3",
-    "@zxcvbn-ts/core": "^3.0.4",
     "animate.css": "^4.1.1",
     "axios": "^1.9.0",
     "dayjs": "^1.11.13",

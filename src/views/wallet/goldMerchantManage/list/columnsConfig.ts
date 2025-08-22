@@ -1,5 +1,5 @@
 import { MerchantTypeEnum } from './types'
-import { optionArrayToMap } from '@/utils/common'
+import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
 const statusOptions = () => [

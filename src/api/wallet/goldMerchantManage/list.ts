@@ -5,7 +5,7 @@ import type {
   GoldMerchantListItem,
   GoldMerchantListParams
 } from '@/views/wallet/goldMerchantManage/list/types'
-import { downloadBlob } from '@/utils/common'
+import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 import { t } from '@/plugins/i18n'
 

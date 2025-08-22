@@ -1,4 +1,4 @@
-import { formatNumberWithCommas, optionArrayToMap } from '@/utils/common'
+import { formatNumberWithCommas, optionArrayToMap } from '@kiti/utils'
 import { getConstants } from './constants'
 import { t } from '@/plugins/i18n'
 

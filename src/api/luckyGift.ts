@@ -4,7 +4,7 @@ import type {
   GetGiftListParams
 } from '@/types/luckyGiftList'
 import type { LuckGiftConfigVo } from '@/types/luckyGiftConfigModal'
-import { downloadBlob } from '@/utils/common'
+import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 
 interface GiftListParams extends FilterParams {

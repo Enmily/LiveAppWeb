@@ -1,7 +1,7 @@
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
 import { type Ref, onMounted, ref } from 'vue'
 import type { CellStyle } from 'element-plus'
-import { filterEmptyParams } from '@/utils/common'
+import { filterEmptyParams } from '@kiti/utils'
 
 // 类型适配器，用于适配不同的API响应格式
 export type ApiFunction<TParams, TData> = (

@@ -5,7 +5,7 @@ import type {
   UserListTableRow,
   VipInfo
 } from '@/types/user'
-import { downloadBlob } from '@/utils/common'
+import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 
 /** 获取用户列表 */

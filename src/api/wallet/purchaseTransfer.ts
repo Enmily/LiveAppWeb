@@ -1,5 +1,5 @@
 import type { FilterParams } from '@/views/wallet/goldMerchantManage/purchaseTransfer/types'
-import { downloadBlob } from '@/utils/common'
+import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 import { t } from '@/plugins/i18n'
 
