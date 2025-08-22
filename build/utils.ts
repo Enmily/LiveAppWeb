@@ -91,7 +91,7 @@ const getPackageSize = options => {
     }
     let count = 0
     const checkEnd = () => {
-      ++count == files.length &&
+      ++count === files.length &&
         callback(format ? formatBytes(sum(fileListTotal)) : sum(fileListTotal))
     }
 

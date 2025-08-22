@@ -133,7 +133,7 @@ function getParentPaths(value: string, routes: RouteRecordRaw[], key = 'path') {
 
 /** 查找对应 `path` 的路由信息 */
 function findRouteByPath(path: string, routes: RouteRecordRaw[]) {
-  let res = routes.find((item: { path: string }) => item.path == path)
+  let res = routes.find((item: { path: string }) => item.path === path)
 
   if (res) {
     return isProxy(res) ? toRaw(res) : res

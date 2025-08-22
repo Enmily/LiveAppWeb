@@ -86,13 +86,13 @@ Print.prototype = {
     const canvass = document.querySelectorAll('canvas')
 
     for (let k = 0; k < inputs.length; k++) {
-      if (inputs[k].type == 'checkbox' || inputs[k].type == 'radio') {
-        if (inputs[k].checked == true) {
+      if (inputs[k].type === 'checkbox' || inputs[k].type === 'radio') {
+        if (Boolean(inputs[k].checked) === true) {
           inputs[k].setAttribute('checked', 'checked')
         } else {
           inputs[k].removeAttribute('checked')
         }
-      } else if (inputs[k].type == 'text') {
+      } else if (inputs[k].type === 'text') {
         inputs[k].setAttribute('value', inputs[k].value)
       } else {
         inputs[k].setAttribute('value', inputs[k].value)
@@ -100,18 +100,18 @@ Print.prototype = {
     }
 
     for (let k2 = 0; k2 < textareas.length; k2++) {
-      if (textareas[k2].type == 'textarea') {
+      if (textareas[k2].type === 'textarea') {
         textareas[k2].innerHTML = textareas[k2].value
       }
     }
 
     for (let k3 = 0; k3 < selects.length; k3++) {
-      if (selects[k3].type == 'select-one') {
+      if (selects[k3].type === 'select-one') {
         const child = selects[k3].children
 
         for (const i in child) {
-          if (child[i].tagName == 'OPTION') {
-            if ((child[i] as any).selected == true) {
+          if (child[i].tagName === 'OPTION') {
+            if (Boolean((child[i] as any).selected) === true) {
               child[i].setAttribute('selected', 'selected')
             } else {
               child[i].removeAttribute('selected')
