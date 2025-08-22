@@ -90,9 +90,11 @@ e.g.
 - refactor 重构
 - revert 撤销修改
 - test 测试相关
+- build 构建相关
 - docs 文档/注释
 - chore 依赖更新/脚手架配置修改等
 - workflow 工作流改进
 - ci 持续集成
 - types 类型定义文件更改
 - wip 开发中
+- release 发布

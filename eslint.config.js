@@ -89,6 +89,7 @@ export default defineConfig([
         }
       ],
       'no-else-return': ['error', { allowElseIf: false }],
+      eqeqeq: ['error', 'always'],
       'prettier/prettier': [
         'error',
         {

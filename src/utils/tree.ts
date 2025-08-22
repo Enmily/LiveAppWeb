@@ -179,7 +179,7 @@ export const handleTree = (
   for (const d of data) {
     const parentId = d[config.parentId]
 
-    if (childrenListMap[parentId] == null) {
+    if (childrenListMap[parentId] === null) {
       childrenListMap[parentId] = []
     }
     nodeIds[d[config.id]] = d
@@ -189,7 +189,7 @@ export const handleTree = (
   for (const d of data) {
     const parentId = d[config.parentId]
 
-    if (nodeIds[parentId] == null) {
+    if (nodeIds[parentId] === null) {
       tree.push(d)
     }
   }

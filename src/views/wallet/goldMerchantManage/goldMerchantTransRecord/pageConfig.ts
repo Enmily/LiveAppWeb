@@ -213,7 +213,7 @@ export const getPageConfig = () => {
       prop: 'primaryMerchantIdNum',
       minWidth: 120,
       formatter(row, column, cellValue) {
-        if (cellValue != 0) {
+        if (cellValue !== 0) {
           return cellValue
         }
 

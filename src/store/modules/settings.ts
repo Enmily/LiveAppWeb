@@ -1,4 +1,4 @@
-import { getConfig, type SetType, store } from '../utils'
+import { type SetType, getConfig, store } from '../utils'
 import { defineStore } from 'pinia'
 import { t } from '@/plugins/i18n'
 

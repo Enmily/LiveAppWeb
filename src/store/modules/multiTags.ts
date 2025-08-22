@@ -1,11 +1,11 @@
 import {
+  type MultiType,
+  type PositionType,
   getConfig,
   isBoolean,
   isEqual,
   isNumber,
   isUrl,
-  type MultiType,
-  type PositionType,
   responsiveStorageNameSpace,
   routerArrays,
   storageLocal,

@@ -147,7 +147,7 @@ const requestMerchantDetail = async () => {
       if (res.result.parent) {
         merchantRef.value.parentNickname = res.result.parent?.nickname
       } else {
-        if (merchantRef.value.merchantType == 2) {
+        if (merchantRef.value.merchantType === 2) {
           merchantRef.value.parentNickname = '-'
         } else {
           merchantRef.value.parentNickname = null
