@@ -87,7 +87,7 @@ Print.prototype = {
 
     for (let k = 0; k < inputs.length; k++) {
       if (inputs[k].type === 'checkbox' || inputs[k].type === 'radio') {
-        if (inputs[k].checked === true) {
+        if (Boolean(inputs[k].checked) === true) {
           inputs[k].setAttribute('checked', 'checked')
         } else {
           inputs[k].removeAttribute('checked')
@@ -111,7 +111,7 @@ Print.prototype = {
 
         for (const i in child) {
           if (child[i].tagName === 'OPTION') {
-            if ((child[i] as any).selected === true) {
+            if (Boolean((child[i] as any).selected) === true) {
               child[i].setAttribute('selected', 'selected')
             } else {
               child[i].removeAttribute('selected')
