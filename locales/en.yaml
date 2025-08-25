@@ -143,10 +143,10 @@ login:
   usernameReg: Please enter username
 menus:
   abnormal: Abnormal Page
-  anchorManage: Anchor Manage
-  anchorPkList: PK List
   accountBillList: Points Flow Records
   anchorList: Anchor List
+  anchorManage: Anchor Manage
+  anchorPkList: PK List
   appConfig: App Config
   five: '500'
   fourZeroFour: '404'
@@ -266,8 +266,10 @@ tips:
   loadMenuFailed: Failed to load menu list
   loadUserInfoFailed: Failed to get user information, please login again
   noChange: No change
+  onlySupportEffect: Only gif, jpeg, jpg, png, mp4, and svga formats are supported
   operateFailed: Operate Failed
   searchFailed: Search failed
+  uploadImageOnly: Upload Image Only!
   withdrawFailed: withdrawFailed
   withdrawSuccess: Withdraw successful
 validator:

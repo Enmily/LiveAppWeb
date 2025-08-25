@@ -162,7 +162,7 @@ const jumpToGoldMerchant = () => {
           <el-upload
             ref="uploadRef"
             accept=".xlsx, .xls"
-            action="zhongben-admin/goldBatchRecord/goldBatchRecord/importExcel"
+            action="/kiti-newadmin/zhongben-admin/goldBatchRecord/goldBatchRecord/importExcel"
             :headers="tokenHeader"
             :limit="1"
             :before-upload="handleUploadBefore"
