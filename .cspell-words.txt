@@ -49,3 +49,7 @@ openxmlformats
 officedocument
 spreadsheetml
 Tokelau
+baishun
+Baishun
+reyou
+Reyou

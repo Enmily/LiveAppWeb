@@ -1,0 +1,137 @@
+import { type GameListItem, GameServiceProviderEnum, GameStatus } from './types'
+import { ElTag } from 'element-plus'
+import { h } from 'vue'
+import { optionArrayToMap } from '@kiti/utils'
+import { t } from '@/plugins/i18n'
+
+export const getSearchColumns = (): SearchColumns => [
+  {
+    label: t('game.list.gameName'),
+    prop: 'gameName',
+    fieldProps: {
+      placeholder: t('game.list.placeholder.gameName')
+    }
+  },
+  {
+    label: t('game.list.serviceProvider'),
+    prop: 'gameType',
+    valueType: 'select',
+    options: getServiceProviderOptions()
+  },
+  {
+    label: t('game.list.status'),
+    prop: 'status',
+    valueType: 'select',
+    options: getStatusOptions()
+  }
+]
+
+const getServiceProviderOptions = () => [
+  {
+    label: t('game.list.serviceProviders.baishun'),
+    value: GameServiceProviderEnum.BAISHUN
+  },
+  {
+    label: t('game.list.serviceProviders.reyou'),
+    value: GameServiceProviderEnum.REYOU
+  }
+]
+
+const getStatusOptions = () => [
+  { label: t('game.list.online'), value: GameStatus.ON },
+  { label: t('game.list.offline'), value: GameStatus.OFF }
+]
+
+export const getTableColumns = (): TableColumnList => [
+  {
+    label: '#',
+    type: 'index',
+    width: 60,
+    fixed: 'left'
+  },
+  {
+    label: t('game.list.gameName'),
+    prop: 'name',
+    minWidth: 150
+  },
+  {
+    label: t('game.list.gameId'),
+    prop: 'gameId',
+    minWidth: 120
+  },
+  {
+    label: t('game.list.serviceProvider'),
+    prop: 'gameType',
+    width: 100,
+    formatter: (row: GameListItem) => {
+      const gameTypeMap = optionArrayToMap(getServiceProviderOptions())
+
+      return gameTypeMap[row.gameType]
+    }
+  },
+  {
+    label: t('game.list.previewUrl'),
+    prop: 'previewUrl',
+    minWidth: 200
+    // cellRenderer: data => {
+    //   if (data.row.previewUrl) {
+    //     return `<a href="${data.row.previewUrl}" target="_blank" style="color: #409eff; text-decoration: underline;">${t('common.preview')}</a>`
+    //   }
+    //   return '-'
+    // }
+  },
+  {
+    label: t('game.list.supportSeven'),
+    prop: 'supportSeven',
+    width: 80,
+    formatter: (row: GameListItem) =>
+      row.supportSeven === 1 ? t('common.yes') : t('common.no')
+  },
+  {
+    label: t('game.list.supportFull'),
+    prop: 'supportFull',
+    width: 80,
+    formatter: (row: GameListItem) =>
+      row.supportFull === 1 ? t('common.yes') : t('common.no')
+  },
+  {
+    label: t('game.list.isZip'),
+    prop: 'isZip',
+    width: 80,
+    formatter: (row: GameListItem) =>
+      row.isZip === 1 ? t('common.yes') : t('common.no')
+  },
+  {
+    label: t('game.list.zipActive'),
+    prop: 'zipActive',
+    width: 80,
+    formatter: (row: GameListItem) =>
+      row.zipActive === 1 ? t('status.enabled') : t('status.disabled')
+  },
+  {
+    label: t('game.list.status'),
+    prop: 'status',
+    width: 80,
+    formatter: (row: GameListItem) => {
+      const statusMap = optionArrayToMap(getStatusOptions())
+      const status = statusMap[row.status]
+
+      return h(
+        ElTag,
+        { type: row.status === GameStatus.ON ? 'success' : 'danger' },
+        { default: () => status }
+      )
+    }
+  },
+  {
+    label: t('field.sorting'),
+    prop: 'sort',
+    width: 80
+  },
+  {
+    label: t('common.operate'),
+    slot: 'operation',
+    minWidth: 100,
+    fixed: 'right'
+  }
+]

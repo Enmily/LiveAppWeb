@@ -1,0 +1,52 @@
+game:
+  list:
+    # Game basic information
+    gameName: Name
+    gameId: ID
+    gameType: Game Type
+    serviceProvider: Service Provider
+    previewUrl: Preview URL
+    supportSeven: Support 70% Screen
+    supportFull: Support Full Screen
+    isZip: Support offline Zip
+    zipActive: Enable offline Zip
+    sort: Sort
+
+    # Status related
+    status: Status
+    online: Online
+    offline: Offline
+    statusOn: Enabled
+    statusOff: Disabled
+
+    # Operation related
+    addGame: Add Game
+    editGame: Edit Game
+
+    # Status change
+    changeStatus: Change Status
+    confirmOnline: Are you sure to online game "{name}"?
+    confirmOffline: Are you sure to offline game "{name}"?
+    onlineSuccess: Online Success
+    onlineFailed: Online Failed
+    offlineSuccess: Offline Success
+    offlineFailed: Offline Failed
+
+    # Search related
+    placeholder:
+      gameName: Please enter game name
+      previewUrl: Please enter preview URL
+      serviceProvider: Please select service provider
+      status: Please select status
+
+    # Sort related
+    sortOrderPlaceholder: Please enter sort value
+    sortOrderTip: Smaller value means higher priority
+    changeSortOrder: Change Sort Order
+    sortOrderSuccess: Sort order changed successfully
+    sortOrderFailed: Sort order change failed
+
+    # Service provider enum
+    serviceProviders:
+      baishun: Baishun
+      reyou: Reyou

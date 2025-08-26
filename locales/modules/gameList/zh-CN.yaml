@@ -1,0 +1,52 @@
+game:
+  list:
+    # 游戏基本信息
+    gameName: 名称
+    gameId: ID
+    gameType: 游戏类型
+    serviceProvider: 服务商
+    previewUrl: 预览链接
+    supportSeven: 支持七分屏
+    supportFull: 支持全屏
+    isZip: 支持离线压缩包
+    zipActive: 启用离线压缩包
+    sort: 排序
+
+    # 状态相关
+    status: 状态
+    online: 上线
+    offline: 下线
+    statusOn: 启用
+    statusOff: 禁用
+
+    # 操作相关
+    addGame: 新增游戏
+    editGame: 编辑游戏
+
+    # 状态变更
+    changeStatus: 变更状态
+    confirmOnline: 确认上线游戏 "{name}" 吗？
+    confirmOffline: 确认下线游戏 "{name}" 吗？
+    onlineSuccess: 上线成功
+    onlineFailed: 上线失败
+    offlineSuccess: 下线成功
+    offlineFailed: 下线失败
+
+    # 搜索相关
+    placeholder:
+      gameName: 请输入游戏名称
+      previewUrl: 请输入预览链接
+      serviceProvider: 请选择服务商
+      status: 请选择状态
+
+    # 排序相关
+    sortOrderPlaceholder: 请输入排序值
+    sortOrderTip: 数值越小排序越靠前
+    changeSortOrder: 修改排序
+    sortOrderSuccess: 排序修改成功
+    sortOrderFailed: 排序修改失败
+
+    # 服务商枚举
+    serviceProviders:
+      baishun: 百顺
+      reyou: 热游
