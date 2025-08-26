@@ -2,7 +2,7 @@
 import { computed, reactive, ref } from 'vue'
 import type { AddAccountBillFilter } from '../types'
 import UserListModal from './UserListModal.vue'
-import type { UserListTableRow } from '@/types/user'
+import type { UserListTableRow } from '@/views/user/list/types'
 import { addUserAccount } from '@/api/wallet/accountBillList'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'

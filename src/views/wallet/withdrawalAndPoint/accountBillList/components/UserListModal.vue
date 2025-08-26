@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UserListTableRow } from '@/types/user'
+import type { UserListTableRow } from '@/views/user/list/types'
 import { getListData } from '@/api/userList'
 import { message } from '@/utils/message'
 import { optionArrayToMap } from '@kiti/utils'

@@ -3,11 +3,13 @@ import type {
   GoldMerchantDetail,
   GoldMerchantEditFormData,
   GoldMerchantListItem,
-  GoldMerchantListParams
+  GoldMerchantSearchParams
 } from '@/views/wallet/goldMerchantManage/list/types'
 import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 import { t } from '@/plugins/i18n'
+
+type GoldMerchantListParams = GoldMerchantSearchParams & PageRequestParams
 
 export const getGoldMerchantList = (params: GoldMerchantListParams) =>
   http.request<ApiBaseResponse<BaseListResponse<GoldMerchantListItem>>>(
@@ -23,9 +25,7 @@ export const addGoldMerchant = (data: GoldMerchantAddFormData) =>
     data
   })
 
-export const exportGoldMerchantList = (
-  data: Omit<GoldMerchantListParams, 'pageNo' | 'pageSize'>
-) =>
+export const exportGoldMerchantList = (data: GoldMerchantSearchParams) =>
   http
     .request<Blob>('get', 'zhongben-admin/userGoldMerchant/exportList', {
       params: data,

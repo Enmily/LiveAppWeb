@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject, onMounted, reactive, ref } from 'vue'
 import { queryVipList, updateUserVip } from '@/api/userList'
-import { VipInfo } from '@/types/user'
+import { VipInfo } from '@/views/user/list/types'
 import { message } from '@/utils/message'
 
 const visible = ref(false)

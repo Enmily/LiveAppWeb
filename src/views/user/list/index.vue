@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
-import type { UserListSearchParams, UserListTableRow } from '@/types/user'
+import type { UserListSearchParams, UserListTableRow } from './types'
 import { downloadFile, getListData } from '@/api/userList'
 import { getSearchColumns, tableColumns } from './columnsConfig'
 import { onMounted, provide, reactive, ref } from 'vue'

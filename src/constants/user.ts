@@ -1,4 +1,7 @@
-import type { HandleTypeOption, UserDetailColumn } from '@/types/user'
+import type {
+  HandleTypeOption,
+  UserDetailColumn
+} from '@/views/user/list/types'
 
 export const HANDLE_TYPES: HandleTypeOption[] = [
   { label: '解封 UnBan', value: 1 },

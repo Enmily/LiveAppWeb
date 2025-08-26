@@ -1,8 +1,4 @@
-import {
-  type GoldMerchantListParams,
-  type GoldMerchantSearchParams,
-  MerchantTypeEnum
-} from '../types'
+import { type GoldMerchantSearchParams, MerchantTypeEnum } from '../types'
 import type { UseTableOptions } from '@/hooks/useTable'
 import { ref } from 'vue'
 
@@ -15,7 +11,7 @@ export const goldMerchantSearchParamsConfig: SearchParams = {
   transformParams: (
     searchParams: GoldMerchantSearchParams,
     pagination
-  ): GoldMerchantListParams => ({
+  ): GoldMerchantSearchParams & PageRequestParams => ({
     ...searchParams,
     // forTest 值为1时仅为测试账号，0时列表为除测试账号，不传参为全部账号
     forTest: searchParams.forTest ? 0 : null,

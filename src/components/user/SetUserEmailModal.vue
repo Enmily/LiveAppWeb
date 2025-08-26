@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject, reactive, ref } from 'vue'
-import { UserListTableRow } from '@/types/user'
+import { UserListTableRow } from '@/views/user/list/types'
 import { message } from '@/utils/message'
 import { updateEmail } from '@/api/userList'
 
