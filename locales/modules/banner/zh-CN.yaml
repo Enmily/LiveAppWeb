@@ -1,0 +1,46 @@
+banner:
+  content: 内容
+  description: 图文详情描述
+  effectiveRegion: 生效区域
+  error:
+    addFailed: 新增轮播图失败
+    addSplashScreenFailed: 新增开屏页轮播图失败
+    fetchFailed: 获取轮播图列表失败
+    fetchSplashScreenFailed: 获取开屏页轮播图列表失败
+    editFailed: 更新轮播图失败
+    editSplashScreenFailed: 更新开屏页轮播图失败
+  image: 图片
+  isFullScreen: 是否全屏
+  isInnerBrowser: 是否跳转内部浏览器
+  jumpAddress: 跳转地址
+  jumpType: 跳转类型
+  jumpTypeValue:
+    actionBanner: action 类 banner
+    bannedList: 违禁名单
+    fraudAlert: 诈骗提醒
+    gameDailyRanking: 游戏日榜
+    gameWeeklyRanking: 游戏周榜
+    imageTextDetail: 图文详情
+    liveBroadcastAgreement: 直播开播公约
+    liveDailyRanking: 直播日榜
+    liveGiftDaily: 直播间送礼日榜
+    liveGiftWeekly: 直播间送礼周榜
+    liveWeeklyPoints: 直播积分周榜单
+    personalAction: 个人页 action
+    ramadanGiftWeekly: 斋月礼物积分活动周榜单
+    rechargeWeekly: 充值周榜
+    starBattle: 球星争夺战
+    streamerRoom: 主播直播间
+    svipBenefits: SVIP 权益页面
+    wealthRanking: 财富榜单
+  region:
+    all: 全部
+    ar: 中东
+    other: 其它
+    tr: 土耳其
+  sort: 排序
+  uploadImage:
+    ar: 图片（阿拉伯语）
+    default: 图片（默认）
+    en: 图片（英语）
+    tr: 图片（土耳其语）

@@ -4,6 +4,7 @@ import { HANDLE_TYPES } from '@/constants/user'
 import { UserListTableRow } from '@/views/user/list/types'
 import { editUserContraband } from '@/api/userList'
 import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 
 const formRef = ref()
 const formModel = reactive({
@@ -50,7 +51,7 @@ const handleSubmit = async (formEl: ElFormInstance) => {
     const res = await editUserContraband(params)
 
     if (res.success) {
-      message('操作成功', { type: 'success' })
+      message(t('tips.operateSuccess'), { type: 'success' })
       handleCancel()
       await handleFetchData()
     } else {
@@ -58,7 +59,7 @@ const handleSubmit = async (formEl: ElFormInstance) => {
     }
   } catch (error) {
     console.error(error)
-    message('操作失败', { type: 'error' })
+    message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     visible.value = false
     confirmLoading.value = false

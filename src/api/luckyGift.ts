@@ -3,14 +3,13 @@ import type {
   FilterParams,
   GetGiftListParams
 } from '@/types/luckyGiftList'
+import type { FilterParams as GiftFilterParams } from '@/types/gift'
 import type { LuckGiftConfigVo } from '@/types/luckyGiftConfigModal'
 import { downloadBlob } from '@kiti/utils'
+import { getList as getGiftListApi } from './gift'
 import { http } from '@/utils/http'
 
-interface GiftListParams extends FilterParams {
-  pageNo: number
-  pageSize: number
-}
+type GiftListParams = FilterParams & PageRequestParams
 
 export const getList = (data: GiftListParams) =>
   http.request<ApiBaseResponse<BaseListResponse>>(
@@ -43,11 +42,5 @@ export const downloadFile = (data: DownloadFileParams) =>
       downloadBlob(res, '中奖记录列表.xls')
     })
 
-export const getGiftList = (data: GetGiftListParams) =>
-  http.request<ApiBaseResponse<BaseListResponse>>(
-    'get',
-    '/zhongben-admin/gift/gift/list',
-    {
-      params: data
-    }
-  )
+export const getGiftList = (params: GetGiftListParams) =>
+  getGiftListApi(params as GiftFilterParams)

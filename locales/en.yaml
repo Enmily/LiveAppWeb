@@ -37,6 +37,7 @@ buttons:
   search: Search
   submit: Submit
   switch: Switch
+  uploadImage: Upload Image
   withdraw: Withdraw
 captcha:
   fetchFailed: Fetch Captcha Error
@@ -156,7 +157,9 @@ menus:
   anchorManage: Anchor Manage
   anchorPkList: PK List
   appConfig: App Config
-  eventConfig: Event Config
+  bannerConfig: Banner Config
+  bannerLiveRoom: Live Room
+  bannerSplashScreen: Splash Screen
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
@@ -188,7 +191,6 @@ menus:
   pushList: Push List
   rechargeAndCoin: Recharge & Coin
   role: Role Manage
-  splashScreen: Splash Screen
   system: System Manage
   systemConfig: System Config
   systemMessage: System Message
@@ -284,7 +286,7 @@ tips:
   noChange: No change
   onlySupportEffect: Only gif, jpeg, jpg, png, mp4, and svga formats are supported
   operateFailed: Operate Failed
-  operateSuccess: Operate Success
+  operateSuccess: Operate Successful
   searchFailed: Search failed
   uploadImageOnly: Upload Image Only!
   withdrawFailed: withdrawFailed

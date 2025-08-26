@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Plus from '~icons/ep/plus'
+import UploadPlaceholder from './UploadPlaceholder.vue'
 import type { UploadProps } from 'element-plus'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -65,12 +65,7 @@ const onUploadSuccess = (res: any) => {
         />
       </template>
 
-      <div
-        v-else
-        class="w-32 h-32 flex justify-center items-center border-2 border-dotted rounded-md hover:border-[var(--el-color-primary)]"
-      >
-        <Plus class="text-3xl text-[#8c939d] text-center" />
-      </div>
+      <UploadPlaceholder v-else />
     </el-upload>
   </el-form-item>
 </template>

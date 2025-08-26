@@ -1,5 +1,6 @@
 import { type Ref, onBeforeMount, watch } from 'vue'
 import { clearModuleI18nCache } from '@/plugins/i18n'
+import { i18nChangeLanguage } from '@wangeditor/editor'
 import { useI18n } from 'vue-i18n'
 import { useNav } from './useNav'
 import { useRoute } from 'vue-router'
@@ -17,6 +18,7 @@ export function useTranslationLang(ref?: Ref) {
     clearModuleI18nCache()
     $storage.locale = { locale: 'zh' }
     locale.value = 'zh'
+    i18nChangeLanguage('zh-CN')
     ref && handleResize(ref.value)
     // 手动增加语言切换需要刷新页面，确保组件内的语言切换生效
     location.reload()
@@ -30,6 +32,7 @@ export function useTranslationLang(ref?: Ref) {
     clearModuleI18nCache()
     $storage.locale = { locale: 'en' }
     locale.value = 'en'
+    i18nChangeLanguage('en')
     ref && handleResize(ref.value)
     location.reload()
   }

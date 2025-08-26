@@ -1,22 +1,37 @@
 <script setup lang="ts">
-import type { SplashScreenListItem, SplashScreenSearchParams } from './types'
-import { getSearchColumns, getTableColumns } from './columnsConfig'
-import { ref, useTemplateRef } from 'vue'
+import type { ListItem, SearchParams } from '../types'
+import { computed, ref } from 'vue'
+import {
+  getLiveBannerList,
+  getSplashScreenBannerList
+} from '@/api/activityConfig/banner'
+import Modal from './Modal.vue'
 import Plus from '~icons/ep/plus'
-import SplashScreenModal from './components/SplashScreenModal.vue'
-import { getSplashScreenList } from '@/api/eventConfig/splashScreen'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
+import { useBanner } from '../hooks'
 import { useTable } from '@/hooks/useTable'
 
 defineOptions({
-  name: 'SplashScreen'
+  name: 'BannerList'
 })
 
-// 组件实例
+const props = withDefaults(defineProps<{ isSplashScreen?: boolean }>(), {
+  isSplashScreen: false
+})
+
+const { searchColumns, tableColumns } = useBanner()
+
 const tableRef = ref<PureTableInstance>()
-const modalRef = useTemplateRef('modalRef')
-const searchParams = ref<SplashScreenSearchParams>({})
+const modalRef = ref<typeof Modal>()
+
+// 根据 isSplashScreen 使用不同的搜索参数类型
+const searchParams = ref<SearchParams>({})
+
+// 根据 isSplashScreen 使用不同的 API
+const fetchApi = props.isSplashScreen
+  ? getSplashScreenBannerList
+  : getLiveBannerList
 
 const {
   fetchData,
@@ -30,10 +45,14 @@ const {
   onSearch
 } = useTable({
   searchParams,
-  fetchApi: getSplashScreenList,
+  fetchApi,
   onError: error => {
     console.error(error)
-    message(t('eventConfig.splashScreen.error.fetchFailed'), {
+    const errorKey = props.isSplashScreen
+      ? 'banner.error.fetchSplashScreenFailed'
+      : 'banner.error.fetchFailed'
+
+    message(t(errorKey), {
       type: 'error'
     })
   }
@@ -45,17 +64,19 @@ const onReset = () => {
 }
 
 const handleCreate = () => {
-  // TODO: 实现新增功能
   modalRef.value.open('add')
 }
 
-const searchColumns = getSearchColumns()
-const tableColumns = getTableColumns()
-
-const handleEdit = (row: SplashScreenListItem) => {
-  // TODO: 实现编辑功能
+const handleEdit = (row: ListItem) => {
   modalRef.value.open('edit', row)
 }
+
+// 计算页面标题
+const pageTitle = computed(() =>
+  props.isSplashScreen
+    ? t('menus.bannerSplashScreen')
+    : t('menus.bannerLiveRoom')
+)
 </script>
 
 <template>
@@ -72,15 +93,15 @@ const handleEdit = (row: SplashScreenListItem) => {
       />
     </el-card>
 
-    <el-card class="mt-2">
+    <el-card class="mt-1">
       <PureTableBar
-        :title="$t('eventConfig.splashScreen.title')"
+        :title="pageTitle"
         :columns="tableColumns"
         @refresh="fetchData"
       >
         <template #buttons>
           <el-button
-            type="primary"
+            type="success"
             :icon="Plus"
             @click="handleCreate"
           >
@@ -111,6 +132,7 @@ const handleEdit = (row: SplashScreenListItem) => {
                 v-if="row.imgUrl"
                 :src="row.imgUrl"
                 :preview-src-list="[row.imgUrl]"
+                lazy
                 fit="contain"
                 preview-teleported
               />
@@ -133,9 +155,10 @@ const handleEdit = (row: SplashScreenListItem) => {
         </template>
       </PureTableBar>
 
-      <SplashScreenModal
+      <Modal
         ref="modalRef"
-        @confirm="fetchData"
+        :is-splash-screen="isSplashScreen"
+        @submit="fetchData"
       />
     </el-card>
   </div>

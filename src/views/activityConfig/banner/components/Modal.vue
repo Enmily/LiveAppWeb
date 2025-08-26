@@ -1,41 +1,58 @@
 <script setup lang="ts">
+import { type FormData, type ListItem, StatusEnum } from '../types'
 import {
-  type SplashScreenAddFormData,
-  type SplashScreenEditFormData,
-  SplashScreenListItem,
-  SplashScreenStatusEnum
-} from '../types'
-import {
-  addSplashScreen,
-  editSplashScreen
-} from '@/api/eventConfig/splashScreen'
-import { jumpTypeOptions, regionOptions } from '../columnsConfig'
-
+  addLiveBanner,
+  addSplashScreenBanner,
+  editLiveBanner,
+  editSplashScreenBanner
+} from '@/api/activityConfig/banner'
 import { computed, ref } from 'vue'
-import type { FormRules } from 'element-plus'
-import UploadImage from './UploadImage.vue'
+import ImageUpload from '@/components/common/ImageUpload.vue'
+import RichTextEditor from '@/components/common/RichTextEditor.vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
+import { useBanner } from '../hooks'
 
 defineOptions({
-  name: 'SplashScreenModal'
+  name: 'BannerModal'
 })
 
-const emits = defineEmits<{
-  confirm: []
-  cancel: []
+const props = defineProps<{
+  isSplashScreen: boolean
+}>()
+
+const emit = defineEmits<{
+  submit: []
 }>()
 
 const visible = ref(false)
 const loading = ref(false)
 const type = ref<'add' | 'edit'>('add')
-const modalTitle = computed(
-  () =>
-    `${type.value === 'add' ? t('buttons.add') : t('buttons.edit')} ${t('menus.splashScreen')}`
-)
+const modalTitle = computed(() => {
+  const menuKey = props.isSplashScreen
+    ? 'menus.bannerSplashScreen'
+    : 'menus.bannerLiveRoom'
+
+  return `${type.value === 'add' ? t('buttons.add') : t('buttons.edit')} ${t(menuKey)}`
+})
+const failedTips = computed(() => {
+  const add = props.isSplashScreen
+    ? t('banner.error.addSplashScreenFailed')
+    : t('banner.error.addFailed')
+  const edit = props.isSplashScreen
+    ? t('banner.error.editSplashScreenFailed')
+    : t('banner.error.editFailed')
+
+  return {
+    add,
+    edit
+  }
+})
+
+const { regionOptions, jumpTypeOptions } = useBanner()
 
 const formRef = ref<ElFormInstance>()
-const formData = ref<SplashScreenAddFormData | SplashScreenEditFormData>({
+const formData = ref<FormData>({
   title: '',
   content: '',
   lang: undefined,
@@ -43,12 +60,12 @@ const formData = ref<SplashScreenAddFormData | SplashScreenEditFormData>({
   link: '',
   imgUrl: '',
   imgMap: {},
-  useFlag: SplashScreenStatusEnum.ENABLED,
+  description: '',
+  useFlag: StatusEnum.ENABLED,
   isFullscreen: false,
-  isInnerBrowser: false,
-  sort: undefined
+  isInnerBrowser: false
 })
-const rules: FormRules = {
+const rules: ElFormRules = {
   title: [
     { required: true, message: t('validator.required'), trigger: 'blur' }
   ],
@@ -67,7 +84,7 @@ const resetForm = () => {
   formRef.value?.resetFields()
 }
 
-const open = (modalType: 'add' | 'edit', row?: SplashScreenListItem) => {
+const open = (modalType: 'add' | 'edit', row?: ListItem) => {
   visible.value = true
   type.value = modalType
   if (modalType === 'edit' && row) {
@@ -80,6 +97,7 @@ const open = (modalType: 'add' | 'edit', row?: SplashScreenListItem) => {
       link: row.link,
       imgUrl: row.imgUrl,
       imgMap: row.imgMap,
+      description: row.description || '',
       useFlag: row.useFlag,
       isFullscreen: row.isFullScreen,
       isInnerBrowser: row.isInnerBrowser,
@@ -98,7 +116,8 @@ const close = () => {
     link: '',
     imgUrl: '',
     imgMap: {},
-    useFlag: SplashScreenStatusEnum.ENABLED,
+    description: '',
+    useFlag: StatusEnum.ENABLED,
     isFullscreen: false,
     isInnerBrowser: false,
     sort: 0
@@ -106,19 +125,24 @@ const close = () => {
   visible.value = false
 }
 
-const handleConfirm = async () => {
+const handleSubmit = async () => {
   try {
     loading.value = true
     await formRef.value?.validate()
-    if (type.value === 'add') {
-      await addSplashScreen(formData.value as SplashScreenAddFormData)
-    } else {
-      await editSplashScreen(formData.value as SplashScreenEditFormData)
-    }
+
+    const add = props.isSplashScreen ? addSplashScreenBanner : addLiveBanner
+    const edit = props.isSplashScreen ? editSplashScreenBanner : editLiveBanner
+    const request = type.value === 'add' ? add : edit
+
+    await request(formData.value)
+
+    message(t('tips.operateSuccess'), {
+      type: 'success'
+    })
     close()
-    emits('confirm')
+    emit('submit')
   } catch (error) {
-    message(t('tips.operateFailed'), {
+    message(failedTips.value[type.value], {
       type: 'error'
     })
     console.error(error)
@@ -129,12 +153,10 @@ const handleConfirm = async () => {
 
 const handleCancel = () => {
   close()
-  emits('cancel')
 }
 
 defineExpose({
-  open,
-  close
+  open
 })
 </script>
 
@@ -151,7 +173,7 @@ defineExpose({
       :model="formData"
       :rules="rules"
       label-position="right"
-      label-width="auto"
+      label-width="150px"
     >
       <el-row :gutter="24">
         <el-col :span="12">
@@ -165,7 +187,7 @@ defineExpose({
 
         <el-col :span="12">
           <el-form-item
-            :label="$t('eventConfig.splashScreen.content')"
+            :label="$t('banner.content')"
             prop="content"
           >
             <el-input v-model="formData.content" />
@@ -174,16 +196,16 @@ defineExpose({
 
         <el-col :span="12">
           <el-form-item
-            :label="t('eventConfig.splashScreen.effectiveRegion')"
+            :label="t('banner.effectiveRegion')"
             prop="lang"
           >
             <el-select
               v-model="formData.lang"
-              :placeholder="t('eventConfig.splashScreen.effectiveRegion')"
+              :placeholder="t('banner.effectiveRegion')"
               style="width: 100%"
             >
               <el-option
-                v-for="option in regionOptions()"
+                v-for="option in regionOptions"
                 :key="option.value"
                 :label="option.label"
                 :value="option.value"
@@ -194,16 +216,16 @@ defineExpose({
 
         <el-col :span="12">
           <el-form-item
-            :label="t('eventConfig.splashScreen.jumpType')"
+            :label="t('banner.jumpType')"
             prop="linkType"
           >
             <el-select
               v-model="formData.linkType"
-              :placeholder="t('eventConfig.splashScreen.jumpType')"
+              :placeholder="t('banner.jumpType')"
               style="width: 100%"
             >
               <el-option
-                v-for="option in jumpTypeOptions()"
+                v-for="option in jumpTypeOptions"
                 :key="option.value"
                 :label="option.label"
                 :value="option.value"
@@ -214,23 +236,22 @@ defineExpose({
 
         <el-col :span="24">
           <el-form-item
-            :label="t('eventConfig.splashScreen.jumpAddress')"
+            :label="t('banner.jumpAddress')"
             prop="link"
           >
             <el-input
               v-model="formData.link"
-              :placeholder="t('eventConfig.splashScreen.jumpAddress')"
+              :placeholder="t('banner.jumpAddress')"
             />
           </el-form-item>
         </el-col>
 
         <el-col :span="24">
-          <el-form-item
-            :label="t('eventConfig.splashScreen.uploadImage.default')"
+          <ImageUpload
+            v-model="formData.imgUrl"
+            :label="t('banner.uploadImage.default')"
             prop="imageUrl"
-          >
-            <UploadImage v-model="formData.imgUrl" />
-          </el-form-item>
+          />
         </el-col>
 
         <el-col
@@ -238,11 +259,21 @@ defineExpose({
           :key="lang"
           :span="24"
         >
+          <ImageUpload
+            v-model="formData.imgMap[lang]"
+            :label="t(`banner.uploadImage.${lang}`)"
+          />
+        </el-col>
+
+        <el-col :span="24">
           <el-form-item
-            :label="t(`eventConfig.splashScreen.uploadImage.${lang}`)"
-            prop="imgMap[lang]"
+            :label="t('banner.description')"
+            prop="description"
           >
-            <UploadImage v-model="formData.imgMap[lang]" />
+            <RichTextEditor
+              ref="richTextEditorRef"
+              v-model="formData.description"
+            />
           </el-form-item>
         </el-col>
 
@@ -250,8 +281,8 @@ defineExpose({
           <el-form-item :label="t('common.status')">
             <el-switch
               v-model="formData.useFlag"
-              :active-value="SplashScreenStatusEnum.ENABLED"
-              :inactive-value="SplashScreenStatusEnum.DISABLED"
+              :active-value="StatusEnum.ENABLED"
+              :inactive-value="StatusEnum.DISABLED"
               :active-text="t('status.enabled')"
               :inactive-text="t('status.disabled')"
               inline-prompt
@@ -260,7 +291,7 @@ defineExpose({
         </el-col>
 
         <el-col :span="24">
-          <el-form-item :label="t('eventConfig.splashScreen.isFullScreen')">
+          <el-form-item :label="t('banner.isFullScreen')">
             <el-switch
               v-model="formData.isFullscreen"
               :active-text="t('common.yes')"
@@ -270,12 +301,13 @@ defineExpose({
           </el-form-item>
         </el-col>
 
+        <!-- 好像没用 -->
         <el-col :span="24">
-          <el-form-item :label="t('eventConfig.splashScreen.isInnerBrowser')">
+          <el-form-item :label="t('banner.isInnerBrowser')">
             <el-switch
               v-model="formData.isInnerBrowser"
-              :active-text="t('eventConfig.splashScreen.boolean.yes')"
-              :inactive-text="t('eventConfig.splashScreen.boolean.no')"
+              :active-text="t('common.yes')"
+              :inactive-text="t('common.no')"
               inline-prompt
             />
           </el-form-item>
@@ -283,13 +315,14 @@ defineExpose({
 
         <el-col :span="12">
           <el-form-item
-            :label="t('eventConfig.splashScreen.sort')"
+            :label="t('banner.sort')"
             prop="sort"
           >
             <el-input-number
               v-model="formData.sort"
               :min="0"
               style="width: 100%"
+              controls-position="right"
             />
           </el-form-item>
         </el-col>
@@ -307,9 +340,9 @@ defineExpose({
       <el-button
         type="primary"
         :loading="loading"
-        @click="handleConfirm"
+        @click="handleSubmit"
       >
-        {{ t('buttons.confirm') }}
+        {{ t('buttons.submit') }}
       </el-button>
     </template>
   </el-dialog>

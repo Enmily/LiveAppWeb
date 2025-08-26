@@ -5,9 +5,7 @@ export const getList = (data: FilterParams) =>
   http.request<ApiBaseResponse<BaseListResponse>>(
     'post',
     '/zhongben-admin/gift/gift/listByPage',
-    {
-      data
-    }
+    { data }
   )
 
 export const add = (data: object) =>

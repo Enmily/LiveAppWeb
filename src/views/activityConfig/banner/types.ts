@@ -1,13 +1,13 @@
-/** 启动屏状态枚举 */
-export enum SplashScreenStatusEnum {
+/** 状态枚举 */
+export enum StatusEnum {
   /** 禁用 */
   DISABLED = '0',
   /** 启用 */
   ENABLED = '1'
 }
 
-/** 启动屏跳转类型枚举 */
-export enum SplashScreenJumpTypeEnum {
+/** 跳转类型枚举 */
+export enum JumpTypeEnum {
   /** 球星争夺战 */
   STAR_BATTLE = '1',
   /** 违禁名单 */
@@ -40,8 +40,10 @@ export enum SplashScreenJumpTypeEnum {
   RAMADAN_GIFT_WEEKLY = '15',
   /** 充值周榜 */
   RECHARGE_WEEKLY = '16',
-  /** action类banner */
-  ACTION_BANNER = '17'
+  /** action 类 banner */
+  ACTION_BANNER = '17',
+  /** 个人页 action */
+  PERSONAL_ACTION = '18'
 }
 
 /** 生效区域枚举 */
@@ -59,47 +61,42 @@ export enum EffectiveRegionEnum {
 /** 不同语言的开屏页图片 */
 export type ImageLanguage = 'en' | 'ar' | 'tr'
 
-/** 启动屏搜索参数 */
-export interface SplashScreenSearchParams {
+/** 搜索参数 */
+export interface SearchParams {
   /** 标题 */
   title?: string
   /** 生效地区 */
   lang?: EffectiveRegionEnum
   /** 跳转类型 */
-  linkType?: SplashScreenJumpTypeEnum
+  linkType?: JumpTypeEnum
   /** 状态 */
-  useFlag?: SplashScreenStatusEnum
+  useFlag?: StatusEnum
 }
 
-/** 启动屏列表参数 */
-export interface SplashScreenListParams extends SplashScreenSearchParams {
-  /** 页码 */
-  pageNo: number
-  /** 每页条数 */
-  pageSize: number
-}
-
-/** 启动屏列表项 */
-export interface SplashScreenListItem {
+/** 列表项 */
+export interface ListItem {
   /** ID */
   id: string
   /** 标题 */
   title: string
+  /** 内容 */
   content: string
   /** 生效区域 */
   lang: EffectiveRegionEnum
   /** 跳转类型 */
-  linkType: SplashScreenJumpTypeEnum
+  linkType: JumpTypeEnum
   /** 跳转地址 */
   link: string
-  /** 图片 */
+  /** 图片（默认） */
   imgUrl: string
   /** 各区域图片 */
   imgMap: {
     [key in ImageLanguage]?: string
   }
+  /** 富文本内容 */
+  description?: string
   /** 是否使用 */
-  useFlag: SplashScreenStatusEnum
+  useFlag: StatusEnum
   /** 是否全屏 */
   isFullScreen: boolean
   /** 是否跳转内部浏览器 */
@@ -108,23 +105,18 @@ export interface SplashScreenListItem {
   sort?: number
 }
 
-/** 启动屏详情 */
-export interface SplashScreenDetail extends SplashScreenListItem {
-  /** 创建人 */
-  createBy?: string
-  /** 更新人 */
-  updateBy?: string
-}
-
-/** 启动屏新增表单数据 */
-export interface SplashScreenAddFormData {
+/** 表单数据 */
+export interface FormData {
+  /** ID */
+  id?: string
   /** 标题 */
   title: string
+  /** 内容 */
   content: string
   /** 生效区域 */
   lang: EffectiveRegionEnum
   /** 跳转类型 */
-  linkType: SplashScreenJumpTypeEnum
+  linkType: JumpTypeEnum
   /** 跳转地址 */
   link: string
   /** 图片 */
@@ -133,18 +125,14 @@ export interface SplashScreenAddFormData {
   imgMap: {
     [key in ImageLanguage]?: string
   }
+  /** 富文本内容 */
+  description: string
   /** 是否使用 */
-  useFlag: SplashScreenStatusEnum
+  useFlag: StatusEnum
   /** 是否全屏 */
   isFullscreen: boolean
   /** 是否跳转内部浏览器 */
   isInnerBrowser: boolean
   /** 排序 */
   sort?: number
-}
-
-/** 启动屏编辑表单数据 */
-export interface SplashScreenEditFormData extends SplashScreenAddFormData {
-  /** ID */
-  id: string
 }

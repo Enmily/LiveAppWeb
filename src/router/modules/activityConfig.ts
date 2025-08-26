@@ -20,6 +20,28 @@ export default {
         i18nModule: 'pushList',
         showParent: true
       }
+    },
+    {
+      path: '/activity-config/banner/live-room',
+      name: 'BannerLiveRoom',
+      component: () =>
+        import('@/views/activityConfig/banner/liveRoom/index.vue'),
+      meta: {
+        title: $t('menus.bannerLiveRoom'),
+        showParent: true,
+        i18nModule: 'banner'
+      }
+    },
+    {
+      path: '/activity-config/banner/splash-screen',
+      name: 'BannerSplashScreen',
+      component: () =>
+        import('@/views/activityConfig/banner/splashScreen/index.vue'),
+      meta: {
+        title: $t('menus.bannerSplashScreen'),
+        showParent: true,
+        i18nModule: 'banner'
+      }
     }
   ]
 }
