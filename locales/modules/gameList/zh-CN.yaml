@@ -2,7 +2,7 @@ game:
   list:
     # 游戏基本信息
     gameName: 名称
-    gameId: ID
+    gameId: 游戏 ID
     gameType: 游戏类型
     serviceProvider: 服务商
     previewUrl: 预览链接
@@ -35,6 +35,7 @@ game:
     # 搜索相关
     placeholder:
       gameName: 请输入游戏名称
+      gameId: 请输入游戏ID
       previewUrl: 请输入预览链接
       serviceProvider: 请选择服务商
       status: 请选择状态
@@ -50,3 +51,6 @@ game:
     serviceProviders:
       baishun: 百顺
       reyou: 热游
+
+    validate:
+     gameId: 游戏 ID 必须为数字

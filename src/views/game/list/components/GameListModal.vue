@@ -41,7 +41,11 @@ const formData = ref<GameAddFormData | GameEditFormData>({
 const rules: FormRules = {
   name: [{ required: true, message: t('validator.required'), trigger: 'blur' }],
   gameId: [
-    { required: true, message: t('validator.required'), trigger: 'blur' }
+    {
+      pattern: /^\d+$/,
+      message: t('game.list.validate.gameId'),
+      trigger: 'blur'
+    }
   ],
   gameType: [
     { required: true, message: t('validator.required'), trigger: 'blur' }
@@ -97,12 +101,12 @@ const close = () => {
     name: '',
     previewUrl: '',
     gameId: '',
-    gameType: GameServiceProviderEnum.BAISHUN,
+    gameType: undefined,
     supportSeven: 0,
     supportFull: 0,
     isZip: 0,
     zipActive: 0,
-    status: GameStatus.ON,
+    status: undefined,
     sort: 0
   }
   visible.value = false
@@ -169,6 +173,18 @@ defineExpose({
             <el-input
               v-model="formData.name"
               :placeholder="t('game.list.placeholder.gameName')"
+            />
+          </el-form-item>
+        </el-col>
+
+        <el-col :span="24">
+          <el-form-item
+            :label="t('game.list.gameId')"
+            prop="gameId"
+          >
+            <el-input
+              v-model="formData.gameId"
+              :placeholder="t('game.list.placeholder.gameId')"
             />
           </el-form-item>
         </el-col>
