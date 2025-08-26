@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { nextTick, watch } from 'vue'
+import Plus from '~icons/ep/plus'
 import SVGA from 'svgaplayerweb'
 import type { UploadProps } from 'element-plus'
 import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 
 defineOptions({
   name: 'EffectsUpload'
@@ -37,12 +39,12 @@ const beforeUpload: UploadProps['beforeUpload'] = file => {
     effectAcceptTypes.includes(file.type) || effectExts.includes(ext)
 
   if (!isAccept) {
-    message('仅支持 gif、jpeg、jpg、png、mp4、svga 格式文件')
+    message(t('tips.onlySupportEffect'))
   }
   return isAccept
 }
 
-const handleSuccess = (res: { message: string }) => {
+const onUploadSuccess = (res: { message: string }) => {
   model.value = res.message
 }
 
@@ -84,11 +86,11 @@ watch(
   >
     <el-upload
       accept="image/gif,image/jpeg,image/jpg,image/png,video/mp4,.svga"
-      :action="action || '/zhongben-admin/sys/common/uploadAli'"
+      :action="action || '/kiti-newadmin/zhongben-admin/sys/common/uploadAli'"
       :data="data || { biz: 'temp' }"
       :show-file-list="false"
       :before-upload="beforeUpload"
-      :on-success="handleSuccess"
+      :on-success="onUploadSuccess"
     >
       <div v-if="model">
         <template v-if="/\.(gif|png|jpe?g)$/i.test(model)">
@@ -122,12 +124,12 @@ watch(
         </template>
       </div>
 
-      <el-button
+      <div
         v-else
-        type="primary"
+        class="w-32 h-32 flex justify-center items-center border-2 border-dotted rounded-md hover:border-[var(--el-color-primary)]"
       >
-        上传{{ label }}
-      </el-button>
+        <Plus class="text-3xl text-[#8c939d] text-center" />
+      </div>
     </el-upload>
   </el-form-item>
 </template>

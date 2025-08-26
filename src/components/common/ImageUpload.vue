@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import Plus from '~icons/ep/plus'
 import type { UploadProps } from 'element-plus'
 import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 
 defineOptions({
   name: 'ImageUpload'
@@ -15,8 +17,8 @@ withDefaults(
     data?: Record<string, any>
   }>(),
   {
-    action: '/zhongben-admin/sys/common/uploadAli',
-    label: '上传图片',
+    action: '/kiti-newadmin/zhongben-admin/sys/common/uploadAli',
+    label: t('buttons.uploadImage'),
     itemClass: '',
     prop: '',
     required: false,
@@ -29,11 +31,11 @@ const beforeUpload: UploadProps['beforeUpload'] = file => {
   const isImage = file.type.startsWith('image/')
 
   if (!isImage) {
-    message('只能上传图片文件')
+    message(t('tips.uploadImageOnly'))
   }
   return isImage
 }
-const handleSuccess = (res: any) => {
+const onUploadSuccess = (res: any) => {
   img.value = res.message
 }
 </script>
@@ -50,7 +52,7 @@ const handleSuccess = (res: any) => {
       :data="data"
       :show-file-list="false"
       :before-upload="beforeUpload"
-      :on-success="handleSuccess"
+      :on-success="onUploadSuccess"
     >
       <template v-if="img">
         <el-image
@@ -61,12 +63,12 @@ const handleSuccess = (res: any) => {
         />
       </template>
 
-      <el-button
+      <div
         v-else
-        type="primary"
+        class="w-32 h-32 flex justify-center items-center border-2 border-dotted rounded-md hover:border-[var(--el-color-primary)]"
       >
-        {{ label }}
-      </el-button>
+        <Plus class="text-3xl text-[#8c939d] text-center" />
+      </div>
     </el-upload>
   </el-form-item>
 </template>

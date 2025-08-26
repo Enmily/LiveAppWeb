@@ -143,10 +143,10 @@ login:
   usernameReg: 请输入账号
 menus:
   abnormal: 异常页面
-  anchorManage: 主播管理
-  anchorPkList: PK 列表
   accountBillList: 积分流水记录
   anchorList: 主播列表
+  anchorManage: 主播管理
+  anchorPkList: PK 列表
   appConfig: App 配置
   five: '500'
   fourZeroFour: '404'
@@ -268,8 +268,10 @@ tips:
   loadMenuFailed: 查询菜单列表失败
   loadUserInfoFailed: 获取用户信息失败，请重新登录
   noChange: 无变化
+  onlySupportEffect: 仅支持 gif、jpeg、jpg、png、mp4、svga 格式文件
   operateFailed: 操作失败
   searchFailed: 搜索失败
+  uploadImageOnly: 只允许上传图片！
   withdrawFailed: 撤回失败
   withdrawSuccess: 撤回成功
 validator:

@@ -540,11 +540,9 @@ defineExpose({
       <ImageUpload
         v-model="form.giftImg"
         label="礼物 ICON"
-        action="/zhongben-admin/sys/common/uploadAli"
         item-class="gift-config-modal-form-gift-img"
         prop="giftImg"
         required
-        :data="{ biz: 'temp' }"
       />
 
       <EffectsUpload
