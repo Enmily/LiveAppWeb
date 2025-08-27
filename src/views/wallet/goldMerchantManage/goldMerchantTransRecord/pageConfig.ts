@@ -123,6 +123,10 @@ export const getPageConfig = () => {
     {
       value: '8',
       label: t('wallet.goldMerchantTransRecord.receiveFromChildMerchant')
+    },
+    {
+      value: '9',
+      label: 'USTD'
     }
   ]
 

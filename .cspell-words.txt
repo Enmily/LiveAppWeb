@@ -40,6 +40,7 @@ svip
 textareas
 unplugin
 validable
+USTD
 vite
 vueuse
 websql
