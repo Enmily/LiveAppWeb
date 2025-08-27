@@ -199,7 +199,7 @@ provide('fetchData', fetchData)
       </PlusSearch>
     </el-card>
 
-    <el-card class="mt-1">
+    <el-card class="mt-2">
       <PureTableBar
         title="用户列表"
         :columns="tableColumns"
@@ -222,7 +222,7 @@ provide('fetchData', fetchData)
           </el-button>
         </template>
 
-        <template v-slot="{ size, dynamicColumns }">
+        <template #default="{ size, dynamicColumns }">
           <PureTable
             ref="tableRef"
             min-height="50vh"

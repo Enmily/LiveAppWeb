@@ -116,6 +116,7 @@ const rules = {
     <el-card style="margin: 10px 0">
       <PureTableBar
         :title="t('menus.goldMerchantTransRecord')"
+        :columns="tableColumns"
         @refresh="fetchData"
       >
         <template #buttons>
@@ -135,37 +136,40 @@ const rules = {
           </el-button>
         </template>
 
-        <PureTable
-          border
-          :header-cell-style="headerCellStyle"
-          row-key="id"
-          align-whole="center"
-          :data="tableData"
-          :columns="tableColumns"
-          :pagination="pagination"
-          :loading="loading"
-          :loading-config="loadingConfig"
-          @page-current-change="onPageCurrentChange"
-          @page-size-change="onPageSizeChange"
-        >
-          <template #gold="{ row }">
-            <span v-if="!row.sign">{{ row.gold }}</span>
+        <template #default="{ size, dynamicColumns }">
+          <PureTable
+            border
+            :header-cell-style="headerCellStyle"
+            row-key="id"
+            align-whole="center"
+            :data="tableData"
+            :size="size"
+            :columns="dynamicColumns"
+            :pagination="pagination"
+            :loading="loading"
+            :loading-config="loadingConfig"
+            @page-current-change="onPageCurrentChange"
+            @page-size-change="onPageSizeChange"
+          >
+            <template #gold="{ row }">
+              <span v-if="!row.sign">{{ row.gold }}</span>
 
-            <span
-              v-else
-              :style="{
-                color:
-                  row.sign === '-'
-                    ? 'red'
-                    : row.sign === '+'
-                      ? 'green'
-                      : 'black'
-              }"
-            >
-              {{ row.sign + row.gold }}
-            </span>
-          </template>
-        </PureTable>
+              <span
+                v-else
+                :style="{
+                  color:
+                    row.sign === '-'
+                      ? 'red'
+                      : row.sign === '+'
+                        ? 'green'
+                        : 'black'
+                }"
+              >
+                {{ row.sign + row.gold }}
+              </span>
+            </template>
+          </PureTable>
+        </template>
       </PureTableBar>
     </el-card>
 
