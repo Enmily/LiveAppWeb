@@ -91,7 +91,7 @@ const deleteConfig = (row: AppConfigRow) => {
           </el-button>
         </template>
 
-        <template v-slot="{ size, dynamicColumns }">
+        <template #default="{ size, dynamicColumns }">
           <PureTable
             class="table-app-config"
             min-height="50vh"

@@ -145,7 +145,7 @@ const handleRole = async (row: UserInfo) => {
           </el-button>
         </template>
 
-        <template v-slot="{ size, dynamicColumns }">
+        <template #default="{ size, dynamicColumns }">
           <div
             v-if="selectedNum > 0"
             v-motion-fade

@@ -140,83 +140,91 @@ const jumpToGoldMerchant = () => {
         {{ t('wallet.goldRecord.jumpToGoldMerchant') }}
       </el-button>
     </el-card>
+
     <!-- <div>
-    <el-card>
-      <PlusSearch
-        v-model="searchForm"
-        :columns="getSearchColumns()"
-        :rules="rules"
-        needValidate
-        :hasUnfold="false"
-        :hasErrorTip="false"
-        label-width="auto"
-        label-position="right"
-        @search="onSearch"
-        @reset="handleReset"
-      />
-    </el-card>
+      <el-card>
+        <PlusSearch
+          v-model="searchForm"
+          :columns="getSearchColumns()"
+          :rules="rules"
+          need-validate
+          :hasUnfold="false"
+          :hasErrorTip="false"
+          label-width="auto"
+          label-position="right"
+          @search="onSearch"
+          @reset="handleReset"
+        />
+      </el-card>
 
-    <el-card class="mt-2">
-      <PureTableBar>
-        <template #buttons>
-          <el-upload
-            ref="uploadRef"
-            accept=".xlsx, .xls"
-            action="/kiti-newadmin/zhongben-admin/goldBatchRecord/goldBatchRecord/importExcel"
-            :headers="tokenHeader"
-            :limit="1"
-            :before-upload="handleUploadBefore"
-            :on-success="handleUploadSuccess"
-            :on-error="handleUploadError"
-            :show-file-list="false"
-          >
-            <template #trigger>
-              <el-button
-                type="primary"
-                :loading="uploadLoading"
-              >
-                {{ t('buttons.import') }}
-              </el-button>
-            </template>
-          </el-upload>
-        </template>
-
-        <PureTable
-          ref="tableRef"
-          border
-          :header-cell-style="headerCellStyle"
-          row-key="id"
-          align-whole="center"
-          :data="tableData"
+      <el-card class="mt-2">
+        <PureTableBar
+          :title="t('menus.goldRecord')"
           :columns="getTableColumns()"
-          :pagination="pagination"
-          :loading="loading"
-          :loading-config="loadingConfig"
-          @page-current-change="onPageCurrentChange"
-          @page-size-change="onPageSizeChange"
+          @refresh="onSearch"
         >
-          <template #operation="{ row }">
-            <span v-if="[2, 3, 4].includes(row.status)"> - </span>
-
-            <el-popconfirm
-              v-else
-              :title="`${t('wallet.goldRecord.stopConfirm')}?`"
-              placement="top"
-              @confirm="handleActivate(row)"
+          <template #buttons>
+            <el-upload
+              ref="uploadRef"
+              accept=".xlsx, .xls"
+              action="/kiti-newadmin/zhongben-admin/goldBatchRecord/goldBatchRecord/importExcel"
+              :headers="tokenHeader"
+              :limit="1"
+              :before-upload="handleUploadBefore"
+              :on-success="handleUploadSuccess"
+              :on-error="handleUploadError"
+              :show-file-list="false"
             >
-              <template #reference>
+              <template #trigger>
                 <el-button
-                  link
                   type="primary"
+                  :loading="uploadLoading"
                 >
-                  {{ t('goldRecord.stop') }}
+                  {{ t('buttons.import') }}
                 </el-button>
               </template>
-            </el-popconfirm>
+            </el-upload>
           </template>
-        </PureTable>
-      </PureTableBar>
-    </el-card>
-  </div> -->
+
+          <template #default="{ size, dynamicColumns }">
+            <PureTable
+              ref="tableRef"
+              border
+              :header-cell-style="headerCellStyle"
+              row-key="id"
+              align-whole="center"
+              :data="tableData"
+              :size="size"
+              :columns="dynamicColumns"
+              :pagination="pagination"
+              :loading="loading"
+              :loading-config="loadingConfig"
+              @page-current-change="onPageCurrentChange"
+              @page-size-change="onPageSizeChange"
+            >
+              <template #operation="{ row }">
+                <span v-if="[2, 3, 4].includes(row.status)"> - </span>
+
+                <el-popconfirm
+                  v-else
+                  :title="`${t('wallet.goldRecord.stopConfirm')}?`"
+                  placement="top"
+                  @confirm="handleActivate(row)"
+                >
+                  <template #reference>
+                    <el-button
+                      link
+                      type="primary"
+                    >
+                      {{ t('goldRecord.stop') }}
+                    </el-button>
+                  </template>
+                </el-popconfirm>
+              </template>
+            </PureTable>
+          </template>
+        </PureTableBar>
+      </el-card>
+    </div> -->
   </div>
 </template>

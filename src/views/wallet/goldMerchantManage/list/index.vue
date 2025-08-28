@@ -190,7 +190,7 @@ onMounted(() => {
           </el-button>
         </template>
 
-        <template v-slot="{ size, dynamicColumns }">
+        <template #default="{ size, dynamicColumns }">
           <PureTable
             ref="tableRef"
             min-height="50vh"
