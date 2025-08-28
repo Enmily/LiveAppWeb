@@ -5,11 +5,8 @@ export interface AnchorDailySalaryListSearchParams {
   queryDate?: string
 }
 
-export interface AnchorDailySalaryListParams
-  extends AnchorDailySalaryListSearchParams {
-  pageNo: number
-  pageSize: number
-}
+export type AnchorDailySalaryListParams = AnchorDailySalaryListSearchParams &
+  PageRequestParams
 
 export interface AnchorDailySalaryListItem {
   /** 主播 ID */

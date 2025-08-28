@@ -7,10 +7,8 @@ export interface AnchorGiftInfoSearchParams {
   queryDate?: string
 }
 
-export interface AnchorGiftInfoListParams extends AnchorGiftInfoSearchParams {
-  pageNo: number
-  pageSize: number
-}
+export type AnchorGiftInfoListParams = AnchorGiftInfoSearchParams &
+  PageRequestParams
 
 export interface AnchorGiftInfoListItem {
   /** 主播 ID */
