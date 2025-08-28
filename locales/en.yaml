@@ -144,6 +144,8 @@ login:
 menus:
   abnormal: Abnormal Page
   accountBillList: Points Flow Records
+  anchorDailySalaryList: Anchor Daily Salary List
+  anchorGiftInfo: Anchor Gift Info
   anchorList: Anchor List
   anchorManage: Anchor Manage
   anchorPkList: PK List

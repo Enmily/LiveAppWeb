@@ -1,0 +1,18 @@
+anchorGiftInfo:
+  title: 主播送礼详情列表
+  search:
+    anchorId: 主播 ID
+    giftSenderId: 送礼用户 ID
+    date: 日期
+  table:
+    anchorId: 主播 ID
+    anchorNickname: 主播昵称
+    giftSenderId: 送礼用户 ID
+    giftSenderNickname: 送礼用户昵称
+    giftAmount: 送礼金额
+    points: 积分
+    merchantCoinAmount: 币商金额
+    otherRecharge: 其他充值
+    point2coinAmount: 积分转币金额
+    rate: 转换率
+    giftTime: 送礼时间

@@ -1,0 +1,18 @@
+anchorGiftInfo:
+  title: Anchor Gift Details List
+  search:
+    anchorId: Anchor ID
+    giftSenderId: Gift Sender ID
+    date: Date
+  table:
+    anchorId: Anchor ID
+    anchorNickname: Anchor Nickname
+    giftSenderId: Gift Sender ID
+    giftSenderNickname: Gift Sender Nickname
+    giftAmount: Gift Amount
+    points: Points
+    merchantCoinAmount: Merchant Coin Amount
+    otherRecharge: Other Recharge
+    point2coinAmount: Points to Coin Amount
+    rate: Rate
+    giftTime: Gift Time

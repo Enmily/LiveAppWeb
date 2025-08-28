@@ -1,0 +1,20 @@
+anchorDailySalary:
+  # 主播日薪列表页面
+  title: 主播日薪列表
+
+  # 搜索表单
+  search:
+    anchorId: 主播 ID
+    sourceId: 送礼用户 ID
+    date: 日期
+
+  # 表格列
+  columns:
+    anchorId: 主播 ID
+    nickname: 主播昵称
+    totalGiftPoints: 总送礼积分
+    withdrawablePoints: 可提现积分
+    delayedPoints: 延迟发放积分
+    safeRatio: 安全比
+    levelCode: 安全等级
+    giftDate: 送礼日期

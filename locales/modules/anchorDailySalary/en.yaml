@@ -1,0 +1,20 @@
+anchorDailySalary:
+  # Anchor Daily Salary List Page
+  title: Anchor Daily Salary List
+
+  # Search Form
+  search:
+    anchorId: Anchor ID
+    sourceId: Gift Sender ID
+    date: Date
+
+  # Table Columns
+  columns:
+    anchorId: Anchor ID
+    nickname: Anchor Nickname
+    totalGiftPoints: Total Gift Points
+    withdrawablePoints: Withdrawable Points
+    delayedPoints: Delayed Points
+    safeRatio: Safety Ratio
+    levelCode: Safety Level
+    giftDate: Gift Date

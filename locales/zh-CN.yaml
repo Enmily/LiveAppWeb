@@ -144,6 +144,8 @@ login:
 menus:
   abnormal: 异常页面
   accountBillList: 积分流水记录
+  anchorDailySalaryList: 主播日薪
+  anchorGiftInfo: 主播送礼详情
   anchorList: 主播列表
   anchorManage: 主播管理
   anchorPkList: PK 列表
