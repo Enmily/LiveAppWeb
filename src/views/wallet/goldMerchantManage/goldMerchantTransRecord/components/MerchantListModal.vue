@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { getCountrySelectData, getPageConfig } from '../pageConfig'
 import { MerchantListTableRow } from '../types'
-import { getCountrySelectData } from '../pageConfig'
 import { message } from '@/utils/message'
 import { queryGoldMerchantList } from '@/api/wallet/goldMerchantManage/goldMerchantTransRecord'
 import { ref } from 'vue'
@@ -9,6 +9,7 @@ import { useTable } from '@/hooks/useTable'
 
 const visible = ref(false)
 const currentRow = ref<MerchantListTableRow>(null)
+const { merchantTypeOption } = getPageConfig()
 
 const filterDefaults = () => ({
   createTimeRange: null,
@@ -48,6 +49,12 @@ const searchColumns: SearchColumns = [
     prop: 'nickName'
   },
   {
+    label: t('common.merchantType'),
+    prop: 'merchantType',
+    valueType: 'select',
+    options: merchantTypeOption
+  },
+  {
     label: t('common.shortCountryCode'),
     prop: 'sellingCountryCodes',
     valueType: 'cascader',
@@ -56,6 +63,15 @@ const searchColumns: SearchColumns = [
       collapseTagsTooltip: true,
       maxCollapseTags: 1,
       filterable: true,
+      filterMethod: (node, keyword) => {
+        if (!keyword) {
+          return true
+        }
+
+        const label = node.label || ''
+
+        return label.toLowerCase().includes(keyword.toLowerCase())
+      },
       props: {
         multiple: true
       },
@@ -256,7 +272,7 @@ defineExpose({ open })
         v-model="queryParam"
         :rules="rules"
         :columns="searchColumns"
-        :show-number="5"
+        :show-number="6"
         label-width="auto"
         label-position="right"
         @search="onSearch"

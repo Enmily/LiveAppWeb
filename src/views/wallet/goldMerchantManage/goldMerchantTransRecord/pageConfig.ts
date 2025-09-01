@@ -140,10 +140,26 @@ export const getPageConfig = () => {
       value: 2
     },
     {
+      label: t('wallet.goldMerchantTransRecord.activity'),
+      value: 3
+    },
+    {
       label: t('wallet.goldMerchantTransRecord.custom'),
       value: 4
     }
   ]
+
+  const merchantTypeOption = [
+    {
+      label: t('wallet.goldMerchantTransRecord.merchantTypeLevel1'),
+      value: 1
+    },
+    {
+      label: t('wallet.goldMerchantTransRecord.merchantTypeLevel2'),
+      value: 2
+    }
+  ]
+
   const searchColumns: SearchColumns = [
     {
       label: t('common.userNickname'),
@@ -167,6 +183,12 @@ export const getPageConfig = () => {
         type: 'daterange',
         valueFormat: 'YYYY-MM-DD'
       }
+    },
+    {
+      label: t('common.merchantType'),
+      prop: 'merchantType',
+      valueType: 'select',
+      options: merchantTypeOption
     }
   ]
 
@@ -285,6 +307,7 @@ export const getPageConfig = () => {
     merchantBuyGoldTypeLabel2Value,
     searchColumns,
     tableColumns,
-    merchantChannelType
+    merchantChannelType,
+    merchantTypeOption
   }
 }

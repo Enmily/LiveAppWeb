@@ -6,7 +6,7 @@ wallet:
     changeTitle: 变动标题
     coinSellToIdNum: 交易对象 ID
     createTime: 时间
-    custom: 其他发放
+    custom: 自定义
     ext: 交易对象
     fileDownloadFailed: 文件下载失败
     getGoldMerchantListFailed: 获取币商列表失败
@@ -35,6 +35,6 @@ wallet:
     selectGoldMerchant: 选择币商
     sell: 售出
     transferToChildMerchant: 转给子币商
-    usdPurchase: USD 购买
+    usdPurchase: USD 充值
     whatsapp: Whatsapp
     withdrawOrder: 撤回购入
