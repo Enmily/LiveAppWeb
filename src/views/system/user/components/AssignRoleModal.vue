@@ -15,6 +15,7 @@ const form = ref<AssignRoleInfo>({
   ids: []
 })
 const visible = ref(false)
+const loading = ref(false)
 const title = computed(() => `分配 ${form.value.username} 用户的角色`)
 
 const show = (row: UserInfo) => {
@@ -30,10 +31,12 @@ const show = (row: UserInfo) => {
     ids
   }
 
+  loading.value = false
   visible.value = true
 }
 
 const submit = () => {
+  loading.value = true
   assignRoles({
     userId: form.value.userId,
     roleIds: form.value.ids
@@ -46,6 +49,9 @@ const submit = () => {
     .catch(err => {
       console.error(err)
       message('分配角色失败', { type: 'error' })
+    })
+    .finally(() => {
+      loading.value = false
     })
 }
 
@@ -94,6 +100,7 @@ defineExpose({ show })
 
       <el-button
         type="primary"
+        :loading="loading"
         @click="submit"
       >
         {{ t('buttons.submit') }}

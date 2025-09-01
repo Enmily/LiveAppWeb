@@ -32,6 +32,23 @@ export function getToken(): DataInfo<number> {
     : storageLocal().getItem(userKey)
 }
 
+export function setUserInfo(
+  userInfo: UserInfo,
+  _refreshToken?: string,
+  _expires?: number
+) {
+  const oldData: DataInfo<number> = storageLocal().getItem(userKey)
+  const refreshToken = _refreshToken ?? oldData?.refreshToken
+  const expires = _expires ?? oldData?.expires
+
+  useUserStoreHook().SET_USER(userInfo)
+  storageLocal().setItem(userKey, {
+    refreshToken,
+    expires,
+    userInfo
+  })
+}
+
 /**
  * @description 设置`token`以及一些必要信息并采用无感刷新`token`方案
  * 无感刷新：后端返回`token`（访问接口使用的`token`）、`refreshToken`（用于调用刷新`token`的接口时所需的`token`，`refreshToken`的过期时间（比如30天）应大于`token`的过期时间（比如2小时））、`expires`（`token`的过期时间）
@@ -68,11 +85,7 @@ export function setToken(data: DataInfo<Date>) {
     userInfo || storageLocal().getItem<DataInfo<number>>(userKey)?.userInfo
 
   useUserStoreHook().SET_USER(info)
-  storageLocal().setItem(userKey, {
-    refreshToken,
-    expires,
-    userInfo: info
-  })
+  setUserInfo(info, refreshToken, expires)
 }
 
 /** 删除`token`以及key值为`kiti-operation-user-info`的localStorage信息 */

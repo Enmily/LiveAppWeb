@@ -70,10 +70,12 @@ const form = ref<UserForm>(defaults())
 const title = ref('')
 const visible = ref(false)
 const isEdit = ref(false)
+const loading = ref(false)
 
 const showAdd = () => {
   title.value = '新增用户'
   form.value = defaults()
+  loading.value = false
   isEdit.value = false
   visible.value = true
 }
@@ -84,6 +86,7 @@ const showEdit = (row: UserInfo) => {
     username: row.username,
     nickname: row.nickname
   }
+  loading.value = false
   isEdit.value = true
   visible.value = true
 }
@@ -94,6 +97,7 @@ const submit = async () => {
     return
   }
 
+  loading.value = true
   try {
     let res = null
 
@@ -121,6 +125,8 @@ const submit = async () => {
   } catch (e) {
     console.error(e)
     message(t('submit.failed'), { type: 'error' })
+  } finally {
+    loading.value = false
   }
 }
 
@@ -274,6 +280,7 @@ defineExpose({ showAdd, showEdit })
 
       <el-button
         type="primary"
+        :loading="loading"
         @click="submit"
       >
         {{ t('buttons.submit') }}

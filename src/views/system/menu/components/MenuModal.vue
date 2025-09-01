@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import type { MenuItemForm, MenuTreeItem } from '../../types'
+import {
+  MenuTypeEnum,
+  menuTypeOptions,
+  showLinkOptions,
+  showParentOptions
+} from '../enums'
 import { addMenu, updateMenu } from '@/api/system'
 import { computed, ref, toRaw } from 'vue'
-import { menuTypeOptions, showLinkOptions, showParentOptions } from '../enums'
 import ReCol from '@/components/ReCol'
 import Segmented from '@/components/ReSegmented'
 import { message } from '@/utils/message'
@@ -18,7 +23,9 @@ const ruleFormRef = ref<ElFormInstance>()
 const title = ref('')
 const visible = ref(false)
 const isEdit = ref(false)
-const isBtn = computed(() => form.value.menuType === 1)
+const loading = ref(false)
+
+const isInner = computed(() => form.value.menuType === MenuTypeEnum.INNER)
 
 const defaults = (): MenuItemForm => ({
   menuType: 0,
@@ -54,6 +61,7 @@ const showAdd = (higherMenuOptions: MenuTreeItem[] = [], parentId = '') => {
     parentId
   }
   isEdit.value = false
+  loading.value = false
   visible.value = true
 }
 const showEdit = (
@@ -69,6 +77,7 @@ const showEdit = (
   // 不需要 children 字段
   delete form.value.children
 
+  loading.value = false
   isEdit.value = true
   visible.value = true
 }
@@ -85,7 +94,7 @@ const submit = async () => {
   }
 
   delete formData.higherMenuOptions
-  if (isBtn.value) {
+  if (isInner.value) {
     const removeKeys = [
       'name',
       'path',
@@ -103,6 +112,7 @@ const submit = async () => {
     delete formData.auths
   }
 
+  loading.value = true
   try {
     isEdit.value ? await updateMenu(formData) : await addMenu(formData)
 
@@ -111,7 +121,9 @@ const submit = async () => {
     visible.value = false
   } catch (e) {
     console.error(e)
-    message('操作失败', { type: 'error' })
+    message(t('submit.failed'), { type: 'error' })
+  } finally {
+    loading.value = false
   }
 }
 
@@ -207,7 +219,7 @@ defineExpose({ showAdd, showEdit })
         </ReCol>
 
         <ReCol
-          v-if="!isBtn"
+          v-if="!isInner"
           :value="12"
           :xs="24"
           :sm="24"
@@ -231,7 +243,7 @@ defineExpose({ showAdd, showEdit })
         </ReCol>
 
         <ReCol
-          v-if="!isBtn"
+          v-if="!isInner"
           :value="12"
           :xs="24"
           :sm="24"
@@ -319,7 +331,7 @@ defineExpose({ showAdd, showEdit })
         </ReCol>
 
         <ReCol
-          v-show="!isBtn"
+          v-show="!isInner"
           :value="12"
           :xs="24"
           :sm="24"
@@ -327,7 +339,7 @@ defineExpose({ showAdd, showEdit })
           <el-form-item prop="icon">
             <template #label>
               <el-tooltip
-                content="e.g. `ep:lollipop`"
+                content="e.g. `ep:lollipop` | `ri/calendar-event-line`"
                 placement="top"
               >
                 <span>菜单图标</span>
@@ -343,7 +355,7 @@ defineExpose({ showAdd, showEdit })
         </ReCol>
 
         <ReCol
-          v-if="isBtn"
+          v-if="isInner"
           :value="12"
           :xs="24"
           :sm="24"
@@ -367,7 +379,7 @@ defineExpose({ showAdd, showEdit })
         </ReCol>
 
         <ReCol
-          v-if="!isBtn"
+          v-if="!isInner"
           :value="12"
           :xs="24"
           :sm="24"
@@ -391,7 +403,7 @@ defineExpose({ showAdd, showEdit })
         </ReCol>
 
         <ReCol
-          v-show="!isBtn"
+          v-show="!isInner"
           :value="12"
           :xs="24"
           :sm="24"
@@ -410,7 +422,7 @@ defineExpose({ showAdd, showEdit })
         </ReCol>
 
         <ReCol
-          v-show="!isBtn"
+          v-show="!isInner"
           :value="12"
           :xs="24"
           :sm="24"
@@ -436,6 +448,7 @@ defineExpose({ showAdd, showEdit })
 
         <el-button
           type="primary"
+          :loading="loading"
           @click="submit"
         >
           {{ t('buttons.submit') }}

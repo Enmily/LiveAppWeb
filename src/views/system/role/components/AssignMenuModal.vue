@@ -20,7 +20,8 @@ const treeRef = ref<typeof ElTreeV2>()
 const visible = ref(false)
 const isExpandAll = ref(false)
 const isSelectAll = ref(false)
-const isLinkage = ref(true)
+const isLinkage = ref(false)
+const loading = ref(false)
 const treeSearchValue = ref('')
 
 const expandOrCollapse = `${t('table.expand')}/${t('table.collapse')}`
@@ -48,6 +49,8 @@ const submit = () => {
   const ids = treeRef.value.getCheckedKeys()
   const { roleId } = curRow.value
 
+  loading.value = true
+
   assignMenus({ roleId, menuIds: ids })
     .then(() => {
       message(t('submit.success'), { type: 'success' })
@@ -57,6 +60,9 @@ const submit = () => {
     .catch(err => {
       console.error(err)
       message(t('submit.failed'), { type: 'error' })
+    })
+    .finally(() => {
+      loading.value = false
     })
 }
 const onQueryChanged = (query: string) => {
@@ -79,6 +85,7 @@ onMounted(() => {
 const show = (row: RoleItem) => {
   curRow.value = row
   visible.value = true
+  loading.value = false
 
   // 重置树
   nextTick(() => {
@@ -149,6 +156,7 @@ defineExpose({
 
       <el-button
         type="primary"
+        :loading="loading"
         @click="submit"
       >
         {{ t('buttons.submit') }}

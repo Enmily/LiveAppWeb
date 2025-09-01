@@ -37,6 +37,7 @@ import { getConfig } from '@/config'
 import remainingRouter from './modules/remaining'
 import { useMultiTagsStoreHook } from '@/store/modules/multiTags'
 import { usePermissionStoreHook } from '@/store/modules/permission'
+import { useUserStoreHook } from '@/store/modules/user'
 
 /** 除以下路由文件外，其他均为后端路由 */
 const modules: Record<string, any> = import.meta.glob(
@@ -166,6 +167,14 @@ router.beforeEach(async (to: ToRouteType, _from, next) => {
         usePermissionStoreHook().wholeMenus.length === 0 &&
         to.path !== '/login'
       ) {
+        try {
+          // 立即执行一次，确保路由是根据最新用户信息生成的
+          await useUserStoreHook().getNewUserInfo()
+        } catch {
+          next({ path: '/login' })
+          return
+        }
+
         initRouter().then((router: Router) => {
           if (!useMultiTagsStoreHook().getMultiTagsCache) {
             const { path } = to

@@ -35,7 +35,9 @@ export const postLogin = (data: LoginParams) =>
 
 /** 更新当前用户信息 */
 export const getUserInfo = () =>
-  http.request<BaseResponse<UserInfo>>('get', '/api/auth/user/info')
+  http
+    .request<BaseResponse<UserInfo>>('get', '/api/auth/user/info')
+    .then(checkResponse)
 
 /** 刷新用户信息`token` */
 export const refreshTokenApi = (data?: object) =>

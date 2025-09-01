@@ -41,16 +41,19 @@ const defaults = (): RoleForm => ({
 const form = ref<RoleForm>(defaults())
 const title = ref('')
 const visible = ref(false)
+const loading = ref(false)
 const isEdit = ref(false)
 let origin = null
 
 const showAdd = () => {
+  loading.value = false
   title.value = t('buttons.add')
   form.value = defaults()
   isEdit.value = false
   visible.value = true
 }
 const showEdit = (row: RoleItem) => {
+  loading.value = false
   title.value = t('buttons.edit')
   origin = structuredClone(toRaw(row))
 
@@ -68,6 +71,8 @@ const submit = async () => {
   if (!valid) {
     return
   }
+
+  loading.value = true
 
   try {
     let res = null
@@ -99,6 +104,8 @@ const submit = async () => {
   } catch (e) {
     console.error(e)
     message(t('submit.failed'), { type: 'error' })
+  } finally {
+    loading.value = false
   }
 }
 
@@ -243,6 +250,7 @@ defineExpose({ showAdd, showEdit })
 
       <el-button
         type="primary"
+        :loading="loading"
         @click="submit"
       >
         {{ t('buttons.submit') }}

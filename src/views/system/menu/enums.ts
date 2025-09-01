@@ -1,21 +1,18 @@
 import type { OptionsType } from '@/components/ReSegmented'
 
+enum MenuTypeEnum {
+  MENU = 0,
+  INNER = 1
+}
+
 const menuTypeOptions: OptionsType[] = [
   {
     label: '菜单',
-    value: 0
+    value: MenuTypeEnum.MENU
   },
-  /* {
-    label: 'iframe',
-    value: 1
-  },
-  {
-    label: '外链',
-    value: 2
-  }, */
   {
     label: '页面内',
-    value: 1
+    value: MenuTypeEnum.INNER
   }
 ]
 
@@ -45,4 +42,4 @@ const showParentOptions: OptionsType[] = [
   }
 ]
 
-export { menuTypeOptions, showLinkOptions, showParentOptions }
+export { menuTypeOptions, showLinkOptions, showParentOptions, MenuTypeEnum }

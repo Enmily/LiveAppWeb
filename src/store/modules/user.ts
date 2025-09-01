@@ -3,6 +3,7 @@ import {
   getToken,
   removeToken,
   setToken,
+  setUserInfo,
   userKey
 } from '@/utils/auth'
 import { type LoginParams, getUserInfo, postLogin } from '@/api/user'
@@ -74,15 +75,17 @@ export const useUserStore = defineStore('pure-user', {
       resetRouter()
       router.push('/login')
     },
-    /** 登录后获取最新用户信息 */
+    /** （已登录状态）获取最新用户信息 */
     async getNewUserInfo() {
       return getUserInfo()
         .then(res => {
           this.SET_USER(res.result)
+          setUserInfo(res.result)
         })
         .catch(() => {
           message(t('tips.loadUserInfoFailed'))
           this.logOut()
+          return Promise.reject()
         })
     },
     /** 刷新`token` */
@@ -113,8 +116,6 @@ export const useUserStore = defineStore('pure-user', {
 
       // 如果用户已登录且有有效的token，启动轮询
       if (userInfo && getToken()?.token) {
-        // 立即执行一次
-        this.getNewUserInfo()
         this.startUserInfoPolling()
       }
     }
