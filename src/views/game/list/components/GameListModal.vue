@@ -138,9 +138,8 @@ const handleCancel = () => {
   emits('cancel')
 }
 
-const modalTitle = computed(
-  () =>
-    `${type.value === 'add' ? t('game.list.addGame') : t('game.list.editGame')}`
+const modalTitle = computed(() =>
+  type.value === 'add' ? t('game.list.addGame') : t('game.list.editGame')
 )
 
 defineExpose({
