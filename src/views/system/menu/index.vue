@@ -159,7 +159,7 @@ const onFullscreen = () => {
           </el-button>
         </template>
 
-        <template v-slot="{ size, dynamicColumns }">
+        <template #default="{ size, dynamicColumns }">
           <PureTable
             ref="tableRef"
             row-key="id"

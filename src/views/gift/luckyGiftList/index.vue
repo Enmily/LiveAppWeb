@@ -178,7 +178,7 @@ onMounted(async () => {
 
 <template>
   <div class="page-gift-lucky-list">
-    <el-card class="mt-1">
+    <el-card>
       <PlusSearch
         v-model="filter"
         :columns="searchColumns"
@@ -190,8 +190,12 @@ onMounted(async () => {
       />
     </el-card>
 
-    <el-card class="mt-1">
-      <PureTableBar title="">
+    <el-card class="mt-2">
+      <PureTableBar
+        :title="t('menus.luckyGiftList')"
+        :columns="columns"
+        @refresh="listTable"
+      >
         <template #buttons>
           <el-button
             type="primary"
@@ -201,21 +205,24 @@ onMounted(async () => {
           </el-button>
         </template>
 
-        <PureTable
-          ref="tableRef"
-          class-name="table-gift-lucky-list"
-          min-height="50vh"
-          max-height="68vh"
-          alignWhole="center"
-          border
-          :data="tableData"
-          :columns="columns"
-          :pagination="pagination"
-          :loading="loading"
-          :loading-config="loadingConfig"
-          @page-size-change="onPageSizeChange"
-          @page-current-change="onPageCurrentChange"
-        />
+        <template #default="{ size, dynamicColumns }">
+          <PureTable
+            ref="tableRef"
+            class-name="table-gift-lucky-list"
+            min-height="50vh"
+            max-height="68vh"
+            align-whole="center"
+            :size="size"
+            border
+            :data="tableData"
+            :columns="dynamicColumns"
+            :pagination="pagination"
+            :loading="loading"
+            :loading-config="loadingConfig"
+            @page-size-change="onPageSizeChange"
+            @page-current-change="onPageCurrentChange"
+          />
+        </template>
       </PureTableBar>
     </el-card>
   </div>

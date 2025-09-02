@@ -1,9 +1,12 @@
 import type {
   GoldMerchantSuggestedPriceFormData,
   GoldMerchantSuggestedPriceListItem,
-  GoldMerchantSuggestedPriceListParams
+  GoldMerchantSuggestedPriceSearchParams
 } from '@/views/wallet/goldMerchantManage/suggestedPrice/types'
 import { http } from '@/utils/http'
+
+type GoldMerchantSuggestedPriceListParams =
+  GoldMerchantSuggestedPriceSearchParams & PageRequestParams
 
 export const getGoldMerchantSuggestedSellingPriceList = (
   params: GoldMerchantSuggestedPriceListParams

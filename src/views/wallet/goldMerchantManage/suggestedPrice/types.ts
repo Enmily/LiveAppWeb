@@ -3,12 +3,6 @@ export interface GoldMerchantSuggestedPriceSearchParams {
   sendGold?: number
 }
 
-export interface GoldMerchantSuggestedPriceListParams
-  extends GoldMerchantSuggestedPriceSearchParams {
-  pageNo: number
-  pageSize: number
-}
-
 export interface GoldMerchantSuggestedPriceListItem {
   id: string
   gold: number

@@ -18,11 +18,6 @@ export interface GoldMerchantSearchParams {
   forTest?: number
 }
 
-export interface GoldMerchantListParams extends GoldMerchantSearchParams {
-  pageNo: number
-  pageSize: number
-}
-
 export interface GoldMerchantListItem {
   id: string
   userId: string

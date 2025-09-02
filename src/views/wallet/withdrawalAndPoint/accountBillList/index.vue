@@ -106,6 +106,7 @@ const handleUserAccount = () => {
     <el-card class="mt-2">
       <PureTableBar
         :title="t('menus.accountBillList')"
+        :columns="tableColumns"
         @refresh="onSearch"
       >
         <template #buttons>
@@ -125,20 +126,23 @@ const handleUserAccount = () => {
           </el-button>
         </template>
 
-        <PureTable
-          ref="tableRef"
-          border
-          :header-cell-style="headerCellStyle"
-          row-key="id"
-          align-whole="center"
-          :data="tableData"
-          :columns="tableColumns"
-          :pagination="pagination"
-          :loading="loading"
-          :loading-config="loadingConfig"
-          @page-current-change="onPageCurrentChange"
-          @page-size-change="onPageSizeChange"
-        />
+        <template #default="{ size, dynamicColumns }">
+          <PureTable
+            ref="tableRef"
+            border
+            :header-cell-style="headerCellStyle"
+            row-key="id"
+            align-whole="center"
+            :data="tableData"
+            :size="size"
+            :columns="dynamicColumns"
+            :pagination="pagination"
+            :loading="loading"
+            :loading-config="loadingConfig"
+            @page-current-change="onPageCurrentChange"
+            @page-size-change="onPageSizeChange"
+          />
+        </template>
       </PureTableBar>
     </el-card>
 

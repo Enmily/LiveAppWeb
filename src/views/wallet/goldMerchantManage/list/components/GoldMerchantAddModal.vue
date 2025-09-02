@@ -3,9 +3,12 @@ import type { FormInstance, FormRules } from 'element-plus'
 import type {
   GoldMerchantAddFormData,
   GoldMerchantListItem,
-  GoldMerchantListParams
+  GoldMerchantSearchParams
 } from '../types'
-import type { UserListSearchParams, UserListTableRow } from '@/types/user'
+import type {
+  UserListSearchParams,
+  UserListTableRow
+} from '@/views/user/list/types'
 import {
   addGoldMerchant,
   getGoldMerchantList
@@ -460,7 +463,7 @@ defineExpose({
         </template>
       </ListModal>
 
-      <!-- @vue-generic { GoldMerchantListParams, GoldMerchantListItem } -->
+      <!-- @vue-generic { GoldMerchantSearchParams, GoldMerchantListItem } -->
       <ListModal
         ref="goldMerchantListModalRef"
         :title="t('menus.goldMerchantList')"

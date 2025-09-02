@@ -8,7 +8,10 @@ import {
   VIDEO_STATUS_MAP,
   VIP_LEVEL_MAP
 } from '@/constants/user'
-import type { UserDetailColumn, UserListTableRow } from '@/types/user'
+import type {
+  UserDetailColumn,
+  UserListTableRow
+} from '@/views/user/list/types'
 import { ref } from 'vue'
 
 const visible = ref(false)

@@ -40,6 +40,7 @@ svip
 textareas
 unplugin
 validable
+USTD
 vite
 vueuse
 websql
@@ -49,7 +50,5 @@ openxmlformats
 officedocument
 spreadsheetml
 Tokelau
-baishun
 Baishun
-reyou
 Reyou

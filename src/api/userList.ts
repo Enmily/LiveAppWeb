@@ -4,7 +4,7 @@ import type {
   UserListSearchParams,
   UserListTableRow,
   VipInfo
-} from '@/types/user'
+} from '@/views/user/list/types'
 import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 

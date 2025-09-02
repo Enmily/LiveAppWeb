@@ -81,7 +81,7 @@ const handleDelete = async (row: GoldMerchantSuggestedPriceListItem) => {
           </el-button>
         </template>
 
-        <template v-slot="{ size, dynamicColumns }">
+        <template #default="{ size, dynamicColumns }">
           <PureTable
             min-height="50vh"
             max-height="68vh"
