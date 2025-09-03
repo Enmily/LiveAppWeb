@@ -1,6 +1,7 @@
 adha
 axios
 backtop
+baishun
 cascader
 cssinject
 datetimerange
@@ -32,6 +33,7 @@ pureadmin
 qing
 Rica
 rbga
+reyou
 spreadsheetml
 sroll
 svgaplayerweb
