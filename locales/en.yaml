@@ -143,6 +143,7 @@ login:
   usernameReg: Please enter username
 menus:
   abnormal: Abnormal Page
+  activityConfig: Activity Config
   accountBillList: Points Flow Records
   anchorDailySalaryList: Anchor Daily Salary List
   anchorGiftInfo: Anchor Gift Info
@@ -176,6 +177,7 @@ menus:
   permissionButtonRouter: Route return button permission
   permissionPage: Page Permission
   purchaseTransfer: Purchase & Transfer Records
+  pushList: Push List
   rechargeAndCoin: Recharge & Coin
   role: Role Manage
   system: System Manage

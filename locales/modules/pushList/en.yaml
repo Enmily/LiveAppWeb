@@ -1,0 +1,60 @@
+pushList:
+  publishDate: publish date
+  isUserPackage: is user package
+  jumpPosition: jump position
+  publishCountry: publish country
+  publishStatus: publish status
+  pushTitle: push title
+  pushContent: push content
+  jumpUrl: jump url
+  jumpType: jump type
+  pushImage: push image
+  operator: operator
+  createTime: create time
+  publishUserPackage: publish user package
+  operationRecord: operation record
+  breakConfirm: break confirm
+  break: break
+  breakSuccess: break success
+  multiLanguage: multi language
+  uploadImage: upload image
+  uploadFile: upload file
+  templateDownload: template download
+  pleaseSelect: please select
+  publishStatusOption:
+    terminate: terminate
+    importing: importing
+    waiting: waiting
+    sending: sending
+    sendSuccess: send success
+    error: error
+  jumpTypeOption:
+    inviteCode: invite code
+    webPage: web page
+    kitiVip: kiti vip
+    daily: daily
+    weekly: weekly
+    userPersonalPage: user personal page
+  pushOperateRule:
+    pushTitle: please input push title
+    pushContent: please input push content
+    sendTime: please select send time
+    jumpLink: please input jump link
+    sendCountry: please select send country
+    jumpType: please select jump position
+  fileUploadTips:
+    noContent: Failed to retrieve file content, please try again.
+    noSheet: No available worksheets found in the Excel file, please check the file format.
+    contentInsufficient: Insufficient file content, please check. Requires header + at least one row of content.
+    parseFailed: File parsing failed, please confirm the format is correct.
+    readFailed: File read failed, please try again.
+  languageModal:
+    placeholder:
+      default: please input default content
+      ar: please input arabic content
+      tr: please input turkish content
+      en: please input english content
+    label:
+      ar: AR
+      tr: TR
+      en: EN

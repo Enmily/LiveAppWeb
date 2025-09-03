@@ -143,6 +143,7 @@ login:
   usernameReg: 请输入账号
 menus:
   abnormal: 异常页面
+  activityConfig: 活动配置
   accountBillList: 积分流水记录
   anchorDailySalaryList: 主播日薪
   anchorGiftInfo: 主播送礼详情
@@ -176,6 +177,7 @@ menus:
   permissionButtonRouter: 路由返回按钮权限
   permissionPage: 页面权限
   purchaseTransfer: 收购 & 转赠记录
+  pushList: push 列表
   rechargeAndCoin: 充值 & 金币管理
   role: 角色管理
   system: 系统管理

@@ -1,0 +1,60 @@
+pushList:
+  publishDate: 发布日期
+  isUserPackage: 是否人群包
+  jumpPosition: 跳转位置
+  publishCountry: 发布国家
+  publishStatus: 发布状态
+  pushTitle: push 标题
+  pushContent: push 内容
+  jumpUrl: 跳转链接
+  jumpType: 跳转类型
+  pushImage: push 配图
+  operator: 操作人
+  createTime: 任务创建时间
+  publishUserPackage: 发布人群包
+  operationRecord: 操作记录
+  breakConfirm: 确定中断吗?
+  break: 中断
+  breakSuccess: 中断成功
+  multiLanguage: 多语言
+  uploadImage: 上传图片
+  uploadFile: 上传文件
+  templateDownload: 模版下载
+  pleaseSelect: 请选择
+  publishStatusOption:
+    terminate: 终止
+    importing: 导入用户中
+    waiting: 待发送
+    sending: 发送中
+    sendSuccess: 发送成功
+    error: 出错
+  jumpTypeOption:
+    inviteCode: 邀请码页面
+    webPage: 内嵌web页
+    kitiVip: Kiti VIP
+    daily: 日榜
+    weekly: 周榜
+    userPersonalPage: 用户个人页
+  pushOperateRule:
+    pushTitle: 请输入push标题!
+    pushContent: 请输入push内容!
+    sendTime: 请选择发送时间!
+    jumpLink: 请输入跳转链接!
+    sendCountry: 请选择发布国家!
+    jumpType: 请选择跳转位置!
+  fileUploadTips:
+    noContent: 未获取到文件内容，请重试。
+    noSheet: Excel 文件中没有可用的工作表，请检查文件格式。
+    contentInsufficient: 文件内容不足，请检查。需要表头 + 至少一行内容。
+    parseFailed: 文件解析失败，请确认格式是否正确。
+    readFailed: 文件读取失败，请重试。
+  languageModal:
+    placeholder:
+      default: 请输入默认内容
+      ar: 请输入阿拉伯语内容
+      tr: 请输入土耳其语内容
+      en: 请输入英语内容
+    label:
+      ar: 阿拉伯语 AR
+      tr: 土耳其语 TR
+      en: 英语 EN

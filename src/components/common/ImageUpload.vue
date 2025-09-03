@@ -14,6 +14,7 @@ withDefaults(
     itemClass?: string
     prop?: string
     required?: boolean
+    headers?: Record<string, any>
     data?: Record<string, any>
   }>(),
   {
@@ -50,6 +51,7 @@ const onUploadSuccess = (res: any) => {
       :class="itemClass"
       :action="action"
       :data="data"
+      :headers="headers"
       :show-file-list="false"
       :before-upload="beforeUpload"
       :on-success="onUploadSuccess"
