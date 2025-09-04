@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { COUNTRY_OPTIONS } from '@/constants/common'
+import { computed } from 'vue'
 
 defineOptions({
   name: 'CountryCascader'
 })
 
-// 拷贝一份，避免多个地方同时使用一个源
-const countryOptions = COUNTRY_OPTIONS.map(x => ({ ...x }))
-
-withDefaults(
+const props = withDefaults(
   defineProps<{
     label?: string
     prop?: string
@@ -18,6 +16,7 @@ withDefaults(
     required?: boolean
     valueList?: string[]
     placeholder?: string
+    options?: any[] // 新增：支持外部传入选项
   }>(),
   {
     label: '上线国家',
@@ -27,9 +26,21 @@ withDefaults(
     maxTags: 3,
     required: false,
     // valueList
-    placeholder: '请选择上线国家'
+    placeholder: '请选择上线国家',
+    options: undefined // 默认为 undefined，表示使用内部默认选项
   }
 )
+
+// 使用计算属性，根据是否传入外部选项决定使用哪个数据源
+// 拷贝一份，避免多个地方同时使用一个源
+const countryOptions = computed(() => {
+  if (props.options) {
+    // 如果外部传入了选项，使用外部选项
+    return props.options.map(x => ({ ...x }))
+  }
+  // 否则使用默认选项
+  return COUNTRY_OPTIONS.map(x => ({ ...x }))
+})
 const countries = defineModel<string[][]>()
 const emit = defineEmits(['change'])
 
@@ -50,7 +61,8 @@ const handleCountryChange = (val: string[][]) => {
     }
   }
 
-  countryOptions.forEach(item => handleAll(item, hasAll))
+  // 使用计算属性的值
+  countryOptions.value.forEach(item => handleAll(item, hasAll))
 
   emit('change', result)
 }

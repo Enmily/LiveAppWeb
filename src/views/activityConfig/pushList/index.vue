@@ -1,10 +1,10 @@
 <script lang="ts" setup>
+import { countryOptions, getPageConfig } from './pageConfig'
 import { newQueryPushList, stopPush } from '@/api/activityConfig/pushList'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import OperationRecordModal from './components/OperateLogModal.vue'
 import type { PushListFilter } from './types'
 import PushOperationModal from './components/PushOperationModal.vue'
-import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
@@ -114,6 +114,7 @@ const handleLog = row => {
             v-model="countries"
             :label="''"
             :maxTags="1"
+            :options="countryOptions"
             @change="(val: string[]) => (searchForm.sendCountry = val)"
           />
         </template>

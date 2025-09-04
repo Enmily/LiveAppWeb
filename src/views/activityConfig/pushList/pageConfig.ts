@@ -1,5 +1,15 @@
+import { COUNTRY_OPTIONS } from '@/constants/common'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
+
+// 创建一个新数组，复制 COUNTRY_OPTIONS 的内容
+export const countryOptions = [...COUNTRY_OPTIONS]
+
+// 在第三个位置（索引为2）插入 CN 值
+countryOptions.splice(2, 0, {
+  label: 'CN',
+  value: 'CN'
+})
 
 export const getPageConfig = () => {
   const publishStatusOptions = [

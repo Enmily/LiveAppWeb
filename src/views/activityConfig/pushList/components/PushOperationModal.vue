@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { addPush, editPush } from '@/api/activityConfig/pushList'
 import { computed, nextTick, ref } from 'vue'
-import { COUNTRY_OPTIONS } from '@/constants/common'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import ImageUpload from '@/components/common/ImageUpload.vue'
 import LanguageModal from './LanguageModal.vue'
 import { PushOperationType } from '../types'
+import { countryOptions } from '../pageConfig'
 import { getPageConfig } from '../pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -68,7 +68,7 @@ const convertCountriesToCascaderFormat = (
     }
 
     // 查找该值属于哪个父级
-    for (const parentOption of COUNTRY_OPTIONS) {
+    for (const parentOption of countryOptions) {
       if (parentOption.children) {
         const childOption = parentOption.children.find(
           child => child.value === value
@@ -481,6 +481,7 @@ defineExpose({ handleEdit, handleAdd })
             :label="''"
             item-style="width: 220px"
             :maxTags="1"
+            :options="countryOptions"
             @change="(val: string[]) => (formModel.sendCountry = val)"
           />
         </el-form-item>
