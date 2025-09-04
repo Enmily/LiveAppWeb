@@ -12,9 +12,15 @@ anchorDailySalary:
   columns:
     anchorId: 主播 ID
     nickname: 主播昵称
-    totalGiftPoints: 总送礼积分
+    getType: 发放类型
+    totalGiftPoints: 积分总数
     withdrawablePoints: 可提现积分
     delayedPoints: 延迟发放积分
     safeRatio: 安全比
     levelCode: 安全等级
     giftDate: 送礼日期
+
+  getTypeOptions:
+    anchor: 主播佣金
+    gift: 送礼
+    agent: 代理佣金

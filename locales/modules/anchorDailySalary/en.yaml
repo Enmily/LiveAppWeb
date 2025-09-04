@@ -12,9 +12,15 @@ anchorDailySalary:
   columns:
     anchorId: Anchor ID
     nickname: Anchor Nickname
+    getType: Sender Type
     totalGiftPoints: Total Gift Points
     withdrawablePoints: Withdrawable Points
     delayedPoints: Delayed Points
     safeRatio: Safety Ratio
     levelCode: Safety Level
     giftDate: Gift Date
+
+  getTypeOptions:
+    anchor: Anchor Commission
+    gift: Gift
+    agent: Agent Commission

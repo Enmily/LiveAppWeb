@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="TParams = any, TData = any">
-import { type CSSProperties, ref, toRaw } from 'vue'
+import { type CSSProperties, computed, ref, toRaw, useSlots } from 'vue'
 import { type UseTableOptions, useTable } from '@/hooks/useTable'
 import type { CellStyle } from 'element-plus'
 import type { FieldValues } from 'plus-pro-components'
@@ -138,6 +138,9 @@ const emits = defineEmits<{
 
 const tableRef = ref(null)
 
+// 获取插槽
+const slots = useSlots()
+
 // 解构 props，分离 Dialog 属性和 Table 属性
 const {
   searchParams,
@@ -213,6 +216,78 @@ const {
   fetchApi,
   transformParams
 })
+
+// 插槽过滤的 computed 属性
+/**
+ * 过滤出 PlusSearch 的动态插槽
+ */
+const plusSearchDynamicSlots = computed(() =>
+  Object.keys(slots).filter(
+    name =>
+      name.startsWith('plus-field-') ||
+      name.startsWith('plus-label-') ||
+      name.startsWith('plus-extra-')
+  )
+)
+
+/**
+ * 过滤出 PureTable 的插槽（排除 PureTableBar 专用插槽）
+ */
+const pureTableSlots = computed(() => {
+  const excludedSlots = ['tableBarTitle', 'tableBarButtons']
+
+  return Object.keys(slots).filter(name => !excludedSlots.includes(name))
+})
+
+/**
+ * 过滤出所有可用插槽（用于不显示工具栏时的 PureTable）
+ */
+const allAvailableSlots = computed(() => Object.keys(slots))
+
+/**
+ * 过滤出 el-dialog 的插槽（排除已被其他组件使用的插槽）
+ */
+const dialogSlots = computed(() => {
+  const excludedSlots = [
+    'default',
+    'tableBarTitle',
+    'tableBarButtons',
+    'searchFooter',
+    'searchTooltipIcon'
+  ]
+
+  return Object.keys(slots).filter(name => {
+    // 排除基础排除列表
+    if (excludedSlots.includes(name)) {
+      return false
+    }
+
+    // 排除 PlusSearch 动态插槽
+    if (
+      name.startsWith('plus-field-') ||
+      name.startsWith('plus-label-') ||
+      name.startsWith('plus-extra-')
+    ) {
+      return false
+    }
+
+    return true
+  })
+})
+
+/**
+ * 检查插槽名是否为 PlusSearch 动态插槽
+ */
+const isPlusSearchDynamicSlot = (name: string) =>
+  name.startsWith('plus-field-') ||
+  name.startsWith('plus-label-') ||
+  name.startsWith('plus-extra-')
+
+/**
+ * 检查插槽名是否为 PureTable 可用插槽
+ */
+const isPureTableSlot = (name: string) =>
+  !['tableBarTitle', 'tableBarButtons'].includes(name)
 
 /**
  * 设置当前选中行
@@ -346,7 +421,41 @@ defineExpose({
         :default-values="defaultSearchParams as FieldValues"
         @search="onSearch"
         @reset="onReset"
-      />
+      >
+        <!-- 透传 PlusSearch 的 footer 插槽 -->
+        <template
+          v-if="slots.searchFooter"
+          #footer="slotData"
+        >
+          <slot
+            name="searchFooter"
+            v-bind="slotData"
+          />
+        </template>
+
+        <!-- 透传 PlusSearch 的 tooltip-icon 插槽 -->
+        <template
+          v-if="slots.searchTooltipIcon"
+          #tooltip-icon="slotData"
+        >
+          <slot
+            name="searchTooltipIcon"
+            v-bind="slotData"
+          />
+        </template>
+
+        <!-- 透传 PlusSearch 的动态插槽 -->
+        <template
+          v-for="name in plusSearchDynamicSlots"
+          :key="name"
+          #[name]="slotData"
+        >
+          <slot
+            :name="name"
+            v-bind="slotData"
+          />
+        </template>
+      </PlusSearch>
     </el-card>
 
     <!-- 表格区域 -->
@@ -359,7 +468,7 @@ defineExpose({
       >
         <!-- 透传 PureTableBar 的 title 插槽 -->
         <template
-          v-if="$slots.tableBarTitle"
+          v-if="slots.tableBarTitle"
           #title
         >
           <slot name="tableBarTitle" />
@@ -367,7 +476,7 @@ defineExpose({
 
         <!-- 透传 PureTableBar 的 buttons 插槽 -->
         <template
-          v-if="$slots.tableBarButtons"
+          v-if="slots.tableBarButtons"
           #buttons
         >
           <slot name="tableBarButtons" />
@@ -395,14 +504,11 @@ defineExpose({
           >
             <!-- 透传 PureTable 插槽，排除 PureTableBar 专用插槽 -->
             <template
-              v-for="(_, name) in $slots"
+              v-for="name in pureTableSlots"
               :key="name"
               #[name]="slotData"
             >
               <slot
-                v-if="
-                  !['tableBarTitle', 'tableBarButtons'].includes(name as string)
-                "
                 :name="name"
                 v-bind="slotData"
               />
@@ -433,7 +539,7 @@ defineExpose({
       >
         <!-- 透传所有插槽 -->
         <template
-          v-for="(_, name) in $slots"
+          v-for="name in allAvailableSlots"
           :key="name"
           #[name]="slotData"
         >
@@ -470,16 +576,11 @@ defineExpose({
 
     <!-- 透传 el-dialog 插槽 -->
     <template
-      v-for="(_, name) in $slots"
+      v-for="name in dialogSlots"
       :key="name"
       #[name]="slotData"
     >
       <slot
-        v-if="
-          !['default', 'tableBarTitle', 'tableBarButtons'].includes(
-            name as string
-          )
-        "
         :name="name"
         v-bind="slotData"
       />

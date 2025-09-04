@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { type AnchorDailySalaryListSearchParams, GetTypeEnum } from './types'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
-import type { AnchorDailySalaryListSearchParams } from './types'
 // import Download from '~icons/ep/download'
 import { getAnchorDailySalaryList } from '@/api/wallet/anchorDailySalary'
 import { ref } from 'vue'

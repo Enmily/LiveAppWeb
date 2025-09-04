@@ -3,10 +3,14 @@ import { type Ref, onMounted, ref } from 'vue'
 import type { CellStyle } from 'element-plus'
 import { filterEmptyParams } from '@kiti/utils'
 
+type ListResponse<TData> =
+  | BaseResponse<BaseListResult<TData>>
+  | ApiBaseResponse<BaseListResponse<TData>>
+
 // 类型适配器，用于适配不同的API响应格式
 export type ApiFunction<TParams, TData> = (
   params: TParams
-) => Promise<ApiBaseResponse<BaseListResponse<TData>>>
+) => Promise<ListResponse<TData>>
 
 // 非分页API函数类型
 export type ApiNonPaginationFunction<TParams, TData> = (
@@ -152,7 +156,7 @@ export function useTable<TParams = any, TData = any>(
       if (isPagination) {
         // 分页模式
         const res = await fetchApi(filterParams as TParams)
-        const responseData = res.result || res.data
+        const responseData = res.result || (res as any).data
 
         tableData.value = responseData?.records || []
         pagination.value.total = responseData?.total || 0

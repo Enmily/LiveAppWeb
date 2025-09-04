@@ -1,4 +1,21 @@
+import { type AnchorDailySalaryListItem, GetTypeEnum } from './types'
+import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
+
+const typeOptions = [
+  {
+    label: t('anchorDailySalary.getTypeOptions.anchor'),
+    value: GetTypeEnum.ANCHOR
+  },
+  {
+    label: t('anchorDailySalary.getTypeOptions.gift'),
+    value: GetTypeEnum.GIFT
+  },
+  {
+    label: t('anchorDailySalary.getTypeOptions.agent'),
+    value: GetTypeEnum.AGENT
+  }
+]
 
 export const getSearchColumns = (): SearchColumns => [
   {
@@ -13,6 +30,12 @@ export const getSearchColumns = (): SearchColumns => [
       format: 'YYYY-MM-DD',
       valueFormat: 'YYYY-MM-DD'
     }
+  },
+  {
+    label: t('anchorDailySalary.columns.getType'),
+    prop: 'getType',
+    valueType: 'select',
+    options: typeOptions
   }
 ]
 
@@ -30,6 +53,15 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('anchorDailySalary.columns.nickname'),
     prop: 'nickname'
+  },
+  {
+    label: t('anchorDailySalary.columns.getType'),
+    prop: 'getType',
+    formatter: (row: AnchorDailySalaryListItem) => {
+      const map = optionArrayToMap(typeOptions)
+
+      return map[row.getType]
+    }
   },
   {
     label: t('anchorDailySalary.columns.totalGiftPoints'),
