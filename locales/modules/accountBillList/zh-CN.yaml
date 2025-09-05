@@ -1,3 +1,5 @@
+tips:
+  operateFailed: 操作失败
 wallet:
   accountBillList:
     accountBillType: 账单类型

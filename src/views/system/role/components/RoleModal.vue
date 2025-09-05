@@ -196,7 +196,6 @@ defineExpose({ showAdd, showEdit })
               delimiter=","
               tag-effect="plain"
               tag-type="primary"
-              :max="10"
               @clear="clearPermissions"
             />
           </el-form-item>

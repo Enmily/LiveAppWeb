@@ -1,0 +1,39 @@
+wallet:
+  withdrawalAudit:
+    actualAmount: 实际到账金额
+    anchor: 主播
+    applyAmount: 申请金额
+    applyId: 申请 ID
+    applyTime: 申请时间
+    auditTime: 审核时间
+    boss: 代理
+    channelPaySuccess: 渠道已打款，银行未收到
+    completeTime: 完成时间
+    firstChannel: 一级渠道
+    getWithdrawalAuditListFailed: 获取提现审核列表失败
+    hashSelectedData: 已选择
+    items: 项
+    merchant: 币商
+    nickname: 用户昵称
+    operatePassTips: 是否确认通过选中的数据
+    operateRejectTips: 是否确认不通过中的数据
+    operateTip: 提示
+    operator: 操作人
+    orderId: 订单 ID
+    passedPaying: 已通过，打款中
+    passedSubmit: 已通过，提交中
+    payFailed: 打款失败
+    paySuccess: 打款成功
+    pending: 待审核
+    pleaseSelectDataToOperate: 请选择要操作的数据
+    rejected: 已拒绝
+    secondAuditReason: 二次审核原因
+    secondChannel: 二级渠道
+    unionId: 工会 ID
+    unionName: 工会名称
+    userType: 用户类型
+    withdrawAccount: 提现账号
+    withdrawAmount: 提现金额
+    withdrawFee: 提现手续费
+    withdrawIntegral: 提现积分
+    withdrawStatus: 提现状态

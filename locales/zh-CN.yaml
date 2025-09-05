@@ -7,7 +7,10 @@ app:
 buttons:
   add: 新增
   backTop: 回到顶部
+  batchPass: 批量通过
+  batchReject: 批量不通过
   cancel: 取消
+  clear: 清空
   changePassword: 修改密码
   clickCollapse: 点击折叠
   clickExpand: 点击展开
@@ -186,6 +189,7 @@ menus:
   user: 用户管理
   userList: 用户列表
   wallet: 支付 & 货币相关
+  withdrawalAudit: 提现审核
   withdrawAndPoint: 提现 & 积分管理
 panel:
   clearCache: 清空缓存
@@ -274,6 +278,7 @@ tips:
   noChange: 无变化
   onlySupportEffect: 仅支持 gif、jpeg、jpg、png、mp4、svga 格式文件
   operateFailed: 操作失败
+  operateSuccess: 操作成功
   searchFailed: 搜索失败
   uploadImageOnly: 只允许上传图片！
   withdrawFailed: 撤回失败

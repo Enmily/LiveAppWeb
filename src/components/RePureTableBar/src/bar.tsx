@@ -394,6 +394,10 @@ export default defineComponent({
               />
             </div>
           </div>
+          {/* 添加自定义行，用于在title和button下面展示自定义内容 */}
+          {slots?.customContent ? (
+            <div class="w-full py-2">{slots.customContent()}</div>
+          ) : null}
           {slots.default({
             size: size.value,
             dynamicColumns: dynamicColumns.value

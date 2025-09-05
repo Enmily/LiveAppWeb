@@ -1,0 +1,39 @@
+wallet:
+  withdrawalAudit:
+    actualAmount: Actual Amount
+    anchor: Anchor
+    applyAmount: Apply Amount
+    applyId: Apply ID
+    applyTime: Apply Time
+    auditTime: Audit Time
+    boss: Boss
+    channelPaySuccess: Channel Payment Success, Bank Receipt Failed
+    completeTime: Complete Time
+    firstChannel: First Channel
+    getWithdrawalAuditListFailed: Failed to get withdrawal audit list
+    hashSelectedData: has selected
+    items: items
+    merchant: Merchant
+    nickname: Nickname
+    operatePassTips: Confirm to pass the selected data
+    operateRejectTips: Confirm to reject the selected data
+    operateTip: Operate Tip
+    operator: Operator
+    orderId: Order ID
+    passedPaying: Approved & Processing Payment
+    passedSubmit: Approved & Submitting
+    payFailed: Payment Failed
+    paySuccess: Payment Successful
+    pending: Pending Review
+    pleaseSelectDataToOperate: Please select data to operate
+    rejected: Rejected
+    secondAuditReason: Second Audit Reason
+    secondChannel: Second Channel
+    unionId: Union ID
+    unionName: Union Name
+    userType: User Type
+    withdrawAccount: Withdrawal Account
+    withdrawAmount: Withdrawal Amount
+    withdrawFee: Withdrawal Fee
+    withdrawIntegral: Withdrawal Integral
+    withdrawStatus: Withdrawal Status

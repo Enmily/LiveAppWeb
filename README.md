@@ -28,7 +28,6 @@
 ### 组件、工具的使用
 
 1. 配置路由：
-
    - 前端路由
      - 在 `src/router/index.ts` 已经封装好 `modules` 变量，它会自动获取 `src/router/modules/**/*.ts` 作为前端路由
      - 新建路由只需到上述目录自行创建 `*.ts` 文件，参考 `home.ts` 进行编写
@@ -44,18 +43,15 @@
      - `<FontIcon>` 组件
 
 2. 全局注册组件
-
    - `main.ts` 里使用 `app.component()` 注册，可参考 `FontIcon` 进行注册
    - 使用 `'@pureadmin/utils'` 的 `withInstall`，可参考 `src/components/ReDialog/index.ts`
 
 3. 全局声明 ts 类型
-
    - `types/global.d.ts`
    - `types/index.d.ts`
    - 可参考 `ElFormInstance` 进行全局 ts 类型声明
 
 4. Table 组件
-
    - `<PureTable>` 已经全局注册，可以直接使用。它是对 el-table 的二次封装
    - 相关文档：[Element-Plus Table 文档](https://element-plus.org/zh-CN/component/table.html#table-%E8%A1%A8%E6%A0%BC)、[PureAdmin Table 文档](https://pure-admin.github.io/vue-pure-admin/#/table/index)
 

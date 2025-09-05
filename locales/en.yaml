@@ -7,7 +7,10 @@ app:
 buttons:
   add: Add
   backTop: BackTop
+  batchPass: Batch Pass
+  batchReject: Batch Reject
   cancel: Cancel
+  clear: Clear
   changePassword: Change Password
   clickCollapse: Collapse
   clickExpand: Expand
@@ -186,6 +189,7 @@ menus:
   user: User Manage
   userList: User List
   wallet: Payment & Currency
+  withdrawalAudit: Withdrawal Audit
   withdrawAndPoint: Withdrawal & Points
 panel:
   clearCache: Clear Cache
@@ -274,6 +278,7 @@ tips:
   noChange: No change
   onlySupportEffect: Only gif, jpeg, jpg, png, mp4, and svga formats are supported
   operateFailed: Operate Failed
+  operateSuccess: Operate Success
   searchFailed: Search failed
   uploadImageOnly: Upload Image Only!
   withdrawFailed: withdrawFailed

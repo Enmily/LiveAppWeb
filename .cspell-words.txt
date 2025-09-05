@@ -8,8 +8,10 @@ datetimerange
 daterange
 datetimerange
 demi
+EWALLET
 Futuna
 headerbtn
+haipay
 iconfont
 iconify
 indexeddb
@@ -28,6 +30,7 @@ nofixed
 officedocument
 openxmlformats
 parenet
+payermax
 popconfirm
 pureadmin
 qing
@@ -40,6 +43,7 @@ svgaplayerweb
 svgfont
 svip
 textareas
+Tokelau
 unplugin
 validable
 USTD

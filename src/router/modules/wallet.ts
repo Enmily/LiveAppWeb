@@ -53,27 +53,40 @@ export default {
     //     }
     //   ]
     // },
-    // {
-    //   path: '/wallet/withdrawal-and-point',
-    //   meta: {
-    //     title: $t('menus.withdrawAndPoint')
-    //   },
-    //   children: [
-    //     {
-    //       path: '/wallet/withdrawal-and-point/account-bill-list',
-    //       name: 'AccountBillList',
-    //       component: () =>
-    //         import(
-    //           '@/views/wallet/withdrawalAndPoint/accountBillList/index.vue'
-    //         ),
-    //       meta: {
-    //         title: $t('menus.accountBillList'),
-    //         showParent: true,
-    //         i18nModule: 'accountBillList'
-    //       }
-    //     }
-    //   ]
-    // },
+    {
+      path: '/wallet/withdrawal-and-point',
+      meta: {
+        title: $t('menus.withdrawAndPoint')
+      },
+      children: [
+        // {
+        //   path: '/wallet/withdrawal-and-point/account-bill-list',
+        //   name: 'AccountBillList',
+        //   component: () =>
+        //     import(
+        //       '@/views/wallet/withdrawalAndPoint/accountBillList/index.vue'
+        //     ),
+        //   meta: {
+        //     title: $t('menus.accountBillList'),
+        //     showParent: true,
+        //     i18nModule: 'accountBillList'
+        //   }
+        // }
+        {
+          path: '/wallet/withdrawal-and-point/withdrawal-audit',
+          name: 'WithdrawalAudit',
+          component: () =>
+            import(
+              '@/views/wallet/withdrawalAndPoint/withdrawalAudit/index.vue'
+            ),
+          meta: {
+            title: $t('menus.withdrawalAudit'),
+            showParent: true,
+            i18nModule: 'withdrawalAudit'
+          }
+        }
+      ]
+    },
     {
       path: '/wallet/gold-merchant-manage',
       name: 'GoldMerchantManage',
