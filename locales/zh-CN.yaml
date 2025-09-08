@@ -10,8 +10,8 @@ buttons:
   batchPass: 批量通过
   batchReject: 批量不通过
   cancel: 取消
-  clear: 清空
   changePassword: 修改密码
+  clear: 清空
   clickCollapse: 点击折叠
   clickExpand: 点击展开
   clickRefresh: 点击刷新
@@ -78,6 +78,7 @@ common:
   mobile: 手机号
   'no': 否
   operate: 操作
+  operator: 操作人
   orderNum: 排序
   parentMerchant: 上级币商
   payType: 支付类型
@@ -106,6 +107,7 @@ common:
   userNickname: 用户昵称
   'yes': 是
 field:
+  detail: 详情
   role: 角色
   roleKey: 角色标识
   roleName: 角色名称
@@ -146,8 +148,8 @@ login:
   usernameReg: 请输入账号
 menus:
   abnormal: 异常页面
-  activityConfig: 活动配置
   accountBillList: 积分流水记录
+  activityConfig: 活动配置
   anchorDailySalaryList: 主播日薪
   anchorGiftInfo: 主播送礼详情
   anchorList: 主播列表
@@ -171,6 +173,7 @@ menus:
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
   home: 首页
+  log: 操作日志
   login: 登录
   luckyGiftList: 幸运礼物出奖记录
   menu: 菜单管理
@@ -189,8 +192,8 @@ menus:
   user: 用户管理
   userList: 用户列表
   wallet: 支付 & 货币相关
-  withdrawalAudit: 提现审核
   withdrawAndPoint: 提现 & 积分管理
+  withdrawalAudit: 提现审核
 panel:
   clearCache: 清空缓存
   clearCacheAndToLogin: 清空缓存并返回登录页

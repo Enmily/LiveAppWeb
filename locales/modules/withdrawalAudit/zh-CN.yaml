@@ -18,7 +18,6 @@ wallet:
     operatePassTips: 是否确认通过选中的数据
     operateRejectTips: 是否确认不通过中的数据
     operateTip: 提示
-    operator: 操作人
     orderId: 订单 ID
     passedPaying: 已通过，打款中
     passedSubmit: 已通过，提交中

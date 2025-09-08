@@ -1,4 +1,5 @@
 import type {
+  LogItem,
   MenuItem,
   MenuItemForm,
   RoleForm,
@@ -104,4 +105,12 @@ export const updateMenu = (data: MenuItemForm) =>
 export const deleteMenu = (data: { menuIds: string[] }) =>
   http
     .request<BaseResponse<void>>('delete', '/api/menu', { data })
+    .then(checkResponse)
+
+/** 系统管理-操作日志-列表 */
+export const getLogList = (params: any) =>
+  http
+    .request<
+      BaseResponse<BaseListResult<LogItem>>
+    >('get', '/api/log/list', { params })
     .then(checkResponse)

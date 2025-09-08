@@ -10,8 +10,8 @@ buttons:
   batchPass: Batch Pass
   batchReject: Batch Reject
   cancel: Cancel
-  clear: Clear
   changePassword: Change Password
+  clear: Clear
   clickCollapse: Collapse
   clickExpand: Expand
   clickRefresh: Click Refresh
@@ -78,6 +78,7 @@ common:
   mobile: Mobile
   'no': 'No'
   operate: Operate
+  operator: Operator
   orderNum: Order Num
   parentMerchant: Parent Merchant
   payType: Pay Type
@@ -106,6 +107,7 @@ common:
   userNickname: User Nickname
   'yes': 'Yes'
 field:
+  detail: Detail
   role: Role
   roleKey: Role Key
   roleName: Role Name
@@ -146,8 +148,8 @@ login:
   usernameReg: Please enter username
 menus:
   abnormal: Abnormal Page
-  activityConfig: Activity Config
   accountBillList: Points Flow Records
+  activityConfig: Activity Config
   anchorDailySalaryList: Anchor Daily Salary List
   anchorGiftInfo: Anchor Gift Info
   anchorList: Anchor List
@@ -171,6 +173,7 @@ menus:
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
   home: Home
+  log: Log Records
   login: Login
   luckyGiftList: Lucky Gift Prize Records
   menu: Menu Manage
@@ -189,8 +192,8 @@ menus:
   user: User Manage
   userList: User List
   wallet: Payment & Currency
-  withdrawalAudit: Withdrawal Audit
   withdrawAndPoint: Withdrawal & Points
+  withdrawalAudit: Withdrawal Audit
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page

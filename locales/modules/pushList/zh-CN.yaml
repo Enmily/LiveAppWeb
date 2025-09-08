@@ -9,7 +9,6 @@ pushList:
   jumpUrl: 跳转链接
   jumpType: 跳转类型
   pushImage: push 配图
-  operator: 操作人
   createTime: 任务创建时间
   publishUserPackage: 发布人群包
   operationRecord: 操作记录

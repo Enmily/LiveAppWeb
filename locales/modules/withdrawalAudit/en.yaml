@@ -18,7 +18,6 @@ wallet:
     operatePassTips: Confirm to pass the selected data
     operateRejectTips: Confirm to reject the selected data
     operateTip: Operate Tip
-    operator: Operator
     orderId: Order ID
     passedPaying: Approved & Processing Payment
     passedSubmit: Approved & Submitting

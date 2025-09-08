@@ -41,6 +41,21 @@ export function useConstants() {
       label: '男'
     }
   ]
+  const OPERATOR_TYPE_OPTIONS = [
+    {
+      label: '其它',
+      value: 0
+    },
+    {
+      label: '后台用户',
+      value: 1
+    },
+    {
+      label: '手机端用户',
+      value: 2
+    }
+  ]
+  const operatorTypeMap = optionArrayToMap(OPERATOR_TYPE_OPTIONS)
 
   const getRoles = async () => {
     const roleObj: RoleObj = {}
@@ -76,7 +91,9 @@ export function useConstants() {
     REGION_OPTIONS,
     STATUS_OPTIONS,
     GENDER_OPTIONS,
+    OPERATOR_TYPE_OPTIONS,
     regionMap,
+    operatorTypeMap,
     getRoles
   }
 }

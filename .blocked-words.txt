@@ -1,6 +1,7 @@
-activitiSync #活动
-newadmin #新管理后台
-realname #实名认证
-shiming #实名
-zhenren #真人
-childs #src/types/wallet/goldMerchantManage.ts
+activitiSync # 活动
+childs # src/types/wallet/goldMerchantManage.ts
+newadmin # 新管理后台
+oper # 操作简写
+realname # 实名认证
+shiming # 实名
+zhenren # 真人

@@ -9,7 +9,6 @@ pushList:
   jumpUrl: jump url
   jumpType: jump type
   pushImage: push image
-  operator: operator
   createTime: create time
   publishUserPackage: publish user package
   operationRecord: operation record

@@ -1,7 +1,7 @@
-import type { UserInfo } from '@/store/types'
+export type { UserInfo } from '@/store/types'
 
 /** 用户列表请求参数 */
-interface UserListRequestParams {
+export interface UserListRequestParams {
   username?: string
   weComUsername?: string
   status?: number
@@ -10,14 +10,14 @@ interface UserListRequestParams {
 }
 
 /** 角色列表请求参数 */
-interface RoleListRequestParams {
+export interface RoleListRequestParams {
   roleKey?: string
   roleName?: string
   status?: number
 }
 
 /** 角色 */
-interface RoleItem {
+export interface RoleItem {
   /** 角色 ID */
   roleId: string
   /** 角色标识 */
@@ -37,7 +37,7 @@ interface RoleItem {
 }
 
 /** 角色表单 */
-interface RoleForm {
+export interface RoleForm {
   roleKey: string
   roleName: string
   roleSort?: number
@@ -47,7 +47,7 @@ interface RoleForm {
 }
 
 /** 角色常量对象 */
-interface RoleObj {
+export interface RoleObj {
   roles?: RoleItem[]
   roleOptions?: {
     label: string
@@ -57,7 +57,7 @@ interface RoleObj {
 }
 
 /** 授予角色表单 */
-interface AssignRoleInfo {
+export interface AssignRoleInfo {
   /** 用户 ID */
   userId: string
   /** 用户名 */
@@ -67,7 +67,7 @@ interface AssignRoleInfo {
 }
 
 /** 用户表单 */
-interface UserForm {
+export interface UserForm {
   /** 用户 ID */
   userId?: string
   /** 昵称 */
@@ -87,7 +87,7 @@ interface UserForm {
 }
 
 /** 菜单 */
-interface MenuItem {
+export interface MenuItem {
   /** 菜单 ID */
   id: string
   /** 父菜单 ID */
@@ -119,25 +119,47 @@ interface MenuItem {
 }
 
 /** 菜单树结构 */
-interface MenuTreeItem extends MenuItem {
+export interface MenuTreeItem extends MenuItem {
   children?: MenuTreeItem[]
 }
 
 /** 菜单表单项 */
-interface MenuItemForm extends Omit<MenuTreeItem, 'id'> {
+export interface MenuItemForm extends Omit<MenuTreeItem, 'id'> {
   higherMenuOptions?: MenuTreeItem[]
 }
 
-export type {
-  UserListRequestParams,
-  RoleListRequestParams,
-  AssignRoleInfo,
-  RoleItem,
-  RoleForm,
-  RoleObj,
-  UserForm,
-  UserInfo,
-  MenuItemForm,
-  MenuItem,
-  MenuTreeItem
+/** 活动记录项 */
+export interface LogItem {
+  /** 日志主键 */
+  operId: string
+  /** 操作模块 */
+  title: string
+  /** 业务类型 See BusinessType */
+  businessType: number
+  /** 请求方法 */
+  method: string
+  /** 请求方式 */
+  requestMethod: string
+  /** 操作类别（0其它 1后台用户 2手机端用户） */
+  operatorType: number
+  /** 操作人员 */
+  operName: string
+  /** 部门名称 */
+  deptName: string
+  /** 请求url */
+  operUrl: string
+  /** 操作地址 */
+  operIp: string
+  /** 请求参数 */
+  operParam: string
+  /** 返回参数 */
+  jsonResult: string
+  /** 操作状态（0正常 1异常） */
+  status: number
+  /** 错误消息 */
+  errorMsg: string
+  /** 操作时间 */
+  createTime: number
+  /** 消耗时间 */
+  costTime: number
 }

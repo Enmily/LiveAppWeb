@@ -200,7 +200,7 @@ export const getPageConfig = () => {
       minWidth: 120
     },
     {
-      label: t('pushList.operator'),
+      label: t('common.operator'),
       prop: 'createBy',
       minWidth: 100
     },

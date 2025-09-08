@@ -8,6 +8,7 @@ import EpHomeFilled from '~icons/ep/home-filled?raw'
 // https://icon-sets.iconify.design/ri/?keyword=ri
 import RiAdminFill from '~icons/ri/admin-fill?raw'
 import RiAdminLine from '~icons/ri/admin-line?raw'
+import RiBookShelfFill from '~icons/ri/book-shelf-fill?raw'
 import RiGift2Line from '~icons/ri/gift-2-line?raw'
 import RiGroupLine from '~icons/ri/group-line?raw'
 import RiInformationLine from '~icons/ri/information-line?raw'
@@ -24,6 +25,7 @@ const icons = [
   // Remix Icon: https://github.com/Remix-Design/RemixIcon
   ['ri/admin-fill', RiAdminFill],
   ['ri/admin-line', RiAdminLine],
+  ['ri/book-shelf-fill', RiBookShelfFill],
   ['ri/gift-2-line', RiGift2Line],
   ['ri/group-line', RiGroupLine],
   ['ri/information-line', RiInformationLine],

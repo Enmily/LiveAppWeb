@@ -22,7 +22,7 @@ export const getSearchColumns = (unionList): SearchColumns => [
     prop: 'outTradeNo'
   },
   {
-    label: t('wallet.withdrawalAudit.operator'),
+    label: t('common.operator'),
     prop: 'operator'
   },
 
@@ -205,7 +205,7 @@ export const getTableColumns = (): TableColumnList => [
     width: 80
   },
   {
-    label: t('wallet.withdrawalAudit.operator'),
+    label: t('common.operator'),
     prop: 'updateBy',
     width: 80
   },

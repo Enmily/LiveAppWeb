@@ -46,7 +46,7 @@ const columns = [
     prop: 'remark'
   },
   {
-    label: t('pushList.operator'),
+    label: t('common.operator'),
     prop: 'createBy'
   }
 ]

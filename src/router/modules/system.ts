@@ -39,6 +39,16 @@ export default {
         title: $t('menus.menu'),
         roles: ['developer']
       }
+    },
+    {
+      path: '/system/log',
+      name: 'SystemLog',
+      component: () => import('@/views/system/log/index.vue'),
+      meta: {
+        icon: 'ri/book-shelf-fill',
+        title: $t('menus.log'),
+        roles: ['developer']
+      }
     }
   ]
 } satisfies RouteConfigsTable
