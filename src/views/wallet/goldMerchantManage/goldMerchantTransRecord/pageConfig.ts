@@ -255,7 +255,7 @@ export const getPageConfig = () => {
     },
     {
       label: t('wallet.goldMerchantTransRecord.ext'),
-      prop: 'ext',
+      prop: 'coinSellToNickname',
       minWidth: 200
     },
     {
