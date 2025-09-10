@@ -1,0 +1,41 @@
+import { defineConfig } from '@kiti/yapi-to-typescript'
+/**
+ * categories
+ * id: 分类ID，可以设置多个。设置为0时表示全部分类。获取方式：打开项目-》点开分类-》复制浏览器地址栏/api/cat_后面的数字
+ * getRequestFunctionName: 获取请求函数的名称, 为区分不同活动分类需要生成函数名时加入字符来区别不同活动(例如公共分类命名中加入Common, 公会竞赛活动命名中加入GuildCompetation)
+ */
+
+export default defineConfig([
+  {
+    serverUrl: 'https://yapi.test.4dim.ai', // mock服务器地址
+    typesOnly: false,
+    target: 'typescript',
+    reactHooks: {
+      enabled: false
+    },
+    devEnvName: 'development', // 开发环境名称
+    prodEnvName: 'production',
+    outputFilePath: 'src/api/index.ts', // 输出文件路径
+    requestFunctionFilePath: 'src/utils/http/request.ts', // 请求函数文件路径
+    projects: [
+      // kiti-wallet这个接口分类下
+      {
+        // 渠道套餐管理
+        token:
+          '25b531de04548398d32fd425695770df4a03646219e79fd071d2a9670239f398',
+        categories: [
+          {
+            id: 272,
+            // isNewFile: false,
+            getRequestFunctionName(interfaceInfo, changeCase) {
+              return changeCase.camelCase(
+                `${interfaceInfo.method} payChannelManageList ${interfaceInfo.parsedPath.name}`
+              )
+            },
+            outputFilePath: 'src/api/payChannelManageList.ts' // 输出文件路径
+          }
+        ]
+      }
+    ]
+  }
+])

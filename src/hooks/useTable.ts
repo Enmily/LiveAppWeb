@@ -4,8 +4,8 @@ import type { CellStyle } from 'element-plus'
 import { filterEmptyParams } from '@kiti/utils'
 
 type ListResponse<TData> =
-  | BaseResponse<BaseListResult<TData>>
-  | ApiBaseResponse<BaseListResponse<TData>>
+  | Partial<BaseResponse<Partial<BaseListResult<TData>>>>
+  | Partial<ApiBaseResponse<Partial<BaseListResponse<TData>>>>
 
 // 类型适配器，用于适配不同的API响应格式
 export type ApiFunction<TParams, TData> = (
@@ -166,7 +166,7 @@ export function useTable<TParams = any, TData = any>(
       } else {
         // 非分页模式
         const res = await fetchNonPaginationApi(filterParams as TParams)
-        const responseData = res.result || res.data
+        const responseData = 'data' in res ? res.result || res.data : res.result
 
         tableData.value = responseData || []
         if (onSuccess) {

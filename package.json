@@ -25,6 +25,7 @@
   "license": "MIT",
   "dependencies": {
     "@kiti/utils": "^1.0.0",
+    "@kiti/yapi-to-typescript": "^1.2.0",
     "@pureadmin/descriptions": "^1.2.1",
     "@pureadmin/table": "^3.2.1",
     "@pureadmin/utils": "^2.6.0",
