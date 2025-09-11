@@ -1,0 +1,86 @@
+vipManage:
+  title: VIP Management
+  addVip: Add VIP
+  editVip: Edit VIP
+  selectUser: Select User
+  svipLevel: SVIP Level
+  remark: Remark
+  interveneTime: Intervene Time
+  select: Select
+  pleaseSelect: Please Select
+  pleaseSelectSvipLevel: Please Select SVIP Level
+  pleaseInputRemark: Please Input Remark
+  to: to
+  startTime: Start Time
+  endTime: End Time
+  id: id
+  search:
+    idNum: User ID
+    nickname: User Nickname
+    unionId: Union
+    country: Online Country
+    vipLevel: SVIP Level
+    promotionType: Promotion Type
+    registerTime: Promotion Time
+    status: Status
+  table:
+    serialNumber: Serial Number
+    userId: User ID
+    nickname: User Nickname
+    country: Country
+    unionName: Union Name
+    vipLevel: SVIP Level
+    promotionType: Promotion Type
+    promotionTime: Promotion Time
+    interveneEndTime: Intervene End Time
+    updateBy: Update By
+    remake: Remark
+    operation: Operation
+  userTable:
+    memberId: Member ID
+    nickname: User Nickname
+    sex: Sex
+    female: Female
+    male: Male
+    mobile: Mobile
+    avatar: Avatar
+    birthday: Birthday
+    gold: Gold
+    goldBean: Gold Bean
+  userSearch:
+    mobile: Mobile
+    nickname: User Nickname
+    idNum: User ID
+    sex: Sex
+    placeholders:
+      mobile: Please enter mobile number
+      nickname: Please enter user nickname
+      idNum: Please enter user ID
+      sex: Please select sex
+  status:
+    normal: Normal
+    frozen: Frozen
+    cancelled: Cancelled
+  promotionType:
+    auto: Auto Promotion
+    manual: Manual Intervention
+  messages:
+    getUnionListFailed: Failed to get union list
+    downloadFailed: Download failed
+    operationSuccess: Operation successful
+    operationFailed: Operation failed
+    pleaseSelectUser: Please select user
+    pleaseSelectVipLevel: Please select SVIP level
+    pleaseInputInterveneTime: Please input intervene time
+    endTimeShouldBeGreaterThanStartTime: End time should be greater than start time
+    failedToQueryUserInfo: Failed to query user info
+    operationFailedPleaseRetry: Operation failed, please retry
+  placeholders:
+    idNum: Please enter user ID
+    nickname: Please enter user nickname
+    unionId: Please select union
+    country: Please select online country
+    vipLevel: Please select SVIP level
+    promotionType: Please select promotion type
+    registerTime: Please select date range
+    status: Please select status

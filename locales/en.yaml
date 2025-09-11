@@ -178,6 +178,7 @@ menus:
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
   home: Home
+  levelConfig: User Level Config
   log: Log Records
   login: Login
   luckyGiftList: Lucky Gift Prize Records
@@ -198,6 +199,8 @@ menus:
   userList: User List
   wallet: Payment & Currency
   withdrawAndPoint: Withdrawal & Points
+  userManage: User Management
+  vipManage: VIP Management
   withdrawalAudit: Withdrawal Audit
 panel:
   clearCache: Clear Cache

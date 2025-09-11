@@ -178,6 +178,7 @@ menus:
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
   home: 首页
+  levelConfig: 用户等级配置
   log: 操作日志
   login: 登录
   luckyGiftList: 幸运礼物出奖记录
@@ -198,6 +199,8 @@ menus:
   userList: 用户列表
   wallet: 支付 & 货币相关
   withdrawAndPoint: 提现 & 积分管理
+  userManage: 用户管理
+  vipManage: VIP 管理
   withdrawalAudit: 提现审核
 panel:
   clearCache: 清空缓存

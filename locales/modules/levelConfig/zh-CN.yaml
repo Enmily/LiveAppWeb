@@ -1,0 +1,17 @@
+user:
+  levelConfig:
+    charmLevel: 魅力等级
+    familyLevel: 家族等级
+    level: 等级
+    levelType: 等级类型
+    maxMember: 家族人数上限
+    placeholder:
+      level: 请输入等级
+      levelType: 请选择等级类型
+      maxMember: 请输入家族人数上限
+      rate: 请输入女号提成比例
+      upgradeExperience: 请输入升级所需经验
+    rate: 女号提成比例
+    title: 用户等级配置
+    upgradeExperience: 升级所需经验
+    wealthLevel: 财富等级

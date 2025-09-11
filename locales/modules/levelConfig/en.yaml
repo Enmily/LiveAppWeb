@@ -1,0 +1,17 @@
+user:
+  levelConfig:
+    charmLevel: Charm Level
+    familyLevel: Family Level
+    level: Level
+    levelType: Level Type
+    maxMember: Maximum number of family members
+    placeholder:
+      level: Please input the level
+      levelType: Please select the level type
+      maxMember: Please input the maximum number of family members
+      rate: Please input the female account commission ratio
+      upgradeExperience: Please input the experience required to upgrade
+    rate: Female account commission ratio
+    title: User Level Config
+    upgradeExperience: Experience required to upgrade
+    wealthLevel: Wealth Level
