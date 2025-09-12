@@ -80,6 +80,8 @@ export const USER_DETAIL_COLUMNS: UserDetailColumn[] = [
   { label: '区域码', field: 'userExtraInfo.regionCode' },
   { label: '国家码', field: 'userExtraInfo.countryCode' },
   { label: '语言码', field: 'userExtraInfo.lang' },
-  { label: 'email', field: 'userExtraInfo.email' },
-  { label: '设备号', field: 'registerClient' }
+  { label: '设备号', field: 'registerClient' },
+  { label: 'google绑定', field: 'google', type: 'boundInfo' },
+  { label: 'facebook绑定', field: 'facebook', type: 'boundInfo' },
+  { label: 'apple绑定', field: 'apple', type: 'boundInfo' }
 ]

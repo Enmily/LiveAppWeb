@@ -83,6 +83,12 @@ defineExpose({ open })
             />
           </template>
 
+          <template v-else-if="item.type === 'boundInfo'">
+            <div>
+              <span>{{ record.boundInfo[item.field] || '-' }}</span>
+            </div>
+          </template>
+
           <!-- tag 类型处理 -->
           <template v-else-if="item.type === 'tags'">
             <el-tag

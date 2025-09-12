@@ -99,6 +99,11 @@ export interface UserListTableRow {
   tag: string
   time: Date
   inviteIdNum?: string
+  boundInfo?: {
+    google: string
+    facebook: string
+    apple: string
+  }
 }
 
 export interface UserListSearchParams {
