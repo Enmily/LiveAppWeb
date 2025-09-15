@@ -128,7 +128,7 @@ const handleBatchOperate = async (type: 'pass' | 'reject') => {
         const httpUrl = type === 'pass' ? postAuditOK : postAuditReject
         const res = await httpUrl(ids)
 
-        if (res.success) {
+        if (res.resultCode === 1) {
           message(t('tips.operateSuccess'), { type: 'success' })
           await fetchData()
           handleClearSelection()

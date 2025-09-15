@@ -38,7 +38,7 @@ export const downloadFile = (data: WithdrawalSearchParams) =>
     })
 
 export const postAuditReject = (data: string[]) =>
-  http.request<ApiBaseResponse>(
+  http.request<BaseResponse>(
     'post',
     'kiti-wallet/api/admin/withdrawalAdmin/auditReject',
     {
@@ -47,7 +47,7 @@ export const postAuditReject = (data: string[]) =>
   )
 
 export const postAuditOK = (data: string[]) =>
-  http.request<ApiBaseResponse>(
+  http.request<BaseResponse>(
     'post',
     'kiti-wallet/api/admin/withdrawalAdmin/auditOK',
     {
