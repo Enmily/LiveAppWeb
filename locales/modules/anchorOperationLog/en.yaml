@@ -1,0 +1,12 @@
+anchorOperationLog:
+  actionApproved: approved
+  actionBatchApprove: batchApprove
+  actionFinal: final
+  anchorId: Anchor ID
+  changeTo: change to
+  createBy: Create By
+  createTime: Operation Time
+  getAnchorOperationLogFailed: Get Anchor Operation Log Failed
+  level: level
+  operationInfo: Operation Info
+  operationType: Operation Type

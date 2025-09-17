@@ -1,0 +1,26 @@
+anchorViewSimpleList: 
+  unionName: Union Name
+  anchorName: Anchor Name
+  videoUrl: Audit Video
+  qualityStatus: Assessment Level
+  firstAuditEdit: First Audit Edit
+  watchVideo: Watch Video
+  userName: User Name
+  region: Region
+  timeRange: Time Range
+  reviewStatus: Review Status
+  anchorFinalLevel: Anchor Final Level
+  agentId: Agent ID
+  firstAuditLevel: First Audit Level
+  applyTime: Apply Time
+  finalReviewTime: Final Review Time
+  finalLevel: Final Level
+  videoError: Video cannot be played, please check the video link or format.
+  videoNotSupport: Your browser does not support video playback.
+  pendingReview: Pending Review
+  pendingFinalReview: Pending Final Review
+  approved: Approved
+  turkey: Turkey
+  middleEast: Middle East
+  audit: Audit
+  getListFailed: Get list failed

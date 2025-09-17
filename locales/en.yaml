@@ -33,6 +33,7 @@ buttons:
   loginOut: LoginOut
   openSystemSet: Open System Configs
   openText: Open
+  recovery: Recovery
   reload: Reload
   search: Search
   submit: Submit
@@ -71,6 +72,7 @@ common:
   goldBalance: Gold Balance
   google: Google
   increase: Increase
+  index: Index
   male: Male
   memberID: Member ID
   merchantId: Merchant ID
@@ -110,9 +112,6 @@ common:
 field:
   detail: Detail
   role: Role
-  roleKey: Role Key
-  roleName: Role Name
-  sorting: Sorting
   username: Username
 gift:
   luckyGiftConfig:
@@ -149,13 +148,16 @@ login:
   usernameReg: Please enter username
 menus:
   abnormal: Abnormal Page
-  accountBillList: Points Flow Records
   activityConfig: Activity Config
-  anchorDailySalaryList: Anchor Daily Salary List
-  anchorGiftInfo: Anchor Gift Info
-  anchorList: Anchor List
   anchorManage: Anchor Manage
   anchorPkList: PK List
+  accountBillList: Points Flow Records
+  anchorList: Anchor List
+  anchorOperationLog: Anchor Operation Log
+  anchorSigningLevel: Anchor Signing Level (Final Review)
+  anchorViewSimpleList: Anchor View Simple List
+  anchorDailySalaryList: Anchor Daily Salary List
+  anchorGiftInfo: Anchor Gift Info
   appConfig: App Config
   bannerConfig: Banner Config
   bannerLiveRoom: Live Room

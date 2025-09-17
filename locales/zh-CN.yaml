@@ -33,6 +33,7 @@ buttons:
   loginOut: 退出系统
   openSystemSet: 打开系统配置
   openText: 开
+  recovery: 恢复
   reload: 重新加载
   search: 搜索
   submit: 提交
@@ -48,6 +49,7 @@ common:
   ageRange: 年龄区间
   all: 全部
   anchorId: 主播 ID
+  index: 序号
   anchorNickname: 主播昵称
   apple: 苹果
   avatar: 头像
@@ -156,6 +158,9 @@ menus:
   anchorList: 主播列表
   anchorManage: 主播管理
   anchorPkList: PK 列表
+  anchorSigningLevel: 签约主播定级（终审）
+  anchorOperationLog: 签约主播定级操作记录
+  anchorViewSimpleList: 签约主播后台 (初审)
   appConfig: App 配置
   bannerConfig: 轮播图管理
   bannerLiveRoom: 直播间轮播图
@@ -299,3 +304,5 @@ validator:
   onlyNumber: 只允许输入数字
   pleaseSelectCountry: 请选择国家
   required: 必填
+
+

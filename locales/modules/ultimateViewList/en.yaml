@@ -1,0 +1,81 @@
+anchor:
+  ultimateViewList:
+    # User related fields
+    userName: User Name
+    userId: User ID
+    region: Region
+    guildName: Guild Name
+    timeRange: Time Range
+    auditStatus: Audit Status
+    anchorFinalLevel: Anchor Final Level
+    # Table fields
+    anchorName: Anchor Name
+    tableAnchorId: Anchor ID
+    tableAgentId: Agent ID
+    primaryReviewLevel: Primary Review Level
+    finalReviewLevel: Final Review Level
+    applicationTime: Application Time
+    finalReviewTime: Final Review Time
+    # Status labels
+    unknown: Unknown
+    pendingPreliminary: Pending Preliminary Review
+    pendingFinal: Pending Final Review
+    approved: Approved
+    # Buttons
+    batchModify: Batch Modify
+    downloadTemplate: Download Template
+    addNewHire: Add New Hire
+    # Modal titles
+    auditEdit: Audit/Edit
+    addNewHireModal: Add New Hire
+    add: Add
+    edit: Edit
+    batchModifyResult: Batch Modify Result
+    # Form fields
+    nickname: Nickname
+    idNumber: ID Number
+    unionName: Union Name
+    videoUrl: Video URL
+    watchVideo: Watch Video
+    qualityStatus: Quality Status
+    # Form validation
+    nicknameRequired: Please enter nickname
+    idNumberRequired: Please enter ID number
+    unionNameRequired: Please enter union name
+    videoUrlRequired: Please enter video URL
+    qualityStatusRequired: Please select quality status
+    # Messages
+    auditSuccess: Audit successful
+    auditFailed: Audit failed
+    submitFailed: Submit failed, please try again
+    videoPlayFailed: Video playback failed, please check if the link is correct
+    videoNotSupported: Your browser does not support video playback.
+    addNewHireSuccess: Add new hire successful
+    addNewHireFailed: Add new hire failed
+    # Form fields for add new hire
+    memberId: Member ID
+    memberIdPlaceholder: Please enter specific values, separated by commas
+    memberIdRequired: Please enter member ID
+    # Batch result modal
+    batchResultTitle: Batch Modify Result
+    successRecords: Success Records
+    failRecords: Fail Records
+    anchorId: Anchor ID
+    agentId: Agent ID
+    oldLevel: Old Level
+    newLevel: New Level
+    result: Result
+    exportResult: Export Result
+    exportSuccess: Export successful
+    exportTime: Export Time
+    # Page messages
+    getListFailed: Failed to get anchor final review list
+    downloadFailed: Download failed
+    batchModifyFailed: Batch modify failed
+    batchModifyFailedRetry: Batch modify failed, please try again
+    onlyExcelAllowed: Only Excel files are allowed!
+    templateDownloadSuccess: Template download successful
+    templateDownloadFailed: Template download failed
+    audit: Audit
+    # Page title
+    title: Anchor Signing Level (Final Review)

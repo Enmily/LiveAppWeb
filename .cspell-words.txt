@@ -55,4 +55,8 @@ datetimerange
 openxmlformats
 officedocument
 spreadsheetml
+idNums
+Rica
 Tokelau
+Futuna
+wangeditor

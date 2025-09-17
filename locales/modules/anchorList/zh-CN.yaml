@@ -1,0 +1,12 @@
+anchorList:
+  unionId: 工会 ID
+  joinDate: 加入日期
+  countryCode: 国家码
+  unionName: 工会名称
+  publicLeaderUid: 公会长 UID
+  getAnchorListFailed: 获取主播列表失败
+  deleteSuccess: 删除成功
+  recoverySuccess: 恢复成功
+  fileUploadSuccess: 文件上传成功
+  confirmRecovery: 确认恢复吗 ?
+  getUserListFailed: 获取用户列表失败

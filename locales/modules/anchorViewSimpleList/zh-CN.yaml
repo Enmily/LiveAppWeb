@@ -1,0 +1,26 @@
+anchorViewSimpleList: 
+  unionName: 工会名称
+  anchorName: 主播名称
+  videoUrl: 审核视频
+  qualityStatus: 评定等级
+  firstAuditEdit: 初审编辑
+  watchVideo: 观看视频
+  userName: 用户名称
+  region: 所在区域
+  timeRange: 时间区间
+  reviewStatus: 审核状态
+  anchorFinalLevel: 主播终审等级
+  agentId: 代理 ID
+  firstAuditLevel: 初审等级
+  applyTime: 申请时间
+  finalReviewTime: 终审时间
+  finalLevel: 终审等级
+  videoError: 视频无法播放，请检查视频链接或格式。
+  videoNotSupport: 您的浏览器不支持视频播放。
+  pendingReview: 待审核
+  pendingFinalReview: 待终审
+  approved: 已审批
+  turkey: Turkey 土耳其
+  middleEast: Middle East 中东
+  audit: 审核
+  getListFailed: 获取列表失败

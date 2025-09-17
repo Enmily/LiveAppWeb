@@ -1,0 +1,12 @@
+anchorList:
+  unionId: Union ID
+  joinDate: Join Date
+  countryCode: Country Code
+  unionName: Union Name
+  publicLeaderUid: Public Leader UID
+  getAnchorListFailed: Failed to get anchor list
+  deleteSuccess: Delete success
+  recoverySuccess: Recovery success
+  fileUploadSuccess: File upload success
+  confirmRecovery: Confirm recovery ?
+  getUserListFailed: Failed to get user list

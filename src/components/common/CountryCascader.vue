@@ -83,6 +83,7 @@ defineExpose({
       :placeholder="placeholder"
       :class="itemClass"
       :style="itemStyle"
+      filterable
       clearable
       collapse-tags
       collapse-tags-tooltip

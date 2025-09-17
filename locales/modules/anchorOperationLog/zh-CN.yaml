@@ -1,0 +1,12 @@
+anchorOperationLog:
+  actionApproved: 已终审
+  actionBatchApprove: 批量调整
+  actionFinal: 已初审
+  anchorId: 主播id
+  changeTo: 调整为
+  createBy: 操作人
+  createTime: 操作时间
+  getAnchorOperationLogFailed: 获取签约主播定级操作记录失败
+  level: 等级
+  operationInfo: 操作内容
+  operationType: 操作类型

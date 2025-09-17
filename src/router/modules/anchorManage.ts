@@ -1,14 +1,57 @@
 import { $t } from '@/plugins/i18n'
 
+const Layout = () => import('@/layout/index.vue')
+
 export default {
   path: '/anchor',
   name: 'Anchor',
+  component: Layout,
   meta: {
-    icon: 'ep:avatar',
     title: $t('menus.anchorManage'),
-    rank: 12
+    icon: 'ep:avatar',
+    rank: 3
   },
   children: [
+    {
+      path: '/anchor/list',
+      name: 'AnchorList',
+      component: () => import('@/views/anchorManage/anchorList/index.vue'),
+      meta: {
+        title: $t('menus.anchorList'),
+        i18nModule: 'anchorList'
+      }
+    },
+    // {
+    //   path: '/anchor/anchor-view-simple-list',
+    //   name: 'AnchorViewSimpleList',
+    //   component: () =>
+    //     import('@/views/anchorManage/anchorViewSimpleList/index.vue'),
+    //   meta: {
+    //     title: $t('menus.anchorViewSimpleList'),
+    //     i18nModule: 'anchorViewSimpleList'
+    //   }
+    // },
+    // {
+    //   path: '/anchor/ultimate-view-list',
+    //   name: 'UltimateViewList',
+    //   component: () =>
+    //     import('@/views/anchorManage/ultimateViewList/index.vue'),
+    //   meta: {
+    //     title: $t('menus.anchorSigningLevel'),
+    //     showParent: true,
+    //     i18nModule: 'ultimateViewList'
+    //   }
+    // },
+    // {
+    //   path: '/anchor/anchor-operation-log',
+    //   name: 'AnchorOperationLog',
+    //   component: () =>
+    //     import('@/views/anchorManage/anchorOperationLog/index.vue'),
+    //   meta: {
+    //     title: $t('menus.anchorOperationLog'),
+    //     i18nModule: 'anchorOperationLog'
+    //   }
+    // },
     {
       path: '/anchor/pk-list',
       name: 'PkList',
