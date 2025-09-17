@@ -1,24 +1,36 @@
 <script setup lang="ts">
-import { downloadFile, queryBillList } from '@/api/wallet/accountBillList'
+import { computed, onMounted, ref } from 'vue'
+import {
+  downloadFile,
+  getBillTypeList,
+  queryBillList
+} from '@/api/wallet/accountBillList'
 import type { AccountSearchBillFilter } from './types'
 import SetUserAccountBillModal from './components/SetUserAccountBillModal.vue'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
-import { ref } from 'vue'
+import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
 const filterDefaults = () => ({
   idNum: null,
-  nickname: null,
+  nickName: null,
   sign: '',
   billType: null,
-  fromNickName: '',
+  sourceNickName: '',
   time: []
 })
 
+const billTypeList = ref<
+  {
+    code: string
+    desc: string
+  }[]
+>([])
+
 const searchForm = ref<AccountSearchBillFilter>(filterDefaults())
-const { searchColumns, tableColumns } = getPageConfig()
+const pageConfig = computed(() => getPageConfig(billTypeList.value))
 
 const handleFormatParams = (params, pagination) => {
   const paramsVal = {
@@ -84,6 +96,20 @@ const handleDownload = async () => {
 const handleUserAccount = () => {
   setUserAccountBillModalRef.value.open()
 }
+
+const handleGetBillTypeList = async () => {
+  try {
+    const res = await getBillTypeList()
+
+    billTypeList.value = res.result || []
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+onMounted(async () => {
+  handleGetBillTypeList()
+})
 </script>
 
 <template>
@@ -94,7 +120,7 @@ const handleUserAccount = () => {
         :rules="rules"
         needValidate
         :hasUnfold="false"
-        :columns="searchColumns"
+        :columns="pageConfig.searchColumns"
         label-width="auto"
         label-position="right"
         :hasErrorTip="false"
@@ -106,7 +132,7 @@ const handleUserAccount = () => {
     <el-card class="mt-2">
       <PureTableBar
         :title="t('menus.accountBillList')"
-        :columns="tableColumns"
+        :columns="pageConfig.tableColumns"
         @refresh="onSearch"
       >
         <template #buttons>
@@ -141,7 +167,15 @@ const handleUserAccount = () => {
             :loading-config="loadingConfig"
             @page-current-change="onPageCurrentChange"
             @page-size-change="onPageSizeChange"
-          />
+          >
+            <template #billTypeSlot="{ row }">
+              {{
+                optionArrayToMap(billTypeList || [], 'code', 'desc')[
+                  row.billType
+                ] || '-'
+              }}
+            </template>
+          </PureTable>
         </template>
       </PureTableBar>
     </el-card>

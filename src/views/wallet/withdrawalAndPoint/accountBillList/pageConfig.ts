@@ -1,7 +1,7 @@
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
-export const getPageConfig = () => {
+export const getPageConfig = billTypeList => {
   const signOptions = [
     {
       label: t('wallet.accountBillList.income'),
@@ -20,7 +20,7 @@ export const getPageConfig = () => {
     },
     {
       label: t('common.userNickname'),
-      prop: 'nickname'
+      prop: 'nickName'
     },
     {
       label: t('wallet.accountBillList.transactionType'),
@@ -32,87 +32,19 @@ export const getPageConfig = () => {
       label: t('wallet.accountBillList.accountBillType'),
       prop: 'billType',
       valueType: 'select',
-      // ToDo 枚举更新 后端们还没给值
-      options: [
-        {
-          label: t('wallet.accountBillList.chatObtainCredits'),
-          value: 1
-        },
-        {
-          label: t('wallet.accountBillList.distributionObtainCredits'),
-          value: 2
-        },
-        {
-          label: t('wallet.accountBillList.taskObtainCredits'),
-          value: 3
-        },
-        {
-          label: t('wallet.accountBillList.withdrawApplyDeduction'),
-          value: 4
-        },
-        {
-          label: t('wallet.accountBillList.withdrawRefund'),
-          value: 5
-        },
-        {
-          label: t('wallet.accountBillList.exchangeGold'),
-          value: 6
-        },
-        {
-          label: t('wallet.accountBillList.recharge'),
-          value: 7
-        },
-        {
-          label: t('wallet.accountBillList.firstLevelConsumptionObtainCredits'),
-          value: 15
-        },
-        {
-          label: t(
-            'wallet.accountBillList.secondLevelConsumptionObtainCredits'
-          ),
-          value: 16
-        },
-        {
-          label: t('wallet.accountBillList.profitGiftObtainCredits'),
-          value: 20
-        },
-        {
-          label: t('wallet.accountBillList.firstLevelProfitObtainCredits'),
-          value: 23
-        },
-        {
-          label: t('wallet.accountBillList.secondLevelProfitObtainCredits'),
-          value: 24
-        },
-        {
-          label: t(
-            'wallet.accountBillList.giftFirstLevelConsumptionObtainCredits'
-          ),
-          value: 21
-        },
-        {
-          label: t(
-            'wallet.accountBillList.giftSecondLevelConsumptionObtainCredits'
-          ),
-          value: 22
-        },
-        {
-          label: t('wallet.accountBillList.giftFirstLevelProfitObtainCredits'),
-          value: 25
-        },
-        {
-          label: t('wallet.accountBillList.giftSecondLevelProfitObtainCredits'),
-          value: 26
-        },
-        {
-          label: t('wallet.accountBillList.backgroundOperation'),
-          value: 28
-        }
-      ]
+      options:
+        billTypeList?.map(item => ({
+          label: item.desc,
+          value: item.code
+        })) || []
     },
     {
       label: t('wallet.accountBillList.fromNickName'),
-      prop: 'fromNickName'
+      prop: 'sourceNickName'
+    },
+    {
+      label: t('wallet.accountBillList.sourceUserId'),
+      prop: 'sourceIdNum'
     },
     {
       label: t('wallet.accountBillList.createTime'),
@@ -139,37 +71,38 @@ export const getPageConfig = () => {
     },
     {
       label: t('common.userNickname'),
-      prop: 'nickname',
+      prop: 'nickName',
       minWidth: 100
     },
     {
       label: t('wallet.accountBillList.fromNickName'),
-      prop: 'fromNickName',
+      prop: 'sourceNickName',
       minWidth: 120
     },
     {
-      label: t('common.gold'),
-      prop: 'gold',
+      label: t('wallet.accountBillList.giftUserId'),
+      prop: 'sourceIdNum',
       minWidth: 120
     },
     {
       label: t('wallet.accountBillList.beforeMoney'),
-      prop: 'beforeMoney',
+      prop: 'beforeBalance',
       width: 120
     },
     {
       label: t('wallet.accountBillList.afterMoney'),
-      prop: 'afterMoney',
+      prop: 'afterBalance',
       width: 120
     },
     {
       label: t('wallet.accountBillList.changeCredits'),
-      prop: 'changeGoldBean',
+      prop: 'points',
       minWidth: 120
     },
     {
       label: t('wallet.accountBillList.accountBillType'),
-      prop: 'billText',
+      prop: 'billType',
+      slot: 'billTypeSlot',
       minWidth: 120
     },
     {

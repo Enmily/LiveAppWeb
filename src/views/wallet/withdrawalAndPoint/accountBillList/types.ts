@@ -7,9 +7,9 @@ export interface AddAccountBillFilter {
 
 export interface AccountSearchBillFilter {
   idNum: number
-  nickname: string
+  nickName: string
   sign: string
   billType: number
-  fromNickName: string
+  sourceNickName: string
   time: Date[]
 }

@@ -1,42 +1,27 @@
 wallet:
   accountBillList:
     accountBillType: Account Bill Type
-    afterMoney: After Money
-    backgroundOperation: Background Operation
-    beforeMoney: Before Money
+    afterMoney: After Credits
+    beforeMoney: Before Credits
     changeCredits: Change Credits
     changeTitle: Change Title
-    chatObtainCredits: Chat Obtain Credits
     createTime: Create Time
     creditsStatus: Credits Status
     creditsType: Credits Type
     creditsTypeTip: our regular points stay safe when cashing out
-    distributionObtainCredits: Distribution Obtain Credits
     downloadFileFailed: Failed to download file
-    exchangeGold: Exchange Gold
-    firstLevelConsumptionObtainCredits: First Level Consumption Obtain Credits
-    firstLevelProfitObtainCredits: First Level Profit Obtain Credits
     fromMobile: From Mobile
     fromNickName: From Nick Name
     getAccountBillListFailed: Failed to get account bill list
     getUserListFailed: Failed to get user list
-    giftFirstLevelConsumptionObtainCredits: Gift First Level Consumption Obtain Credits
-    giftFirstLevelProfitObtainCredits: Gift First Level Profit Obtain Credits
-    giftSecondLevelConsumptionObtainCredits: Gift Second Level Consumption Obtain Credits
-    giftSecondLevelProfitObtainCredits: Gift Second Level Profit Obtain Credits
     inAppPurchaseID: In App Purchase ID
     income: Income
     modifyUserCredits: Modify User Credits
     normalCredits: Normal Credits
     outcome: Outcome
     pleaseSelectUser: Please select a user
-    profitGiftObtainCredits: Profit Gift Obtain Credits
-    recharge: Recharge
-    secondLevelConsumptionObtainCredits: Second Level Consumption Obtain Credits
-    secondLevelProfitObtainCredits: Second Level Profit Obtain Credits
-    taskObtainCredits: Task Obtain Credits
     transactionType: Transaction Type
     userList: User List
-    withdrawApplyDeduction: Withdraw Apply Deduction
     withdrawCredits: Withdraw Credits
-    withdrawRefund: Withdraw Refund
+    giftUserId: Gift User ID
+    sourceUserId: Source User ID

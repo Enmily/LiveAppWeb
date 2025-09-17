@@ -1,44 +1,27 @@
-tips:
-  operateFailed: 操作失败
 wallet:
   accountBillList:
     accountBillType: 账单类型
-    afterMoney: 变化后余额
-    backgroundOperation: 后台操作
-    beforeMoney: 变化前余额
+    afterMoney: 变化后积分
+    beforeMoney: 变化前积分
     changeCredits: 变化积分
     changeTitle: 变动标题
-    chatObtainCredits: 聊天获得积分
     createTime: 创建时间
     creditsStatus: 积分状态
     creditsType: 积分类型
     creditsTypeTip: 提现积分不会操作不会影响普通积分
-    distributionObtainCredits: 分销获得积分
     downloadFileFailed: 下载文件失败
-    exchangeGold: 兑换金币
-    firstLevelConsumptionObtainCredits: （一级）消费获得积分
-    firstLevelProfitObtainCredits: （一级）收益获得积分
     fromMobile: 来源用户手机号
     fromNickName: 来源用户昵称
     getAccountBillListFailed: 获取积分流水列表失败
     getUserListFailed: 获取用户列表失败
-    giftFirstLevelConsumptionObtainCredits: 礼物（一级）消费获得积分
-    giftFirstLevelProfitObtainCredits: 礼物（一级）收益获得积分
-    giftSecondLevelConsumptionObtainCredits: 礼物（二级）消费获得积分
-    giftSecondLevelProfitObtainCredits: 礼物（二级）收益获得积分
     inAppPurchaseID: 内购 ID
     income: 收入
     modifyUserCredits: 修改用户积分
     normalCredits: 普通积分
     outcome: 支出
     pleaseSelectUser: 请选择用户
-    profitGiftObtainCredits: 收益礼物获取积分
-    recharge: 充值
-    secondLevelConsumptionObtainCredits: （二级）消费获得积分
-    secondLevelProfitObtainCredits: （二级）收益获得积分
-    taskObtainCredits: 任务获得积分
     transactionType: 收支类型
     userList: 用户列表
-    withdrawApplyDeduction: 提现申请扣除
     withdrawCredits: 提现积分
-    withdrawRefund: 提现拒绝返还
+    giftUserId: 送礼用户 ID
+    sourceUserId: 来源用户 ID

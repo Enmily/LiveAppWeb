@@ -8,10 +8,10 @@ import { http } from '@/utils/http'
 
 export const queryBillList = (data: AccountSearchBillFilter) =>
   http.request<ApiBaseResponse<BaseListResponse>>(
-    'get',
+    'post',
     'zhongben-admin/userAccountBill/userAccountBill/list',
     {
-      params: data
+      data
     }
   )
 
@@ -27,13 +27,23 @@ export const addUserAccount = (data: AddAccountBillFilter) =>
 export const downloadFile = (data: AccountSearchBillFilter) =>
   http
     .request<Blob>(
-      'get',
+      'post',
       'zhongben-admin/userAccountBill/userAccountBill/exportXls',
       {
-        params: data,
+        data,
         responseType: 'blob'
       }
     )
     .then(res => {
       downloadBlob(res, '积分流水记录.xls')
     })
+
+export const getBillTypeList = () =>
+  http.request<
+    ApiBaseResponse<
+      {
+        code: string
+        desc: string
+      }[]
+    >
+  >('get', 'zhongben-admin/userAccountBill/userAccountBill/points/typeList')

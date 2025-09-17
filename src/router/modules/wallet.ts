@@ -59,19 +59,19 @@ export default {
         title: $t('menus.withdrawAndPoint')
       },
       children: [
-        // {
-        //   path: '/wallet/withdrawal-and-point/account-bill-list',
-        //   name: 'AccountBillList',
-        //   component: () =>
-        //     import(
-        //       '@/views/wallet/withdrawalAndPoint/accountBillList/index.vue'
-        //     ),
-        //   meta: {
-        //     title: $t('menus.accountBillList'),
-        //     showParent: true,
-        //     i18nModule: 'accountBillList'
-        //   }
-        // }
+        {
+          path: '/wallet/withdrawal-and-point/account-bill-list',
+          name: 'AccountBillList',
+          component: () =>
+            import(
+              '@/views/wallet/withdrawalAndPoint/accountBillList/index.vue'
+            ),
+          meta: {
+            title: $t('menus.accountBillList'),
+            showParent: true,
+            i18nModule: 'accountBillList'
+          }
+        },
         {
           path: '/wallet/withdrawal-and-point/withdrawal-audit',
           name: 'WithdrawalAudit',
