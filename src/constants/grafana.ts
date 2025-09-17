@@ -34,6 +34,7 @@ export enum RANK_CYCLE_TYPE_ENUM {
 export enum REGION_ENUM {
   TR = 'TR',
   AR = 'AR',
+  CN = 'CN',
   OTHER = 'OTHER'
 }
 
@@ -70,6 +71,7 @@ export const RANK_CYCLE_TYPE_OPTIONS = [
 export const REGION_OPTIONS = [
   { label: 'TR', value: REGION_ENUM.TR },
   { label: 'AR', value: REGION_ENUM.AR },
+  { label: 'CN', value: REGION_ENUM.CN },
   { label: 'OTHER', value: REGION_ENUM.OTHER }
 ]
 

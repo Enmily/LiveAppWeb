@@ -201,6 +201,9 @@ menus:
   systemConfig: 系统配置
   systemMessage: 系统消息
   user: 用户管理
+  live: 直播管理
+  union: 工会管理
+  unionList: 工会列表
   userList: 用户列表
   wallet: 支付 & 货币相关
   withdrawAndPoint: 提现 & 积分管理

@@ -198,6 +198,9 @@ menus:
   systemConfig: System Config
   systemMessage: System Message
   user: User Manage
+  live: Live Management
+  union: Union Management
+  unionList: Union List
   userList: User List
   wallet: Payment & Currency
   withdrawAndPoint: Withdrawal & Points

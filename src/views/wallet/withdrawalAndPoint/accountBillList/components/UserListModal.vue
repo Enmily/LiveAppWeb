@@ -60,10 +60,6 @@ const props = defineProps<{
 
 const searchColumns: SearchColumns = [
   {
-    label: t('common.mobile'),
-    prop: 'mobile'
-  },
-  {
     label: t('common.userNickname'),
     prop: 'nickname'
   },
@@ -99,11 +95,6 @@ const columns = [
     prop: 'sex',
     formatter: (row, column, cellValue) =>
       optionArrayToMap(sexOptions)[cellValue]
-  },
-  {
-    label: t('common.mobile'),
-    prop: 'mobile',
-    minWidth: 110
   },
   {
     label: t('common.avatar'),
@@ -159,7 +150,7 @@ defineExpose({ open })
 <template>
   <el-dialog
     v-model="visible"
-    :title="t('wallet.accountBillList.userList')"
+    :title="t('menus.userList')"
     width="1200px"
   >
     <el-card>

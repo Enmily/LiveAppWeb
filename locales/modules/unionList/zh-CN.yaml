@@ -1,0 +1,61 @@
+union:
+  unionId: 工会ID
+  unionName: 工会名称
+  unionList: 工会列表
+  userId: 用户ID
+  userNickname: 用户昵称
+  countryCode: 国家码
+  createDate: 创建日期
+  action: 操作
+  edit: 编辑
+  delete: 删除
+  restore: 恢复
+  deleted: 已删除
+  confirmDelete: 确认删除
+  confirmDeleteMessage: 确定删除吗? 删除会把该工会下的主播都解绑,且暂时无法恢复
+  confirmRestore: 确认恢复
+  confirmRestoreMessage: 确定恢复吗?
+  deleteSuccess: 删除成功
+  deleteFailed: 删除失败
+  restoreSuccess: 恢复成功
+  restoreFailed: 恢复失败
+  getListFailed: 获取工会列表失败
+  exportSuccess: 导出成功
+  exportFailed: 导出失败
+  exportDeveloping: 导出功能开发中...
+  importDeveloping: 导入功能开发中...
+  exportFileName: 工会管理
+
+  # 状态选项
+  statusAll: 全部
+  statusNormal: 正常
+  statusDeleted: 删除
+  statusFrozen: 已冻结
+
+  # 性别选项
+  male: 男
+  female: 女
+
+  # UnionModal 组件
+  addUnion: 新增工会
+  editUnion: 编辑工会
+  selectUser: 选择用户
+  pleaseSelect: 请选择
+  unionNameLabel: 工会名称
+  unionNamePlaceholder: 请输入工会名称
+  countryCodeLabel: 国家码
+  countryCodePlaceholder: 请选择国家码
+  remarkLabel: 备注
+  remarkPlaceholder: 请输入备注
+
+  # 表单验证消息
+  unionNameRequired: 请输入工会名称
+  countryCodeRequired: 请选择国家码
+
+  # 提示消息
+  pleaseSelectUser: 请选择用户！
+  pleaseInputUnionName: 请输入工会名称！
+  pleaseSelectCountryCode: 请选择国家码！
+  operationSuccess: 操作成功
+  operationFailed: 操作失败
+  formValidationFailed: 表单验证失败

@@ -1,0 +1,61 @@
+union:
+  unionId: Union ID
+  unionName: Union Name
+  unionList: Union List
+  userId: User ID
+  userNickname: User Nickname
+  countryCode: Country Code
+  createDate: Create Date
+  action: Action
+  edit: Edit
+  delete: Delete
+  restore: Restore
+  deleted: Deleted
+  confirmDelete: Confirm Delete
+  confirmDeleteMessage: Are you sure to delete? Deletion will unbind all anchors under this union and cannot be recovered temporarily
+  confirmRestore: Confirm Restore
+  confirmRestoreMessage: Are you sure to restore?
+  deleteSuccess: Delete Success
+  deleteFailed: Delete Failed
+  restoreSuccess: Restore Success
+  restoreFailed: Restore Failed
+  getListFailed: Failed to get union list
+  exportSuccess: Export successful
+  exportFailed: Export failed
+  exportDeveloping: Export function is under development...
+  importDeveloping: Import function is under development...
+  exportFileName: Union Management
+
+  # 状态选项
+  statusAll: All
+  statusNormal: Normal
+  statusDeleted: Deleted
+  statusFrozen: Frozen
+
+  # 性别选项
+  male: Male
+  female: Female
+
+  # UnionModal 组件component
+  addUnion: Add Union
+  editUnion: Edit Union
+  selectUser: Select User
+  pleaseSelect: Please Select
+  unionNameLabel: Union Name
+  unionNamePlaceholder: Please enter union name
+  countryCodeLabel: Country Code
+  countryCodePlaceholder: Please select country code
+  remarkLabel: Remark
+  remarkPlaceholder: Please enter remark
+
+  # Form validation messages
+  unionNameRequired: Please enter union name
+  countryCodeRequired: Please select country code
+
+  # Prompt messages
+  pleaseSelectUser: Please select a user!
+  pleaseInputUnionName: Please enter union name!
+  pleaseSelectCountryCode: Please select country code!
+  operationSuccess: Operation successful
+  operationFailed: Operation failed
+  formValidationFailed: Form validation failed
