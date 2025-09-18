@@ -20,6 +20,7 @@ export default defineConfig([
     projects: [
       // kiti-wallet这个接口分类下
       {
+        prodPrefix: '/kiti-wallet', // 生产环境接口前缀
         // 渠道套餐管理
         token:
           '25b531de04548398d32fd425695770df4a03646219e79fd071d2a9670239f398',

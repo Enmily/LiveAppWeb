@@ -21,15 +21,18 @@ const MOCK_PROJECTS = {
 
 // 根据环境动态设置 baseURL
 function getBaseURL(): string {
-  // 开发环境使用 yapi mock 数据
-  if (process.env.NODE_ENV === 'development') {
-    // 选择要使用的 mock 项目
+  const env: any = import.meta.env || {}
+
+  const useMockInDev = env?.VITE_USE_MOCK === 'true'
+
+  // 开发环境可通过 VITE_USE_MOCK 切换是否使用 yapi mock
+  if (process.env.NODE_ENV === 'development' && useMockInDev) {
     const mockProject = MOCK_PROJECTS.KITI_WALLET // 默认使用 kiti-wallet
 
     return `https://yapi.test.4dim.ai/mock/${mockProject}`
   }
 
-  // 测试和生产环境使用当前页面的 hostname
+  // 其余情况走真实服务端地址（可由环境变量覆盖）
   return '/kiti-newadmin'
 }
 
@@ -149,7 +152,17 @@ axiosInstance.interceptors.response.use(
  * @returns Promise<T> 返回提取后的数据
  */
 export default function request<T>(config: RequestFunctionParams): Promise<T> {
-  // 直接使用 axios 实例发起请求
+  // 非 Mock 环境下，为接口路径添加 prodPrefix 前缀（如果存在且未重复添加）
+  const PROD_PREFIX = config.prodPrefix ?? ''
+
+  if (!axiosInstance.defaults.baseURL.includes('//yapi.test.4dim.ai/mock/')) {
+    if (
+      config.url.startsWith('/') &&
+      !config.url.startsWith(`${PROD_PREFIX}/`)
+    ) {
+      config.url = `${PROD_PREFIX}${config.url}`
+    }
+  }
   return axiosInstance.request(config)
 }
 
