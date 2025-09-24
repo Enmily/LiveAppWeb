@@ -49,7 +49,6 @@ common:
   ageRange: 年龄区间
   all: 全部
   anchorId: 主播 ID
-  index: 序号
   anchorNickname: 主播昵称
   apple: 苹果
   avatar: 头像
@@ -73,6 +72,7 @@ common:
   goldBalance: 金币余额
   google: 谷歌
   increase: 增加
+  index: 序号
   male: 男
   memberID: 会员 ID
   merchantId: 币商 ID
@@ -157,9 +157,10 @@ menus:
   anchorGiftInfo: 主播送礼详情
   anchorList: 主播列表
   anchorManage: 主播管理
-  anchorPkList: PK 列表
-  anchorSigningLevel: 签约主播定级（终审）
   anchorOperationLog: 签约主播定级操作记录
+  anchorPkList: PK 列表
+  anchorSpecialPolicy: 特殊政策
+  anchorSigningLevel: 签约主播定级（终审）
   anchorViewSimpleList: 签约主播后台 (初审)
   appConfig: App 配置
   bannerConfig: 轮播图管理
@@ -184,6 +185,7 @@ menus:
   grafanaRankList: Grafana 榜单列表
   home: 首页
   levelConfig: 用户等级配置
+  live: 直播管理
   log: 操作日志
   login: 登录
   luckyGiftList: 幸运礼物出奖记录
@@ -200,15 +202,14 @@ menus:
   system: 系统管理
   systemConfig: 系统配置
   systemMessage: 系统消息
-  user: 用户管理
-  live: 直播管理
   union: 工会管理
   unionList: 工会列表
+  user: 用户管理
   userList: 用户列表
-  wallet: 支付 & 货币相关
-  withdrawAndPoint: 提现 & 积分管理
   userManage: 用户管理
   vipManage: VIP 管理
+  wallet: 支付 & 货币相关
+  withdrawAndPoint: 提现 & 积分管理
   withdrawalAudit: 提现审核
 panel:
   clearCache: 清空缓存
@@ -307,5 +308,3 @@ validator:
   onlyNumber: 只允许输入数字
   pleaseSelectCountry: 请选择国家
   required: 必填
-
-

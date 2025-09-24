@@ -1,0 +1,12 @@
+anchorSpecialPolicy:
+  pleasePolicy: Please select special policy
+  active: Active
+  inactive: Inactive
+  specialPolicy: Special Policy
+  operationDate: Operation Date
+  expireDate: Expire Date
+  pleaseFillAnchorId: Please fill anchor ID
+  pleaseFillSpecialPolicy: Please select special policy
+  pleaseFillArea: Please select area
+  areaCode: Area Code
+  nowAreaCode: Now Area Code

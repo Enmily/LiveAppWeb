@@ -1,0 +1,13 @@
+anchorSpecialPolicy:
+  pleasePolicy: 请选择特殊政策
+  active: 生效中
+  inactive: 已失效
+  specialPolicy: 特殊政策
+  operationDate: 操作日期
+  expireDate: 失效日期
+  pleaseFillAnchorId: 请填写主播 ID
+  pleaseFillSpecialPolicy: 请选择特殊政策
+  pleaseFillArea: 请选择区域
+  areaCode: 录用特殊政策时地区
+  nowAreaCode: 当前主播所在地区
+

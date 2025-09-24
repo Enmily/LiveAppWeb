@@ -61,6 +61,17 @@ export default {
         showParent: true,
         i18nModule: 'pkList'
       }
+    },
+    {
+      path: '/anchor/anchor-special-policy',
+      name: 'AnchorSpecialPolicy',
+      component: () =>
+        import('@/views/anchorManage/anchorSpecialPolicy/index.vue'),
+      meta: {
+        title: $t('menus.anchorSpecialPolicy'),
+        showParent: true,
+        i18nModule: 'anchorSpecialPolicy'
+      }
     }
   ]
 } satisfies RouteConfigsTable
