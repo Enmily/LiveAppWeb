@@ -1,0 +1,59 @@
+game:
+  operationManage:
+    # 基本字段
+    edit: 编辑运营管理
+    taskId: 任务ID
+    userId: 用户ID
+    rewardAmount: 冻结额度
+    unlock: 解锁状态
+    date: 日期
+    time: 时间
+    operator: 操作人
+    isThreshold: 是否修改冻结额度
+    isLock: 是否解锁
+
+    # 解锁状态
+    unlocked: 已解锁
+    locked: 已锁定
+
+    # 操作相关
+    options:
+      no: 否
+      modifyTo: 是，修改为
+      notUnlock: 不解锁
+      unlock: 解锁
+
+    # 占位符
+    placeholder:
+      taskId: 请输入任务ID
+      userId: 请输入用户ID
+      rewardAmount: 请输入冻结额度
+      unlock: 请选择解锁状态
+      operator: 请输入操作人
+      amount: 请输入金额
+      startTime: 请选择开始时间
+      endTime: 请选择结束时间
+
+    # 按钮
+    buttons:
+      close: 关闭
+      confirm: 确认
+
+    # 提示信息
+    tips:
+      maxThreshold: 最大冻结额度：{max}
+      alreadyUnlocked: 已解锁
+      cannotUnlockWhenModifying: 修改冻结额度时不能解锁
+      operationFailed: 操作失败
+
+    # 验证规则
+    validate:
+      thresholdExceeded: 冻结额度不能超过 {max}
+
+    # 消息
+    messages:
+      thresholdTooHigh: 冻结额度过高，最大值为 {max}
+      unlockConfirm: 确认解锁此项目？
+      editFailed: 编辑失败
+      noChanges: 没有变更
+      systemNotification: 全部解锁后不可修改

@@ -1,0 +1,59 @@
+game:
+  operationManage:
+    # Basic fields
+    edit: Edit Operation Management
+    taskId: Task ID
+    userId: User ID
+    rewardAmount: Frozen Amount
+    unlock: Unlock Status
+    date: Date
+    time: Time
+    operator: Operator
+    isThreshold: Modify Frozen Amount
+    isLock: Unlock Status
+
+    # Unlock status
+    unlocked: Unlocked
+    locked: Locked
+
+    # Operations
+    options:
+      no: No
+      modifyTo: Yes, modify to
+      notUnlock: Do not unlock
+      unlock: Unlock
+
+    # Placeholders
+    placeholder:
+      taskId: Please enter task ID
+      userId: Please enter user ID
+      rewardAmount: Please enter frozen amount
+      unlock: Please select unlock status
+      operator: Please enter operator
+      amount: Please enter amount
+      startTime: Please select start time
+      endTime: Please select end time
+
+    # Buttons
+    buttons:
+      close: Close
+      confirm: Confirm
+
+    # Tips
+    tips:
+      maxThreshold: Max frozen amount {max}
+      alreadyUnlocked: Already unlocked
+      cannotUnlockWhenModifying: Cannot unlock while modifying frozen amount
+      operationFailed: Operation failed
+
+    # Validation
+    validate:
+      thresholdExceeded: Frozen amount cannot exceed {max}
+
+    # Messages
+    messages:
+      thresholdTooHigh: Frozen amount too high maximum value is {max}
+      unlockConfirm: Confirm to unlock this item?
+      editFailed: Edit failed
+      noChanges: No changes
+      systemNotification: Cannot modify after fully unlocked

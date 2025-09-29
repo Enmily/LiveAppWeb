@@ -172,6 +172,7 @@ menus:
   fourZeroOne: '403'
   gameCoinRecord: 游戏币流水记录
   gameList: 游戏列表
+  gameOperationManage: 游戏运营后台
   gameManage: 游戏管理
   gift: 礼物
   giftConfig: 礼物配置
