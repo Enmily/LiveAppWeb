@@ -1,0 +1,53 @@
+game:
+  gameCoinRecord:
+    title: Game Coin Transaction Records
+    search:
+      userId: User ID
+      gameName: Game Name
+      orderId: Round ID
+      type: Type
+      coinType: Coin Type
+      sign: Transaction Type
+      startTime: Start Time
+      endTime: End Time
+    placeholder:
+      userId: Please enter User ID
+      gameName: Please enter Game Name
+      orderId: Please enter Round ID
+      coinType: Please select Coin Type
+      subType: Please select Transaction Type
+    table:
+      index: '#'
+      userId: User ID
+      userName: User Name
+      title: Title
+      gameName: Game Name
+      orderId: Round ID
+      type: Type
+      coinType: Coin Type
+      amount: Amount
+      balance: Balance
+      subType: Transaction Type
+      dateTime: Date Time
+    signOptions:
+      income: Income
+      outcome: Outcome
+    typeOptions:
+      adminChange: Official Operation
+      game: Game
+      adminBatchAdd: Background Batch Addition
+      rebate: Rebate
+      bet: Bet
+      reward: Reward
+      activity: Activity
+      background: Background
+    modal:
+      title: Modify User Game Coins
+      user: User
+      gameCoinStatus: Game Coin Status
+      amount: Amount
+      isLock: Locked
+      isPop: Popup
+      popTips: User will receive a popup notification the next time they enter the App
+      formValidationFailed: Form validation failed
+    batchImport: Batch Import

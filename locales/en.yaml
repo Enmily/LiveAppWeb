@@ -26,6 +26,7 @@ buttons:
   contentExitFullScreen: Content ExitFullScreen
   contentFullScreen: Content FullScreen
   delete: Delete
+  downloadTemplate: Download template
   edit: Edit
   export: Export
   import: Import
@@ -165,6 +166,7 @@ menus:
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
+  gameCoinRecord: Game Coin Record
   gameList: Game List
   gameManage: Game Manage
   gift: Gift
@@ -202,10 +204,10 @@ menus:
   union: Union Management
   unionList: Union List
   userList: User List
-  wallet: Payment & Currency
-  withdrawAndPoint: Withdrawal & Points
   userManage: User Management
   vipManage: VIP Management
+  wallet: Payment & Currency
+  withdrawAndPoint: Withdrawal & Points
   withdrawalAudit: Withdrawal Audit
 panel:
   clearCache: Clear Cache
@@ -289,6 +291,7 @@ tips:
   deleteSuccess: Deleted successfully
   exportFailed: Export Failed
   getRoutesError: Failed to get routing permissions, please login again!
+  importFailed: Import Error
   loadMenuFailed: Failed to load menu list
   loadUserInfoFailed: Failed to get user information, please login again
   noChange: No change

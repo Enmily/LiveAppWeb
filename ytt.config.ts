@@ -36,6 +36,23 @@ export default defineConfig([
             outputFilePath: 'src/api/payChannelManageList.ts' // 输出文件路径
           }
         ]
+      },
+      {
+        // 游戏币管理后台
+        token:
+          '0e5a197243ea648d8f1ae0fa08cb66373f15090a9aefe102e322921f061f370e',
+        categories: [
+          {
+            id: 293,
+            isNewFile: false,
+            getRequestFunctionName(interfaceInfo, changeCase) {
+              return changeCase.camelCase(
+                `${interfaceInfo.method} gameCoinManage ${interfaceInfo.parsedPath.name}`
+              )
+            },
+            outputFilePath: 'src/api/gameCoinManage.ts' // 输出文件路径
+          }
+        ]
       }
     ]
   }

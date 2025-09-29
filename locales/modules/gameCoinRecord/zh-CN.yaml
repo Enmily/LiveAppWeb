@@ -1,0 +1,53 @@
+game:
+  gameCoinRecord:
+    title: 游戏币流水记录
+    search:
+      userId: 用户 ID
+      gameName: 游戏名称
+      orderId: 轮次 ID
+      type: 类型
+      coinType: 币种
+      sign: 收支类型
+      startTime: 开始时间
+      endTime: 结束时间
+    placeholder:
+      userId: 请输入用户ID
+      gameName: 请输入游戏名称
+      orderId: 请输入轮次ID
+      coinType: 请选择币种
+      subType: 请选择收支类型
+    table:
+      index: 序号
+      userId: 用户ID
+      userName: 用户昵称
+      title: 标题
+      gameName: 游戏名称
+      orderId: 轮次ID
+      type: 类型
+      coinType: 币种
+      amount: 数量
+      balance: 余额
+      subType: 收支类型
+      dateTime: 时间
+    signOptions:
+      income: 收入
+      outcome: 支出
+    typeOptions:
+      adminChange: 官方操作
+      game: 游戏
+      adminBatchAdd: 后台批量添加
+      rebate: 返点
+      bet: 下注
+      reward: 返奖
+      activity: 活动
+      background: 后台
+    modal:
+      title: 修改用户游戏币
+      user: 用户
+      gameCoinStatus: 游戏币状态
+      amount: 数额
+      isLock: 是否上锁
+      isPop: 是否弹窗
+      popTips: 用户将在下次进入App时收到弹窗提示
+      formValidationFailed: 表单验证失败
+    batchImport: 批量导入
