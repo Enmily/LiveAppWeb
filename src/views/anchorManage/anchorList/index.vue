@@ -12,6 +12,7 @@ import { AnchorListFilter } from './types'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import UserAnchorModal from './components/UserAnchorModal.vue'
 import { getPageConfig } from './pageConfig'
+import { hasAuth } from '@/router/utils'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
@@ -87,7 +88,6 @@ const {
   headerCellStyle,
   pagination,
   tableData,
-  fetchData,
   onPageCurrentChange,
   onPageSizeChange,
   onSearch
@@ -226,10 +226,11 @@ onMounted(async () => {
       <PureTableBar
         :title="t('menus.anchorList')"
         :columns="pageConfig.tableColumns"
-        @refresh="fetchData"
+        @refresh="onSearch"
       >
         <template #buttons>
           <el-button
+            v-if="hasAuth('btn:addAnchor:anchorList')"
             type="primary"
             :icon="Plus"
             @click="handleAddAnchor"
@@ -250,6 +251,7 @@ onMounted(async () => {
           >
             <template #trigger>
               <el-button
+                v-if="hasAuth('btn:importAnchor:anchorList')"
                 type="primary"
                 :icon="Upload"
                 :loading="importConfirmLoading"
@@ -296,7 +298,9 @@ onMounted(async () => {
             </template>
 
             <template #operation="{ row }">
-              <el-space>
+              <el-space
+                v-if="hasAuth('content:tableOperateContent:anchorList')"
+              >
                 <el-button
                   link
                   type="primary"
@@ -345,7 +349,7 @@ onMounted(async () => {
 
     <UserAnchorModal
       ref="userAnchorModalRef"
-      :fetchData="fetchData"
+      :fetchData="onSearch"
       :unionList="unionList"
     />
   </div>

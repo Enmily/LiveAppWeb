@@ -162,6 +162,7 @@ defineExpose({ showAdd, showEdit })
               v-model="form.username"
               :disabled="isEdit"
               clearable
+              autocomplete="off"
               placeholder="请输入用户名"
             />
           </el-form-item>
@@ -179,6 +180,7 @@ defineExpose({ showAdd, showEdit })
             <el-input
               v-model="form.nickname"
               clearable
+              autocomplete="off"
               placeholder="请输入用户昵称"
             />
           </el-form-item>
@@ -198,6 +200,7 @@ defineExpose({ showAdd, showEdit })
               v-model="form.password"
               type="password"
               :placeholder="t('login.passwordReg')"
+              autocomplete="off"
               clearable
             />
           </el-form-item>

@@ -8,6 +8,7 @@ import {
 import type { AccountSearchBillFilter } from './types'
 import SetUserAccountBillModal from './components/SetUserAccountBillModal.vue'
 import { getPageConfig } from './pageConfig'
+import { hasAuth } from '@/router/utils'
 import { message } from '@/utils/message'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
@@ -51,7 +52,6 @@ const {
   headerCellStyle,
   pagination,
   tableData,
-  fetchData,
   onPageCurrentChange,
   onPageSizeChange,
   onSearch
@@ -145,6 +145,7 @@ onMounted(async () => {
           </el-button>
 
           <el-button
+            v-if="hasAuth('btn:editUserAccount:accountBillList')"
             type="primary"
             @click="handleUserAccount"
           >
@@ -182,7 +183,7 @@ onMounted(async () => {
 
     <SetUserAccountBillModal
       ref="setUserAccountBillModalRef"
-      :fetchData="fetchData"
+      :fetchData="onSearch"
     />
   </div>
 </template>

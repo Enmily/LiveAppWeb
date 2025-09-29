@@ -140,6 +140,7 @@ defineExpose({ showAdd, showEdit })
             <el-input
               v-model="form.roleKey"
               clearable
+              autocomplete="off"
               :disabled="isEdit"
             />
           </el-form-item>
@@ -156,6 +157,7 @@ defineExpose({ showAdd, showEdit })
           >
             <el-input
               v-model="form.roleName"
+              autocomplete="off"
               clearable
             />
           </el-form-item>
