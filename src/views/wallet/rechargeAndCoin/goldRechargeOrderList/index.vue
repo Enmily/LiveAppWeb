@@ -63,7 +63,7 @@ const {
 
 const handleReset = () => {
   searchForm.value = {}
-  onSearch()
+  handleSearch()
 }
 
 const handleDownload = async () => {
@@ -104,6 +104,30 @@ const dynamicSearchColumns = computed(() => {
   }
   return newSearchColumns.value
 })
+
+const dynamicTableColumns = ref([...tableColumns])
+
+// 更新表格列的函数
+const updateTableColumns = () => {
+  if (searchForm.value.orderStatus === 3) {
+    dynamicTableColumns.value = [
+      ...tableColumns,
+      {
+        label: t('wallet.goldRechargeOrderList.refundTime'),
+        prop: 'refundTime',
+        width: 160
+      }
+    ]
+  } else {
+    dynamicTableColumns.value = [...tableColumns]
+  }
+}
+
+// 包装搜索函数，确保搜索时更新表格列
+const handleSearch = () => {
+  updateTableColumns()
+  onSearch()
+}
 </script>
 
 <template>
@@ -118,7 +142,7 @@ const dynamicSearchColumns = computed(() => {
         label-width="auto"
         label-position="right"
         :hasErrorTip="false"
-        @search="onSearch"
+        @search="handleSearch"
         @reset="handleReset"
       >
         <template #plus-field-chargeNum>
@@ -145,9 +169,10 @@ const dynamicSearchColumns = computed(() => {
 
     <el-card class="mt-2">
       <PureTableBar
+        :key="dynamicTableColumns.length"
         :title="t('menus.goldRechargeOrderList')"
-        :columns="tableColumns"
-        @refresh="onSearch"
+        :columns="dynamicTableColumns"
+        @refresh="handleSearch"
       >
         <template #buttons>
           <el-button
