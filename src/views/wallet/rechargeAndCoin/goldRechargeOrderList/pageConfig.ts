@@ -99,6 +99,11 @@ export const getPageConfig = () => {
       minWidth: 120
     },
     {
+      label: t('wallet.goldRechargeOrderList.balance'),
+      prop: 'balance',
+      minWidth: 100
+    },
+    {
       label: t('wallet.goldRechargeOrderList.payNo'),
       prop: 'paymentNo',
       minWidth: 180

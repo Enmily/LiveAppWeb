@@ -17,3 +17,4 @@ wallet:
     refundSuccess: 已退款
     refundTime: 退款时间
     subChannel: 子渠道
+    balance: 变动后金币

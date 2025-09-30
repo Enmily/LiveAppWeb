@@ -17,3 +17,4 @@ wallet:
     refundSuccess: Refund Success
     refundTime: Refund Time
     subChannel: Sub Channel
+    balance: Balance
