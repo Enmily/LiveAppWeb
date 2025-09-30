@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import { Plus, Upload } from '@element-plus/icons-vue'
 import {
   cancelAnchorSpecialPolicyApi,
   getList,
-  queryAnchorSpecialPolicyByAreaCode
+  queryAnchorSpecialPolicyByAreaCode,
+  templateDownloadApi
 } from '@/api/anchorManage/anchorSpecialPolicy'
 import { ref, watch } from 'vue'
+import BatchUploadModal from './components/BatchUploadModal.vue'
 import { ListFilter } from './types'
-import { Plus } from '@element-plus/icons-vue'
 import PolicyModal from './components/PolicyModal.vue'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
@@ -24,10 +26,13 @@ const rules = {
   anchorIdNum: [{ pattern: /^\d+$/, message: t('validator.onlyNumber') }]
 }
 
-const productIdList = ref([])
+const productIdList = ref<any[]>([])
 const searchForm = ref<ListFilter>(filterDefaults())
 const policyModalRef = ref<typeof PolicyModal>()
+const batchUploadModalRef = ref<typeof BatchUploadModal>()
+const uploadRef = ref()
 const pageConfig = getPageConfig()
+const importConfirmLoading = ref(false)
 
 // 监听searchForm.areaCode变化，获取对应的productIdList
 watch(
@@ -40,7 +45,7 @@ watch(
         })
 
         if (res.resultCode === 1) {
-          productIdList.value = res.result || []
+          productIdList.value = (res.result || []) as any[]
         } else {
           productIdList.value = []
           message(res.message, { type: 'warning' })
@@ -54,7 +59,7 @@ watch(
       searchForm.value.productId = null
     }
   },
-  { immediate: false }
+  { immediate: true }
 )
 
 const {
@@ -108,6 +113,77 @@ const handleAddPolicy = () => {
 const handleEditPolicy = row => {
   policyModalRef.value?.editPolicy(row)
 }
+
+const handleDownloadTpl = async () => {
+  try {
+    const res = await templateDownloadApi()
+
+    if (res.resultCode === 1) {
+      const link = document.createElement('a')
+
+      link.href = res.result
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } else {
+      message(res.message, { type: 'error' })
+    }
+  } catch (error) {
+    message(t('tips.operateFailed'), { type: 'error' })
+  }
+}
+
+const getCookies = (): Record<string, string> => {
+  const cookies: Record<string, string> = {}
+
+  if (typeof document !== 'undefined') {
+    document.cookie.split(';').forEach(cookie => {
+      const [name, value] = cookie.split('=').map(c => c.trim())
+
+      cookies[name] = decodeURIComponent(value)
+    })
+  }
+  return cookies
+}
+
+const getTokenFromCookies = (): string => {
+  try {
+    const authToken = getCookies()['authorized-token']
+
+    if (!authToken) {
+      return ''
+    }
+    return JSON.parse(authToken).token || ''
+  } catch (e) {
+    console.error('解析 token 失败:', e)
+    return ''
+  }
+}
+
+const tokenHeader = ref({
+  TOKEN: getTokenFromCookies()
+})
+
+const handleUploadBefore = () => {
+  importConfirmLoading.value = true
+  return true
+}
+
+const handleUploadSuccess = response => {
+  importConfirmLoading.value = false
+  uploadRef.value?.clearFiles()
+  if (response.resultCode === 1) {
+    batchUploadModalRef.value?.open(response)
+  } else {
+    message(response.message, { type: 'error' })
+  }
+}
+
+const handleUploadError = error => {
+  importConfirmLoading.value = false
+  uploadRef.value?.clearFiles()
+  message(error.message, { type: 'error' })
+}
 </script>
 
 <template>
@@ -149,6 +225,33 @@ const handleEditPolicy = row => {
         @refresh="fetchData"
       >
         <template #buttons>
+          <el-button @click="handleDownloadTpl">
+            {{ t('anchorSpecialPolicy.templateDownload') }}
+          </el-button>
+
+          <el-upload
+            ref="uploadRef"
+            accept=".xlsx, .xls"
+            style="margin: 0 10px"
+            action="/kiti-newadmin/kiti-wallet/api/admin/anchorSpecialPolicy/importExcel"
+            :headers="tokenHeader"
+            :limit="1"
+            :before-upload="handleUploadBefore"
+            :on-success="handleUploadSuccess"
+            :on-error="handleUploadError"
+            :show-file-list="false"
+          >
+            <template #trigger>
+              <el-button
+                type="primary"
+                :icon="Upload"
+                :loading="importConfirmLoading"
+              >
+                {{ t('anchorSpecialPolicy.batchAdd') }}
+              </el-button>
+            </template>
+          </el-upload>
+
           <el-button
             type="primary"
             :icon="Plus"
@@ -208,7 +311,12 @@ const handleEditPolicy = row => {
 
     <PolicyModal
       ref="policyModalRef"
-      :fetchData="fetchData"
+      :fetchData="onSearch"
+    />
+
+    <BatchUploadModal
+      ref="batchUploadModalRef"
+      :fetchData="onSearch"
     />
   </div>
 </template>

@@ -10,4 +10,14 @@ anchorSpecialPolicy:
   pleaseFillArea: 请选择区域
   areaCode: 录用特殊政策时地区
   nowAreaCode: 当前主播所在地区
-
+  batchAddResult: 批量新增结果
+  successData: 成功的数据
+  failData: 失败的数据
+  failReason: 失败原因
+  region: 所属地区
+  batchAdd: 批量新增
+  templateDownload: 模板下载
+  notOperate: 暂不操作
+  confirm: 确认
+  exportResult: 导出结果
+  noUploadResult: 暂无上传结果

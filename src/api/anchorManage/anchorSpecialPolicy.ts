@@ -70,3 +70,19 @@ export const editAnchorSpecialPolicyApi = (data: EditParamsType) =>
       data
     }
   )
+
+export const batchAddAnchorSpecialPolicyApi = data =>
+  http.request<BaseResponse<object>>(
+    'post',
+    `/kiti-wallet/api/admin/anchorSpecialPolicy/confirmBatchAddSpecialPolicy`,
+    {
+      data
+    }
+  )
+
+// 下载模版
+export const templateDownloadApi = () =>
+  http.request<BaseResponse<string>>(
+    'get',
+    `/kiti-wallet/api/admin/anchorSpecialPolicy/downloadTemplate`
+  )

@@ -10,3 +10,14 @@ anchorSpecialPolicy:
   pleaseFillArea: Please select area
   areaCode: Area Code
   nowAreaCode: Now Area Code
+  batchAddResult: Batch Add Result
+  successData: Success Data
+  failData: Fail Data
+  failReason: Fail Reason
+  region: Region
+  batchAdd: Batch Add
+  templateDownload: Template Download
+  notOperate: Not Operate
+  confirm: Confirm
+  exportResult: Export Result
+  noUploadResult: No Upload Result
