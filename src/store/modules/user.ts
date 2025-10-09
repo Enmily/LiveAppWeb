@@ -96,10 +96,10 @@ export const useUserStore = defineStore('pure-user', {
     startUserInfoPolling() {
       // 清除之前的定时器
       this.stopUserInfoPolling()
-      // 设置新的定时器，每 10 分钟轮询一次
+      // 设置新的定时器，每 3 小时轮询一次
       this.userInfoPollingTimer = setInterval(
         this.getNewUserInfo,
-        10 * 60 * 1000
+        3 * 60 * 60 * 1000
       )
     },
     /** 停止用户信息轮询 */
