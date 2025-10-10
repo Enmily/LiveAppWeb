@@ -1,0 +1,66 @@
+messageList:
+  inner: Inner
+  content: Content
+  messageTypeLabel: Message Type
+  sendCountry: Send Country
+  sendLanguage: Send Language
+  isUserPackage: Is User Package
+  publishTime: Publish Time
+  operator: Operator
+  cover: Upload Cover
+  jumpLinkType: Jump Link Type
+  innerJumpType: Inner Jump Type
+  jumpLinkLabel: Jump Link
+  uploadPackage: Upload Package
+  downloadPackageTemplate: Download Package Template
+  tip: Tip
+  hasUpload: Has Upload
+  tips:
+    confirmAbort: Are you sure to abort the task?
+    confirmClose: Content will be lost after closing the current window. Are you sure to close?
+    jumpLinkTip: Links need to be filled in both "Content" and "Jump Link". Please check if both are filled!
+    sendTip: 'The timezone of "Publish Time" is based on the standard timezone of "Send Region". Please pay attention to selecting the correct time!'
+    uploadTip: 'After uploading, "Send Region" and "Send Language" will be ignored, and the uploaded user package will be used!'
+  buttons:
+    abort: Abort
+    upload: Click to Upload
+  messageType:
+    system: System Message
+    jumpLink: Jump Link
+  status:
+    all: All
+    notSent: Not Sent
+    sent: Completed
+    sending: Sending
+    sendFailed: Send Failed
+    aborted: Aborted
+  jumpType:
+    innerLive: Home Live Square Page
+    innerMatch: Home Match Page
+    innerMessage: Home Message Page
+    innerMatchMessage: Home ME Page
+    anchorDataCenter: Anchor Data Center
+    bindInviteCode: Bind Invite Code Page
+    bindPhone: Bind Phone Page
+    innerWebPage: Embedded Web Page
+    accountSecurity: Account Security
+    privacyPolicy: Privacy Policy
+    registerAgreement: Registration Agreement
+    recharge: Recharge Page
+    coinMerchantTrade: Coin Merchant Points Trading Page
+    coinMerchantExchange: Coin Merchant Points Exchange Page
+    coinMerchantRecord: Coin Merchant Transaction Record Page
+    systemMessage: System Message Page
+  rules:
+    inputTitle: Please enter title
+    titleMaxLength: Title cannot exceed 100 characters
+    inputContent: Please enter content
+    selectJumpLinkType: Please select jump link type
+    selectInnerJumpType: Please select inner jump type
+    inputJumpLink: Please enter jump link
+    rightJumpLink: Please enter correct jump link, starting with http:// or https://
+    selectSendCountry: Please select send region
+    selectSendTime: Please select send time
+    selectSendLanguage: Please select send language
+    select: Please select
+    selectMessageType: Plead select message type

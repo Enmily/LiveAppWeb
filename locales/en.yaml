@@ -160,6 +160,8 @@ menus:
   anchorDailySalaryList: Anchor Daily Salary List
   anchorGiftInfo: Anchor Gift Info
   appConfig: App Config
+  configList: Config List
+  contentManage: Content Manage
   bannerConfig: Banner Config
   bannerLiveRoom: Live Room
   bannerSplashScreen: Splash Screen
@@ -188,6 +190,7 @@ menus:
   login: Login
   luckyGiftList: Lucky Gift Prize Records
   menu: Menu Manage
+  messageList: Message List
   permission: Permission Manage
   permissionButton: Button Permission
   permissionButtonLogin: Login interface return button permission

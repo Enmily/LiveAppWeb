@@ -164,6 +164,8 @@ menus:
   anchorSigningLevel: 签约主播定级（终审）
   anchorViewSimpleList: 签约主播后台 (初审)
   appConfig: App 配置
+  configList: 系统配置管理
+  contentManage: 内容管理
   bannerConfig: 轮播图管理
   bannerLiveRoom: 直播间轮播图
   bannerSplashScreen: 开屏页轮播图
@@ -193,6 +195,7 @@ menus:
   login: 登录
   luckyGiftList: 幸运礼物出奖记录
   menu: 菜单管理
+  messageList: 系统消息
   permission: 权限管理
   permissionButton: 按钮权限
   permissionButtonLogin: 登录接口返回按钮权限

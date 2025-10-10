@@ -1,0 +1,19 @@
+configList:
+  batchDelete: Batch delete
+  configName: Config name
+  configGroup: Config group
+  title: Title
+  description: Description
+  value: Value
+  valueEn: Value (English)
+  valueTr: Value (Turkish)
+  pleaseInputContent: Please enter content...
+  inputConfigName: Please enter variable name
+  inputTitle: Please enter variable title
+  inputValueEn: Please enter value (English)
+  inputValueTr: Please enter value (Turkish)
+  inputConfigGroup: Please enter group
+  inputDescription: Please enter description
+  inputValue: Please enter value
+  addConfig: Add Configuration
+  editConfig: Edit Configuration

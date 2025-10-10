@@ -1,0 +1,66 @@
+messageList:
+  inner: 端内
+  content: 内容
+  messageTypeLabel: 消息类型
+  sendCountry: 发送地区
+  sendLanguage: 发送语种
+  isUserPackage: 是否人群包
+  publishTime: 发布时间
+  operator: 操作人
+  cover: 上传封面
+  jumpLinkType: 跳转链接类型
+  innerJumpType: 端内跳转类型
+  jumpLinkLabel: 跳转链接
+  uploadPackage: 上传人群包
+  downloadPackageTemplate: 下载人群包模板
+  tip: 提示
+  hasUpload: 已上传
+  tips:
+    confirmAbort: 确定中止任务吗?
+    confirmClose: 关闭当前窗口后内容会丢失，是否确定关闭?
+    jumpLinkTip: 链接需要同时在"内容"和"跳转链接"中填写，请注意是否都已填写！
+    sendTip: '"发布时间"时区以"发送地区"标准时区为准，请注意选择正确的时间！'
+    uploadTip: '上传后将无视"发送地区"和"发送语种"，以上传的人群包为准！'
+  buttons:
+    abort: 终止
+    upload: 点击上传
+  messageType:
+    system: 系统消息
+    jumpLink: 跳转链接
+  status:
+    all: 全部
+    notSent: 未发送
+    sent: 已完成
+    sending: 发送中
+    sendFailed: 发送失败
+    aborted: 已终止
+  jumpType:
+    innerLive: 首页直播广场页
+    innerMatch: 首页Match页
+    innerMessage: 首页消息页
+    innerMatchMessage: 首页ME页
+    anchorDataCenter: 主播数据中心
+    bindInviteCode: 绑定邀请码页
+    bindPhone: 绑定手机号页
+    innerWebPage: 内嵌web页
+    accountSecurity: 账号安全
+    privacyPolicy: 隐私政策
+    registerAgreement: 注册协议
+    recharge: 充值页
+    coinMerchantTrade: 币商收购积分交易页
+    coinMerchantExchange: 币商积分兑换页
+    coinMerchantRecord: 币商交易记录页
+    systemMessage: 系统消息页
+  rules:
+    inputTitle: 请输入标题
+    titleMaxLength: 标题不能超过100字
+    inputContent: 请输入内容
+    selectJumpLinkType: 请选择跳转链接类型
+    selectInnerJumpType: 请选择端内跳转类型
+    inputJumpLink: 请输入跳转链接
+    rightJumpLink: 请输入正确的跳转链接, 以 http:// 或 https:// 开头
+    selectSendCountry: 请选择发送地区
+    selectSendTime: 请选择发送时间
+    selectSendLanguage: 请选择发送语种
+    select: 请选择
+    selectMessageType: 请选择消息类型

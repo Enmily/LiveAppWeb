@@ -1,0 +1,19 @@
+configList:
+  batchDelete: 批量删除
+  configName: 变量名
+  configGroup: 分组
+  title: 变量标题
+  description: 描述
+  value: 值
+  valueEn: 值 (英文)
+  valueTr: 值 (土耳其语)
+  pleaseInputContent: 请输入内容...
+  inputConfigName: 请输入变量名
+  inputTitle: 请输入变量标题
+  inputValueEn: 请输入值（英文）
+  inputValueTr: 请输入值（土耳其语）
+  inputConfigGroup: 请输入分组
+  inputDescription: 请输入描述
+  inputValue: 请输入值
+  addConfig: 新增配置
+  editConfig: 编辑配置
