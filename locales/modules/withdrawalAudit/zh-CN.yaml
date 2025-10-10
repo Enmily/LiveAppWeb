@@ -36,3 +36,4 @@ wallet:
     withdrawFee: 提现手续费
     withdrawIntegral: 提现积分
     withdrawStatus: 提现状态
+    beneficiaryCurrency: 币种

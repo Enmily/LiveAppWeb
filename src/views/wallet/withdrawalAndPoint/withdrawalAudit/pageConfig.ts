@@ -200,6 +200,11 @@ export const getTableColumns = (): TableColumnList => [
       optionArrayToMap(getOrderStatusList())[cellValue] || '-'
   },
   {
+    label: t('wallet.withdrawalAudit.beneficiaryCurrency'),
+    prop: 'beneficiaryCurrency',
+    width: 80
+  },
+  {
     label: t('wallet.withdrawalAudit.secondAuditReason'),
     prop: 'secondAuditReason',
     width: 80

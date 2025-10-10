@@ -36,3 +36,4 @@ wallet:
     withdrawFee: Withdrawal Fee
     withdrawIntegral: Withdrawal Integral
     withdrawStatus: Withdrawal Status
+    beneficiaryCurrency: Beneficiary Currency
