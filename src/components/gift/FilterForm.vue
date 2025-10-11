@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { FILTER_LANG_OPTIONS, GIFT_BUS_TYPE_OPTIONS } from '@/constants/gift'
+import {
+  FILTER_LANG_OPTIONS,
+  GIFT_BUS_TYPE_OPTIONS,
+  ROOM_TYPE_OPTIONS
+} from '@/constants/gift'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import type { FilterParams } from '@/types/gift'
 import { ref } from 'vue'
@@ -15,6 +19,17 @@ const emit = defineEmits<{
 }>()
 
 const countries = ref<string[][]>([])
+
+const handleRoomTypeChange = (newValues: number[]) => {
+  // 如果选择了"all"，清空其他选项
+  if (newValues.includes(0) && newValues.length > 1) {
+    filter.value.openLiveRoomType = [0]
+  }
+  // 其他情况保持原值
+  else {
+    filter.value.openLiveRoomType = newValues
+  }
+}
 </script>
 
 <template>
@@ -121,6 +136,25 @@ const countries = ref<string[][]>([])
         />
       </el-select>
     </el-form-item>
+
+    <!-- <el-form-item label="上线房间类型">
+      <el-select
+        v-model="filter.openLiveRoomType"
+        class="filter-select-room-type"
+        style="width: 200px"
+        placeholder="请选择房间类型"
+        multiple
+        clearable
+        @change="handleRoomTypeChange"
+      >
+        <el-option
+          v-for="item in ROOM_TYPE_OPTIONS"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+        />
+      </el-select>
+    </el-form-item> -->
 
     <el-form-item>
       <el-button-group>

@@ -3,7 +3,8 @@ import {
   COUNTRY_VALUE_LIST,
   GIFT_BUS_TYPE_OPTIONS,
   GIFT_EXCLUSIVE_TYPE_OPTIONS,
-  GIFT_TYPE_OPTIONS
+  GIFT_TYPE_OPTIONS,
+  ROOM_TYPE_OPTIONS
 } from '@/constants/gift'
 import { add, edit } from '@/api/gift'
 import { computed, nextTick, ref } from 'vue'
@@ -37,7 +38,8 @@ const defaultForm = (): GiftConfigData => ({
   useFlag: 0,
   effectsLow: '',
   effectsMiddle: '',
-  effectsHigh: ''
+  effectsHigh: '',
+  openLiveRoomType: [0]
   // 属性必须以 effectsHigh 为末位
 })
 
@@ -189,7 +191,8 @@ const showEdit = (row: any) => {
         'sort',
         'comboGift',
         'giftImg',
-        'useFlag'
+        'useFlag',
+        'openLiveRoomType'
       ].includes(key)
     ) {
       form.value[key] = row[key]
@@ -275,7 +278,8 @@ const handleSubmit = (): void => {
         giftEffectsMiddle: form.value.effectsMiddle, // 中配动效
         giftEffectsHigh: form.value.effectsHigh, // 高配动效
         useFlag: form.value.useFlag, // 是否上架
-        luckGiftConfigVo: luckGiftConfigVo.value // 幸运礼物配置信息
+        luckGiftConfigVo: luckGiftConfigVo.value, // 幸运礼物配置信息
+        openLiveRoomType: form.value.openLiveRoomType // 上线房间类型
       }
 
       // 校验：giftBusType为1时，luckGiftConfigVo必须填写
@@ -347,6 +351,24 @@ const handleGiftBusTypeChange = (value: number) => {
     luckGiftConfigVo.value = {
       luckConfigList: []
     }
+  }
+}
+
+const handleRoomTypeChange = (newValues: number[]) => {
+  const currentValues = form.value.openLiveRoomType
+
+  // 如果选择了"all"，清空其他选项
+  if (newValues.includes(0) && newValues.length > 1) {
+    form.value.openLiveRoomType = [0]
+  }
+  // 如果选择了其他选项，移除"all"选项
+  else if (!newValues.includes(0) && currentValues.includes(0)) {
+    // 从all切换到其他选项，保持其他选项
+    form.value.openLiveRoomType = newValues.filter(v => v !== 0)
+  }
+  // 其他情况保持原值
+  else {
+    form.value.openLiveRoomType = newValues
   }
 }
 
@@ -524,6 +546,25 @@ defineExpose({
         >
           连击
         </el-checkbox>
+      </el-form-item>
+
+      <el-form-item
+        label="上线房间类型"
+        prop="openLiveRoomType"
+        required
+      >
+        <el-checkbox-group
+          v-model="form.openLiveRoomType"
+          @change="handleRoomTypeChange"
+        >
+          <el-checkbox
+            v-for="option in ROOM_TYPE_OPTIONS"
+            :key="option.value"
+            :value="option.value"
+          >
+            {{ option.label }}
+          </el-checkbox>
+        </el-checkbox-group>
       </el-form-item>
 
       <CountryCascader

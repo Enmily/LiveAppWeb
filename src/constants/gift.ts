@@ -63,10 +63,30 @@ const GIFT_EXCLUSIVE_TYPE_OPTIONS = [
   }
 ]
 
+const ROOM_TYPE_OPTIONS = [
+  {
+    label: 'all',
+    value: 0
+  },
+  {
+    label: '单人直播间',
+    value: 1
+  },
+  {
+    label: '多人视频房',
+    value: 2
+  },
+  {
+    label: '多人语音房',
+    value: 3
+  }
+]
+
 export {
   COUNTRY_VALUE_LIST,
   FILTER_LANG_OPTIONS,
   GIFT_TYPE_OPTIONS,
   GIFT_EXCLUSIVE_TYPE_OPTIONS,
-  GIFT_BUS_TYPE_OPTIONS
+  GIFT_BUS_TYPE_OPTIONS,
+  ROOM_TYPE_OPTIONS
 }

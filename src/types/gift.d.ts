@@ -14,6 +14,7 @@ interface FilterParams {
   comboGift: boolean
   giftType: 0
   giftBusType: 0 | 1 | 4
+  openLiveRoomType?: number[]
   pageNo?: number
   pageSize?: number
 }
@@ -42,6 +43,8 @@ interface GiftConfigData {
   effectsHigh: string
   /** 礼物上架状态，0:下架 1:上架 */
   useFlag: 0 | 1 // 0:下架 1:上架
+  /** 上线房间类型，0:全部 1:单人直播房 2:多人视频房 3:多人语音房，支持多选但all和其他互斥 */
+  openLiveRoomType: number[]
 }
 
 /** 自定义语言项 */

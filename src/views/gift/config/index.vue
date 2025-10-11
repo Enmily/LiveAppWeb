@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import type { FilterParams, GiftConfigRow } from '@/types/gift'
+import { GIFT_BUS_TYPE_OPTIONS, ROOM_TYPE_OPTIONS } from '@/constants/gift'
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
+
 import {
   filterEmptyParams,
   formatNumberWithCommas,
   optionArrayToMap
 } from '@kiti/utils'
+
 import { onMounted, reactive, ref } from 'vue'
+
 import FilterForm from '@/components/gift/FilterForm.vue'
-import { GIFT_BUS_TYPE_OPTIONS } from '@/constants/gift'
+
 import GiftConfigModal from '@/components/gift/GiftConfigModal.vue'
 import { getList } from '@/api/gift'
 import { message } from '@/utils/message'
@@ -120,6 +124,12 @@ const columns: TableColumnList = [
       })[value] || '-'
   },
   {
+    label: '上线房间类型',
+    prop: 'openLiveRoomType',
+    formatter: (row, column, value: number[]) =>
+      value.map(v => optionArrayToMap(ROOM_TYPE_OPTIONS)[v]).join(', ') || '-'
+  },
+  {
     label: '操作',
     prop: 'action',
     slot: 'action',
@@ -165,7 +175,8 @@ const filterDefaults = (): FilterParams => ({
   useFlag: undefined,
   comboGift: undefined,
   giftType: undefined,
-  giftBusType: undefined
+  giftBusType: undefined,
+  openLiveRoomType: undefined
 })
 const filter = ref(filterDefaults())
 const onReset = () => {
