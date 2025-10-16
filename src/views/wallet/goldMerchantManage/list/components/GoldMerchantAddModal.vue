@@ -46,7 +46,8 @@ const formData = ref<GoldMerchantAddFormData>({
   userId: '',
   merchantType: MerchantTypeEnum.FIRST,
   forTest: 0,
-  sellingCountryCodes: []
+  sellingCountryCodes: [],
+  exchangePointsFlag: 1
 })
 
 const user = ref<{
@@ -203,17 +204,28 @@ const handleSubmit = async () => {
 
   try {
     await formRef.value.validate()
+  } catch (e) {
+    console.error('表单校验失败:', e)
+    return
+  }
+
+  try {
     loading.value = true
 
-    await addGoldMerchant({
+    const res = await addGoldMerchant({
       ...formData.value
     })
-    message(t('submit.success'), {
-      type: 'success'
-    })
-    emit('confirm', { ...formData.value })
-    visible.value = false
-    resetForm()
+
+    if (res.success) {
+      message(t('submit.success'), {
+        type: 'success'
+      })
+      emit('confirm', { ...formData.value })
+      visible.value = false
+      resetForm()
+    } else {
+      message(res.message, { type: 'warning' })
+    }
   } catch (error) {
     console.error('表单验证失败:', error)
   } finally {
@@ -410,6 +422,26 @@ defineExpose({
             >
               <el-switch
                 v-model="formData.forTest"
+                :active-value="1"
+                :inactive-value="0"
+                :active-text="t('common.yes')"
+                :inactive-text="t('common.no')"
+                inline-prompt
+              />
+            </el-form-item>
+          </el-col>
+
+          <el-col
+            v-if="formData.merchantType === MerchantTypeEnum.FIRST"
+            :span="24"
+          >
+            <el-form-item
+              :label="
+                t('wallet.goldMerchantManageList.supportGoldMerchantTransfer')
+              "
+            >
+              <el-switch
+                v-model="formData.exchangePointsFlag"
                 :active-value="1"
                 :inactive-value="0"
                 :active-text="t('common.yes')"

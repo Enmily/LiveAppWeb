@@ -127,6 +127,10 @@ export const getPageConfig = () => {
     {
       value: '9',
       label: 'USTD'
+    },
+    {
+      value: '10',
+      label: t('wallet.goldMerchantTransRecord.goldExchangePoints')
     }
   ]
 

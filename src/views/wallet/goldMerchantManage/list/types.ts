@@ -39,6 +39,7 @@ export interface GoldMerchantListItem {
   maxChildNum: number
   allowOrderAllocation: number
   remark?: string
+  exchangePointsFlag?: number
 }
 
 export interface GoldMerchantDetail extends GoldMerchantListItem {
@@ -55,6 +56,7 @@ export interface GoldMerchantAddFormData {
   forTest: number
   sellingCountryCodes?: string[]
   remark?: string
+  exchangePointsFlag?: number
 }
 
 export interface GoldMerchantEditFormData {
@@ -66,4 +68,5 @@ export interface GoldMerchantEditFormData {
   forTest: number
   sellingCountryCodes?: string[]
   remark?: string
+  exchangePointsFlag?: number
 }

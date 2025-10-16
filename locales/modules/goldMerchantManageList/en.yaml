@@ -25,3 +25,4 @@ wallet:
     secondLevelMerchantMustSelectParentMerchant: Second Level Merchant Must Select Parent Merchant
     sortPriority: Sort Priority
     testAccount: Test Account
+    supportGoldMerchantTransfer: Support Gold Merchant Transfer

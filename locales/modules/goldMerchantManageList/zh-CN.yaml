@@ -25,3 +25,4 @@ wallet:
     secondLevelMerchantMustSelectParentMerchant: 二级币商必须选择上级币商
     sortPriority: 排序优先级
     testAccount: 测试账号
+    supportGoldMerchantTransfer: 是否支持币商转金币

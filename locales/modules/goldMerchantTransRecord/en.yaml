@@ -2,6 +2,7 @@ wallet:
   goldMerchantTransRecord:
     activity: Activity
     addGold: Add Gold
+    goldExchangePoints: Gold Exchange Points
     backgroundDeduction: Background Deduction
     changeTitle: Change Title
     coinSellToIdNum: Coin Sell To ID Num

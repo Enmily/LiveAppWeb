@@ -2,6 +2,7 @@ wallet:
   goldMerchantTransRecord:
     activity: 活动
     addGold: 币商发货
+    goldExchangePoints: 金币兑换积分
     backgroundDeduction: 扣除金额
     changeTitle: 变动标题
     coinSellToIdNum: 交易对象 ID

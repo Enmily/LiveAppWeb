@@ -45,17 +45,27 @@ const handleSubmit = async () => {
 
   try {
     await formRef.value.validate()
+  } catch (e) {
+    console.error('表单校验失败:', e)
+    return
+  }
+
+  try {
     submitLoading.value = true
 
-    // 模拟API调用
-    await updateGoldMerchant({
+    const res = await updateGoldMerchant({
       ...formData.value
     })
-    message(t('wallet.goldMerchantManageList.modifySuccess'), {
-      type: 'success'
-    })
-    emits('confirm')
-    handleClose()
+
+    if (res.success) {
+      message(t('wallet.goldMerchantManageList.modifySuccess'), {
+        type: 'success'
+      })
+      emits('confirm')
+      handleClose()
+    } else {
+      message(res.message, { type: 'warning' })
+    }
   } catch (error) {
     console.error(error)
   } finally {
@@ -78,6 +88,7 @@ const open = async (row: GoldMerchantListItem) => {
       childIds: detail.value.childs.map(child => child.id),
       orderNum: detail.value.orderNum,
       forTest: detail.value.forTest,
+      exchangePointsFlag: detail.value.exchangePointsFlag,
       sellingCountryCodes: detail.value.sellingCountryCodes,
       remark: detail.value.remark,
       maxChildNum: detail.value.maxChildNum
@@ -253,6 +264,26 @@ defineExpose({
                   :value="item.id"
                 />
               </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col
+            v-if="isFirstMerchant"
+            :span="24"
+          >
+            <el-form-item
+              :label="
+                t('wallet.goldMerchantManageList.supportGoldMerchantTransfer')
+              "
+            >
+              <el-switch
+                v-model="formData.exchangePointsFlag"
+                :active-value="1"
+                :inactive-value="0"
+                :active-text="t('common.yes')"
+                :inactive-text="t('common.no')"
+                inline-prompt
+              />
             </el-form-item>
           </el-col>
 
