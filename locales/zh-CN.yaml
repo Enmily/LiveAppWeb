@@ -152,8 +152,9 @@ login:
   usernameReg: 请输入账号
 menus:
   abnormal: 异常页面
-  accountBillList: 积分流水记录
+  beautyList: 美颜素材管理
   activityConfig: 活动配置
+  accountBillList: 积分流水记录
   anchorDailySalaryList: 主播日薪
   anchorGiftInfo: 主播送礼详情
   anchorList: 主播列表
@@ -164,6 +165,7 @@ menus:
   anchorSigningLevel: 签约主播定级（终审）
   anchorViewSimpleList: 签约主播后台 (初审)
   appConfig: App 配置
+  beautyLicenseList: 美颜Licence下发
   configList: 系统配置管理
   contentManage: 内容管理
   bannerConfig: 轮播图管理
@@ -193,6 +195,8 @@ menus:
   live: 直播管理
   log: 操作日志
   login: 登录
+  liveBeauty: 美颜管理
+  liveManage: 直播管理
   luckyGiftList: 幸运礼物出奖记录
   menu: 菜单管理
   messageList: 系统消息

@@ -149,6 +149,7 @@ login:
   usernameReg: Please enter username
 menus:
   abnormal: Abnormal Page
+  beautyList: Beauty List
   activityConfig: Activity Config
   anchorManage: Anchor Manage
   anchorPkList: PK List
@@ -160,6 +161,7 @@ menus:
   anchorDailySalaryList: Anchor Daily Salary List
   anchorGiftInfo: Anchor Gift Info
   appConfig: App Config
+  beautyLicenseList: Beauty License List
   configList: Config List
   contentManage: Content Manage
   bannerConfig: Banner Config
@@ -188,6 +190,8 @@ menus:
   levelConfig: User Level Config
   log: Log Records
   login: Login
+  liveBeauty: Live Beauty
+  liveManage: Live Manage
   luckyGiftList: Lucky Gift Prize Records
   menu: Menu Manage
   messageList: Message List

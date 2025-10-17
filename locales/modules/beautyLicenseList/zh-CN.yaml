@@ -1,0 +1,21 @@
+beautyLicenseList:
+  getListFail: 获取授权列表失败
+  addLicense: 新增授权
+  downloadLicense: 下载授权
+  name: 名称
+  isEnabled: 是否启用
+  licenseFile: 授权文件
+  updateInfo: 更新信息
+  updateTime: 更新时间
+  operator: 操作人
+  type: 类型
+  clickUpload: 点击上传
+  platform: 所属型号
+  formRulesTips:
+    name: 请输入名称
+    platform: 请选择所属型号
+    type: 请选择所属类型
+  platformOption:
+    common: 通用
+  typeOption:
+    model: 算法模型

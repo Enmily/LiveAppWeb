@@ -1,0 +1,122 @@
+beautyList:
+  beautyTagManage: Beauty Tag Manage
+  editBeautyTag: Edit Beauty Tag
+  common: Common
+  material: Material
+  multiLanguage: Multi-language Setting
+  sort: Sort Setting
+  colorSetting: Color Setting (if material needs to be set)
+  otherSetting: Other Setting Area
+  typeOption:
+    filter: Filter Material
+    beauty: Beauty Material
+    sticker: Sticker Material
+    hand: Hand Material
+    makeup: Makeup Material
+  useFlagOption:
+    all: All
+    use: Use
+    notUse: Not Use
+  beautyListSearch:
+    tagName: Tag Name
+    resourceName: Material Name
+    type: Resource Type
+    useFlag: Use Status
+  beautyListColumn:
+    tabName: Tab Name
+    en: English
+    tr: Turkish
+    ar: Arabic
+    type: Resource Type
+    useFlag: Use Status
+    showOrder: Display Order
+    tabOrder: Tab Order
+    resourceOrder: Material Order
+    resourceName: Material Name
+    materialFile: Material File
+    icon: Icon
+    materialPackage: Material Package
+    useStatus: Use Status
+    updateInfo: Update Info
+    updateTime: Update Time
+    updateBy: Updated By
+    operator: Operator
+  tips:
+    materialFileNotExist: Material file does not exist
+    iconNotExist: Icon does not exist
+    clickViewIcon: Click to view icon
+    clickSource: Click to view material
+    getTagOptionFailed: Failed to get tag options
+    resetFormFailed: Failed to reset form
+    getDictDataFailed: Failed to get dictionary data
+    pleaseUploadFile: Please upload file
+    pleaseUploadIcon: Please upload icon material!
+  btns:
+    addBeauty: Add Beauty Material
+    manageTag: Manage Tag
+    viewMaterial: View Material
+    viewIcon: View Icon
+    uploadFile: Upload File
+    uploadMaterial: Upload Material
+    uploadIcon: Upload Icon
+    save: Save
+  useFlagLabel:
+    use: In Use
+    notUse: Not In Use
+  rules:
+    inputEnglish: Please enter English name
+    inputTurkish: Please enter Turkish name
+    inputArabic: Please enter Arabic name
+    inputType: Please select resource type
+    inputTabOrder: Please enter Tab order
+    inputRemark: Please enter remarks
+    inputTabName: Please enter tab name
+    inputTabNameLength: Tab cannot exceed 50 characters
+    inputResourceName: Please enter material name
+    inputResourceNameLength: Material name cannot exceed 50 characters
+    inputTabShowOrder: Please enter tab display order
+    inputResourceShowOrder: Please enter material display order
+    inputBeautyType: Please select resource type
+    inputPath: Please enter path
+    inputKeyValue: Please enter key value
+    inputBeautyTag: Please select tag type
+    inputMaterialModel: Please select material model
+    inputMaterialType: Please select material type
+    inputUseFlag: Please select use status
+    inputRValue: Please enter r value
+    inputGValue: Please enter g value
+    inputBValue: Please enter b value
+    inputMaterialFromType: Please select material source type
+    inputIntensityType: Please select intensity adjustment
+    inputDefaultValue: Please enter default value
+  intensityType:
+    notNeed: Not Needed
+    notSupport: Bidirectional Adjustment Not Supported
+    support: Bidirectional Adjustment Supported
+  kind:
+    effect: Effect
+    quality: Quality
+    algorithm: Algorithm
+  beautyModal:
+    kind: Resource Category
+    type: Material Category
+    tagType: Tag Type
+    tabShowOrder: Tab Display Order
+    resourceShowOrder: Material Display Order
+    materialModel: Material Model
+    materialType: Material Type
+    intensityType: Intensity Adjustment
+    icon: Icon
+    keyValue: Key Value (Corresponding to Volcano Key)
+    defaultValue: Default Value
+    rValue: R Value
+    gValue: G Value
+    bValue: B Value
+    path: Path (Relative to Main Material Package)
+  uploadTypeLabel:
+    filterZip: Filter Material (ZIP)
+    beautyZip: Beauty Material (ZIP)
+    stickerZip: Sticker Material (ZIP)
+    handZip: Gesture Material (ZIP)
+    makeupZip: Makeup Material (ZIP)
+    materialZip: Material (ZIP)

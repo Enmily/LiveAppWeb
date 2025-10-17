@@ -1,0 +1,22 @@
+beautyLicenseList:
+  getListFail: get beauty license list failed
+  addLicense: add beauty license
+  downloadLicense: download license
+  name: name
+  isEnabled: is enabled
+  licenseFile: license file
+  updateInfo: update info
+  updateTime: update time
+  operator: operator
+  type: type
+  clickUpload: click upload
+  platform: platform
+  formRulesTips:
+    name: please input name
+    platform: please select platform
+    type: please select type
+  platformOption:
+    common: common
+  typeOption:
+    model: Algorithm Model
+

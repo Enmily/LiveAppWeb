@@ -1,0 +1,122 @@
+beautyList:
+  beautyTagManage: 美颜 Tag 管理
+  editBeautyTag: 编辑美颜 Tag
+  common: 通用
+  material: 素材
+  multiLanguage: 多语言设置
+  sort: 排序设置
+  colorSetting: 色彩设置（如果素材需要设置）
+  otherSetting: 其他设置区域
+  typeOption:
+    filter: 滤镜素材
+    beauty: 美颜素材
+    sticker: 贴纸素材
+    hand: 手势素材
+    makeup: 美妆素材
+  useFlagOption:
+    all: 所有
+    use: 使用
+    notUse: 未使用
+  beautyListSearch:
+    tagName: tag 名称
+    resourceName: 素材名称
+    type: 资源类别
+    useFlag: 是否使用
+  beautyListColumn:
+    tabName: tab 名称
+    en: 英文
+    tr: 土耳其语
+    ar: 阿拉伯语
+    type: 资源类别
+    useFlag: 是否使用
+    showOrder: 显示顺序
+    tabOrder: Tab 顺序
+    resourceOrder: 素材顺序
+    resourceName: 素材名称
+    materialFile: 素材文件
+    icon: 图标
+    materialPackage: 素材包
+    useStatus: 使用状态
+    updateInfo: 更新信息
+    updateTime: 更新时间
+    updateBy: 更新人
+    operator: 操作人
+  tips:
+    materialFileNotExist: 素材文件不存在
+    iconNotExist: 图标不存在
+    clickViewIcon: 点击查看图标
+    clickSource: 点击查看素材
+    getTagOptionFailed: 获取标签选项失败
+    resetFormFailed: 表单重置失败
+    getDictDataFailed: 获取字典数据失败
+    pleaseUploadFile: 请上传文件
+    pleaseUploadIcon: 请上传icon素材!
+  btns:
+    addBeauty: 新增美颜素材
+    manageTag: 管理 Tag
+    viewMaterial: 查看素材
+    viewIcon: 查看图标
+    uploadFile: 文件上传
+    uploadMaterial: 上传素材
+    uploadIcon: 上传图标
+    save: 保存
+  useFlagLabel:
+    use: 使用中
+    notUse: 未使用
+  rules:
+    inputEnglish: 请输入英文名称 
+    inputTurkish: 请输入土耳其语名称 
+    inputArabic: 请输入阿拉伯语名称 
+    inputType: 请选择资源类别 
+    inputTabOrder: 请输入 Tab 顺序 
+    inputRemark: 请输入备注 
+    inputTabName: 请输入tab名称 
+    inputTabNameLength: tab不能超过50个字
+    inputResourceName: 请输入素材名称
+    inputResourceNameLength: 素材名称不能超过50个字
+    inputTabShowOrder: 请输入tab展示顺序
+    inputResourceShowOrder: 请输入素材展示顺序
+    inputBeautyType: 请选择所属资源类别
+    inputPath: 请输入路径
+    inputKeyValue: 请输入key值
+    inputBeautyTag: 请选择所属tag类型
+    inputMaterialModel: 请选择素材所属型号
+    inputMaterialType: 请选择素材类型
+    inputUseFlag: 请选择是否使用
+    inputRValue: 请输入r值
+    inputGValue: 请输入g值
+    inputBValue: 请输入b值
+    inputMaterialFromType: 请选择素材所属类型
+    inputIntensityType: 请选择调节强度
+    inputDefaultValue: 请输入默认值
+  intensityType:
+    notNeed: 不需要
+    notSupport: 不支持双向调节
+    support: 支持双向调节
+  kind:
+    effect: 特效
+    quality: 画质
+    algorithm: 算法
+  beautyModal:
+    kind: 所属资源类别
+    type: 所属素材类别
+    tagType: 所属tag类型
+    tabShowOrder: Tab展示顺序
+    resourceShowOrder: 素材展示顺序
+    materialModel: 素材所属型号
+    materialType: 素材所属类型
+    intensityType: 调节强度
+    icon: Icon 图标
+    keyValue: key值（对应火山key值）
+    defaultValue: 默认值
+    rValue: r值
+    gValue: g值
+    bValue: b值
+    path: 路径（相对于大素材包路径)
+  uploadTypeLabel:
+    filterZip: 滤镜素材（压缩包）
+    beautyZip: 美颜素材（压缩包）
+    stickerZip: 贴纸素材（压缩包）
+    handZip: 手势素材（压缩包）
+    makeupZip: 美妆素材（压缩包）
+    materialZip: 素材（压缩包）

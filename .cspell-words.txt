@@ -21,6 +21,7 @@ intlify
 itembg
 keystyle
 kiti
+Licence
 localecollectkey
 localehistorykey
 longpress
@@ -58,5 +59,9 @@ spreadsheetml
 idNums
 Rica
 Tokelau
+rvalue
+gvalue
+bvalue
+resouceSort
 Futuna
 wangeditor
