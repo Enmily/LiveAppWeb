@@ -47,6 +47,8 @@ pushList:
     contentInsufficient: 文件内容不足，请检查。需要表头 + 至少一行内容。
     parseFailed: 文件解析失败，请确认格式是否正确。
     readFailed: 文件读取失败，请重试。
+  contentTruncated: 内容已自动截断到 {maxLength} 个字符以内
+  titleTruncated: 标题已自动截断到 {maxLength} 个字符以内
   languageModal:
     placeholder:
       default: 请输入默认内容

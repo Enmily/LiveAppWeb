@@ -63,11 +63,6 @@ const rules = {
       required: true,
       message: t('messageList.rules.inputTitle'),
       trigger: 'blur'
-    },
-    {
-      max: 100,
-      message: t('messageList.rules.titleMaxLength'),
-      trigger: 'blur'
     }
   ],
   content: [
@@ -387,8 +382,6 @@ defineExpose({ handleEdit, handleAdd })
         <el-input
           v-model.trim="formData.title"
           :placeholder="t('messageList.rules.inputTitle')"
-          maxlength="100"
-          show-word-limit
         />
       </el-form-item>
 

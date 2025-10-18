@@ -47,6 +47,8 @@ pushList:
     contentInsufficient: Insufficient file content, please check. Requires header + at least one row of content.
     parseFailed: File parsing failed, please confirm the format is correct.
     readFailed: File read failed, please try again.
+  contentTruncated: Content truncated to {maxLength} characters
+  titleTruncated: Title truncated to {maxLength} characters
   languageModal:
     placeholder:
       default: please input default content

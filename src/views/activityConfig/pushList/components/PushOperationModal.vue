@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { addPush, editPush } from '@/api/activityConfig/pushList'
-import { computed, nextTick, ref } from 'vue'
+import { addPush, checkLength, editPush } from '@/api/activityConfig/pushList'
+import { computed, nextTick, ref, watch } from 'vue'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import ImageUpload from '@/components/common/ImageUpload.vue'
 import LanguageModal from './LanguageModal.vue'
 import { PushOperationType } from '../types'
 import { countryOptions } from '../pageConfig'
+import { debounce } from '@pureadmin/utils'
 import { getPageConfig } from '../pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -18,6 +19,11 @@ const { jumpTypeOptions } = getPageConfig()
 const countries = ref<string[][]>([])
 const languageModalRef = ref<typeof LanguageModal>()
 const currentEditField = ref('')
+
+// 根据当前编辑字段确定 type
+const currentFieldType = computed(() =>
+  currentEditField.value === 'pushTitle' ? 'title' : 'content'
+)
 
 const filterDefaults = () => ({
   pushTitle: '',
@@ -36,6 +42,12 @@ const formModel = ref<PushOperationType>(filterDefaults())
 const multiLanguageData = ref({
   pushTitle: null,
   pushContent: null
+})
+
+// 存储长度信息的对象
+const lengthInfo = ref({
+  pushTitle: { currentLength: 0, maxLength: 0 },
+  pushContent: { currentLength: 0, maxLength: 0 }
 })
 
 const getFileName = path => {
@@ -151,7 +163,201 @@ const resetForm = () => {
     pushTitle: null,
     pushContent: null
   }
+  // 清空长度信息
+  lengthInfo.value = {
+    pushTitle: { currentLength: 0, maxLength: 0 },
+    pushContent: { currentLength: 0, maxLength: 0 }
+  }
 }
+
+// 自定义字符长度统计函数（通过接口调用统计）
+const getCustomLength = async (str: string, type: 'title' | 'content') => {
+  if (!str) {
+    return 0
+  }
+
+  try {
+    const response = await checkLength({
+      text: str.trim(),
+      type: type
+    })
+
+    if (response.success && response.result) {
+      return response.result.currentLength
+    }
+
+    return 0
+  } catch (error) {
+    console.error('获取字符长度失败:', error)
+    return 0
+  }
+}
+
+// 智能截断函数 - 通过二分查找找到合适的截断位置
+const truncateToMaxLength = async (
+  text: string,
+  field: 'title' | 'content',
+  maxLength: number
+): Promise<string> => {
+  if (!text) {
+    return text
+  }
+
+  let left = 0
+  let right = text.length
+  let result = text
+
+  // 二分查找最大可用长度
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2)
+    const substring = text.substring(0, mid)
+    const length = await getCustomLength(substring, field)
+
+    if (length <= maxLength) {
+      result = substring
+      left = mid + 1
+    } else {
+      right = mid - 1
+    }
+  }
+
+  return result
+}
+
+// 处理pushTitle输入
+const handleTitleInput = async (value: string) => {
+  if (!value || value.trim() === '') {
+    lengthInfo.value.pushTitle.currentLength = 0
+    return
+  }
+
+  const maxLength = lengthInfo.value.pushTitle.maxLength
+
+  if (maxLength > 0) {
+    const currentLength = await getCustomLength(value, 'title')
+
+    if (currentLength > maxLength) {
+      // 自动截断到合适长度
+      const truncatedValue = await truncateToMaxLength(
+        value,
+        'title',
+        maxLength
+      )
+
+      formModel.value.pushTitle = truncatedValue
+
+      // 更新长度显示
+      lengthInfo.value.pushTitle.currentLength = await getCustomLength(
+        truncatedValue,
+        'title'
+      )
+
+      // 提示用户
+      message(t('pushList.titleTruncated', { maxLength }), {
+        type: 'warning'
+      })
+      return
+    }
+
+    // 更新显示的当前长度
+    lengthInfo.value.pushTitle.currentLength = currentLength
+  } else {
+    // 如果没有长度限制，仍然更新显示
+    const currentLength = await getCustomLength(value, 'title')
+
+    lengthInfo.value.pushTitle.currentLength = currentLength
+  }
+}
+
+// 处理pushContent输入
+const handleContentInput = async (value: string) => {
+  if (!value || value.trim() === '') {
+    lengthInfo.value.pushContent.currentLength = 0
+    return
+  }
+
+  const maxLength = lengthInfo.value.pushContent.maxLength
+
+  if (maxLength > 0) {
+    const currentLength = await getCustomLength(value, 'content')
+
+    if (currentLength > maxLength) {
+      // 自动截断到合适长度
+      const truncatedValue = await truncateToMaxLength(
+        value,
+        'content',
+        maxLength
+      )
+
+      formModel.value.pushContent = truncatedValue
+
+      // 更新长度显示
+      lengthInfo.value.pushContent.currentLength = await getCustomLength(
+        truncatedValue,
+        'content'
+      )
+
+      // 提示用户
+      message(t('pushList.contentTruncated', { maxLength }), {
+        type: 'warning'
+      })
+      return
+    }
+
+    // 更新显示的当前长度
+    lengthInfo.value.pushContent.currentLength = currentLength
+  } else {
+    // 如果没有长度限制，仍然更新显示
+    const currentLength = await getCustomLength(value, 'content')
+
+    lengthInfo.value.pushContent.currentLength = currentLength
+  }
+}
+
+// 检查内容长度的函数
+const checkContentLength = async (
+  content: string,
+  field: 'pushTitle' | 'pushContent'
+) => {
+  if (!content || content.trim() === '') {
+    lengthInfo.value[field] = { currentLength: 0, maxLength: 0 }
+    return
+  }
+
+  try {
+    // 先调用接口获取最大长度限制
+    const response = await checkLength({
+      text: content.trim(),
+      type: field === 'pushTitle' ? 'title' : 'content'
+    })
+
+    if (response.success && response.result) {
+      // 使用自定义长度统计
+      const customCurrentLength = await getCustomLength(
+        content.trim(),
+        field === 'pushTitle' ? 'title' : 'content'
+      )
+
+      lengthInfo.value[field] = {
+        currentLength: customCurrentLength,
+        maxLength: response.result.maxLength
+      }
+    }
+  } catch (error) {
+    console.error('检查长度失败:', error)
+  }
+}
+
+// 创建防抖版本的长度检查函数
+const debouncedCheckTitleLength: any = debounce(
+  (content: string) => checkContentLength(content, 'pushTitle'),
+  100
+)
+
+const debouncedCheckContentLength: any = debounce(
+  (content: string) => checkContentLength(content, 'pushContent'),
+  100
+)
 
 const handleEdit = record => {
   resetForm()
@@ -241,34 +447,56 @@ const handleOk = async () => {
           : ''
     }
 
-    // 多语言处理 - 检查是否有多语言数据需要stringify
-    if (multiLanguageData.value.pushTitle) {
+    // 多语言处理 - 优先检查表单值是否已更改
+    // pushTitle处理
+    if (formModel.value.pushTitle && formModel.value.pushTitle.trim()) {
+      // 检查表单值是否与multiLanguageData中的default值不同
+      const isFormChanged =
+        !multiLanguageData.value.pushTitle ||
+        formModel.value.pushTitle !== multiLanguageData.value.pushTitle.default
+
+      if (isFormChanged) {
+        // 表单值已更改，使用表单新值
+        submitData.pushTitle = JSON.stringify({
+          default: formModel.value.pushTitle,
+          en: '',
+          ar: '',
+          tr: ''
+        })
+      } else if (multiLanguageData.value.pushTitle) {
+        // 表单值未更改，使用原有多语言数据
+        submitData.pushTitle = JSON.stringify(multiLanguageData.value.pushTitle)
+      }
+    } else if (multiLanguageData.value.pushTitle) {
       submitData.pushTitle = JSON.stringify(multiLanguageData.value.pushTitle)
-    } else if (formModel.value.pushTitle && formModel.value.pushTitle.trim()) {
-      // 用户直接在表单填写内容，转换为多语言格式
-      submitData.pushTitle = JSON.stringify({
-        default: formModel.value.pushTitle,
-        en: '',
-        ar: '',
-        tr: ''
-      })
     }
 
-    if (multiLanguageData.value.pushContent) {
+    // pushContent处理
+    if (formModel.value.pushContent && formModel.value.pushContent.trim()) {
+      // 检查表单值是否与multiLanguageData中的default值不同
+      const isFormChanged =
+        !multiLanguageData.value.pushContent ||
+        formModel.value.pushContent !==
+          multiLanguageData.value.pushContent.default
+
+      if (isFormChanged) {
+        // 表单值已更改，使用表单新值
+        submitData.pushContent = JSON.stringify({
+          default: formModel.value.pushContent,
+          en: '',
+          ar: '',
+          tr: ''
+        })
+      } else if (multiLanguageData.value.pushContent) {
+        // 表单值未更改，使用原有多语言数据
+        submitData.pushContent = JSON.stringify(
+          multiLanguageData.value.pushContent
+        )
+      }
+    } else if (multiLanguageData.value.pushContent) {
       submitData.pushContent = JSON.stringify(
         multiLanguageData.value.pushContent
       )
-    } else if (
-      formModel.value.pushContent &&
-      formModel.value.pushContent.trim()
-    ) {
-      // 用户直接在表单填写内容，转换为多语言格式
-      submitData.pushContent = JSON.stringify({
-        default: formModel.value.pushContent,
-        en: '',
-        ar: '',
-        tr: ''
-      })
     }
 
     const res = props.isEdit
@@ -304,13 +532,30 @@ const showLanguageModal = fieldName => {
 
   languageModalRef.value.show()
 
-  // 优先使用当前已编辑的多语言数据，如果没有则使用原始数据
+  // 准备要传递给 LanguageModal 的数据
+  let dataToPass = null
+
   if (multiLanguageData.value[fieldName]) {
-    // 如果已经编辑过多语言数据，使用当前的数据
-    languageModalRef.value.parse(multiLanguageData.value[fieldName])
+    // 如果已经编辑过多语言数据，使用当前的数据作为基础
+    dataToPass = { ...multiLanguageData.value[fieldName] }
+
+    // 但是如果当前表单字段有新值，更新默认值
+    if (
+      formModel.value[fieldName] &&
+      formModel.value[fieldName] !== dataToPass.default
+    ) {
+      dataToPass.default = formModel.value[fieldName]
+    }
+  } else if (formModel.value[fieldName]) {
+    // 如果当前表单字段有值，使用当前表单的值作为默认值
+    dataToPass = { default: formModel.value[fieldName] }
   } else if (props.isEdit && recordVal.value[fieldName]) {
     // 如果是编辑模式且有原始数据，使用原始数据
-    languageModalRef.value.parse(recordVal.value[fieldName])
+    dataToPass = recordVal.value[fieldName]
+  }
+
+  if (dataToPass) {
+    languageModalRef.value.parse(dataToPass)
   }
 }
 
@@ -380,6 +625,27 @@ const handleDownloadTpl = () => {
     })
 }
 
+// 监听表单字段变化，实时检查长度
+watch(
+  () => formModel.value.pushTitle,
+  newValue => {
+    if (newValue !== undefined) {
+      debouncedCheckTitleLength(newValue || '')
+    }
+  },
+  { immediate: true }
+)
+
+watch(
+  () => formModel.value.pushContent,
+  newValue => {
+    if (newValue !== undefined) {
+      debouncedCheckContentLength(newValue || '')
+    }
+  },
+  { immediate: true }
+)
+
 defineExpose({ handleEdit, handleAdd })
 </script>
 
@@ -401,10 +667,22 @@ defineExpose({ handleEdit, handleAdd })
           :label="t('pushList.pushTitle')"
           prop="pushTitle"
         >
-          <el-input
-            v-model="formModel.pushTitle"
-            style="width: 70%"
-          />
+          <div style="position: relative; display: inline-block; width: 70%">
+            <el-input
+              v-model="formModel.pushTitle"
+              style="width: 100%"
+              @input="handleTitleInput"
+            />
+
+            <div
+              v-if="lengthInfo.pushTitle.maxLength > 0"
+              class="length-display"
+            >
+              {{ lengthInfo.pushTitle.currentLength }}/{{
+                lengthInfo.pushTitle.maxLength
+              }}
+            </div>
+          </div>
 
           <el-button
             style="width: 25%; margin-left: 5%"
@@ -419,11 +697,23 @@ defineExpose({ handleEdit, handleAdd })
           :label="t('pushList.pushContent')"
           prop="pushContent"
         >
-          <el-input
-            v-model="formModel.pushContent"
-            style="width: 70%"
-            type="textarea"
-          />
+          <div style="position: relative; display: inline-block; width: 70%">
+            <el-input
+              v-model="formModel.pushContent"
+              style="width: 100%"
+              type="textarea"
+              @input="handleContentInput"
+            />
+
+            <div
+              v-if="lengthInfo.pushContent.maxLength > 0"
+              class="length-display"
+            >
+              {{ lengthInfo.pushContent.currentLength }}/{{
+                lengthInfo.pushContent.maxLength
+              }}
+            </div>
+          </div>
 
           <el-button
             style="width: 25%; margin-left: 5%"
@@ -554,6 +844,7 @@ defineExpose({ handleEdit, handleAdd })
 
     <LanguageModal
       ref="languageModalRef"
+      :type="currentFieldType"
       @save="handleLanguageSave"
     />
   </div>
@@ -573,5 +864,16 @@ defineExpose({ handleEdit, handleAdd })
 .download-tpl-btn {
   margin-top: -10px;
   margin-left: 10px;
+}
+
+.length-display {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  padding: 2px 4px;
+  font-size: 12px;
+  color: #909399;
+  pointer-events: none;
+  border-radius: 2px;
 }
 </style>

@@ -1,9 +1,15 @@
 <script setup lang="ts">
 import * as XLSX from 'xlsx'
 import type { UploadFile } from 'element-plus'
+import { checkLength } from '@/api/activityConfig/pushList'
 import { message } from '@/utils/message'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
+
+// 定义 props
+const props = defineProps<{
+  type?: 'title' | 'content'
+}>()
 
 const isShow = ref(false)
 const emit = defineEmits(['save'])
@@ -18,13 +24,33 @@ const defaults = () => ({
 
 const form = ref(defaults())
 
-const show = () => {
+// 存储长度信息的对象
+const lengthInfo = ref({
+  default: { currentLength: 0, maxLength: 0 },
+  en: { currentLength: 0, maxLength: 0 },
+  ar: { currentLength: 0, maxLength: 0 },
+  tr: { currentLength: 0, maxLength: 0 }
+})
+
+// 初始化所有字段的长度检查
+const initializeLengthCheck = async () => {
+  await Promise.all([
+    checkContentLength(form.value.default, 'default'),
+    checkContentLength(form.value.en, 'en'),
+    checkContentLength(form.value.ar, 'ar'),
+    checkContentLength(form.value.tr, 'tr')
+  ])
+}
+
+const show = async () => {
   isShow.value = true
+  // 弹窗打开时初始化长度检查
+  await initializeLengthCheck()
 }
 
 const getValue = () => form.value
 
-const parse = data => {
+const parse = async data => {
   try {
     let parsedData = data
 
@@ -40,6 +66,9 @@ const parse = data => {
       ar: parsedData.ar || '',
       tr: parsedData.tr || ''
     }
+
+    // 数据解析后初始化长度检查
+    await initializeLengthCheck()
   } catch (error) {
     console.error('解析多语言数据失败:', error)
     // 如果解析失败，使用默认值
@@ -49,6 +78,8 @@ const parse = data => {
       ar: '',
       tr: ''
     }
+    // 即使解析失败也要初始化长度检查
+    await initializeLengthCheck()
   }
 }
 
@@ -69,7 +100,7 @@ const handleFileChange = (file: UploadFile) => {
 
   const reader = new FileReader()
 
-  reader.onload = e => {
+  reader.onload = async e => {
     try {
       const data = new Uint8Array(e.target.result as ArrayBuffer)
       const workbook = XLSX.read(data, { type: 'array' })
@@ -107,6 +138,10 @@ const handleFileChange = (file: UploadFile) => {
         }
       }
       form.value = obj
+
+      // 文件上传成功后初始化长度检查
+      await initializeLengthCheck()
+
       // 更新 uploadKey 以确保下次可以选择相同文件
       uploadKey.value++
     } catch (err) {
@@ -133,7 +168,155 @@ const handleSave = () => {
 const resetForm = () => {
   form.value = defaults()
   uploadKey.value++
+  // 清空长度信息
+  lengthInfo.value = {
+    default: { currentLength: 0, maxLength: 0 },
+    en: { currentLength: 0, maxLength: 0 },
+    ar: { currentLength: 0, maxLength: 0 },
+    tr: { currentLength: 0, maxLength: 0 }
+  }
 }
+
+// 智能截断函数，使用二分查找来截断文本到合适长度
+const truncateToMaxLength = async (
+  text: string,
+  maxLength: number,
+  type: 'title' | 'content'
+): Promise<string> => {
+  if (!text || maxLength <= 0) {
+    return text
+  }
+
+  let left = 0
+  let right = text.length
+  let result = text
+
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2)
+    const substring = text.substring(0, mid)
+
+    try {
+      const response = await checkLength({
+        text: substring,
+        type: type
+      })
+
+      if (response.success && response.result) {
+        const currentLength = response.result.currentLength
+
+        if (currentLength <= maxLength) {
+          result = substring
+          left = mid + 1
+        } else {
+          right = mid - 1
+        }
+      } else {
+        break
+      }
+    } catch (error) {
+      console.error('截断过程中检查长度失败:', error)
+      break
+    }
+  }
+
+  return result
+}
+
+// 检查内容长度的函数
+const checkContentLength = async (
+  content: string,
+  field: 'default' | 'en' | 'ar' | 'tr'
+) => {
+  if (!content || content.trim() === '') {
+    lengthInfo.value[field] = { currentLength: 0, maxLength: 0 }
+    return
+  }
+
+  try {
+    const response = await checkLength({
+      text: content.trim(),
+      type: props.type || 'content'
+    })
+
+    if (response.success && response.result) {
+      lengthInfo.value[field] = {
+        currentLength: response.result.currentLength,
+        maxLength: response.result.maxLength
+      }
+    }
+  } catch (error) {
+    console.error('检查长度失败:', error)
+  }
+}
+
+// 各语言字段的输入处理函数
+// 通用的输入处理函数
+const handleLanguageInput = async (
+  value: string,
+  language: 'default' | 'en' | 'ar' | 'tr'
+) => {
+  if (!value || value.trim() === '') {
+    lengthInfo.value[language] = { currentLength: 0, maxLength: 0 }
+    return
+  }
+
+  try {
+    const response = await checkLength({
+      text: value.trim(),
+      type: props.type || 'content'
+    })
+
+    if (response.success && response.result) {
+      const { currentLength, maxLength } = response.result
+
+      lengthInfo.value[language] = { currentLength, maxLength }
+
+      // 如果超出最大长度，进行智能截断
+      if (currentLength > maxLength && maxLength > 0) {
+        const truncatedText = await truncateToMaxLength(
+          value.trim(),
+          maxLength,
+          props.type || 'content'
+        )
+
+        form.value[language] = truncatedText
+
+        // 重新获取截断后的长度信息
+        const truncatedResponse = await checkLength({
+          text: truncatedText,
+          type: props.type || 'content'
+        })
+
+        if (truncatedResponse.success && truncatedResponse.result) {
+          lengthInfo.value[language] = {
+            currentLength: truncatedResponse.result.currentLength,
+            maxLength: truncatedResponse.result.maxLength
+          }
+        }
+
+        if (props.type === 'content') {
+          message(t('pushList.contentTruncated', { maxLength }), {
+            type: 'warning'
+          })
+        } else {
+          message(t('pushList.titleTruncated', { maxLength }), {
+            type: 'warning'
+          })
+        }
+      }
+    }
+  } catch (error) {
+    console.error(`检查${language}字段长度失败:`, error)
+  }
+}
+
+// 各语言的输入处理函数
+const handleDefaultInput = (value: string) =>
+  handleLanguageInput(value, 'default')
+
+const handleEnInput = (value: string) => handleLanguageInput(value, 'en')
+const handleArInput = (value: string) => handleLanguageInput(value, 'ar')
+const handleTrInput = (value: string) => handleLanguageInput(value, 'tr')
 
 const handleClose = () => {
   resetForm()
@@ -151,7 +334,7 @@ defineExpose({
   <el-dialog
     v-model="isShow"
     :title="t('pushList.multiLanguage')"
-    width="520px"
+    width="600px"
     append-to-body
     :close-on-click-modal="false"
     @close="isShow = false"
@@ -186,31 +369,73 @@ defineExpose({
         label="default"
         class="lang-default"
       >
-        <el-input
-          v-model="form.default"
-          :placeholder="t('pushList.languageModal.placeholder.default')"
-        />
+        <div style="position: relative; display: inline-block; width: 100%">
+          <el-input
+            v-model="form.default"
+            :placeholder="t('pushList.languageModal.placeholder.default')"
+            @input="handleDefaultInput"
+          />
+
+          <div
+            v-if="lengthInfo.default.maxLength > 0"
+            class="length-display"
+          >
+            {{ lengthInfo.default.currentLength }}/{{
+              lengthInfo.default.maxLength
+            }}
+          </div>
+        </div>
       </el-form-item>
 
       <el-form-item :label="t('pushList.languageModal.label.ar')">
-        <el-input
-          v-model="form.ar"
-          :placeholder="t('pushList.languageModal.placeholder.ar')"
-        />
+        <div style="position: relative; display: inline-block; width: 100%">
+          <el-input
+            v-model="form.ar"
+            :placeholder="t('pushList.languageModal.placeholder.ar')"
+            @input="handleArInput"
+          />
+
+          <div
+            v-if="lengthInfo.ar.maxLength > 0"
+            class="length-display"
+          >
+            {{ lengthInfo.ar.currentLength }}/{{ lengthInfo.ar.maxLength }}
+          </div>
+        </div>
       </el-form-item>
 
       <el-form-item :label="t('pushList.languageModal.label.tr')">
-        <el-input
-          v-model="form.tr"
-          :placeholder="t('pushList.languageModal.placeholder.tr')"
-        />
+        <div style="position: relative; display: inline-block; width: 100%">
+          <el-input
+            v-model="form.tr"
+            :placeholder="t('pushList.languageModal.placeholder.tr')"
+            @input="handleTrInput"
+          />
+
+          <div
+            v-if="lengthInfo.tr.maxLength > 0"
+            class="length-display"
+          >
+            {{ lengthInfo.tr.currentLength }}/{{ lengthInfo.tr.maxLength }}
+          </div>
+        </div>
       </el-form-item>
 
       <el-form-item :label="t('pushList.languageModal.label.en')">
-        <el-input
-          v-model="form.en"
-          :placeholder="t('pushList.languageModal.placeholder.en')"
-        />
+        <div style="position: relative; display: inline-block; width: 100%">
+          <el-input
+            v-model="form.en"
+            :placeholder="t('pushList.languageModal.placeholder.en')"
+            @input="handleEnInput"
+          />
+
+          <div
+            v-if="lengthInfo.en.maxLength > 0"
+            class="length-display"
+          >
+            {{ lengthInfo.en.currentLength }}/{{ lengthInfo.en.maxLength }}
+          </div>
+        </div>
       </el-form-item>
     </el-form>
 
@@ -231,3 +456,16 @@ defineExpose({
     </template>
   </el-dialog>
 </template>
+
+<style scoped>
+.length-display {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  padding: 2px 4px;
+  font-size: 12px;
+  color: #999;
+  pointer-events: none;
+  border-radius: 3px;
+}
+</style>

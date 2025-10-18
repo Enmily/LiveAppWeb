@@ -48,3 +48,15 @@ export const addPush = (data: PostPushOperationType) =>
       data
     }
   )
+
+export const checkLength = (data: {
+  text: string
+  type: 'title' | 'content'
+}) =>
+  http.request<ApiBaseResponse<{ currentLength: number; maxLength: number }>>(
+    'post',
+    '/kiti-im/api/admin/push/operation/check/length',
+    {
+      data
+    }
+  )
