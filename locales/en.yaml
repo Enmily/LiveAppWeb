@@ -208,6 +208,7 @@ menus:
   systemConfig: System Config
   systemMessage: System Message
   user: User Manage
+  userFeedbackList: User Feedback
   live: Live Management
   union: Union Management
   unionList: Union List

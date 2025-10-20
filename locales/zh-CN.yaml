@@ -212,6 +212,7 @@ menus:
   system: 系统管理
   systemConfig: 系统配置
   systemMessage: 系统消息
+  userFeedbackList: 意见反馈
   union: 工会管理
   unionList: 工会列表
   user: 用户管理

@@ -1,0 +1,133 @@
+<script setup lang="ts">
+import { FilterType } from './types'
+import UserFeedbackModal from './components/UserFeedbackModal.vue'
+import { getList } from '@/api/contentMange/userFeedbackList'
+import { getPageConfig } from './pageConfig'
+import { message } from '@/utils/message'
+import { ref } from 'vue'
+import { t } from '@/plugins/i18n'
+import { useTable } from '@/hooks/useTable'
+
+const filterDefaults = () => ({
+  feedbackType: null,
+  handleFlag: null,
+  time: null,
+  content: null
+})
+
+const searchForm = ref<FilterType>(filterDefaults())
+const UserFeedbackModalRef = ref<typeof UserFeedbackModal>()
+const { searchColumns, tableColumns } = getPageConfig()
+
+const handleFormatParams = (params, pagination) => {
+  const paramsVal = {
+    ...params,
+    pageNo: pagination.currentPage,
+    pageSize: pagination.pageSize
+  }
+
+  if (params?.time) {
+    paramsVal.startTime = params.time[0]
+    paramsVal.endTime = params.time[1]
+  }
+
+  delete paramsVal.time
+  return paramsVal
+}
+
+const {
+  loading,
+  loadingConfig,
+  headerCellStyle,
+  pagination,
+  tableData,
+  onPageCurrentChange,
+  onPageSizeChange,
+  onSearch
+} = useTable({
+  searchParams: searchForm,
+  fetchApi: getList,
+  transformParams: handleFormatParams,
+  onError: err => {
+    console.error(err)
+    message(t('tips.searchFailed'), { type: 'error' })
+  }
+})
+
+const handleReset = () => {
+  searchForm.value = filterDefaults()
+  onSearch()
+}
+
+const handleEdit = row => {
+  UserFeedbackModalRef.value.editFeedback(row)
+}
+</script>
+
+<template>
+  <div>
+    <el-card>
+      <PlusSearch
+        v-model="searchForm"
+        :has-unfold="false"
+        :columns="searchColumns"
+        label-width="auto"
+        label-position="right"
+        @search="onSearch"
+        @reset="handleReset"
+      />
+    </el-card>
+
+    <el-card class="mt-2">
+      <PureTableBar
+        :title="t('menus.userFeedbackList')"
+        :columns="tableColumns"
+        @refresh="onSearch"
+      >
+        <template #default="{ size, dynamicColumns }">
+          <PureTable
+            border
+            :header-cell-style="headerCellStyle"
+            row-key="id"
+            align-whole="center"
+            :data="tableData"
+            :size="size"
+            :columns="dynamicColumns"
+            :pagination="pagination"
+            :loading="loading"
+            :loading-config="loadingConfig"
+            @page-current-change="onPageCurrentChange"
+            @page-size-change="onPageSizeChange"
+          >
+            <template #imgUrlSlot="{ row }">
+              <el-image
+                v-if="row.imgUrl"
+                :src="row.imgUrl"
+                style="max-width: 200px; height: 150px"
+                lazy
+                fit="fill"
+              />
+
+              <div v-else>-</div>
+            </template>
+
+            <template #operation="{ row }">
+              <el-button
+                link
+                type="primary"
+                @click="handleEdit(row)"
+              >
+                {{ t('userFeedbackList.handle') }}
+              </el-button>
+            </template>
+          </PureTable>
+        </template>
+      </PureTableBar>
+    </el-card>
+
+    <UserFeedbackModal
+      ref="UserFeedbackModalRef"
+      :fetchData="onSearch"
+    />
+  </div>
+</template>

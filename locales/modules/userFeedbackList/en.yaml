@@ -1,0 +1,35 @@
+userFeedbackList:
+  handle: Handle
+  selectTime: Please select the handle time
+  contentRequired: Please input feedback content
+  handleFlagRequired: Please select the handle status
+  userInputId: User input ID
+  
+  # 搜索表单字段
+  feedbackTypeLabel: Feedback type
+  handleFlagLabel: Handle status
+  timeLabel: Feedback time range
+  contentLabel: Feedback content
+  
+  # 表格列字段
+  idNum: Member ID
+  nickname: Member nickname
+  imgUrl: User uploaded image
+  contactWay: Contact way
+  createTime: Feedback time
+  handleTime: Handle time
+  handleResult: Handle result
+  
+  # 反馈类型选项
+  feedbackType:
+    downloadIssue: Download/load problem
+    memberPayment: Member payment problem
+    chapterImage: Chapter/image problem
+    appExperience: APP experience problem
+    lagNotSmooth: Lag/not smooth
+    other: Other
+    
+  # 处理状态选项
+  handleFlagOptions:
+    unprocessed: Unprocessed
+    processed: Processed

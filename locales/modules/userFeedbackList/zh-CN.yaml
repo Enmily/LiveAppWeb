@@ -1,0 +1,35 @@
+userFeedbackList:
+  handle: 处理
+  selectTime: 请选择处理时间
+  contentRequired: 请输入反馈内容
+  handleFlagRequired: 请选择处理状态
+  userInputId: 用户自填 ID
+  
+  # 搜索表单字段
+  feedbackTypeLabel: 反馈类型
+  handleFlagLabel: 处理状态
+  timeLabel: 反馈时间区间
+  contentLabel: 反馈内容
+  
+  # 表格列字段
+  idNum: 会员ID
+  nickname: 会员昵称
+  imgUrl: 用户上传图片
+  contactWay: 联系方式
+  createTime: 反馈时间
+  handleTime: 处理时间
+  handleResult: 处理结果
+  
+  # 反馈类型选项
+  feedbackType:
+    downloadIssue: 下载/加载问题
+    memberPayment: 会员付费问题
+    chapterImage: 章节/图片问题
+    appExperience: APP体验问题
+    lagNotSmooth: 卡顿/不流畅
+    other: 其他
+    
+  # 处理状态选项
+  handleFlagOptions:
+    unprocessed: 未处理
+    processed: 已处理
