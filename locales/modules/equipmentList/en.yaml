@@ -1,0 +1,8 @@
+equipmentList:
+  ban: Banned
+  normal: Normal
+  unban: Unban
+  deviceNumber: Device Number
+  digitalUnionDeviceId: Digital Union Device ID
+  loginTime: Login Time
+  deviceStatus: Device Status

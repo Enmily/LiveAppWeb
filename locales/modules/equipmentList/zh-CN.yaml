@@ -1,0 +1,8 @@
+equipmentList:
+  ban: 封禁
+  normal: 正常
+  unban: 解封
+  deviceNumber: 设备号
+  digitalUnionDeviceId: 数盟设备号
+  loginTime: 登录时间
+  deviceStatus: 设备状态

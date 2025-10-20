@@ -171,6 +171,7 @@ menus:
   bannerConfig: 轮播图管理
   bannerLiveRoom: 直播间轮播图
   bannerSplashScreen: 开屏页轮播图
+  equipmentList: 设备登记记录
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'

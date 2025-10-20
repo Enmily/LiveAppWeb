@@ -37,6 +37,15 @@ export default {
         title: $t('menus.vipManage'),
         i18nModule: 'vipManage'
       }
+    },
+    {
+      path: '/user/equipment-list',
+      name: 'EquipmentList',
+      component: () => import('@/views/userManage/equipmentList/index.vue'),
+      meta: {
+        title: $t('menus.equipmentList'),
+        i18nModule: 'equipmentList'
+      }
     }
   ]
 } satisfies RouteConfigsTable
