@@ -100,13 +100,28 @@ const handleEdit = row => {
             @page-size-change="onPageSizeChange"
           >
             <template #imgUrlSlot="{ row }">
-              <el-image
-                v-if="row.imgUrl"
-                :src="row.imgUrl"
-                style="max-width: 200px; height: 150px"
-                lazy
-                fit="fill"
-              />
+              <div v-if="row.imgUrl">
+                <el-image
+                  v-for="(img, imgIndex) in row.imgUrl.split(',')"
+                  :key="imgIndex"
+                  :preview-src-list="row.imgUrl.split(',')"
+                  :initial-index="imgIndex"
+                  show-progress
+                  :preview-teleported="true"
+                  fit="cover"
+                  :teleported="true"
+                  style="
+                    width: 48px;
+                    height: 48px;
+                    margin-top: 5px;
+                    margin-right: 5px;
+                    cursor: pointer;
+                    border: 1px solid #dcdfe6;
+                    border-radius: 4px;
+                  "
+                  :src="img.trim()"
+                />
+              </div>
 
               <div v-else>-</div>
             </template>
