@@ -2,7 +2,7 @@
 import { addConfig, editConfig } from '@/api/contentManage/configList'
 import { nextTick, ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
-import RichTextEditor from './RichTextEditor.vue'
+import RichTextEditor from '@/components/common/RichTextEditor.vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
@@ -203,10 +203,10 @@ defineExpose({ handleEdit, handleAdd })
           :placeholder="t('configList.inputValue')"
         />
 
+        <!-- 增加 v-if 在弹窗关闭的时候销毁内部组件 -->
         <RichTextEditor
-          v-if="type === 2"
+          v-if="visible && type === 2"
           v-model="formData.configValue"
-          :visible="true"
           :placeholder="t('configList.inputValue')"
         />
 
@@ -228,9 +228,8 @@ defineExpose({ handleEdit, handleAdd })
         />
 
         <RichTextEditor
-          v-if="type === 2"
+          v-if="visible && type === 2"
           v-model="formData.configValueEn"
-          :visible="true"
           :placeholder="t('configList.pleaseInputContent')"
         />
 
@@ -252,9 +251,8 @@ defineExpose({ handleEdit, handleAdd })
         />
 
         <RichTextEditor
-          v-if="type === 2"
+          v-if="visible && type === 2"
           v-model="formData.configValueTr"
-          :visible="true"
           :placeholder="t('configList.pleaseInputContent')"
         />
 

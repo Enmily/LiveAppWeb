@@ -270,7 +270,9 @@ defineExpose({
             :label="t('banner.description')"
             prop="description"
           >
+            <!-- 增加 v-if 在弹窗关闭的时候销毁内部组件 -->
             <RichTextEditor
+              v-if="visible"
               ref="richTextEditorRef"
               v-model="formData.description"
             />
