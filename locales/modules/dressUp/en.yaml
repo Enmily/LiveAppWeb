@@ -1,0 +1,112 @@
+dressUp:
+  list:
+    # Basic fields
+    id: Dress ID
+    dressName: Dress Name
+    dressType: Dress Type
+    dressTagType: Tag Type
+    preview: Preview
+    useFlag: Status
+    remark: Remark
+
+    # Dress types
+    types:
+      vehicle: Vehicle
+      chatBubble: Chat Bubble
+      medal: Medal
+      avatarFrame: Avatar Frame
+      entranceBanner: Entrance Banner
+
+    # Tag types
+    tagTypes:
+      honorLevel: Honor Level
+      svip: SVIP
+      rank: Rank
+      firstCharge: First Charge
+      other: Other
+
+    # Tips
+    tips:
+      online: Online
+      offline: Offline
+
+    # Modal related
+    modal:
+      title:
+        add: Add Dress
+        edit: Edit Dress
+        copy: Copy Dress
+        manage: Dress Management
+        i18n: Internationalization Config
+
+      fields:
+        dressType: Dress Type
+        dressName: Dress Name
+        dressDesc: Dress Description
+        content: Content
+        dressImg: Dress Image
+        tagType: Tag
+        textColor: Text Color
+        useFlag: Online Status
+        remark: Remark
+
+      placeholders:
+        selectDressType: Please select dress type
+        enterDressName: Please enter dress name
+        enterDressDesc: Please enter dress description
+        enterDressImg: Please enter dress image URL
+        selectTagType: Please select tag type
+        selectTextColor: Please select text color
+        enterRemark: Please enter remark
+
+      buttons:
+        uploadFile: Upload File
+        i18n: Internationalization Config
+        addCustomLanguage: Add Custom Language
+
+      fileUploadTips:
+        uploadSuccess: Upload Success
+        uploadFailed: Upload Failed
+
+      # I18n Modal specific
+      i18nModal:
+        labels:
+          turkish: Turkish TR
+          arabic: Arabic AR
+          english: English EN
+          custom: Custom
+
+        placeholders:
+          enterTurkish: Please enter Turkish content
+          enterArabic: Please enter Arabic content
+          enterEnglish: Please enter English content
+          enterLanguageCode: Please enter language code (e.g. EN)
+          enterTranslation: Please enter translation content
+
+        validation:
+          maxLength: Maximum {length} characters allowed
+          languageCodeRequired: Please enter language code
+          languageCodeFormat: Please enter 2 uppercase letters
+          translationRequired: Please enter translation content
+
+      tooltip:
+        content:
+          line1: "(1) Bubble classes: big (preview big image), thumbnail (thumbnail image), left (left image), right (right image)"
+          line2: "(2) Non-bubble classes: big (preview big image), thumbnail (thumbnail image), motion (motion file)"
+          line3: "(3) Medal classes: big_tr  big_ar  big_en (preview big image), thumbnail_tr  thumbnail_ar  thumbnail_en (thumbnail image), motion_tr  motion_ar  motion_en (motion file)"
+
+      preview:
+        dressImg: Dress Image
+        dressImgBig: Dress Big Image
+        dressEffects: Bubble
+        dressEffectsRight: Bubble (Mirrored)
+        dressEffectsMp4: Motion Effect
+        dressImgI18nTR: Dress Image (Turkish)
+        dressImgI18nAR: Dress Image (Arabic)
+        dressImgI18nEN: Dress Image (English)
+        dressImgBigI18nTR: Dress Big Image (Turkish)
+        dressImgBigI18nAR: Dress Big Image (Arabic)
+        dressImgBigI18nEN: Dress Big Image (English)
+        dressEffectsMp4I18nTR: Motion Effect (Turkish)
+        dressEffectsMp4I18nAR: Motion Effect (Arabic)
+        dressEffectsMp4I18nEN: Motion Effect (English)

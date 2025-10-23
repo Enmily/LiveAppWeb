@@ -25,6 +25,7 @@ buttons:
   confirm: Confirm
   contentExitFullScreen: Content ExitFullScreen
   contentFullScreen: Content FullScreen
+  copy: Copy
   delete: Delete
   downloadTemplate: Download template
   edit: Edit
@@ -113,6 +114,9 @@ common:
 field:
   detail: Detail
   role: Role
+  roleKey: Role Key
+  roleName: Role Name
+  sorting: Sorting
   username: Username
 gift:
   luckyGiftConfig:
@@ -154,12 +158,12 @@ menus:
   anchorManage: Anchor Manage
   anchorPkList: PK List
   accountBillList: Points Flow Records
+  anchorDailySalaryList: Anchor Daily Salary List
+  anchorGiftInfo: Anchor Gift Info
   anchorList: Anchor List
   anchorOperationLog: Anchor Operation Log
   anchorSigningLevel: Anchor Signing Level (Final Review)
   anchorViewSimpleList: Anchor View Simple List
-  anchorDailySalaryList: Anchor Daily Salary List
-  anchorGiftInfo: Anchor Gift Info
   appConfig: App Config
   beautyLicenseList: Beauty License List
   configList: Config List
@@ -167,6 +171,8 @@ menus:
   bannerConfig: Banner Config
   bannerLiveRoom: Live Room
   bannerSplashScreen: Splash Screen
+  dressUpList: Dress-up List
+  dressUpManage: Dress-up Manage
   equipmentList: Equipment Registration Record
   five: '500'
   fourZeroFour: '404'
@@ -189,6 +195,7 @@ menus:
   grafanaRankList: Grafana Rank List
   home: Home
   levelConfig: User Level Config
+  live: Live Management
   log: Log Records
   login: Login
   liveBeauty: Live Beauty
@@ -210,7 +217,6 @@ menus:
   systemMessage: System Message
   user: User Manage
   userFeedbackList: User Feedback
-  live: Live Management
   union: Union Management
   unionList: Union List
   userList: User List

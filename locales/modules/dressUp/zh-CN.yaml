@@ -1,0 +1,112 @@
+dressUp:
+  list:
+    # 基础字段
+    id: 装扮ID
+    dressName: 装扮名称
+    dressType: 装扮类型
+    dressTagType: 标签类型
+    preview: 预览
+    useFlag: 使用状态
+    remark: 备注
+
+    # 装扮类型
+    types:
+      vehicle: 座驾
+      chatBubble: 聊天气泡
+      medal: 勋章
+      avatarFrame: 头像框
+      entranceBanner: 进场横幅
+
+    # 标签类型
+    tagTypes:
+      honorLevel: 荣誉等级
+      svip: SVIP
+      rank: 榜单
+      firstCharge: 首冲
+      other: 其他
+
+    # 提示信息
+    tips:
+      online: 上架
+      offline: 下架
+
+    # Modal相关
+    modal:
+      title:
+        add: 新增装扮
+        edit: 编辑装扮
+        copy: 复制装扮
+        manage: 装扮管理
+        i18n: 多语言配置
+
+      fields:
+        dressType: 装扮类型
+        dressName: 装扮名称
+        dressDesc: 装扮描述
+        content: 内容
+        dressImg: 装扮图片
+        tagType: 标签
+        textColor: 文字颜色
+        useFlag: 是否上架
+        remark: 备注
+
+      placeholders:
+        selectDressType: 请选择装扮类型
+        enterDressName: 请输入装扮名称
+        enterDressDesc: 请输入装扮描述
+        enterDressImg: 请输入装扮图片URL
+        selectTagType: 请选择标签类型
+        selectTextColor: 请选择文字颜色
+        enterRemark: 请输入备注
+
+      buttons:
+        uploadFile: 上传文件
+        i18n: 多语言配置
+        addCustomLanguage: 新增自定义项
+
+      fileUploadTips:
+        uploadSuccess: 上传成功
+        uploadFailed: 上传失败
+
+      # I18n Modal specific
+      i18nModal:
+        labels:
+          turkish: 土耳其语 TR
+          arabic: 阿拉伯语 AR
+          english: 英语 EN
+          custom: 自定义
+
+        placeholders:
+          enterTurkish: 请输入土耳其语内容
+          enterArabic: 请输入阿拉伯语内容
+          enterEnglish: 请输入英语内容
+          enterLanguageCode: 请输入字段(如 EN)
+          enterTranslation: 请输入翻译内容
+
+        validation:
+          maxLength: 最多输入{length}个字符
+          languageCodeRequired: 请输入语言代码
+          languageCodeFormat: 请输入2位大写字母
+          translationRequired: 请输入翻译内容
+
+      tooltip:
+        content:
+          line1: （1）气泡类：big（预览大图）、thumbnail（缩略图）、left（左图）、right（右图）
+          line2: （2）非气泡类：big（预览大图）、thumbnail（缩略图）、motion（动效文件）
+          line3: （3）勋章类：big_tr  big_ar  big_en（预览大图）、thumbnail_tr  thumbnail_ar  thumbnail_en（缩略图）、motion_tr  motion_ar  motion_en（动效文件）
+
+      preview:
+        dressImg: 装扮图片
+        dressImgBig: 装扮大图
+        dressEffects: 气泡
+        dressEffectsRight: 气泡（镜像）
+        dressEffectsMp4: 动效
+        dressImgI18nTR: 装扮图片（土耳其语）
+        dressImgI18nAR: 装扮图片（阿拉伯语）
+        dressImgI18nEN: 装扮图片（英语）
+        dressImgBigI18nTR: 装扮大图（土耳其语）
+        dressImgBigI18nAR: 装扮大图（阿拉伯语）
+        dressImgBigI18nEN: 装扮大图（英语）
+        dressEffectsMp4I18nTR: 动效（土耳其语）
+        dressEffectsMp4I18nAR: 动效（阿拉伯语）
+        dressEffectsMp4I18nEN: 动效（英语）

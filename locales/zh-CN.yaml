@@ -25,6 +25,7 @@ buttons:
   confirm: 确认
   contentExitFullScreen: 内容区退出全屏
   contentFullScreen: 内容区全屏
+  copy: 复制
   delete: 删除
   downloadTemplate: 下载模板
   edit: 修改
@@ -171,6 +172,8 @@ menus:
   bannerConfig: 轮播图管理
   bannerLiveRoom: 直播间轮播图
   bannerSplashScreen: 开屏页轮播图
+  dressUpList: 装扮列表
+  dressUpManage: 装扮管理
   equipmentList: 设备登记记录
   five: '500'
   fourZeroFour: '404'
