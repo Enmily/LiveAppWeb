@@ -13,6 +13,10 @@ const getTypeOptions = () => [
     value: GameCoinTypeEnum.GAME_BET
   },
   {
+    label: t('game.gameCoinRecord.typeOptions.expire'),
+    value: GameCoinTypeEnum.EXPIRE
+  },
+  {
     label: t('game.gameCoinRecord.typeOptions.reward'),
     value: GameCoinTypeEnum.PAYOUT
   },

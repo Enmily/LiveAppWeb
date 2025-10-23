@@ -3,6 +3,8 @@ export enum GameCoinTypeEnum {
   ADMIN_CHANGE = 18,
   /** 下注 */
   GAME_BET = 19,
+  /** 过期 */
+  EXPIRE = 20,
   /** 返奖 */
   PAYOUT = 21,
   /** 充值退款 */
@@ -70,4 +72,6 @@ export interface GameCoinAddFormData {
   isLock?: 0 | 1
   /** 是否弹窗 */
   isPop?: 0 | 1
+  /** 是否定时扣减 0-永久 1-定时 */
+  effectiveFlag?: 0 | 1
 }

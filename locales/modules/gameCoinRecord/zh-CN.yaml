@@ -38,6 +38,7 @@ game:
       adminBatchAdd: 后台批量添加
       rebate: 返点
       bet: 下注
+      expire: 过期失效
       reward: 返奖
       activity: 活动
       background: 后台
@@ -49,5 +50,9 @@ game:
       isLock: 是否上锁
       isPop: 是否弹窗
       popTips: 用户将在下次进入App时收到弹窗提示
+      effectiveFlag: 有效期
+      effectiveFlagTips: 将定时发放和定时扣除。定时发放：本地时间7am，北京时间12pm；定时扣除：次日本地时间6am，北京时间11am
+      forever: 永久
+      limit: 限时
       formValidationFailed: 表单验证失败
     batchImport: 批量导入

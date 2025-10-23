@@ -3,8 +3,8 @@ import type {
   UserListSearchParams,
   UserListTableRow
 } from '@/views/user/list/types'
+import { computed, ref, useTemplateRef, watch } from 'vue'
 import { getSearchColumns, getUserColumns } from './columnsConfig'
-import { ref, useTemplateRef, watch } from 'vue'
 import type { GameCoinAddFormData } from '../types'
 import { addGameCoin } from '@/api/game/gameCoinManage'
 import { getListData } from '@/api/userList'
@@ -44,6 +44,38 @@ const options = [
   //   value: 2
   // }
 ]
+
+const rules = computed(() => ({
+  userId: [
+    { required: true, message: t('validator.required'), trigger: 'blur' }
+  ],
+  amount: [
+    { required: true, message: t('validator.required'), trigger: 'blur' }
+  ],
+  status: [
+    { required: true, message: t('validator.required'), trigger: 'change' }
+  ],
+  title: [
+    { required: true, message: t('validator.required'), trigger: 'blur' }
+  ],
+  isLock: [
+    { required: true, message: t('validator.required'), trigger: 'change' }
+  ],
+  isPop: [
+    { required: true, message: t('validator.required'), trigger: 'change' }
+  ],
+  // 只有不上锁的游戏币才需要选择有效期
+  effectiveFlag:
+    formData.value.isLock === 0
+      ? [
+          {
+            required: true,
+            message: t('validator.required'),
+            trigger: 'change'
+          }
+        ]
+      : []
+}))
 
 // 监听用户选择
 watch(
@@ -118,6 +150,7 @@ defineExpose({
       <el-form
         ref="formRef"
         :model="formData"
+        :rules="rules"
         label-width="auto"
         @click.stop
       >
@@ -237,6 +270,36 @@ defineExpose({
 
                 <el-radio :value="0">{{ t('common.no') }}</el-radio>
               </el-radio-group>
+            </el-form-item>
+          </el-col>
+
+          <el-col
+            v-if="formData.isLock === 0"
+            :span="24"
+          >
+            <el-form-item
+              :label="t('game.gameCoinRecord.modal.effectiveFlag')"
+              prop="effectiveFlag"
+            >
+              <el-radio-group
+                v-model="formData.effectiveFlag"
+                class="flex-col justify-center items-center"
+              >
+                <el-radio :value="0">
+                  {{ t('game.gameCoinRecord.modal.forever') }}
+                </el-radio>
+
+                <el-radio
+                  :value="1"
+                  class="w-full"
+                >
+                  {{ t('game.gameCoinRecord.modal.limit') }}
+                </el-radio>
+              </el-radio-group>
+
+              <div class="text-xs">
+                （{{ t('game.gameCoinRecord.modal.effectiveFlagTips') }}）
+              </div>
             </el-form-item>
           </el-col>
         </el-row>

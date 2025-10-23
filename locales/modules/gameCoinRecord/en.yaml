@@ -38,6 +38,7 @@ game:
       adminBatchAdd: Background Batch Addition
       rebate: Rebate
       bet: Bet
+      expire: Expire
       reward: Reward
       activity: Activity
       background: Background
@@ -49,5 +50,9 @@ game:
       isLock: Locked
       isPop: Popup
       popTips: User will receive a popup notification the next time they enter the App
+      effectiveFlag: Effective Flag
+      effectiveFlagTips: The coin transaction will be effective at 7am local time (12pm Beijing time) for issuance and at 6am local time (11am Beijing time) for deduction.
+      forever: Forever
+      limit: Limit
       formValidationFailed: Form validation failed
     batchImport: Batch Import
