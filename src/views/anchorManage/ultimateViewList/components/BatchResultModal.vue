@@ -1,75 +1,3 @@
-<template>
-  <el-dialog
-    v-model="dialogVisible"
-    :title="t('anchor.ultimateViewList.batchResultTitle')"
-    width="900px"
-    :before-close="handleClose"
-  >
-    <div class="batch-result-content">
-      <!-- 成功结果 -->
-      <div class="result-section">
-        <h4 class="result-title success">
-          <el-icon class="mr-1">
-            <Check />
-          </el-icon>
-          {{ t('anchor.ultimateViewList.successRecords') }} ({{
-            batchResult.success.length
-          }})
-        </h4>
-
-        <PureTable
-          :data="batchResult.success"
-          :columns="successColumns"
-          align-whole="center"
-          border
-          size="small"
-          max-height="200"
-        />
-      </div>
-
-      <!-- 失败结果 -->
-      <div
-        v-if="batchResult.fail.length > 0"
-        class="result-section"
-      >
-        <h4 class="result-title fail">
-          <el-icon class="mr-1">
-            <Close />
-          </el-icon>
-          {{ t('anchor.ultimateViewList.failRecords') }} ({{
-            batchResult.fail.length
-          }})
-        </h4>
-
-        <PureTable
-          :data="batchResult.fail"
-          :columns="failColumns"
-          align-whole="center"
-          border
-          size="small"
-          max-height="200"
-        />
-      </div>
-    </div>
-
-    <template #footer>
-      <div class="dialog-footer">
-        <el-button @click="handleClose">
-          {{ t('buttons.cancel') }}
-        </el-button>
-
-        <el-button
-          type="primary"
-          :icon="Download"
-          @click="handleExport"
-        >
-          {{ t('anchor.ultimateViewList.exportResult') }}
-        </el-button>
-      </div>
-    </template>
-  </el-dialog>
-</template>
-
 <script setup lang="ts">
 import { Check, Close, Download } from '@element-plus/icons-vue'
 import type { BatchResult } from '@/types/anchor/ultimateViewList'
@@ -120,7 +48,7 @@ const handleExport = () => {
   const headerRow = document.createElement('tr')
   const headers = [
     t('anchor.ultimateViewList.anchorId'),
-    t('anchor.ultimateViewList.agentId'),
+    // t('anchor.ultimateViewList.agentId'),
     // t('anchor.ultimateViewList.oldLevel'),
     t('anchor.ultimateViewList.newLevel'),
     t('anchor.ultimateViewList.result')
@@ -147,9 +75,9 @@ const handleExport = () => {
     tr.style.backgroundColor = '#f6ffed'
     ;[
       item.anchorId || '',
-      item.unionBossId || '',
+      // item.unionBossId || '',
       // item.oldLevel || '',
-      item.newLevel || '',
+      item.newCommissionStatus || '',
       item.message || ''
     ].forEach(cell => {
       const td = document.createElement('td')
@@ -168,9 +96,9 @@ const handleExport = () => {
     tr.style.backgroundColor = '#fff1f0'
     ;[
       item.anchorId || '',
-      item.unionBossId || '',
+      // item.unionBossId || '',
       // item.oldLevel || '',
-      item.newLevel || '',
+      item.newCommissionStatus || '',
       item.message || ''
     ].forEach(cell => {
       const td = document.createElement('td')
@@ -237,6 +165,76 @@ const handleExport = () => {
   message(t('anchor.ultimateViewList.exportSuccess'), { type: 'success' })
 }
 </script>
+
+<template>
+  <el-dialog
+    v-model="dialogVisible"
+    :title="t('anchor.ultimateViewList.batchResultTitle')"
+    width="900px"
+    :before-close="handleClose"
+  >
+    <div class="batch-result-content">
+      <!-- 成功结果 -->
+      <div class="result-section">
+        <h4 class="result-title success">
+          <el-icon class="mr-1">
+            <Check />
+          </el-icon>
+          {{ t('anchor.ultimateViewList.successRecords') }}
+          ({{ batchResult.success.length }})
+        </h4>
+
+        <PureTable
+          :data="batchResult.success"
+          :columns="successColumns"
+          align-whole="center"
+          border
+          size="small"
+          max-height="200"
+        />
+      </div>
+
+      <!-- 失败结果 -->
+      <div
+        v-if="batchResult.fail.length > 0"
+        class="result-section"
+      >
+        <h4 class="result-title fail">
+          <el-icon class="mr-1">
+            <Close />
+          </el-icon>
+          {{ t('anchor.ultimateViewList.failRecords') }}
+          ({{ batchResult.fail.length }})
+        </h4>
+
+        <PureTable
+          :data="batchResult.fail"
+          :columns="failColumns"
+          align-whole="center"
+          border
+          size="small"
+          max-height="200"
+        />
+      </div>
+    </div>
+
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button @click="handleClose">
+          {{ t('buttons.cancel') }}
+        </el-button>
+
+        <el-button
+          type="primary"
+          :icon="Download"
+          @click="handleExport"
+        >
+          {{ t('anchor.ultimateViewList.exportResult') }}
+        </el-button>
+      </div>
+    </template>
+  </el-dialog>
+</template>
 
 <style lang="scss" scoped>
 .batch-result-content {

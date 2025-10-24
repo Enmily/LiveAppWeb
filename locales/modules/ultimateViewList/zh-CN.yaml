@@ -24,7 +24,7 @@ anchor:
     # 按钮
     batchModify: 批量修改
     downloadTemplate: 下载模板
-    addNewHire: 新增录用
+    addNewHire: 新增/修改录用
     # 弹窗标题
     auditEdit: 审核/编辑
     addNewHireModal: 新增录用

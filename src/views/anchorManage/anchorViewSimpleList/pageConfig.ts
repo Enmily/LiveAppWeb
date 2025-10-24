@@ -1,22 +1,9 @@
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
-export const getReviewLevelLabel = level => {
-  if (!level) {
-    return '-'
-  }
-
-  const levelMap = {
-    1: 'Normal',
-    2: 'Selected',
-    3: 'Star',
-    6: 'Challenger'
-  }
-
-  return levelMap[level] || 'Unknown'
-}
-
-export const getPageConfig = () => {
+export const getPageConfig = (
+  qualityStatusOptions: Array<{ value: string; label: string }> = []
+) => {
   const reviewStatusOptions = [
     {
       label: t('anchorViewSimpleList.pendingReview'),
@@ -29,25 +16,6 @@ export const getPageConfig = () => {
     {
       label: t('anchorViewSimpleList.approved'),
       value: 'approved'
-    }
-  ]
-
-  const finalQualityStatusOptions = [
-    {
-      value: 'NORMAL',
-      label: 'Normal'
-    },
-    {
-      value: 'SELECTED',
-      label: 'Selected'
-    },
-    {
-      value: 'Star',
-      label: 'Star'
-    },
-    {
-      value: 'CHALLENGER',
-      label: 'Challenger'
     }
   ]
 
@@ -104,7 +72,7 @@ export const getPageConfig = () => {
       label: t('anchorViewSimpleList.anchorFinalLevel'),
       prop: 'qualityStatus',
       valueType: 'select',
-      options: finalQualityStatusOptions
+      options: qualityStatusOptions
     }
   ]
 
@@ -156,13 +124,13 @@ export const getPageConfig = () => {
       label: t('anchorViewSimpleList.firstAuditLevel'),
       prop: 'primaryReviewLevel',
       minWidth: 100,
-      formatter: (row, column, cellValue) => getReviewLevelLabel(cellValue)
+      slot: 'primaryReviewLevelSlot'
     },
     {
       label: t('anchorViewSimpleList.finalLevel'),
       prop: 'qualityStatus',
       minWidth: 100,
-      slot: 'qualityStatus'
+      slot: 'qualityStatusSlot'
     },
     {
       label: t('anchorViewSimpleList.applyTime'),
@@ -183,25 +151,8 @@ export const getPageConfig = () => {
     }
   ]
 
-  const qualityStatusOption = [
-    {
-      value: 'NORMAL',
-      label: 'Normal'
-    },
-    {
-      value: 'SELECTED',
-      label: 'Selected'
-    },
-    {
-      value: 'Star',
-      label: 'Star'
-    }
-  ]
-
   return {
     searchColumns,
-    tableColumns,
-    finalQualityStatusOptions,
-    qualityStatusOption
+    tableColumns
   }
 }

@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { getPageConfig, getReviewLevelLabel } from './pageConfig'
+import { computed, onMounted, ref } from 'vue'
+import {
+  getCommissionStatusList,
+  getList
+} from '@/api/anchorManage/anchorViewSimpleList'
 import AnchorViewSimpleModal from './components/AnchorViewSimpleModal.vue'
 import { filterType } from './types'
-import { getList } from '@/api/anchorManage/anchorViewSimpleList'
+import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
-import { ref } from 'vue'
+import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
@@ -18,7 +22,11 @@ const rules = {
 
 const searchForm = ref<filterType>(filterDefaults())
 const anchorViewSimpleModalRef = ref<typeof AnchorViewSimpleModal>()
-const { searchColumns, tableColumns } = getPageConfig()
+const qualityStatusOptions = ref<Array<{ value: string; label: string }>>([])
+
+const pageConfig = computed(() => getPageConfig(qualityStatusOptions.value))
+const searchColumns = computed(() => pageConfig.value.searchColumns)
+const tableColumns = computed(() => pageConfig.value.tableColumns)
 
 const handleFormatParams = (params, pagination) => {
   const paramsVal = {
@@ -36,6 +44,26 @@ const handleFormatParams = (params, pagination) => {
   delete paramsVal.time
   return paramsVal
 }
+
+const fetchQualityStatusOptions = async () => {
+  try {
+    const response = await getCommissionStatusList()
+
+    // 转换接口返回的数据格式
+    qualityStatusOptions.value =
+      response.result?.map((item: any) => ({
+        value: item.code,
+        label: item.description
+      })) || []
+  } catch (error) {
+    console.error('获取质量状态列表失败:', error)
+  }
+}
+
+// 组件挂载时获取质量状态选项
+onMounted(() => {
+  fetchQualityStatusOptions()
+})
 
 const {
   loading,
@@ -64,28 +92,6 @@ const handleReset = () => {
 
 const handleEdit = row => {
   anchorViewSimpleModalRef.value.editAnchor(row)
-}
-
-const getActionColor = val => {
-  const colorMap = {
-    1: 'blue',
-    2: 'green',
-    3: 'red',
-    6: 'orange'
-  }
-
-  return colorMap[val] || 'default'
-}
-
-const getActionBackgroundColor = val => {
-  const backgroundColorMap = {
-    1: 'lightblue',
-    2: 'lightgreen',
-    3: 'lightcoral',
-    6: 'lightyellow'
-  }
-
-  return backgroundColorMap[val] || 'transparent'
 }
 </script>
 
@@ -127,14 +133,22 @@ const getActionBackgroundColor = val => {
             @page-current-change="onPageCurrentChange"
             @page-size-change="onPageSizeChange"
           >
-            <template #qualityStatus="{ row }">
-              <span
-                :style="{
-                  color: getActionColor(row.qualityStatus),
-                  backgroundColor: getActionBackgroundColor(row.qualityStatus)
-                }"
-              >
-                {{ getReviewLevelLabel(row.qualityStatus) }}
+            <template #primaryReviewLevelSlot="{ row }">
+              <span>
+                {{
+                  optionArrayToMap(qualityStatusOptions)[
+                    row.primaryReviewLevel
+                  ] || '-'
+                }}
+              </span>
+            </template>
+
+            <template #qualityStatusSlot="{ row }">
+              <span>
+                {{
+                  optionArrayToMap(qualityStatusOptions)[row.qualityStatus] ||
+                  '-'
+                }}
               </span>
             </template>
 
@@ -155,6 +169,7 @@ const getActionBackgroundColor = val => {
 
     <AnchorViewSimpleModal
       ref="anchorViewSimpleModalRef"
+      :qualityStatusOptions="qualityStatusOptions"
       :fetchData="fetchData"
     />
   </div>

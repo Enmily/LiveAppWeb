@@ -24,7 +24,7 @@ anchor:
     # Buttons
     batchModify: Batch Modify
     downloadTemplate: Download Template
-    addNewHire: Add New Hire
+    addNewHire: Add or Modify New Hire
     # Modal titles
     auditEdit: Audit/Edit
     addNewHireModal: Add New Hire

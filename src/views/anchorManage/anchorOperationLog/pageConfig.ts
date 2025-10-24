@@ -1,19 +1,5 @@
+import dayjs from 'dayjs'
 import { t } from '@/plugins/i18n'
-
-const getFinalReviewLevelLabel = level => {
-  if (!level && level !== 0) {
-    return '-'
-  }
-
-  const levelMap = {
-    1: 'Normal',
-    2: 'Selected',
-    3: 'Star',
-    6: 'Challenger'
-  }
-
-  return levelMap[level] || 'Unknown'
-}
 
 export const getPageConfig = () => {
   const searchColumns: SearchColumns = [
@@ -57,17 +43,17 @@ export const getPageConfig = () => {
       formatter: row => {
         switch (row.action) {
           case 'final': // 初审
-            return `${t('anchorOperationLog.actionFinal')}：${t('anchorOperationLog.anchorId')}：${row.idNum}，${t('anchorOperationLog.level')}：${getFinalReviewLevelLabel(
-              row.afterStatus
-            )}`
+            return `${t('anchorOperationLog.actionFinal')}：${t('anchorOperationLog.anchorId')}：${row.idNum}，${t('anchorOperationLog.level')}：${
+              row.afterStatusStr
+            }`
           case 'approved': // 终审
-            return `${t('anchorOperationLog.actionApproved')}：${t('anchorOperationLog.anchorId')}：${row.idNum}，${t('anchorOperationLog.level')}：${getFinalReviewLevelLabel(
-              row.afterStatus
-            )}`
+            return `${t('anchorOperationLog.actionApproved')}：${t('anchorOperationLog.anchorId')}：${row.idNum}，${t('anchorOperationLog.level')}：${
+              row.afterStatusStr
+            }`
           case 'batchApprove': // 批量调整
-            return `${t('anchorOperationLog.actionBatchApprove')}：${t('anchorOperationLog.anchorId')} ${row.idNum} ${t('anchorOperationLog.level')} ${getFinalReviewLevelLabel(
-              row.beforeStatus
-            )} ${t('anchorOperationLog.changeTo')} ${getFinalReviewLevelLabel(row.afterStatus)}`
+            return `${t('anchorOperationLog.actionBatchApprove')}：${t('anchorOperationLog.anchorId')} ${row.idNum} ${t('anchorOperationLog.level')} ${
+              row.beforeStatusStr
+            } ${t('anchorOperationLog.changeTo')} ${row.afterStatusStr}`
           default:
             return ''
         }
@@ -76,7 +62,11 @@ export const getPageConfig = () => {
     {
       label: t('anchorOperationLog.createTime'),
       prop: 'createTime',
-      minWidth: 80
+      minWidth: 80,
+      formatter: row =>
+        row.createTime
+          ? dayjs(row.createTime).format('YYYY-MM-DD HH:mm:ss')
+          : '-'
     },
     {
       label: t('anchorOperationLog.createBy'),

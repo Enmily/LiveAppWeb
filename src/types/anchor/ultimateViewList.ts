@@ -17,6 +17,7 @@ export interface BatchResultItem {
   anchorId: string
   message?: string
   oldLevel?: string
+  newCommissionStatus?: string
   newLevel?: string
   unionBossId?: string
 }
@@ -43,6 +44,7 @@ export interface Props {
   visible: boolean
   title?: string
   rowData?: RowData
+  qualityStatusOptions?: { value: string; label: string }[]
 }
 
 // 定义组件事件

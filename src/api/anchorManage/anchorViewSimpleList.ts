@@ -21,3 +21,15 @@ export const checkSimple = (data: EditAnchorAuditType) =>
       data
     }
   )
+
+// 获取主播佣金状态列表
+export function getCommissionStatusList() {
+  return http.request<
+    ApiBaseResponse<
+      {
+        code: string
+        status: string
+      }[]
+    >
+  >('post', '/zhongben-admin/anchorQualityReviewAdmin/commission-statuses')
+}

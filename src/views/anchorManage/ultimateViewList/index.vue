@@ -4,8 +4,10 @@ import {
   batchEdit,
   downloadFile,
   downloadTemplate,
-  getAnchorQualityReviewList
+  getAnchorQualityReviewList,
+  getCommissionStatusList
 } from '@/api/anchorManage/ultimateViewList'
+import { computed, onMounted, ref } from 'vue'
 import AddNewHireModal from './components/AddNewHireModal.vue'
 import AuditEditModal from './components/AuditEditModal.vue'
 import type { BatchResult } from '@/types/anchor/ultimateViewList'
@@ -13,11 +15,18 @@ import BatchResultModal from './components/BatchResultModal.vue'
 import { PaginationProps } from '@pureadmin/table'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
-import { ref } from 'vue'
+import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
-const { searchColumns, tableColumns } = getPageConfig()
+// 质量状态选项列表
+const qualityStatusOptions = ref<Array<{ value: string; label: string }>>([])
+
+// 动态获取页面配置
+const pageConfig = computed(() => getPageConfig(qualityStatusOptions.value))
+const searchColumns = computed(() => pageConfig.value.searchColumns.value)
+const tableColumns = computed(() => pageConfig.value.tableColumns)
+
 // 搜索表单默认值
 const filterDefaults = () => ({
   nickname: '',
@@ -31,6 +40,27 @@ const filterDefaults = () => ({
 
 const searchForm = ref(filterDefaults())
 const exportConfirmLoading = ref(false)
+
+// 获取质量状态列表
+const fetchQualityStatusOptions = async () => {
+  try {
+    const response = await getCommissionStatusList()
+
+    // 转换接口返回的数据格式
+    qualityStatusOptions.value =
+      response.result?.map((item: any) => ({
+        value: item.code,
+        label: item.description
+      })) || []
+  } catch (error) {
+    console.error('获取质量状态列表失败:', error)
+  }
+}
+
+// 组件挂载时获取质量状态选项
+onMounted(() => {
+  fetchQualityStatusOptions()
+})
 
 // 新增录用 modal 相关
 const addNewHireModalVisible = ref(false)
@@ -113,7 +143,7 @@ const handleBatchModify = async (file: any) => {
           anchorId: msg.anchorId || '',
           message: msg.message || '',
           oldLevel: msg.oldLevel || '',
-          newLevel: msg.newLevel || '',
+          newCommissionStatus: msg.newCommissionStatus || '',
           unionBossId: msg.unionBossId || '',
           status: 'success'
         })
@@ -123,7 +153,7 @@ const handleBatchModify = async (file: any) => {
         anchorId: msg.anchorId || '',
         message: msg.message || '',
         oldLevel: msg.oldLevel || '',
-        newLevel: msg.newLevel || '',
+        newCommissionStatus: msg.newCommissionStatus || '',
         unionBossId: msg.unionBossId || '',
         status: 'fail'
       }))
@@ -289,6 +319,25 @@ const onSelectionChange = (rows: any[]) => {
             @page-current-change="onPageCurrentChange"
             @page-size-change="onPageSizeChange"
           >
+            <template #primaryReviewLevelSlot="{ row }">
+              <span>
+                {{
+                  optionArrayToMap(qualityStatusOptions)[
+                    row.primaryReviewLevel
+                  ] || '-'
+                }}
+              </span>
+            </template>
+
+            <template #qualityStatusSlot="{ row }">
+              <span>
+                {{
+                  optionArrayToMap(qualityStatusOptions)[row.qualityStatus] ||
+                  '-'
+                }}
+              </span>
+            </template>
+
             <template #action="{ row }">
               <el-button
                 type="primary"
@@ -306,6 +355,7 @@ const onSelectionChange = (rows: any[]) => {
     <!-- 新增录用 Modal -->
     <AddNewHireModal
       v-model:visible="addNewHireModalVisible"
+      :quality-status-options="qualityStatusOptions"
       :title="t('anchor.ultimateViewList.addNewHire')"
       @success="handleAddNewHireSuccess"
     />
@@ -314,6 +364,7 @@ const onSelectionChange = (rows: any[]) => {
     <AuditEditModal
       v-model:visible="auditEditModalVisible"
       :row-data="currentRowData"
+      :quality-status-options="qualityStatusOptions"
       @success="handleAuditSuccess"
     />
 

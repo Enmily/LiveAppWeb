@@ -1,80 +1,15 @@
-<template>
-  <el-dialog
-    v-model="dialogVisible"
-    :title="t('anchor.ultimateViewList.addNewHireModal')"
-    width="800px"
-    :before-close="handleCancel"
-  >
-    <div v-loading="confirmLoading">
-      <el-form
-        ref="formRef"
-        :model="formData"
-        :rules="rules"
-        label-width="auto"
-      >
-        <el-form-item
-          :label="t('anchor.ultimateViewList.memberId')"
-          prop="idNums"
-        >
-          <el-input
-            v-model="formData.idNums"
-            :placeholder="t('anchor.ultimateViewList.memberIdPlaceholder')"
-            clearable
-          />
-        </el-form-item>
-
-        <el-form-item
-          :label="t('anchor.ultimateViewList.qualityStatus')"
-          prop="qualityStatus"
-        >
-          <el-select
-            v-model="formData.qualityStatus"
-            :placeholder="t('anchor.ultimateViewList.qualityStatusRequired')"
-            clearable
-            style="width: 100%"
-          >
-            <el-option
-              v-for="item in qualityStatusOptions"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
-      </el-form>
-    </div>
-
-    <template #footer>
-      <div class="dialog-footer">
-        <el-button @click="handleCancel">
-          {{ t('buttons.cancel') }}
-        </el-button>
-
-        <el-button
-          type="primary"
-          :loading="confirmLoading"
-          @click="handleOk"
-        >
-          {{ t('buttons.confirm') }}
-        </el-button>
-      </div>
-    </template>
-  </el-dialog>
-</template>
-
 <script setup lang="ts">
 import type { FormInstance, FormRules } from 'element-plus'
 import { computed, reactive, ref } from 'vue'
 import { addNewHire } from '@/api/anchorManage/ultimateViewList'
-
 import { message } from '@/utils/message'
-import { qualityStatusOptions } from '../pageConfig'
 import { t } from '@/plugins/i18n'
 
 // 定义组件属性
 interface Props {
   visible: boolean
   title?: string
+  qualityStatusOptions: { value: string; label: string }[]
 }
 
 // 定义组件事件
@@ -205,6 +140,70 @@ defineExpose({
   resetForm
 })
 </script>
+
+<template>
+  <el-dialog
+    v-model="dialogVisible"
+    :title="t('anchor.ultimateViewList.addNewHireModal')"
+    width="800px"
+    :before-close="handleCancel"
+  >
+    <div v-loading="confirmLoading">
+      <el-form
+        ref="formRef"
+        :model="formData"
+        :rules="rules"
+        label-width="auto"
+      >
+        <el-form-item
+          :label="t('anchor.ultimateViewList.memberId')"
+          prop="idNums"
+        >
+          <el-input
+            v-model="formData.idNums"
+            :placeholder="t('anchor.ultimateViewList.memberIdPlaceholder')"
+            clearable
+          />
+        </el-form-item>
+
+        <el-form-item
+          :label="t('anchor.ultimateViewList.qualityStatus')"
+          prop="qualityStatus"
+        >
+          <el-select
+            v-model="formData.qualityStatus"
+            :placeholder="t('anchor.ultimateViewList.qualityStatusRequired')"
+            clearable
+            style="width: 100%"
+          >
+            <el-option
+              v-for="item in props.qualityStatusOptions"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
+        </el-form-item>
+      </el-form>
+    </div>
+
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button @click="handleCancel">
+          {{ t('buttons.cancel') }}
+        </el-button>
+
+        <el-button
+          type="primary"
+          :loading="confirmLoading"
+          @click="handleOk"
+        >
+          {{ t('buttons.confirm') }}
+        </el-button>
+      </div>
+    </template>
+  </el-dialog>
+</template>
 
 <style lang="scss" scoped>
 .dialog-footer {

@@ -1,12 +1,6 @@
-import { h, ref } from 'vue'
+import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
-export const qualityStatusOptions = [
-  { value: 'NORMAL', label: 'Normal' },
-  { value: 'SELECTED', label: 'Selected' },
-  { value: 'Star', label: 'Star' },
-  { value: 'CHALLENGER', label: 'Challenger' }
-]
 // 获取状态标签
 const getStatusLabel = (status: string | null | undefined) => {
   if (!status) {
@@ -21,56 +15,9 @@ const getStatusLabel = (status: string | null | undefined) => {
   return statusMap[status.toLowerCase()] || t('anchor.ultimateViewList.unknown')
 }
 
-// JSX Span 渲染
-const jsxSpan = (val: number | null | undefined) => {
-  const color = getActionColor(val)
-  const backgroundColor = getActionBackgroundColor(val)
-  const text = getFinalReviewLevelLabel(val)
-
-  return h('span', { style: { color, backgroundColor } }, text)
-}
-
-// 获取操作颜色
-const getActionColor = (action: number | null | undefined) => {
-  const colorMap: Record<number, string> = {
-    1: 'blue',
-    2: 'green',
-    3: 'red',
-    6: 'orange'
-  }
-
-  return colorMap[action] || 'default'
-}
-
-// 获取操作背景颜色
-const getActionBackgroundColor = (action: number | null | undefined) => {
-  const backgroundColorMap: Record<number, string> = {
-    1: 'lightblue',
-    2: 'lightgreen',
-    3: 'lightcoral',
-    6: 'lightyellow'
-  }
-
-  return backgroundColorMap[action] || 'transparent'
-}
-
-// 获取终审等级标签
-const getFinalReviewLevelLabel = (level: number | null | undefined) => {
-  if (!level) {
-    return '-'
-  }
-
-  const levelMap: Record<number, string> = {
-    1: 'Normal',
-    2: 'Selected',
-    3: 'Star',
-    6: 'Challenger'
-  }
-
-  return levelMap[level] || 'Unknown'
-}
-
-export const getPageConfig = () => {
+export const getPageConfig = (
+  qualityStatusOptions: Array<{ value: string; label: string }> = []
+) => {
   // 搜索表单配置
   const searchColumns = ref<SearchColumns>([
     {
@@ -186,14 +133,13 @@ export const getPageConfig = () => {
       label: t('anchor.ultimateViewList.primaryReviewLevel'),
       prop: 'primaryReviewLevel',
       minWidth: 120,
-      cellRenderer: ({ row }) =>
-        getFinalReviewLevelLabel(row.primaryReviewLevel)
+      slot: 'primaryReviewLevelSlot'
     },
     {
       label: t('anchor.ultimateViewList.finalReviewLevel'),
       prop: 'qualityStatus',
       minWidth: 120,
-      cellRenderer: ({ row }) => jsxSpan(row.qualityStatus)
+      slot: 'qualityStatusSlot'
     },
     {
       label: t('anchor.ultimateViewList.applicationTime'),
@@ -221,11 +167,11 @@ export const getPageConfig = () => {
       prop: 'anchorId',
       width: 120
     },
-    {
-      label: t('anchor.ultimateViewList.agentId'),
-      prop: 'unionBossId',
-      width: 120
-    },
+    // {
+    //   label: t('anchor.ultimateViewList.agentId'),
+    //   prop: 'unionBossId',
+    //   width: 120
+    // },
     // {
     //   label: t('anchor.ultimateViewList.oldLevel'),
     //   prop: 'oldLevel',
@@ -233,7 +179,7 @@ export const getPageConfig = () => {
     // },
     {
       label: t('anchor.ultimateViewList.newLevel'),
-      prop: 'newLevel',
+      prop: 'newCommissionStatus',
       width: 100
     },
     {
@@ -250,11 +196,11 @@ export const getPageConfig = () => {
       prop: 'anchorId',
       width: 120
     },
-    {
-      label: t('anchor.ultimateViewList.agentId'),
-      prop: 'unionBossId',
-      width: 120
-    },
+    // {
+    //   label: t('anchor.ultimateViewList.agentId'),
+    //   prop: 'unionBossId',
+    //   width: 120
+    // },
     // {
     //   label: t('anchor.ultimateViewList.oldLevel'),
     //   prop: 'oldLevel',
@@ -262,7 +208,7 @@ export const getPageConfig = () => {
     // },
     {
       label: t('anchor.ultimateViewList.newLevel'),
-      prop: 'newLevel',
+      prop: 'newCommissionStatus',
       width: 100
     },
     {

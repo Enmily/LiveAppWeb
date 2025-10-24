@@ -36,7 +36,7 @@ export const downloadTemplate = () =>
   http
     .request<ApiBaseResponse>(
       'get',
-      'zhongben-admin/anchorQualityReviewAdmin/downloadTemplate'
+      'zhongben-admin/anchorQualityReviewAdmin/downloadTemplateV2'
     )
     .then(res => {
       if (res.success) {
@@ -57,7 +57,7 @@ export const downloadTemplate = () =>
 export function addNewHire(params: AddNewHireParams) {
   return http.request<ApiBaseResponse>(
     'post',
-    'zhongben-admin/anchorQualityReviewAdmin/loadByOperator',
+    'zhongben-admin/anchorQualityReviewAdmin/loadCommissionVerifyByOperator',
     { data: params }
   )
 }
@@ -70,7 +70,7 @@ export function batchEdit(file: File) {
 
   return http.request<ApiBaseResponse<BatchResult>>(
     'post',
-    'zhongben-admin/anchorQualityReviewAdmin/batchEdit',
+    'zhongben-admin/anchorQualityReviewAdmin/importExcel',
     {
       data: formData,
       headers: {
@@ -87,4 +87,16 @@ export function approveSuper(formData: ApproveSuperParams) {
     'zhongben-admin/anchorQualityReviewAdmin/approveSuper-super',
     { data: formData }
   )
+}
+
+// 获取主播佣金状态列表
+export function getCommissionStatusList() {
+  return http.request<
+    ApiBaseResponse<
+      {
+        code: string
+        status: string
+      }[]
+    >
+  >('post', '/zhongben-admin/anchorQualityReviewAdmin/commission-statuses')
 }

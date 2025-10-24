@@ -17,7 +17,7 @@ anchorViewSimpleList:
   finalLevel: 终审等级
   videoError: 视频无法播放，请检查视频链接或格式。
   videoNotSupport: 您的浏览器不支持视频播放。
-  pendingReview: 待审核
+  pendingReview: 待初审
   pendingFinalReview: 待终审
   approved: 已审批
   turkey: Turkey 土耳其

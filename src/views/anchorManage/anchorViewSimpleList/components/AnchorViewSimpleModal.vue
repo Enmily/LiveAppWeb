@@ -2,14 +2,12 @@
 import { nextTick, ref } from 'vue'
 import { EditAnchorAuditType } from '../types'
 import { checkSimple } from '@/api/anchorManage/anchorViewSimpleList'
-import { getPageConfig } from '../pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
 const visible = ref(false)
 const formRef = ref<ElFormInstance>()
 const confirmLoading = ref(false)
-const { qualityStatusOption } = getPageConfig()
 const videoRef = ref<HTMLVideoElement>()
 
 const formModel = ref<EditAnchorAuditType>({
@@ -23,34 +21,19 @@ const formModel = ref<EditAnchorAuditType>({
 
 const formRules: ElFormRules = {}
 
-const getFinalReviewLevelLabel = level => {
-  if (!level) {
-    return 'Normal'
-  }
-
-  const levelMap = {
-    1: 'Normal',
-    2: 'Selected',
-    3: 'Star',
-    6: 'Challenger'
-  }
-
-  return levelMap[level] || 'Unknown'
-}
-
 const editAnchor = row => {
   formRef.value?.resetFields()
   visible.value = true
   nextTick(() => {
     formModel.value = {
-      ...row,
-      qualityStatus: getFinalReviewLevelLabel(row.primaryReviewLevel)
+      ...row
     }
   })
 }
 
 const props = defineProps<{
   fetchData: () => void
+  qualityStatusOptions: Array<{ value: string; label: string }>
 }>()
 
 const close = () => {
@@ -69,17 +52,6 @@ const pauseVideo = () => {
   }
 }
 
-const getFinalCommitReviewLevelLabel = level => {
-  if (level === '-') {
-    const levelMap = {
-      '-': 'Normal'
-    }
-
-    return levelMap[level] || null
-  }
-  return level
-}
-
 const handleOk = async () => {
   if (!formRef.value) {
     return
@@ -96,10 +68,7 @@ const handleOk = async () => {
 
   try {
     const editFormData = {
-      ...formModel.value,
-      qualityStatus: getFinalCommitReviewLevelLabel(
-        formModel.value.qualityStatus
-      )
+      ...formModel.value
     }
 
     const res = await checkSimple(editFormData)
@@ -202,7 +171,7 @@ defineExpose({ editAnchor })
       >
         <el-select v-model="formModel.qualityStatus">
           <el-option
-            v-for="item in qualityStatusOption"
+            v-for="item in props.qualityStatusOptions"
             :key="item.value"
             :label="item.label"
             :value="item.value"
