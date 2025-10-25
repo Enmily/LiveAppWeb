@@ -12,7 +12,7 @@ import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
 defineOptions({
-  name: 'PurchaseTransfer'
+  name: 'GoldMerchantPurchaseTransfer'
 })
 
 const { searchColumns, tableColumns } = getColumns()

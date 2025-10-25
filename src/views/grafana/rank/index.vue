@@ -22,7 +22,7 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
 defineOptions({
-  name: 'GrafanaRank'
+  name: 'GrafanaRankList'
 })
 
 // 设置默认值（枚举的第一个值）

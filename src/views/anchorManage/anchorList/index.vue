@@ -17,6 +17,10 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'AnchorList'
+})
+
 const filterDefaults = () => ({
   idNum: null,
   nickname: null,

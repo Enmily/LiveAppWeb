@@ -12,6 +12,10 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'AnchorOperationLog'
+})
+
 const filterDefaults = () => ({
   idNum: null,
   operator: null,

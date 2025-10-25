@@ -12,6 +12,10 @@ import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'AnchorViewSimpleList'
+})
+
 const filterDefaults = () => ({
   reviewStatus: 'preliminary'
 })

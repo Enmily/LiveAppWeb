@@ -15,6 +15,10 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'AnchorSpecialPolicy'
+})
+
 const filterDefaults = () => ({
   anchorIdNum: null,
   areaCode: null,

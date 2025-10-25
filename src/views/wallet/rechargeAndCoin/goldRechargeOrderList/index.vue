@@ -12,6 +12,10 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'GoldRecordDetail'
+})
+
 const searchForm = ref<GoldRechargeOrderFilter>({})
 const tableRef = ref()
 const exportConfirmLoading = ref(false)

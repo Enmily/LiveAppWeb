@@ -12,7 +12,7 @@ import { useTable } from '@/hooks/useTable'
 import EditModal from './components/EditModal.vue'
 
 defineOptions({
-  name: 'OperationManage'
+  name: 'GameOperationManage'
 })
 
 // 组件实例

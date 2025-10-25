@@ -9,7 +9,7 @@ import { ref } from 'vue'
 import { useTable } from '@/hooks/useTable'
 
 defineOptions({
-  name: 'AppConfig'
+  name: 'ConfigApp'
 })
 
 const appConfigModalRef = ref<typeof AppConfigModal>()

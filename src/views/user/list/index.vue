@@ -14,6 +14,10 @@ import SetUserVipModal from '@/components/user/SetUserVipModal.vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
+defineOptions({
+  name: 'UserManageList'
+})
+
 const tableRef = ref<PureTableInstance>()
 const dealFormRef = ref<typeof DealFormModal>()
 const setUserLevelRef = ref<typeof SetUserLevelModal>()

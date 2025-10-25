@@ -39,7 +39,8 @@ export const getAsyncRoutes = () =>
             ...(i18nModule ? { i18nModule } : {}),
             ...(showParent !== undefined ? { showParent } : {}),
             ...(showLink !== undefined ? { showLink } : {}),
-            auths: []
+            auths: [],
+            keepAlive: true
           },
           children: []
         }

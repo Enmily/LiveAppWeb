@@ -19,6 +19,10 @@ import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'UltimateViewList'
+})
+
 // 质量状态选项列表
 const qualityStatusOptions = ref<Array<{ value: string; label: string }>>([])
 

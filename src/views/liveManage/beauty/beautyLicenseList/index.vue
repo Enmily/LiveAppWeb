@@ -9,6 +9,10 @@ import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'BeautyLicenseList'
+})
+
 const filterDefaults = () => ({
   name: null,
   enabled: null
