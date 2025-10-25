@@ -142,6 +142,14 @@ class PureHttp {
         $error.isCancelRequest = Axios.isCancel($error)
         // 关闭进度条动画
         NProgress.done()
+
+        // 处理401未授权错误 - 登录已过期
+        if (error.response?.status === 401) {
+          // 清除用户信息并跳转到登录页面
+          useUserStoreHook().logOut()
+          return Promise.reject($error)
+        }
+
         // 所有的响应异常 区分来源为取消请求/非取消请求
         return Promise.reject($error)
       }

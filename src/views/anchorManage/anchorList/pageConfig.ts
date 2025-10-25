@@ -42,13 +42,13 @@ export const getPageConfig = unionList => {
     {
       type: 'index',
       label: '#',
-      width: 60,
+      width: 50,
       fixed: 'left'
     },
     {
       label: 'UID',
       prop: 'idNum',
-      minWidth: 120,
+      minWidth: 80,
       fixed: 'left'
     },
     {
@@ -63,46 +63,38 @@ export const getPageConfig = unionList => {
     },
     {
       label: t('anchorList.unionId'),
-      prop: 'unionId',
-      minWidth: 190
+      prop: 'unionId'
     },
     {
       label: t('anchorList.unionName'),
       prop: 'unionName',
-      minWidth: 130,
       slot: 'unionName'
     },
 
     {
       label: t('anchorList.publicLeaderUid'),
-      prop: 'unionBossIdNum',
-      minWidth: 100
+      prop: 'unionBossIdNum'
     },
     {
       label: t('common.remark'),
-      prop: 'remark',
-      minWidth: 100
+      prop: 'remark'
     },
     {
       label: t('common.sex'),
-      prop: 'sex',
-      minWidth: 80
+      prop: 'sex'
     },
     {
       label: t('common.avatar'),
       prop: 'avatar',
-      slot: 'avatar',
-      minWidth: 80
+      slot: 'avatar'
     },
     {
       label: t('anchorList.joinDate'),
-      prop: 'createTime',
-      minWidth: 180
+      prop: 'createTime'
     },
     {
       label: t('common.status'),
       prop: 'status',
-      minWidth: 80,
       formatter: row =>
         row.status === 0 ? t('status.normal') : t('buttons.delete')
     },
@@ -111,7 +103,7 @@ export const getPageConfig = unionList => {
       prop: 'operation',
       slot: 'operation',
       fixed: 'right',
-      minWidth: 120
+      width: 120
     }
   ]
 
