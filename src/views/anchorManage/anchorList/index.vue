@@ -11,6 +11,7 @@ import { computed, onMounted, ref } from 'vue'
 import { AnchorListFilter } from './types'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import UserAnchorModal from './components/UserAnchorModal.vue'
+import dayjs from 'dayjs'
 import { getPageConfig } from './pageConfig'
 import { hasAuth } from '@/router/utils'
 import { message } from '@/utils/message'
@@ -25,7 +26,10 @@ const filterDefaults = () => ({
   idNum: null,
   nickname: null,
   unionId: null,
-  time: []
+  time: [
+    dayjs().subtract(15, 'day').format('YYYY-MM-DD 00:00:00'), // 15天前 00:00:00
+    dayjs().format('YYYY-MM-DD 23:59:59') // 今天 23:59:59
+  ]
 })
 
 const countries = ref<string[][]>([])
