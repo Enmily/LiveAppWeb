@@ -40,6 +40,16 @@ export const getPageConfig = () => {
         label: item.label,
         value: item.value
       }))
+    },
+    {
+      label: t('equipmentList.loginTimeRange'),
+      prop: 'time',
+      valueType: 'date-picker',
+      fieldProps: {
+        type: 'datetimerange',
+        valueFormat: 'YYYY-MM-DD HH:mm:ss',
+        placeholder: t('vipManage.placeholders.registerTime')
+      }
     }
   ]
 

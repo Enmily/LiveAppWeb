@@ -6,3 +6,4 @@ equipmentList:
   digitalUnionDeviceId: Digital Union Device ID
   loginTime: Login Time
   deviceStatus: Device Status
+  loginTimeRange: time

@@ -6,3 +6,4 @@ equipmentList:
   digitalUnionDeviceId: 数盟设备号
   loginTime: 登录时间
   deviceStatus: 设备状态
+  loginTimeRange: 时间

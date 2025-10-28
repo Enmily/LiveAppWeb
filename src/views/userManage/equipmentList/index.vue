@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { getList, referrerEquipmentApi } from '@/api/userManage/equipmentList'
 import { EquipmentListFilter } from './types'
+import dayjs from 'dayjs'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
 import { ref } from 'vue'
@@ -16,7 +17,11 @@ const filterDefaults = () => ({
   idNum: null,
   loginClient: '',
   digitalUnionDeviceId: '',
-  clientStatus: ''
+  clientStatus: '',
+  time: [
+    dayjs().subtract(15, 'day').format('YYYY-MM-DD 00:00:00'), // 15天前 00:00:00
+    dayjs().format('YYYY-MM-DD 23:59:59') // 今天 23:59:59
+  ]
 })
 
 const rules = {
@@ -25,6 +30,20 @@ const rules = {
 
 const searchForm = ref<EquipmentListFilter>(filterDefaults())
 const pageConfig = getPageConfig()
+
+const handleFormatParams = (params, pagination?) => {
+  const paramsVal = {
+    ...params,
+    startTime: params?.time?.[0] || '',
+    endTime: params?.time?.[1] || '',
+    pageNo: pagination?.currentPage || 1,
+    pageSize: pagination?.pageSize || 10
+  }
+
+  delete paramsVal['time']
+
+  return paramsVal
+}
 
 const {
   loading,
@@ -39,6 +58,7 @@ const {
 } = useTable({
   searchParams: searchForm,
   fetchApi: getList,
+  transformParams: handleFormatParams,
   onError: err => {
     console.error(err)
     message(t('tips.searchFailed'), { type: 'error' })

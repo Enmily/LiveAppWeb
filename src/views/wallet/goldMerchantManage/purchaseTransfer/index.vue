@@ -30,6 +30,30 @@ const filterDefaults = (): FilterParams => ({
 })
 const filter = ref<FilterParams>(filterDefaults())
 
+const handleFormatParams = (params, pagination) => {
+  const p = {
+    ...params,
+    pageNo: pagination.currentPage,
+    pageSize: pagination.pageSize
+  }
+
+  for (const key in p) {
+    if (!p[key] && p[key] !== 0) {
+      delete p[key]
+    }
+  }
+
+  if (p.transactionTime?.length) {
+    const [start, end] = p.transactionTime
+
+    delete p.transactionTime
+    p.startTime = start
+    p.endTime = end
+  }
+
+  return p
+}
+
 const {
   loading,
   loadingConfig,
@@ -45,29 +69,7 @@ const {
   onError: () => {
     message('获取记录失败', { type: 'error' })
   },
-  transformParams: (params, pagination) => {
-    const p = {
-      ...params,
-      pageNo: pagination.currentPage,
-      pageSize: pagination.pageSize
-    }
-
-    for (const key in p) {
-      if (!p[key] && p[key] !== 0) {
-        delete p[key]
-      }
-    }
-
-    if (p.transactionTime?.length) {
-      const [start, end] = p.transactionTime
-
-      delete p.transactionTime
-      p.startTime = start
-      p.endTime = end
-    }
-
-    return p
-  }
+  transformParams: handleFormatParams
 })
 
 const onReset = () => {
@@ -75,7 +77,9 @@ const onReset = () => {
   fetchData()
 }
 const onExport = () => {
-  exportTransactionXls(filter.value).catch(err => {
+  const params = handleFormatParams(filter.value, pagination.value)
+
+  exportTransactionXls(params).catch(err => {
     console.error(err)
     message(t('tips.exportFailed'), { type: 'error' })
   })
