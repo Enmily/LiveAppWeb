@@ -2,6 +2,7 @@ import type {
   EditParamsType,
   ListFilter
 } from '@/views/anchorManage/anchorSpecialPolicy/types'
+import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 
 export const getList = (data: ListFilter) =>
@@ -86,3 +87,17 @@ export const templateDownloadApi = () =>
     'get',
     `/kiti-wallet/api/admin/anchorSpecialPolicy/downloadTemplate`
   )
+
+export const downloadListFile = (data: object) =>
+  http
+    .request<Blob>(
+      'post',
+      '/kiti-wallet/api/admin/anchorSpecialPolicy/export',
+      {
+        data,
+        responseType: 'blob'
+      }
+    )
+    .then(res => {
+      downloadBlob(res, '特殊政策.xls')
+    })

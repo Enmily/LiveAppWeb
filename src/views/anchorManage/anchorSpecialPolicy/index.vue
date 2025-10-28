@@ -2,6 +2,7 @@
 import { Plus, Upload } from '@element-plus/icons-vue'
 import {
   cancelAnchorSpecialPolicyApi,
+  downloadListFile,
   getList,
   queryAnchorSpecialPolicyByAreaCode,
   templateDownloadApi
@@ -37,6 +38,7 @@ const batchUploadModalRef = ref<typeof BatchUploadModal>()
 const uploadRef = ref()
 const pageConfig = getPageConfig()
 const importConfirmLoading = ref(false)
+const exportConfirmLoading = ref(false)
 
 // 监听searchForm.areaCode变化，获取对应的productIdList
 watch(
@@ -188,6 +190,19 @@ const handleUploadError = error => {
   uploadRef.value?.clearFiles()
   message(error.message, { type: 'error' })
 }
+
+const handleDownload = async () => {
+  exportConfirmLoading.value = true
+  const params = searchForm.value
+
+  downloadListFile(params)
+    .catch(err => {
+      message(t('anchorManage.pkList.downloadFailed'), { type: 'error' })
+    })
+    .finally(() => {
+      exportConfirmLoading.value = false
+    })
+}
 </script>
 
 <template>
@@ -262,6 +277,13 @@ const handleUploadError = error => {
             @click="handleAddPolicy"
           >
             {{ t('buttons.add') }}
+          </el-button>
+
+          <el-button
+            :loading="exportConfirmLoading"
+            @click="handleDownload"
+          >
+            {{ t('buttons.export') }}
           </el-button>
         </template>
 
