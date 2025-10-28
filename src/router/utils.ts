@@ -283,21 +283,28 @@ function formatTwoStageRoutes(routesList: RouteRecordRaw[]) {
 
 /** 处理缓存路由（添加、删除、刷新） */
 function handleAliveRoute({ name }: ToRouteType, mode?: string) {
+  // 防御：动态路由未完全注册时可能没有 name，避免向缓存列表写入无效条目
+  if (!name) {
+    return
+  }
+
+  const permissionStore = usePermissionStoreHook()
+
   switch (mode) {
     case 'add':
-      usePermissionStoreHook().cacheOperate({
+      permissionStore.cacheOperate({
         mode: 'add',
         name
       })
       break
     case 'delete':
-      usePermissionStoreHook().cacheOperate({
+      permissionStore.cacheOperate({
         mode: 'delete',
         name
       })
       break
     case 'refresh':
-      usePermissionStoreHook().cacheOperate({
+      permissionStore.cacheOperate({
         mode: 'refresh',
         name
       })
