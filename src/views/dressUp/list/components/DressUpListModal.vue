@@ -491,7 +491,7 @@ defineExpose({
 
               <div
                 class="absolute -top-1 -right-1 rounded-full bg-red-500 cursor-pointer p-[1px]"
-                @click="() => (formData.dressTagI18n = undefined)"
+                @click="() => (showFileIcon = false)"
               >
                 <X
                   color="white"
