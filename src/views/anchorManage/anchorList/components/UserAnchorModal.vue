@@ -44,7 +44,7 @@ const editAnchor = row => {
   userInfo.value.nickname = row.nickname
   userInfo.value.userId = row.userId
   nextTick(() => {
-    formModel.value = row
+    formModel.value = { ...row }
   })
 }
 

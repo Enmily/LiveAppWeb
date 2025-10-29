@@ -104,6 +104,7 @@ const {
   headerCellStyle,
   pagination,
   tableData,
+  fetchData,
   onPageCurrentChange,
   onPageSizeChange,
   onSearch
@@ -225,7 +226,7 @@ const handleAudit = (row: any) => {
 }
 
 const handleAuditSuccess = () => {
-  onSearch() // 刷新表格数据
+  fetchData() // 刷新表格数据
 }
 
 const onSelectionChange = (rows: any[]) => {
