@@ -145,8 +145,10 @@ const handleDelete = async row => {
     const res = await deleteAnchor(row.id)
 
     if (res.success) {
-      message(t('anchorList.deleteSuccess'), { type: 'success' })
+      message(res.message || t('anchorList.deleteSuccess'), { type: 'success' })
       onSearch()
+    } else {
+      message(res.message, { type: 'warning' })
     }
   } catch (error) {
     console.error(error)
