@@ -1,0 +1,315 @@
+payChannelManage:
+  actions:
+    add: 新增
+    addSubChannel: 增加子渠道
+    delete: 删除
+    edit: 编辑
+    view: 查看
+    viewSubChannel: 查看子渠道
+  channelModal:
+    buttons:
+      upload: 上传
+    form:
+      appId: APP ID
+      appIdPlaceholder: 请选择APP ID
+      channelId: 渠道ID
+      channelIdPlaceholder: 系统自动生成
+      channelImage: 渠道图片
+      channelName: 渠道名称
+      channelNamePlaceholder: 输入大渠道名称
+      channelCode: 渠道编码
+      channelCodePlaceholder: 请输入渠道编码
+      channelPlatform: 渠道展示平台
+      channelStatus: 渠道状态
+      clientVersionRestrictions: 客户端版本号限制
+      displayCountries: 展示国家
+      notes: 备注
+      notesPlaceholder: 输入备注信息
+      versionPlaceholder: 版本号
+    message:
+      addSuccess: 新增成功
+      editSuccess: 编辑成功
+      imageFormatError: 只支持PNG格式图片
+      operationFailed: 操作失败
+      uploadError: 图片上传失败
+      uploadSuccess: 图片上传成功
+    operators:
+      gt: 大于
+      gte: 大于等于
+      lt: 小于
+      lte: 小于等于
+    platform:
+      all: all
+      android: Android
+      ios: iOS
+    status:
+      offline: 下架
+      online: 上架
+    title:
+      add: 新增渠道
+      edit: 编辑渠道
+    validation:
+      channelNameRequired: 请输入渠道名称
+      channelCodeRequired: 请输入渠道编码
+      displayCountriesRequired: 请选择展示国家
+      imageRequired: 请上传渠道图片
+  list:
+    buttons:
+      addSubChannel: 增加子渠道
+      viewSubChannel: 查看子渠道
+    message:
+      fetchMainChannelError: 获取大渠道列表失败
+      fetchSubChannelError: 获取子渠道列表失败
+    title: 渠道列表
+  main:
+    tabs:
+      list: 渠道列表
+      pricing: 渠道定价
+      sorting: 渠道排序
+  message:
+    addSubChannelSuccess: 新增子渠道成功
+    addSuccess: 新增渠道成功
+    confirmDelete: 确认删除该渠道吗？
+    confirmDeleteSubChannel: 确认删除该子渠道吗？
+    deleteSuccess: 删除渠道成功
+    editSuccess: 编辑渠道成功
+    uploadError: 上传失败
+    uploadSuccess: 上传成功
+  modal:
+    addChannel: 新增渠道
+    addSubChannel: 新增子渠道
+    cancel: 取消
+    channelId: 渠道ID
+    channelName: 渠道名称
+    close: 关闭
+    editChannel: 编辑渠道
+    onlineCountries: 上线国家
+    save: 保存
+    subChannelImage: 子渠道图片
+    subChannelName: 子渠道名称
+    upload: 上传
+    viewSubChannel: 查看子渠道
+  pricing:
+    approval:
+      default: 审批
+      financial_approving: 待审批
+      pending: 待提审
+      product_approving: 待审批
+    approvalConfirm:
+      cancel: 取消
+      confirm: 确认
+      default: 确认提交审批？
+      financial_approving: 确认提交审批流程到产品审批？
+      pending: 确认提交审批流程到财务审批？
+      product_approving: 确认提交套餐发布到线上环境？
+      title: 审批确认
+    approvalStatus:
+      active: 生效中
+      financial_approving: 财务审批中
+      pending: 待提审
+      product_approving: 产品审批中
+    approvalSuccess:
+      cancelled: 已取消审批
+      default: 审批成功
+      financial_approving: 财务审批成功，已提交到产品审批
+      maxPackages: 最多只能添加10个套餐
+      minPackages: 至少需要保留一个套餐
+      atLeastOnePackage: 请至少添加一个有效的充值套餐
+      packageDuplicate: 您输入的套餐已存在
+      pending: 提审成功，已提交到财务审批
+      priceLimit: 您输入的价格超过1美金=1300金币的上限，请重新修改价格提交!
+      product_approving: 产品审批成功，套餐已发布到线上环境
+    buttons:
+      addChannelPackage: 新增渠道套餐
+      packageDetailsPreview: 套餐详情预览
+    channelPackageModal:
+      add: 新增
+      delete: 删除
+      operationFailed: 操作失败
+      systemAutoGenerate: 系统自动生成
+      title: 充值套餐
+      update: 更新
+    message:
+      addSuccess: 新增渠道套餐成功
+      editSuccess: 编辑渠道套餐成功
+      exportError: 导出失败
+      fetchApprovalStatusError: 获取审批状态列表失败
+      fetchConfigError: 获取配置数据失败
+      fetchMainChannelError: 获取大渠道列表失败
+      fetchOnlineRegionError: 获取上线区域列表失败
+      fetchSubChannelError: 获取子渠道列表失败
+      getUsdExchangeError: 获取美元金币数失败
+      packageIdRequired: 请填写套餐ID
+    modal:
+      addChannelPackage: 新增渠道套餐
+      cancel: 取消
+      countries: 国家
+      currency: 币种
+      currencyPlaceholder: 请选择币种
+      editChannelPackage: 编辑渠道套餐
+      majorChannel: 大渠道
+      majorChannelPlaceholder: 请选择大渠道
+      packageOrderNumber: 套餐订单号
+      rechargePackages: 充值套餐
+      save: 保存
+      subChannel: 子渠道
+      subChannelPlaceholder: 请选择子渠道
+      whitelist: 套餐显示白名单
+      whitelistPlaceholder: 请选择白名单
+    packageDetails:
+      currency: 币种
+      goldCoinUnitPrice: 金币单价(美元)
+      price: 价格
+      rechargeGoldCoins: 充值金币数
+      usdRechargeGoldCoins: 1美元充值金币数
+    rechargePackage:
+      currency: 币种
+      goldCoinUnitPrice: 金币单价(美元)
+      operation: 操作
+      price: 价格
+      rechargeGoldCoins: 充值金币数
+      packageId: 套餐ID
+      firstRechargeBonusGold: 首充赠送金币
+      usdRechargeGoldCoins: 1美元充值金币数
+    search:
+      approvalStatus: 审批状态
+      approvalStatusPlaceholder: 请选择审批状态
+      country: 上线国家
+      currency: 币种
+      currencyPlaceholder: 请选择币种
+      mainChannelName: 大渠道名称
+      mainChannelNamePlaceholder: 请选择大渠道名称
+      onlineRegion: 上线区域
+      onlineRegionPlaceholder: 请选择上线区域
+      orderNumber: 订单号
+      orderNumberPlaceholder: 支持一行一个,多个订单号同时查询
+      subChannel: 子渠道
+      subChannelPlaceholder: 请选择子渠道
+    table:
+      approvalStatus: 审批状态
+      channel: 渠道
+      country: 国家
+      currency: 币种
+      index: 序号
+      operateTime: 最新操作人&时间
+      operation: 操作
+      packageDetails: 详细套餐详情
+      packageOrderNumber: 套餐订单号
+      subChannel: 子渠道
+    title: 渠道定价
+  search:
+    country: 上线国家
+    countryPlaceholder: 请选择国家
+    mainChannelName: 大渠道名称
+    mainChannelNamePlaceholder: 请选择大渠道名称
+    subChannel: 子渠道
+    subChannelPlaceholder: 请选择子渠道
+  sorting:
+    buttons:
+      addSorting: 新增排序
+    channelSortingModal:
+      addSuccess: 新增渠道排序成功
+      channelDuplicateError: 第{0}位渠道名称一致，无法保存
+      countryRequired: 请选择国家
+      editSuccess: 更新渠道排序成功
+      operationFailed: 操作失败
+      selectChannel: 请选择渠道
+      selectCountry: 选择国家
+      title: 排序列表
+      update: 更新
+    message:
+      addSuccess: 新增渠道排序成功
+      channelDuplicate: 该渠道已存在，请选择其他渠道
+      channelRequired: 请选择渠道
+      countryRequired: 请选择国家
+      editSuccess: 编辑渠道排序成功
+      fetchChannelNameError: 获取渠道名称列表失败
+      maxChannels: 最多只能添加20个渠道
+    modal:
+      addChannel: 添加渠道
+      addSorting: 新增渠道排序
+      cancel: 取消
+      countries: 国家
+      countriesPlaceholder: 请选择国家
+      editSorting: 编辑渠道排序
+      instructionText: 1. 请选择需要排序的国家\n2. 在排序列表中添加渠道并调整顺序\n3. 排序越靠前，显示优先级越高
+      instructions: 说明
+      removeChannel: 删除渠道
+      save: 保存
+      sortingList: 排序列表
+    search:
+      channelName: 渠道名称
+      channelNamePlaceholder: 请选择渠道名称
+      country: 上线国家
+    sortingList:
+      channelName: 渠道名称
+      order: 排序
+    table:
+      country: 国家
+      index: 序号
+      operateTime: 操作时间
+      operation: 操作
+      operator: 操作人
+      sortingDetails: 排序详情
+    title: 渠道排序
+  status:
+    offline: 下架
+    online: 上架
+  subChannelModal:
+    buttons:
+      upload: 上传
+    form:
+      channel: 渠道
+      channelId: 渠道ID
+      channelIdPlaceholder: 系统自动生成
+      channelPlaceholder: 渠道名称
+      onlineCountries: 子渠道上线国家
+      subChannelCode: 子渠道编码
+      subChannelCodePlaceholder: 请输入子渠道编码
+      subChannel: 子渠道
+      subChannelImage: 子渠道图片
+      subChannelPlaceholder: 请输入子渠道名称
+    message:
+      addSuccess: 添加子渠道成功
+      imageFormatError: 只支持PNG格式图片
+      operationFailed: 操作失败
+      uploadError: 图片上传失败
+      uploadSuccess: 图片上传成功
+    title:
+      add: 新增子渠道
+      edit: 编辑子渠道
+    validation:
+      onlineCountriesRequired: 请选择子渠道上线国家
+      subChannelCodeRequired: 请输入子渠道编码
+      subChannelImageRequired: 请上传子渠道图片
+      subChannelNameRequired: 请输入子渠道名称
+  table:
+    appId: APP ID
+    channelId: 渠道ID
+    channelImage: 渠道图片
+    channelName: 渠道名称
+    channelStatus: 渠道状态
+    displayCountry: 渠道展示国家
+    displayPlatform: 渠道展示平台
+    index: 序号
+    operateTime: 最新操作人&时间
+    operation: 操作
+    remark: 备注
+    versionLimit: 版本限制
+  validation:
+    channelNameRequired: 请输入渠道名称
+    imageRequired: 请上传渠道图片
+    onlineCountriesRequired: 请选择上线国家
+    subChannelNameRequired: 请输入子渠道名称
+  viewSubChannelModal:
+    form:
+      channel: 渠道
+      channelId: 渠道ID
+      channelIdPlaceholder: 渠道ID
+      channelPlaceholder: 渠道名称
+    message:
+      fetchSubChannelError: 获取子渠道列表失败
+    table:
+      onlineCountry: 上线国家
+      subChannelName: 子渠道名称
+    title: 查看子渠道

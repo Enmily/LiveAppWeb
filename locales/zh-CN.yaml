@@ -225,6 +225,7 @@ menus:
   vipManage: VIP 管理
   wallet: 支付 & 货币相关
   withdrawAndPoint: 提现 & 积分管理
+  payChannelManage: '支付渠道管理&定价后台'
   withdrawalAudit: 提现审核
 panel:
   clearCache: 清空缓存

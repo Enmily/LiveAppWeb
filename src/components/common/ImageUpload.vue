@@ -7,7 +7,8 @@ import { t } from '@/plugins/i18n'
 defineOptions({
   name: 'ImageUpload'
 })
-withDefaults(
+
+const props = withDefaults(
   defineProps<{
     action?: string
     label?: string
@@ -16,6 +17,8 @@ withDefaults(
     required?: boolean
     headers?: Record<string, any>
     data?: Record<string, any>
+    beforeUpload?: (file: File) => boolean | Promise<boolean>
+    accept?: string
   }>(),
   {
     action: '/kiti-newadmin/zhongben-admin/sys/common/uploadAli',
@@ -23,12 +26,15 @@ withDefaults(
     itemClass: '',
     prop: '',
     required: false,
-    data: () => ({ biz: 'temp' })
+    data: () => ({ biz: 'temp' }),
+    beforeUpload: undefined,
+    accept: 'image/*'
   }
 )
+
 const img = defineModel<string>()
 
-const beforeUpload: UploadProps['beforeUpload'] = file => {
+const defaultBeforeUpload: UploadProps['beforeUpload'] = file => {
   const isImage = file.type.startsWith('image/')
 
   if (!isImage) {
@@ -36,6 +42,9 @@ const beforeUpload: UploadProps['beforeUpload'] = file => {
   }
   return isImage
 }
+
+const beforeUpload = props.beforeUpload || defaultBeforeUpload
+
 const onUploadSuccess = (res: any) => {
   img.value = res.message
 }
@@ -53,6 +62,7 @@ const onUploadSuccess = (res: any) => {
       :data="data"
       :headers="headers"
       :show-file-list="false"
+      :accept="accept"
       :before-upload="beforeUpload"
       :on-success="onUploadSuccess"
     >

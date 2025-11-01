@@ -224,6 +224,7 @@ menus:
   vipManage: VIP Management
   wallet: Payment & Currency
   withdrawAndPoint: Withdrawal & Points
+  payChannelManage: 'Payment Channel Management & Pricing Backend'
   withdrawalAudit: Withdrawal Audit
 panel:
   clearCache: Clear Cache

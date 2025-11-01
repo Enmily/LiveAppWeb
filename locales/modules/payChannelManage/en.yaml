@@ -1,0 +1,419 @@
+# Pay Channel Management
+payChannelManage:
+  # Search Form
+  search:
+    mainChannelName: 'Main Channel Name'
+    mainChannelNamePlaceholder: 'Please select main channel name'
+    subChannel: 'Sub Channel'
+    subChannelPlaceholder: 'Please select sub channel'
+    country: 'Online Countries'
+    countryPlaceholder: 'Please select countries'
+  
+  # Table Columns
+  table:
+    index: 'Index'
+    channelId: 'Channel ID'
+    appId: 'APP ID'
+    channelName: 'Channel Name'
+    channelImage: 'Channel Image'
+    displayCountry: 'Display Countries'
+    versionLimit: 'Version Limit'
+    channelStatus: 'Channel Status'
+    displayPlatform: 'Display Platform'
+    remark: 'Remark'
+    operateTime: 'Latest Operator & Time'
+    operation: 'Operation'
+  
+  # Status
+  status:
+    online: 'Online'
+    offline: 'Offline'
+  
+  # Action Buttons
+  actions:
+    view: 'View'
+    addSubChannel: 'Add Sub Channel'
+    viewSubChannel: 'View Sub Channel'
+  
+  # Modal
+  modal:
+    addChannel: 'Add Channel'
+    editChannel: 'Edit Channel'
+    addSubChannel: 'Add Sub Channel'
+    viewSubChannel: 'View Sub Channel'
+    channelId: 'Channel ID'
+    channelName: 'Channel Name'
+    subChannelName: 'Sub Channel Name'
+    subChannelImage: 'Sub Channel Image'
+    onlineCountries: 'Online Countries'
+    upload: 'Upload'
+    save: 'Save'
+    cancel: 'Cancel'
+    close: 'Close'
+  
+  # Messages
+  message:
+    addSuccess: 'Channel added successfully'
+    editSuccess: 'Channel edited successfully'
+    deleteSuccess: 'Channel deleted successfully'
+    addSubChannelSuccess: 'Sub channel added successfully'
+    uploadSuccess: 'Upload successful'
+    uploadError: 'Upload failed'
+    confirmDelete: 'Are you sure to delete this channel?'
+    confirmDeleteSubChannel: 'Are you sure to delete this sub channel?'
+  
+    # Form Validation
+    validation:
+      channelNameRequired: 'Please enter channel name'
+      channelCodeRequired: 'Please enter channel code'
+      subChannelNameRequired: 'Please enter sub channel name'
+      onlineCountriesRequired: 'Please select online countries'
+      imageRequired: 'Please upload channel image'
+  
+  # Channel Pricing
+  pricing:
+    # Search Form
+    search:
+      mainChannelName: 'Main Channel Name'
+      mainChannelNamePlaceholder: 'Please select main channel name'
+      subChannel: 'Sub Channel'
+      subChannelPlaceholder: 'Please select sub channel'
+      country: 'Online Countries'
+      currency: 'Currency'
+      currencyPlaceholder: 'Please select currency'
+      orderNumber: 'Order Number'
+      orderNumberPlaceholder: 'Support one per line, multiple order numbers can be queried simultaneously'
+      approvalStatus: 'Approval Status'
+      approvalStatusPlaceholder: 'Please select approval status'
+      onlineRegion: 'Online Region'
+      onlineRegionPlaceholder: 'Please select online region'
+    
+    # Main Table Columns
+    table:
+      index: 'Index'
+      packageOrderNumber: 'Package Order Number'
+      channel: 'Channel'
+      subChannel: 'Sub Channel'
+      country: 'Country'
+      currency: 'Currency'
+      packageDetails: 'Package Details'
+      approvalStatus: 'Approval Status'
+      operateTime: 'Latest Operator & Time'
+      operation: 'Operation'
+    
+    # Approval Status
+    approvalStatus:
+      pending: 'Pending Review'
+      financial_approving: 'Financial Approval'
+      product_approving: 'Product Approval'
+      active: 'Active'
+    
+    # Recharge Package Table Columns
+    rechargePackage:
+      currency: 'Currency'
+      price: 'Price'
+      rechargeGoldCoins: 'Recharge Gold Coins'
+      packageId: 'Package ID'
+      firstRechargeBonusGold: 'First Recharge Bonus (Gold)'
+      goldCoinUnitPrice: 'Gold Coin Unit Price (USD)'
+      usdRechargeGoldCoins: '1 USD Recharge Gold Coins'
+      operation: 'Operation'
+    
+    # Package Details Table Columns
+    packageDetails:
+      currency: 'Currency'
+      price: 'Price'
+      rechargeGoldCoins: 'Recharge Gold Coins'
+      goldCoinUnitPrice: 'Gold Coin Unit Price (USD)'
+      usdRechargeGoldCoins: '1 USD Recharge Gold Coins'
+    
+    # Modal
+    modal:
+      addChannelPackage: 'Add Channel Package'
+      editChannelPackage: 'Edit Channel Package'
+      packageOrderNumber: 'Package Order Number'
+      majorChannel: 'Major Channel'
+      majorChannelPlaceholder: 'Please select major channel'
+      subChannel: 'Sub Channel'
+      subChannelPlaceholder: 'Please select sub channel'
+      countries: 'Countries'
+      whitelist: 'Package Display Whitelist'
+      whitelistPlaceholder: 'Please select whitelist'
+      currency: 'Currency'
+      currencyPlaceholder: 'Please select currency'
+      rechargePackages: 'Recharge Packages'
+      save: 'Save'
+      cancel: 'Cancel'
+    
+    # Messages
+    message:
+      addSuccess: 'Channel package added successfully'
+      editSuccess: 'Channel package edited successfully'
+      fetchMainChannelError: 'Failed to fetch main channel list'
+      fetchSubChannelError: 'Failed to fetch sub channel list'
+      fetchConfigError: 'Failed to fetch config data'
+      fetchApprovalStatusError: 'Failed to fetch approval status list'
+      fetchOnlineRegionError: 'Failed to fetch online region list'
+      getUsdExchangeError: 'Failed to get USD gold coins'
+      packageIdRequired: 'Please enter Package ID'
+      exportError: 'Export failed'
+    
+    # Page Title
+    title: 'Channel Pricing'
+    
+    # Buttons
+    buttons:
+      addChannelPackage: 'Add Channel Package'
+      packageDetailsPreview: 'Package Details Preview'
+    
+    # Approval Button Text
+    approval:
+      pending: 'Pending Review'
+      financial_approving: 'Pending Approval'
+      product_approving: 'Pending Approval'
+      default: 'Approval'
+    
+    # Approval Confirm Messages
+    approvalConfirm:
+      pending: 'Confirm to submit approval process to financial approval?'
+      financial_approving: 'Confirm to submit approval process to product approval?'
+      product_approving: 'Confirm to submit package release to online environment?'
+      default: 'Confirm to submit approval?'
+      title: 'Approval Confirmation'
+      confirm: 'Confirm'
+      cancel: 'Cancel'
+    
+    # Approval Success Messages
+    approvalSuccess:
+      pending: 'Review submitted successfully, submitted to financial approval'
+      financial_approving: 'Financial approval successful, submitted to product approval'
+      product_approving: 'Product approval successful, package released to online environment'
+      default: 'Approval successful'
+      cancelled: 'Approval cancelled'
+      packageDuplicate: 'The package you entered already exists'
+      maxPackages: 'Maximum 10 packages can be added'
+      minPackages: 'At least one package must be retained'
+      atLeastOnePackage: 'Please add at least one valid recharge package'
+      priceLimit: 'The price you entered exceeds the limit of 1 USD = 1300 gold coins, please modify the price and submit again!'
+    
+    # Channel Package Modal
+    channelPackageModal:
+      title: 'Recharge Packages'
+      add: 'Add'
+      delete: 'Delete'
+      update: 'Update'
+      systemAutoGenerate: 'Auto-generated by system'
+      operationFailed: 'Operation failed'
+  
+  # Channel Sorting
+  sorting:
+    # Search Form
+    search:
+      channelName: 'Channel Name'
+      channelNamePlaceholder: 'Please select channel name'
+      country: 'Online Countries'
+    
+    # Main Table Columns
+    table:
+      index: 'Index'
+      country: 'Country'
+      operator: 'Operator'
+      operateTime: 'Operation Time'
+      sortingDetails: 'Sorting Details'
+      operation: 'Operation'
+    
+    # Sorting List Table Columns
+    sortingList:
+      order: 'Order'
+      channelName: 'Channel Name'
+    
+    # Modal
+    modal:
+      addSorting: 'Add Channel Sorting'
+      editSorting: 'Edit Channel Sorting'
+      countries: 'Countries'
+      countriesPlaceholder: 'Please select countries'
+      sortingList: 'Sorting List'
+      addChannel: 'Add Channel'
+      removeChannel: 'Remove Channel'
+      save: 'Save'
+      cancel: 'Cancel'
+      instructions: 'Instructions'
+      instructionText: '1. Please select the countries that need sorting\n2. Add channels to the sorting list and adjust the order\n3. The higher the order, the higher the display priority'
+    
+    # Channel Sorting Modal
+    channelSortingModal:
+      title: 'Sorting List'
+      selectCountry: 'Select Country'
+      selectChannel: 'Please select channel'
+      update: 'Update'
+      countryRequired: 'Please select country'
+      channelDuplicateError: 'Channel names at positions {0} are the same, cannot save'
+      addSuccess: 'Channel sorting added successfully'
+      editSuccess: 'Channel sorting updated successfully'
+      operationFailed: 'Operation failed'
+    
+    # Messages
+    message:
+      addSuccess: 'Channel sorting added successfully'
+      editSuccess: 'Channel sorting edited successfully'
+      countryRequired: 'Please select countries'
+      channelRequired: 'Please select channel'
+      channelDuplicate: 'This channel already exists, please select another channel'
+      maxChannels: 'Maximum 20 channels can be added'
+      fetchChannelNameError: 'Failed to fetch channel name list'
+    
+    # Page Title
+    title: 'Channel Sorting'
+    
+    # Buttons
+    buttons:
+      addSorting: 'Add Sorting'
+  
+  # Main Page
+  main:
+    # Tabs
+    tabs:
+      pricing: 'Channel Pricing'
+      sorting: 'Channel Sorting'
+      list: 'Channel List'
+  
+  # Channel List Page
+  list:
+    # Page Title
+    title: 'Channel List'
+    
+    # Buttons
+    buttons:
+      addSubChannel: 'Add Sub Channel'
+      viewSubChannel: 'View Sub Channel'
+    
+    # Messages
+    message:
+      fetchMainChannelError: 'Failed to fetch main channel list'
+      fetchSubChannelError: 'Failed to fetch sub channel list'
+  
+  # Channel Modal
+  channelModal:
+    # Modal Title
+    title:
+      add: 'Add Channel'
+      edit: 'Edit Channel'
+    
+    # Form Fields
+    form:
+      channelId: 'Channel ID'
+      channelIdPlaceholder: 'Auto-generated by system'
+      appId: 'APP ID'
+      appIdPlaceholder: 'Please select APP ID'
+      channelName: 'Channel Name'
+      channelNamePlaceholder: 'Enter main channel name'
+      channelCode: 'Channel Code'
+      channelCodePlaceholder: 'Please enter channel code'
+      channelImage: 'Channel Image'
+      displayCountries: 'Display Countries'
+      clientVersionRestrictions: 'Client Version Restrictions'
+      versionPlaceholder: 'Version number'
+      channelStatus: 'Channel Status'
+      channelPlatform: 'Channel Display Platform'
+      notes: 'Notes'
+      notesPlaceholder: 'Enter notes'
+    
+    # Operator Options
+    operators:
+      gt: 'Greater than'
+      gte: 'Greater than or equal'
+      lt: 'Less than'
+      lte: 'Less than or equal'
+    
+    # Status Options
+    status:
+      offline: 'Offline'
+      online: 'Online'
+    
+    # Platform Options
+    platform:
+      all: 'all'
+      ios: 'iOS'
+      android: 'Android'
+    
+    # Buttons
+    buttons:
+      upload: 'Upload'
+    
+    # Messages
+    message:
+      imageFormatError: 'Only PNG format images are supported'
+      uploadSuccess: 'Image uploaded successfully'
+      uploadError: 'Image upload failed'
+      editSuccess: 'Edited successfully'
+      addSuccess: 'Added successfully'
+      operationFailed: 'Operation failed'
+    
+    # Form Validation
+    validation:
+      channelNameRequired: 'Please enter channel name'
+      imageRequired: 'Please upload channel image'
+      displayCountriesRequired: 'Please select display countries'
+  
+  # Sub Channel Modal
+  subChannelModal:
+    # Modal Title
+    title:
+      add: 'Add Sub Channel'
+      edit: 'Edit Sub Channel'
+    
+    # Form Fields
+    form:
+      channelId: 'Channel ID'
+      channelIdPlaceholder: 'Auto-generated by system'
+      channel: 'Channel'
+      channelPlaceholder: 'Channel name'
+      subChannelCode: 'Sub Channel Code'
+      subChannelCodePlaceholder: 'Please enter sub channel code'
+      subChannel: 'Sub Channel'
+      subChannelPlaceholder: 'Please enter sub channel name'
+      subChannelImage: 'Sub Channel Image'
+      onlineCountries: 'Sub Channel Online Countries'
+    
+    # Buttons
+    buttons:
+      upload: 'Upload'
+    
+    # Messages
+    message:
+      imageFormatError: 'Only PNG format images are supported'
+      uploadSuccess: 'Image uploaded successfully'
+      uploadError: 'Image upload failed'
+      addSuccess: 'Sub channel added successfully'
+      operationFailed: 'Operation failed'
+    
+    # Form Validation
+    validation:
+      subChannelCodeRequired: 'Please enter sub channel code'
+      subChannelNameRequired: 'Please enter sub channel name'
+      subChannelImageRequired: 'Please upload sub channel image'
+      onlineCountriesRequired: 'Please select sub channel online countries'
+  
+  # View Sub Channel Modal
+  viewSubChannelModal:
+    # Modal Title
+    title: 'View Sub Channel'
+    
+    # Form Fields
+    form:
+      channelId: 'Channel ID'
+      channelIdPlaceholder: 'Channel ID'
+      channel: 'Channel'
+      channelPlaceholder: 'Channel name'
+    
+    # Table Columns
+    table:
+      subChannelName: 'Sub Channel Name'
+      onlineCountry: 'Online Country'
+    
+    # Messages
+    message:
+      fetchSubChannelError: 'Failed to fetch sub channel list'
+  
+

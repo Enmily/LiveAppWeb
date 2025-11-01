@@ -16,7 +16,8 @@ const MOCK_PROJECTS = {
   KITI_WALLET: '52', // kiti-wallet 项目
   KITI_USER: '60', // kiti-user 项目
   KITI_IM: '44', // kiti-im 项目
-  KITI_AI: '36' // kiti-ai 项目
+  KITI_AI: '36', // kiti-ai 项目
+  KITI_ADMIN: '76' // kiti-admin 项目
 }
 
 // 根据环境动态设置 baseURL
@@ -152,6 +153,11 @@ axiosInstance.interceptors.response.use(
  * @returns Promise<T> 返回提取后的数据
  */
 export default function request<T>(config: RequestFunctionParams): Promise<T> {
+  // 如果 URL 以 /kiti-newadmin 开头，需要去掉，因为 baseURL 已经包含了 /kiti-newadmin
+  if (config.url.startsWith('/kiti-newadmin')) {
+    config.url = config.url.replace('/kiti-newadmin', '')
+  }
+
   // 非 Mock 环境下，为接口路径添加 prodPrefix 前缀（如果存在且未重复添加）
   const PROD_PREFIX = config.prodPrefix ?? ''
 

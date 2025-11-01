@@ -17,23 +17,74 @@ export default defineConfig([
     prodEnvName: 'production',
     outputFilePath: 'src/api/index.ts', // 输出文件路径
     requestFunctionFilePath: 'src/utils/http/request.ts', // 请求函数文件路径
+
     projects: [
-      // kiti-wallet这个接口分类下
       {
-        prodPrefix: '/kiti-wallet', // 生产环境接口前缀
-        // 渠道套餐管理
+        // prodPrefix: '/kiti-wallet', // 生产环境接口前缀
+        // kiti-wallet公共空间
         token:
           '25b531de04548398d32fd425695770df4a03646219e79fd071d2a9670239f398',
         categories: [
+          // 渠道管理 & 定价 - 新支付渠道后台管理
           {
-            id: 272,
-            // isNewFile: false,
+            id: 263,
+            // 生成时为该分类下的接口注入前缀（开发/生产可分别设置）
+            isNewFile: true,
             getRequestFunctionName(interfaceInfo, changeCase) {
               return changeCase.camelCase(
-                `${interfaceInfo.method} payChannelManageList ${interfaceInfo.parsedPath.name}`
+                `${interfaceInfo.method} payChannel ${interfaceInfo.parsedPath.name}`
               )
             },
-            outputFilePath: 'src/api/payChannelManageList.ts' // 输出文件路径
+            outputFilePath: 'src/api/payChannel.ts'
+          },
+          // 渠道管理 & 定价 - 新支付渠道子渠道后台管理
+          {
+            id: 269,
+            isNewFile: true,
+            getRequestFunctionName(interfaceInfo, changeCase) {
+              return changeCase.camelCase(
+                `${interfaceInfo.method} payChannelSub ${interfaceInfo.parsedPath.name}`
+              )
+            },
+            outputFilePath: 'src/api/payChannelSub.ts'
+          },
+          // 渠道管理 & 定价 - 渠道套餐管理
+          {
+            id: [272, 347],
+            isNewFile: true,
+            getRequestFunctionName(interfaceInfo, changeCase) {
+              return changeCase.camelCase(
+                `${interfaceInfo.method} payChannelSet ${interfaceInfo.parsedPath.name}`
+              )
+            },
+            outputFilePath: 'src/api/payChannelSet.ts'
+          },
+          // 渠道管理 & 定价 - 新支付渠道后台排序管理
+          {
+            id: 275,
+            isNewFile: true,
+            getRequestFunctionName(interfaceInfo, changeCase) {
+              return changeCase.camelCase(
+                `${interfaceInfo.method} payChannelSort ${interfaceInfo.parsedPath.name}`
+              )
+            },
+            outputFilePath: 'src/api/payChannelSort.ts'
+          }
+        ]
+      },
+      {
+        token:
+          '1df26f28433740145b2debdd242700f40e55737148fdc47ddd005bd27200101e',
+        categories: [
+          {
+            id: 365,
+            isNewFile: true,
+            getRequestFunctionName(interfaceInfo, changeCase) {
+              return changeCase.camelCase(
+                `${interfaceInfo.method} payChannelSet ${interfaceInfo.parsedPath.name}`
+              )
+            },
+            outputFilePath: 'src/api/payChannelSet.ts'
           }
         ]
       },
