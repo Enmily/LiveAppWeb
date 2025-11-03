@@ -29,7 +29,7 @@ export default defineConfig([
           {
             id: 263,
             // 生成时为该分类下的接口注入前缀（开发/生产可分别设置）
-            isNewFile: true,
+            // isNewFile: true,
             getRequestFunctionName(interfaceInfo, changeCase) {
               return changeCase.camelCase(
                 `${interfaceInfo.method} payChannel ${interfaceInfo.parsedPath.name}`
@@ -40,7 +40,7 @@ export default defineConfig([
           // 渠道管理 & 定价 - 新支付渠道子渠道后台管理
           {
             id: 269,
-            isNewFile: true,
+            // isNewFile: true,
             getRequestFunctionName(interfaceInfo, changeCase) {
               return changeCase.camelCase(
                 `${interfaceInfo.method} payChannelSub ${interfaceInfo.parsedPath.name}`
@@ -51,7 +51,7 @@ export default defineConfig([
           // 渠道管理 & 定价 - 渠道套餐管理
           {
             id: [272, 347],
-            isNewFile: true,
+            // isNewFile: true,
             getRequestFunctionName(interfaceInfo, changeCase) {
               return changeCase.camelCase(
                 `${interfaceInfo.method} payChannelSet ${interfaceInfo.parsedPath.name}`
@@ -62,7 +62,7 @@ export default defineConfig([
           // 渠道管理 & 定价 - 新支付渠道后台排序管理
           {
             id: 275,
-            isNewFile: true,
+            // isNewFile: true,
             getRequestFunctionName(interfaceInfo, changeCase) {
               return changeCase.camelCase(
                 `${interfaceInfo.method} payChannelSort ${interfaceInfo.parsedPath.name}`
@@ -78,7 +78,7 @@ export default defineConfig([
         categories: [
           {
             id: 365,
-            isNewFile: true,
+            // isNewFile: true,
             getRequestFunctionName(interfaceInfo, changeCase) {
               return changeCase.camelCase(
                 `${interfaceInfo.method} payChannelSet ${interfaceInfo.parsedPath.name}`
