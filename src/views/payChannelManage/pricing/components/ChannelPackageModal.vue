@@ -720,6 +720,7 @@ defineExpose({
                 type="number"
                 :step="1"
                 :precision="0"
+                disabled
                 :placeholder="
                   t(
                     'payChannelManage.pricing.rechargePackage.firstRechargeBonusGold'
