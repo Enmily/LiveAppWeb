@@ -286,6 +286,12 @@ defineExpose({ addPolicy, editPolicy })
             （{{ cycleRangeText }}）
           </span>
         </div>
+
+        <p class="policy-cycle__note">
+          请注意，在榜单周期结束后的13个小时内录入的本周期都属于已经结算的当周期。
+          如: 榜单周期为 11/3-11/9，在 11/10 下午 1 点前录入的本周期会影响 11/3-11/9 当周的结薪。
+              选择下周期则会影响是11/10-11/16当周结薪
+        </p>
       </el-form-item>
     </el-form>
 
@@ -316,12 +322,19 @@ defineExpose({ addPolicy, editPolicy })
 }
 
 .policy-cycle__select {
-  width: 240px;
+  width: 280px;
 }
 
 .policy-cycle__hint {
   color: var(--el-color-info);
   font-size: 13px;
   white-space: nowrap;
+}
+
+.policy-cycle__note {
+  margin-top: 8px;
+  color: var(--el-color-danger);
+  font-size: 12px;
+  line-height: 1.5;
 }
 </style>
