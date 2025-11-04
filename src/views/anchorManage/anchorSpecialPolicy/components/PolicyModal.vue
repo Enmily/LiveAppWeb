@@ -19,8 +19,8 @@ const productIdList = ref([])
 
 const DEFAULT_EFFECT_CYCLE: EffectCycle = 0
 const EFFECT_CYCLE_ITEMS: Array<{ label: string; value: EffectCycle }> = [
-  { label: '本周期', value: 0 },
-  { label: '上周期', value: -1 }
+  { label: '下周期', value: 0 },
+  { label: '本周期', value: -1 }
 ]
 
 const formModel = ref<EditParamsType>({
