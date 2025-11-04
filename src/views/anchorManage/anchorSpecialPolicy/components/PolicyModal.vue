@@ -5,7 +5,8 @@ import {
   queryAreaCodeAndProductIdByAnchorId
 } from '@/api/anchorManage/anchorSpecialPolicy'
 import { computed, nextTick, ref } from 'vue'
-import { EditParamsType } from '../types'
+import dayjs, { type Dayjs } from 'dayjs'
+import { EditParamsType, EffectCycle } from '../types'
 import { getAreaOptions } from '../pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -16,10 +17,17 @@ const formRef = ref<ElFormInstance>()
 const confirmLoading = ref(false)
 const productIdList = ref([])
 
+const DEFAULT_EFFECT_CYCLE: EffectCycle = 0
+const EFFECT_CYCLE_OPTIONS: Array<{ label: string; value: EffectCycle }> = [
+  { label: '本周期', value: 0 },
+  { label: '上周期', value: -1 }
+]
+
 const formModel = ref<EditParamsType>({
   anchorIdNum: null,
   areaCode: null,
-  productId: null
+  productId: null,
+  effectCycle: DEFAULT_EFFECT_CYCLE
 })
 
 // 主播ID失去焦点时获取区域和特殊政策选项
@@ -74,8 +82,43 @@ const formRules: ElFormRules = {
       required: true,
       message: t('anchorSpecialPolicy.pleaseFillSpecialPolicy')
     }
+  ],
+  effectCycle: [
+    {
+      required: true,
+      message: '请选择生效周期'
+    }
   ]
 }
+
+const getCycleStartDate = (date: Dayjs, weekStart: number) => {
+  const diff = (date.day() - weekStart + 7) % 7
+
+  return date.subtract(diff, 'day').startOf('day')
+}
+
+const cycleRangeText = computed(() => {
+  const cycle = formModel.value.effectCycle
+
+  if (cycle !== 0 && cycle !== -1) {
+    return ''
+  }
+
+  const areaCode = formModel.value.areaCode
+  if (!areaCode) {
+    return ''
+  }
+  const weekStart = areaCode === 'AR' ? 4 : 1
+  let startDate = getCycleStartDate(dayjs(), weekStart)
+
+  if (cycle === -1) {
+    startDate = startDate.subtract(1, 'week')
+  }
+
+  const endDate = startDate.add(6, 'day')
+
+  return `${startDate.format('YYYY-MM-DD')} ~ ${endDate.format('YYYY-MM-DD')}`
+})
 
 const addPolicy = () => {
   reset()
@@ -92,6 +135,8 @@ const editPolicy = row => {
     formModel.value.productId = row.productId || ''
     formModel.value.anchorIdNum = row.anchorIdNum || ''
     formModel.value.areaCode = row.areaCode || ''
+    formModel.value.effectCycle =
+      row.effectCycle ?? DEFAULT_EFFECT_CYCLE
     handleAnchorIdBlur()
   })
 }
@@ -102,6 +147,7 @@ const props = defineProps<{
 
 const reset = () => {
   formRef.value?.resetFields()
+  formModel.value.effectCycle = DEFAULT_EFFECT_CYCLE
 }
 
 const close = () => {
@@ -207,6 +253,29 @@ defineExpose({ addPolicy, editPolicy })
           />
         </el-select>
       </el-form-item>
+
+      <el-form-item
+        label="生效周期"
+        prop="effectCycle"
+      >
+        <div class="policy-cycle">
+          <el-select v-model="formModel.effectCycle">
+            <el-option
+              v-for="item in EFFECT_CYCLE_OPTIONS"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
+
+          <span
+            v-if="cycleRangeText"
+            class="policy-cycle__hint"
+          >
+            （{{ cycleRangeText }}）
+          </span>
+        </div>
+      </el-form-item>
     </el-form>
 
     <template #footer>
@@ -227,3 +296,16 @@ defineExpose({ addPolicy, editPolicy })
     </template>
   </el-dialog>
 </template>
+
+<style scoped>
+.policy-cycle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.policy-cycle__hint {
+  color: var(--el-color-info);
+  font-size: 13px;
+}
+</style>
