@@ -18,7 +18,7 @@ const confirmLoading = ref(false)
 const productIdList = ref([])
 
 const DEFAULT_EFFECT_CYCLE: EffectCycle = 0
-const EFFECT_CYCLE_OPTIONS: Array<{ label: string; value: EffectCycle }> = [
+const EFFECT_CYCLE_ITEMS: Array<{ label: string; value: EffectCycle }> = [
   { label: '本周期', value: 0 },
   { label: '上周期', value: -1 }
 ]
@@ -97,17 +97,10 @@ const getCycleStartDate = (date: Dayjs, weekStart: number) => {
   return date.subtract(diff, 'day').startOf('day')
 }
 
-const cycleRangeText = computed(() => {
-  const cycle = formModel.value.effectCycle
-
-  if (cycle !== 0 && cycle !== -1) {
-    return ''
-  }
-
+const computeCycleRange = (cycle: EffectCycle | null) => {
+  if (cycle !== 0 && cycle !== -1) return ''
   const areaCode = formModel.value.areaCode
-  if (!areaCode) {
-    return ''
-  }
+  if (!areaCode) return ''
   const weekStart = areaCode === 'AR' ? 4 : 1
   let startDate = getCycleStartDate(dayjs(), weekStart)
 
@@ -119,6 +112,21 @@ const cycleRangeText = computed(() => {
 
   return `${startDate.format('YYYY-MM-DD')} ~ ${endDate.format('YYYY-MM-DD')}`
 })
+
+const cycleRangeText = computed(() =>
+  computeCycleRange(formModel.value.effectCycle)
+)
+
+const effectCycleOptions = computed(() =>
+  EFFECT_CYCLE_ITEMS.map(item => {
+    const range = computeCycleRange(item.value)
+
+    return {
+      ...item,
+      label: range ? `${item.label}（${range}）` : item.label
+    }
+  })
+)
 
 const addPolicy = () => {
   reset()
@@ -259,9 +267,12 @@ defineExpose({ addPolicy, editPolicy })
         prop="effectCycle"
       >
         <div class="policy-cycle">
-          <el-select v-model="formModel.effectCycle">
+          <el-select
+            v-model="formModel.effectCycle"
+            class="policy-cycle__select"
+          >
             <el-option
-              v-for="item in EFFECT_CYCLE_OPTIONS"
+              v-for="item in effectCycleOptions"
               :key="item.value"
               :label="item.label"
               :value="item.value"
@@ -304,8 +315,13 @@ defineExpose({ addPolicy, editPolicy })
   gap: 8px;
 }
 
+.policy-cycle__select {
+  width: 240px;
+}
+
 .policy-cycle__hint {
   color: var(--el-color-info);
   font-size: 13px;
+  white-space: nowrap;
 }
 </style>
