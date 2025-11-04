@@ -111,7 +111,7 @@ const computeCycleRange = (cycle: EffectCycle | null) => {
   const endDate = startDate.add(6, 'day')
 
   return `${startDate.format('YYYY-MM-DD')} ~ ${endDate.format('YYYY-MM-DD')}`
-})
+}
 
 const cycleRangeText = computed(() =>
   computeCycleRange(formModel.value.effectCycle)
