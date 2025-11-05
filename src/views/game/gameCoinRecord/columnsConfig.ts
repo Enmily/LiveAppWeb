@@ -31,7 +31,7 @@ const getGameOptions = async () => {
     const res = await getGameList({ pageNo: 1, pageSize: -1 })
 
     return res.result.records.map(item => ({
-      value: item.gameId,
+      value: item.name,
       label: item.name
     }))
   } catch (error) {

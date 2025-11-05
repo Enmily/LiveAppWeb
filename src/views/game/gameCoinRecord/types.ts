@@ -16,7 +16,7 @@ export enum GameCoinTypeEnum {
 export interface GameCoinSearchParams {
   /** 用户短ID */
   userId?: string
-  /** 游戏名称 参数名未更改 实际为游戏ID */
+  /** 游戏名称 */
   gameName?: string
   /** 轮次ID */
   gameRoundId?: string
