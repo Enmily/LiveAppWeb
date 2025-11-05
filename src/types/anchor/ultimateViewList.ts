@@ -37,6 +37,7 @@ export interface RowData {
   videoUrl?: string
   qualityStatus?: number
   primaryReviewLevel?: number
+  simpleReviewRemark?: string
 }
 
 // 定义组件属性

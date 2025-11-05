@@ -133,6 +133,11 @@ export const getPageConfig = (
       slot: 'qualityStatusSlot'
     },
     {
+      label: t('common.remark'),
+      prop: 'simpleReviewRemark',
+      minWidth: 200
+    },
+    {
       label: t('anchorViewSimpleList.applyTime'),
       prop: 'createTime',
       minWidth: 100

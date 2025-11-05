@@ -11,4 +11,5 @@ export interface EditAnchorAuditType {
   unionName: string
   videoUrl: string
   qualityStatus: string
+  simpleReviewRemark?: string
 }

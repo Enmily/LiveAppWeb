@@ -16,7 +16,8 @@ const formModel = ref<EditAnchorAuditType>({
   userId: '',
   unionName: '',
   videoUrl: '',
-  qualityStatus: ''
+  qualityStatus: '',
+  simpleReviewRemark: ''
 })
 
 const formRules: ElFormRules = {}
@@ -177,6 +178,16 @@ defineExpose({ editAnchor })
             :value="item.value"
           />
         </el-select>
+      </el-form-item>
+
+      <el-form-item
+        :label="t('common.remark')"
+        prop="simpleReviewRemark"
+      >
+        <el-input
+          v-model="formModel.simpleReviewRemark"
+          type="textarea"
+        />
       </el-form-item>
     </el-form>
 

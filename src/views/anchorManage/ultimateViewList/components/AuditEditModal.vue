@@ -285,6 +285,14 @@ defineExpose({
             />
           </el-select>
         </el-form-item>
+
+        <el-form-item :label="t('common.remark')">
+          <el-input
+            v-model="rowData.simpleReviewRemark"
+            type="textarea"
+            disabled
+          />
+        </el-form-item>
       </el-form>
     </div>
 
