@@ -124,6 +124,11 @@ export const getPageConfig = (
       minWidth: 100
     },
     {
+      label: t('common.country'),
+      prop: 'geoCountry',
+      minWidth: 100
+    },
+    {
       label: t('anchor.ultimateViewList.auditStatus'),
       prop: 'status',
       minWidth: 100,
