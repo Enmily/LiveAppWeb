@@ -22,13 +22,14 @@ dressUp:
       honorLevel: 荣誉等级
       svip: SVIP
       rank: 榜单
-      firstCharge: 首冲
+      firstCharge: 首充
       other: 其他
 
     # 提示信息
     tips:
       online: 上架
       offline: 下架
+      getTagDictError: 获取标签失败
 
     # Modal相关
     modal:
@@ -110,3 +111,51 @@ dressUp:
         dressEffectsMp4I18nTR: 动效（土耳其语）
         dressEffectsMp4I18nAR: 动效（阿拉伯语）
         dressEffectsMp4I18nEN: 动效（英语）
+
+  distribution:
+    # 基础字段
+    id: 发放 ID
+    type: 物品
+    itemType: 物品类型
+    itemId: 物品 ID
+    itemName: 物品名称
+    itemContent: 内容
+    target: 发放对象
+    effectiveType:
+      label: 生效类型
+      permanent: 永久
+      duration: 限时
+    effectiveDays: 生效天数
+    itemNum: 数量
+    createBy: 操作人
+
+    modal:
+      title: 发放物品
+      users:
+        label: 适用用户
+        placeholder: 请输入用户ID，多个用户ID换行输入
+        tip: Txt 文件
+      businessList:
+        label: 关联名单
+        placeholder: 请选择关联名单
+        tip: 发放名单用户以本次发放时名单包含的用户为准，若后续名单更新，新增的用户并不会跟随本次发放获得物品，减少的用户也不会被收回物品
+
+    # 大类选项
+    types:
+      dressUp: 装扮
+      gift: 礼物
+
+    # 礼物细类
+    giftTypes:
+      normal: 普通礼物
+      lucky: 幸运礼物
+      exclusive: 专属礼物
+
+    buttons:
+      template: 模版
+
+    errors:
+      distributionFailed: 发放失败
+      readFileFailed: 读取文件失败
+      hasEmptyField: 请填写完整信息
+      hasEmptyUserIds: 请填写用户ID或关联名单

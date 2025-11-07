@@ -63,7 +63,7 @@ const formRef = ref<ElFormInstance>()
 const i18nModalRef = useTemplateRef('i18nModal')
 const formData = ref<DressUpFormData>({
   dressType: undefined,
-  textColor: '#000',
+  textColor: '#000000',
   dressName: undefined,
   dressDesc: undefined,
   dressImg: '',
@@ -134,9 +134,6 @@ const rules: FormRules = {
     { required: true, message: t('validator.required'), trigger: 'blur' }
   ],
   dressImg: [{ validator: validateDressImg, trigger: 'blur' }],
-  dressTagType: [
-    { required: true, message: t('validator.required'), trigger: 'blur' }
-  ],
   useFlag: [
     { required: true, message: t('validator.required'), trigger: 'blur' }
   ]
@@ -179,7 +176,7 @@ const open = (modalType: 'add' | 'edit' | 'copy', row?: DressUpListItem) => {
   // 新增模式：使用默认值
   if (modalType === 'add') {
     formData.value = {
-      textColor: '#000',
+      textColor: '#000000',
       dressType: undefined,
       dressName: '',
       dressImg: '',
@@ -211,6 +208,17 @@ watch(hasContent, () => {
     resetContentUpload()
   }
 })
+
+// 当标签类型选择后，点击清空，同步清空I18n数据
+watch(
+  () => formData.value.dressTagType,
+  newTagType => {
+    if (newTagType === undefined) {
+      formData.value.dressTagType = null
+      formData.value.dressTagI18n = {}
+    }
+  }
+)
 
 const handleSelectTagType = async (tagType: DressTagTypeEnum) => {
   const tagI18n = await getTagDict(tagType)
@@ -449,6 +457,7 @@ defineExpose({
               v-model="formData.dressTagType"
               :placeholder="t('dressUp.list.modal.placeholders.selectTagType')"
               style="flex: 1"
+              clearable
             >
               <el-option
                 v-for="option in getDressTagTypeOptions()"
@@ -509,6 +518,7 @@ defineExpose({
           >
             <el-color-picker
               v-model="formData.textColor"
+              color-format="hex"
               :placeholder="
                 t('dressUp.list.modal.placeholders.selectTextColor')
               "

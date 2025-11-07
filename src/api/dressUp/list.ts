@@ -1,4 +1,5 @@
 import type {
+  Dict,
   DictItem,
   DressUpListItem,
   DressUpListParams,
@@ -49,6 +50,15 @@ export const upload = (config: AxiosRequestConfig<UploadFormData>) =>
   )
 
 export const getDressUpTagDict = (
+  params: PageRequestParams & { dictCode: string }
+) =>
+  http.request<BaseResponse<BaseListResult<Dict>>>(
+    'get',
+    '/zhongben-admin/sys/dict/list',
+    { params }
+  )
+
+export const getDressUpTagDictItem = (
   params: PageRequestParams & { dictId: string }
 ) =>
   http.request<BaseResponse<BaseListResult<DictItem>>>(

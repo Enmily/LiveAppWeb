@@ -52,7 +52,8 @@ const formData = reactive<FormData>({
   idNum: '',
   unionName: '',
   videoUrl: '',
-  qualityStatus: ''
+  qualityStatus: '',
+  simpleReviewRemark: ''
 })
 
 // 监听 rowData 变化，初始化表单数据
@@ -66,6 +67,7 @@ const initFormData = () => {
     formData.unionName = record.unionName || ''
     formData.videoUrl = record.videoUrl || ''
     formData.qualityStatus = String(record.qualityStatus || '')
+    formData.simpleReviewRemark = record.simpleReviewRemark || ''
 
     // 使用 nextTick 确保表单已渲染后再设置字段值
     nextTick(() => {
@@ -75,7 +77,8 @@ const initFormData = () => {
         'idNum',
         'unionName',
         'videoUrl',
-        'qualityStatus'
+        'qualityStatus',
+        'simpleReviewRemark'
       )
 
       // 直接更新 formData，因为使用了 v-model 绑定
@@ -288,9 +291,8 @@ defineExpose({
 
         <el-form-item :label="t('common.remark')">
           <el-input
-            v-model="rowData.simpleReviewRemark"
+            v-model="formData.simpleReviewRemark"
             type="textarea"
-            disabled
           />
         </el-form-item>
       </el-form>

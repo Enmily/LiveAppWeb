@@ -7,6 +7,7 @@ app:
 buttons:
   add: Add
   backTop: BackTop
+  batchAdd: Batch Add
   batchPass: Batch Pass
   batchReject: Batch Reject
   cancel: Cancel
@@ -172,6 +173,7 @@ menus:
   bannerLiveRoom: Live Room
   bannerSplashScreen: Splash Screen
   dressUpList: Dress-up List
+  dressDistributionList: Dress-up Distribution List
   dressUpManage: Dress-up Manage
   equipmentList: Equipment Registration Record
   five: '500'
@@ -309,6 +311,7 @@ tips:
   exportFailed: Export Failed
   getRoutesError: Failed to get routing permissions, please login again!
   importFailed: Import Error
+  listModalTips: 'Note: Paging will clear selected items'
   loadMenuFailed: Failed to load menu list
   loadUserInfoFailed: Failed to get user information, please login again
   noChange: No change

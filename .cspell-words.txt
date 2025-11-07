@@ -8,12 +8,14 @@ datetimerange
 daterange
 datetimerange
 demi
+dressUp
 EWALLET
 Futuna
 headerbtn
 haipay
 iconfont
 iconify
+idnum
 indexeddb
 injectcss
 injectsvg

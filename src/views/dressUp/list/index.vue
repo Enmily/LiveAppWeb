@@ -142,7 +142,7 @@ const handleCopy = (row: DressUpListItem) => {
 
     <DressUpListModal
       ref="modal"
-      @confirm="fetchData"
+      @confirm="onSearch"
     />
   </div>
 </template>

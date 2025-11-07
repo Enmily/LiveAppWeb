@@ -73,6 +73,8 @@ interface Props extends DialogProps, UseTableOptions<TParams, TData> {
   tableMinHeight?: string
   /** 表格最大高度，默认 '60vh' */
   tableMaxHeight?: string
+  /** 表格是否支持多选，默认 false */
+  multiSelectable?: boolean
   /** 表格行唯一标识字段，默认 'idNum' */
   rowKey?: string
   /** 是否高亮当前行，默认 true */
@@ -111,6 +113,7 @@ const props = withDefaults(defineProps<Props>(), {
   cancelText: t('buttons.cancel'),
   tableMinHeight: '50vh',
   tableMaxHeight: '60vh',
+  multiSelectable: false,
   rowKey: 'idNum',
   highlightCurrentRow: true,
   border: true,
@@ -125,7 +128,7 @@ const emits = defineEmits<{
   /** 取消事件 */
   cancel: []
   /** 确认事件，返回选中的行数据 */
-  confirm: [row: TData]
+  confirm: [row: TData | TData[]]
   /** Dialog 打开事件 */
   open: []
   /** Dialog 关闭事件 */
@@ -196,6 +199,16 @@ const defaultSearchParams = structuredClone(toRaw(newSearchParams.value))
 
 // 当前选中行
 const currentRow = ref<TData>()
+
+/** 选中行数据 */
+const selectedRows = ref<TData[]>([])
+
+const disabledConfirm = computed(() => {
+  if (props.multiSelectable) {
+    return !selectedRows.value.length
+  }
+  return !currentRow.value
+})
 
 // 使用 useTable Hook
 const {
@@ -301,6 +314,17 @@ const setCurrent = (row?: TData) => {
 }
 
 /**
+ * 清空选中行
+ */
+const clearSelection = () => {
+  const tableInstance = tableRef.value
+
+  if (tableInstance?.getTableRef) {
+    tableInstance.getTableRef().clearSelection()
+  }
+}
+
+/**
  * 打开模态框
  */
 const open = () => {
@@ -314,6 +338,10 @@ const open = () => {
 const close = () => {
   // 重置搜索参数，避免状态缓存
   newSearchParams.value = structuredClone(defaultSearchParams)
+  if (props.multiSelectable) {
+    selectedRows.value = []
+    clearSelection()
+  }
   currentRow.value = undefined
   setCurrent()
   fetchData() // 重置表格数据
@@ -339,7 +367,18 @@ const onRefresh = () => {
  * 表格当前行变化处理
  */
 const onCurrentChange = (row: TData) => {
+  if (props.multiSelectable) {
+    return
+  }
   currentRow.value = row
+}
+
+/**
+ * 表格多选行变化处理
+ */
+const onSelectionChange = (val: TData[]) => {
+  console.log('onSelectionChange', val)
+  selectedRows.value = val
 }
 
 /**
@@ -354,8 +393,13 @@ const onCancel = () => {
  * 确认按钮点击处理
  */
 const onConfirm = () => {
-  if (currentRow.value) {
+  if (!props.multiSelectable && currentRow.value) {
     emits('confirm', currentRow.value)
+    close()
+  }
+
+  if (props.multiSelectable && selectedRows.value.length) {
+    emits('confirm', selectedRows.value as TData[])
     close()
   }
 }
@@ -381,6 +425,7 @@ defineExpose({
   close,
   onRefresh,
   setCurrent,
+  clearSelection,
   fetchData
 })
 </script>
@@ -498,6 +543,7 @@ defineExpose({
             :pagination="pagination"
             :loading="loading"
             :loading-config="loadingConfig"
+            @selection-change="onSelectionChange"
             @current-change="onCurrentChange"
             @page-current-change="onPageCurrentChange"
             @page-size-change="onPageSizeChange"
@@ -533,6 +579,7 @@ defineExpose({
         :pagination="pagination"
         :loading="loading"
         :loading-config="loadingConfig"
+        @selection-change="onSelectionChange"
         @current-change="onCurrentChange"
         @page-current-change="onPageCurrentChange"
         @page-size-change="onPageSizeChange"
@@ -549,6 +596,10 @@ defineExpose({
           />
         </template>
       </PureTable>
+
+      <div class="text-sm text-red-500 text-center">
+        {{ $t('tips.listModalTips') }}
+      </div>
     </el-card>
 
     <!-- 底部按钮 -->
@@ -566,7 +617,7 @@ defineExpose({
 
         <el-button
           type="primary"
-          :disabled="!currentRow"
+          :disabled="disabledConfirm"
           @click="onConfirm"
         >
           {{ confirmText }}

@@ -7,6 +7,7 @@ app:
 buttons:
   add: 新增
   backTop: 回到顶部
+  batchAdd: 批量新增
   batchPass: 批量通过
   batchReject: 批量不通过
   cancel: 取消
@@ -173,6 +174,7 @@ menus:
   bannerLiveRoom: 直播间轮播图
   bannerSplashScreen: 开屏页轮播图
   dressUpList: 装扮列表
+  dressDistributionList: 装扮发放列表
   dressUpManage: 装扮管理
   equipmentList: 设备登记记录
   five: '500'
@@ -310,6 +312,7 @@ tips:
   exportFailed: 导出失败
   getRoutesError: 获取路由权限失败，请重新登录！
   importFailed: 导入失败
+  listModalTips: 注意：翻页会清空已选择的项
   loadMenuFailed: 查询菜单列表失败
   loadUserInfoFailed: 获取用户信息失败，请重新登录
   noChange: 无变化

@@ -50,6 +50,17 @@ export const getDressTypeOptions = () => [
   }
 ]
 
+export const getUseFlagOptions = () => [
+  {
+    label: t('status.enabled'),
+    value: UseFlagEnum.ENABLE
+  },
+  {
+    label: t('status.disabled'),
+    value: UseFlagEnum.DISABLE
+  }
+]
+
 export const getSearchColumns = (): SearchColumns => [
   {
     label: t('dressUp.list.id'),
@@ -70,6 +81,12 @@ export const getSearchColumns = (): SearchColumns => [
     prop: 'dressType',
     valueType: 'select',
     options: getDressTypeOptions()
+  },
+  {
+    label: t('dressUp.list.useFlag'),
+    prop: 'useFlag',
+    valueType: 'select',
+    options: getUseFlagOptions()
   }
 ]
 

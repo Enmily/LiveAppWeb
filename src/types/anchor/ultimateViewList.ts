@@ -60,6 +60,7 @@ export interface FormData {
   unionName: string
   videoUrl: string
   qualityStatus: string
+  simpleReviewRemark?: string
 }
 
 // 审核提交参数类型

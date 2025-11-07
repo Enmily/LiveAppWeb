@@ -213,6 +213,13 @@ export interface LanguageConfig {
   required?: boolean
 }
 
+export interface Dict {
+  id: string
+  type: number
+  dictName: string
+  dictCode: string
+}
+
 export interface DictItem {
   itemText: 'ar' | 'en' | 'tr'
   itemValue: string

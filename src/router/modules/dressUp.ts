@@ -19,6 +19,15 @@ export default {
         title: $t('menus.dressUpList'),
         i18nModule: 'dressUp'
       }
+    },
+    {
+      path: '/dress-up/distribution',
+      name: 'DressUpDistribution',
+      component: () => import('@/views/dressUp/distribution/index.vue'),
+      meta: {
+        title: $t('menus.dressDistributionList'),
+        i18nModule: 'dressUp'
+      }
     }
   ]
 } satisfies RouteConfigsTable

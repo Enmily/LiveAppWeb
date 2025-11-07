@@ -29,6 +29,7 @@ dressUp:
     tips:
       online: Online
       offline: Offline
+      getTagDictError: Failed to get tag
 
     # Modal related
     modal:
@@ -110,3 +111,51 @@ dressUp:
         dressEffectsMp4I18nTR: Motion Effect (Turkish)
         dressEffectsMp4I18nAR: Motion Effect (Arabic)
         dressEffectsMp4I18nEN: Motion Effect (English)
+
+  distribution:
+    # Basic fields
+    id: Distribution ID
+    type: Type
+    itemType: Sub Type
+    itemId: Item ID
+    itemName: Item Name
+    itemContent: Content
+    target: Target
+    effectiveType:
+      label: Effective Type
+      permanent: Permanent
+      duration: Duration
+    effectiveDays: Effective Days
+    itemNum: Quantity
+    createBy: Operator
+
+    modal:
+      title: Distribute Item
+      users:
+        label: Applicable Users
+        placeholder: Please enter user ID, multiple user IDs line break input
+        tip: Txt file with one user ID per line
+      businessList:
+        label: Business List
+        placeholder: Please select business list
+        tip: The users in the selected business list will be the recipients of the distribution
+
+    # Type options
+    types:
+      dressUp: Dress-up
+      gift: Gift
+
+    # Gift sub types
+    giftTypes:
+      normal: Normal Gift
+      lucky: Lucky Gift
+      exclusive: Exclusive Gift
+
+    buttons:
+      template: Template
+
+    errors:
+      distributionFailed: Distribution failed
+      readFileFailed: Read file failed
+      hasEmptyField: Please fill in all required fields
+      hasEmptyUserIds: Please fill in user IDs or business lists
