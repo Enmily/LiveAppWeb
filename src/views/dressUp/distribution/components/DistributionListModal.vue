@@ -46,7 +46,7 @@ const defaultRow = (): DistributionAddItem => ({
   itemId: undefined,
   itemName: '',
   itemContent: '',
-  effectiveType: EffectiveTypeEnum.PERMANENT,
+  effectiveType: EffectiveTypeEnum.DURATION,
   effectiveDays: 1,
   itemNum: 1
 })
