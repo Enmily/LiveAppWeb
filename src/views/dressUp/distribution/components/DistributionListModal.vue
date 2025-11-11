@@ -65,9 +65,7 @@ const tableColumns: TableColumnList = [
   {
     type: 'selection',
     align: 'left',
-    selectable: row =>
-      row.dressTagType !== DressTagTypeEnum.SVIP &&
-      row.useFlag !== UseFlagEnum.DISABLE
+    selectable: row => row.useFlag !== UseFlagEnum.DISABLE
   },
   ...getTableColumns().slice(0, -1)
 ]
