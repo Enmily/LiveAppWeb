@@ -165,7 +165,15 @@ const handleConfirm = async () => {
     loading.value = true
 
     const hasEmptyField = rows.value.some(item =>
-      Object.keys(item).some(key => !item[key])
+      Object.keys(item).some(key => {
+        if (
+          key === 'effectiveDays' &&
+          item.effectiveType === EffectiveTypeEnum.PERMANENT
+        ) {
+          return false
+        }
+        return !item[key]
+      })
     )
 
     // 关联名单或手动输入userIds有一项即可
