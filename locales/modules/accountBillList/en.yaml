@@ -25,3 +25,4 @@ wallet:
     withdrawCredits: Withdraw Credits
     giftUserId: Gift User ID
     sourceUserId: Source User ID
+    operationTitle: Operation Title

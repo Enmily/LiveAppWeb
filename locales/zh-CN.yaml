@@ -138,6 +138,8 @@ gift:
     sendUserId: 送礼ID
     winAmount: 出奖金额
     winMultiplier: 出奖倍数
+goldTransactionApproval:
+  issueBtn: goldTransactionApproval
 login:
   confirmPassword: 确认密码
   confirmPasswordReg: 请输入确认密码
@@ -163,16 +165,16 @@ menus:
   anchorManage: 主播管理
   anchorOperationLog: 签约主播定级操作记录
   anchorPkList: PK 列表
-  anchorSpecialPolicy: 特殊政策
   anchorSigningLevel: 签约主播定级（终审）
+  anchorSpecialPolicy: 特殊政策
   anchorViewSimpleList: 签约主播后台 (初审)
   appConfig: App 配置
-  beautyLicenseList: 美颜Licence下发
-  configList: 系统配置管理
-  contentManage: 内容管理
   bannerConfig: 轮播图管理
   bannerLiveRoom: 直播间轮播图
   bannerSplashScreen: 开屏页轮播图
+  configList: 系统配置管理
+  contentManage: 内容管理
+  beautyLicenseList: 美颜Licence下发
   dressUpList: 装扮列表
   dressDistributionList: 装扮发放列表
   dressUpManage: 装扮管理
@@ -182,8 +184,8 @@ menus:
   fourZeroOne: '403'
   gameCoinRecord: 游戏币流水记录
   gameList: 游戏列表
-  gameOperationManage: 游戏运营后台
   gameManage: 游戏管理
+  gameOperationManage: 游戏运营后台
   gift: 礼物
   giftConfig: 礼物配置
   giftLuckyGiftList: 幸运礼物出奖记录
@@ -194,6 +196,9 @@ menus:
   goldMerchantTransRecord: 币商交易记录
   goldRechargeOrderList: 充值记录查询
   goldRecord: 金币发放
+  goldRecordList: 金币流水记录
+  goldTransactionApproval: 发放审批
+  goldTransactionTask: 货币发放
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
   home: 首页
@@ -229,6 +234,7 @@ menus:
   withdrawAndPoint: 提现 & 积分管理
   payChannelManage: '支付渠道管理&定价后台'
   withdrawalAudit: 提现审核
+  currencyManage: 货币管理
   gameActivityConfig: 游戏活动配置
 panel:
   clearCache: 清空缓存

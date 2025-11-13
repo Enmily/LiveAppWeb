@@ -25,3 +25,4 @@ wallet:
     withdrawCredits: 提现积分
     giftUserId: 送礼用户 ID
     sourceUserId: 来源用户 ID
+    operationTitle: 操作标题

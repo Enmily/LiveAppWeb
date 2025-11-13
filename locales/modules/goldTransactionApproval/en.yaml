@@ -1,0 +1,71 @@
+goldTransactionApproval:
+  officialWithdraw: Official Withdraw
+  taskId: Task ID
+  userId: User/Coins ID
+  currencyType: Currency Type
+  operationType: Operation Type
+  operationReason: Operation Reason
+  timeRange: Time Range
+  operator: Operator
+  serialNumber: Serial Number
+  objectId: Object ID
+  operationTitle: Operation Title
+  amount: Amount
+  beforeAmount: Before Amount
+  afterAmount: After Amount
+  time: Time
+  countryCode: Country Code
+  submitterName: Submitter Name
+  buyChannel: Buy Channel
+  availableBalance: Available Balance
+  frozenBalance: Frozen Balance
+  delayedChangeAmount: Frozen Balance
+  allCount: Total Balance
+  fail: Issuance Failed
+
+  # Buttons
+  pass: Pass
+  rejectBtn: Reject
+  issueBtn: Issue
+  withdrawBtn: Cancel Issue
+  passAllBtn: Pass All
+  rejectAllBtn: Reject All
+
+  # Status
+  pending: Pending
+  cancel: Cancelled
+  issue: Issued
+  pendingApproval: Pending Approval
+  reject: Rejected
+  withdraw: Withdrawn
+
+  # Operation Reasons
+  activityReward: Event Reward
+  userCompensation: User Compensation
+  officialRecharge: Official Top-up
+  balanceModification: Balance Adjustment
+  test: Test
+  custom: Custom
+  badReturnAdd: Fraud Refund Recovery
+  misIssueDeduction: Mistaken Issuance Deduction
+  officialRefund: Official Refund
+  testDeduction: Test Deduction
+  salary: Salary
+  coinWithdrawal: Reseller Withdrawal
+  consultationFee: Consultation Fee
+  coinWithdrawalDeduction: Reseller Withdrawal Deduction
+  officialIssue: Official Distribution
+  backgroundDeduction: Backend Deduction
+
+  # Buy Channels
+  userRecharge: User Recharge
+  activity: Activity
+  bankAccountRecharge: Bank Account Recharge
+  agentCommissionRecharge: Agent Commission Recharge
+  bankAccountRechargeDeduction: Bank Account Recharge Deduction
+  agentCommissionRechargeDeduction: Agent Commission Recharge Deduction
+
+  goldType:
+    gold: Coins
+    integral: Points
+    coin: Reseller Coins

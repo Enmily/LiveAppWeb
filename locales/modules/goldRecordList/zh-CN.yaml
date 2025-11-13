@@ -1,0 +1,24 @@
+goldRecordList:
+  userName: 姓名
+  goldType: 收支类型
+  timeRange: 时间区间
+  type: 账单类型
+  sign: 标志符
+  receiveGiftIdNum: 收礼 idNum
+  goldNum: 金币数量
+  goldBalance: 金币余额
+  createTime: 时间
+  nickname: 昵称
+  getGoldRecordListFailed: 获取金币流水列表失败
+  operationTitle: 操作标题
+  goldTypeLabel:
+    gift: 礼物
+    recharge: 充值
+    background: 后台
+    game: 游戏
+    backgroundBatchAdd: 后台批量增加
+    rebate: 返利
+    rechargeRefund: 充值退款
+    activity: 活动
+    voiceRoomGift: 语音房送礼
+    integralToGold: 积分换金币

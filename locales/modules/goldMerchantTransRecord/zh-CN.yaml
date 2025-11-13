@@ -1,4 +1,4 @@
-wallet: 
+wallet:
   goldMerchantTransRecord:
     activity: 活动
     addGold: 币商发货
@@ -12,7 +12,7 @@ wallet:
     fileDownloadFailed: 文件下载失败
     getGoldMerchantListFailed: 获取币商列表失败
     getGoldMerchantTransRecordListFailed: 获取币商交易列表失败
-    getType: 收支类型
+    getType: 账单类型
     gold: 交易金币
     goldStatus: 金币状态
     idNum: 币商 ID
@@ -24,7 +24,7 @@ wallet:
     merchantTypeLevel1: 一级币商
     merchantTypeLevel2: 二级币商
     middleEastArea: 中东区
-    officialGrantGold: 官方发放金币
+    officialGrantGold: 后台
     officialWithdraw: 官方提现
     onlyOneCountry: 只有一个国家的币商
     parentMerchantId: 上级币商 ID
@@ -39,3 +39,7 @@ wallet:
     usdPurchase: USD 充值
     whatsapp: Whatsapp
     withdrawOrder: 撤回购入
+    transactionType: 收支类型
+    income: 收入
+    outcome: 支出
+    operationTitle: 操作标题

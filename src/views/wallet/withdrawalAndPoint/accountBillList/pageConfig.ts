@@ -70,6 +70,11 @@ export const getPageConfig = billTypeList => {
       minWidth: 100
     },
     {
+      label: t('wallet.accountBillList.operationTitle'),
+      prop: 'title',
+      minWidth: 100
+    },
+    {
       label: t('common.userNickname'),
       prop: 'nickName',
       minWidth: 100

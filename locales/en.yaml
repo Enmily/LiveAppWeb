@@ -193,6 +193,7 @@ menus:
   goldMerchantTransRecord: Transaction Records
   goldRechargeOrderList: Recharge Record Query
   goldRecord: Coin Distribution
+  goldRecordList: Gold Record List
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
   home: Home
@@ -226,8 +227,11 @@ menus:
   vipManage: VIP Management
   wallet: Payment & Currency
   withdrawAndPoint: Withdrawal & Points
+  goldTransactionTask: Currency Grant
+  goldTransactionApproval: Currency Grant Approval
   payChannelManage: 'Payment Channel Management & Pricing Backend'
   withdrawalAudit: Withdrawal Audit
+  currencyManage: Currency Manage
   gameActivityConfig: Game Activity Config
 panel:
   clearCache: Clear Cache

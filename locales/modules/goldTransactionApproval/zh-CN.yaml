@@ -1,0 +1,71 @@
+goldTransactionApproval:
+  officialWithdraw: 官方提现
+  taskId: 任务 ID
+  userId: 用户/币商 ID
+  currencyType: 货币类型
+  operationType: 货币增减
+  operationReason: 操作原因
+  timeRange: 时间区间
+  operator: 操作人
+  serialNumber: 序号
+  objectId: 对象 ID
+  operationTitle: 操作标题
+  amount: 变动数额
+  beforeAmount: 变动前(数额)
+  afterAmount: 变动后(数额)
+  time: 时间
+  countryCode: 国家码
+  submitterName: 提交人
+  buyChannel: 买入渠道
+  availableBalance: 可用余额
+  frozenBalance: 冻结余额
+  delayedChangeAmount: 冻结余额
+  allCount: 总余额
+  fail: 发放失败
+
+  # 按钮
+  pass: 通过
+  rejectBtn: 拒绝
+  issueBtn: 发放
+  withdrawBtn: 取消发放
+  passAllBtn: 一键通过
+  rejectAllBtn: 一键拒绝
+
+  # 状态
+  pending: 待开始
+  cancel: 已取消
+  issue: 已发放
+  pendingApproval: 待审批
+  reject: 未通过
+  withdraw: 已撤回
+
+  #操作原因
+  activityReward: 活动奖励
+  userCompensation: 用户补偿
+  officialRecharge: 官方充值
+  balanceModification: 余额修改
+  test: 测试
+  custom: 自定义
+  badReturnAdd: 恶退追回
+  misIssueDeduction: 误发放扣除
+  officialRefund: 官方退款
+  testDeduction: 测试扣除
+  salary: 薪资
+  coinWithdrawal: 币商提现
+  consultationFee: 咨询费
+  coinWithdrawalDeduction: 币商提现扣除
+  officialIssue: 官方发放
+  backgroundDeduction: 后台扣除
+
+  #买入渠道
+  userRecharge: u充值
+  activity: 活动
+  bankAccountRecharge: 银行账户充值
+  agentCommissionRecharge: 代理佣金充值
+  bankAccountRechargeDeduction: 银行账户充值扣除
+  agentCommissionRechargeDeduction: 代理佣金充值扣除
+
+  goldType:
+    gold: 金币
+    integral: 积分
+    coin: 币商金币

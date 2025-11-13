@@ -134,6 +134,17 @@ export const getPageConfig = () => {
     }
   ]
 
+  const signOptions = [
+    {
+      label: t('wallet.goldMerchantTransRecord.income'),
+      value: '+'
+    },
+    {
+      label: t('wallet.goldMerchantTransRecord.outcome'),
+      value: '-'
+    }
+  ]
+
   const merchantChannelType = [
     {
       label: t('wallet.goldMerchantTransRecord.usdPurchase'),
@@ -172,6 +183,12 @@ export const getPageConfig = () => {
     {
       label: t('wallet.goldMerchantTransRecord.idNum'),
       prop: 'idNum'
+    },
+    {
+      label: t('wallet.goldMerchantTransRecord.transactionType'),
+      prop: 'sign',
+      valueType: 'select',
+      options: signOptions
     },
     {
       label: t('wallet.goldMerchantTransRecord.getType'),
@@ -296,9 +313,16 @@ export const getPageConfig = () => {
       minWidth: 100
     },
     {
-      label: t('common.title'),
+      label: t('wallet.goldMerchantTransRecord.operationTitle'),
       prop: 'title',
       minWidth: 180
+    },
+    {
+      label: t('wallet.goldMerchantTransRecord.transactionType'),
+      prop: 'sign',
+      minWidth: 90,
+      formatter: (row, column, cellValue) =>
+        optionArrayToMap(signOptions)[cellValue] || '-'
     },
     {
       label: t('wallet.goldMerchantTransRecord.createTime'),

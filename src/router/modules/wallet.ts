@@ -11,48 +11,57 @@ export default {
     rank: 2
   },
   children: [
-    // 暂时去掉，后端有bug，修复后上线
-    // {
-    //   path: '/wallet/recharge-and-coin',
-    //   meta: {
-    //     title: $t('menus.rechargeAndCoin')
-    //   },
-    //   children: [
-    //     {
-    //       path: '/wallet/recharge-and-coin/gold-manage',
-    //       name: 'GoldManage',
-    //       component: () =>
-    //         import('@/views/wallet/rechargeAndCoin/goldManage/index.vue'),
-    //       meta: {
-    //         title: $t('menus.goldManage'),
-    //         showParent: true,
-    //         i18nModule: 'goldManage'
-    //       }
-    //     },
-    //     {
-    //       path: '/wallet/recharge-and-coin/gold-recharge-order-list',
-    //       name: 'GoldRecordDetail',
-    //       component: () =>
-    //         import(
-    //           '@/views/wallet/rechargeAndCoin/goldRechargeOrderList/index.vue'
-    //         ),
-    //       meta: {
-    //         title: $t('menus.goldRechargeOrderList'),
-    //         i18nModule: 'goldRechargeOrderList'
-    //       }
-    //     },
-    //     {
-    //       path: '/wallet/recharge-and-coin/gold-record',
-    //       name: 'GoldRecord',
-    //       component: () =>
-    //         import('@/views/wallet/rechargeAndCoin/goldRecord/index.vue'),
-    //       meta: {
-    //         title: $t('menus.goldRecord'),
-    //         i18nModule: 'goldRecord'
-    //       }
-    //     }
-    //   ]
-    // },
+    {
+      path: '/wallet/recharge-and-coin',
+      meta: {
+        title: $t('menus.rechargeAndCoin')
+      },
+      children: [
+        //     {
+        //       path: '/wallet/recharge-and-coin/gold-manage',
+        //       name: 'GoldManage',
+        //       component: () =>
+        //         import('@/views/wallet/rechargeAndCoin/goldManage/index.vue'),
+        //       meta: {
+        //         title: $t('menus.goldManage'),
+        //         showParent: true,
+        //         i18nModule: 'goldManage'
+        //       }
+        //     },
+        //     {
+        //       path: '/wallet/recharge-and-coin/gold-recharge-order-list',
+        //       name: 'GoldRecordDetail',
+        //       component: () =>
+        //         import(
+        //           '@/views/wallet/rechargeAndCoin/goldRechargeOrderList/index.vue'
+        //         ),
+        //       meta: {
+        //         title: $t('menus.goldRechargeOrderList'),
+        //         i18nModule: 'goldRechargeOrderList'
+        //       }
+        //     },
+        //     {
+        //       path: '/wallet/recharge-and-coin/gold-record',
+        //       name: 'GoldRecord',
+        //       component: () =>
+        //         import('@/views/wallet/rechargeAndCoin/goldRecord/index.vue'),
+        //       meta: {
+        //         title: $t('menus.goldRecord'),
+        //         i18nModule: 'goldRecord'
+        //       }
+        //     }
+        {
+          path: '/wallet/recharge-and-coin/gold-record-list',
+          name: 'GoldRecordList',
+          component: () =>
+            import('@/views/wallet/rechargeAndCoin/goldRecordList/index.vue'),
+          meta: {
+            title: $t('menus.goldRecordList'),
+            i18nModule: 'goldRecordList'
+          }
+        }
+      ]
+    },
     {
       path: '/wallet/withdrawal-and-point',
       meta: {
@@ -137,6 +146,38 @@ export default {
           meta: {
             title: $t('menus.purchaseTransfer'),
             i18nModule: 'purchaseTransfer'
+          }
+        }
+      ]
+    },
+    {
+      path: '/wallet/currency-manage',
+      meta: {
+        title: $t('menus.currencyManage')
+      },
+      children: [
+        {
+          path: '/wallet/currency-manage/gold-transaction-task',
+          name: 'GoldTransactionTask',
+          component: () =>
+            import(
+              '@/views/wallet/rechargeAndCoin/goldTransactionTask/index.vue'
+            ),
+          meta: {
+            title: $t('menus.goldTransactionTask'),
+            i18nModule: 'goldTransactionTask'
+          }
+        },
+        {
+          path: '/wallet/currency-manage/gold-transaction-approval',
+          name: 'GoldTransactionApproval',
+          component: () =>
+            import(
+              '@/views/wallet/rechargeAndCoin/goldTransactionApproval/index.vue'
+            ),
+          meta: {
+            title: $t('menus.goldTransactionApproval'),
+            i18nModule: 'goldTransactionApproval'
           }
         }
       ]

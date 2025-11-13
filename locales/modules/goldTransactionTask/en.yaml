@@ -1,0 +1,114 @@
+goldTransactionTask:
+  officialWithdraw: Official Withdraw
+  singleIssue: Single Issue
+  templateDownload: Template Download
+  mine: My
+  cancelAll: Cancel All
+  taskId: Task ID
+  userId: User/Coins ID
+  currencyType: Currency Type
+  operationType: Operation Type
+  operationReason: Operation Reason
+  timeRange: Time Range
+  operator: Operator
+  serialNumber: Serial Number
+  objectId: Object ID
+  operationTitle: Operation Title
+  amount: Amount
+  beforeAmount: Before Amount
+  afterAmount: After Amount
+  time: Time
+  countryCode: Country Code
+  successData: Success Data
+  failData: Failed Data
+  noUploadResult: No Upload Result
+  batchAddResult: Batch Issue Result
+  approveName: Approver Name
+  batchAdd: Batch Issue
+  reset: Reset
+  goldTemplate: Gold Template
+  integralTemplate: Integral Template
+  coinTemplate: Coin Template
+  gameCoinTemplate: Game Coin Template
+  availableBalance: Available Balance
+  frozenBalance: Frozen Balance
+  totalBalance: Total Balance
+  payType: Buy Channel
+  submitterName: Submitter Name
+  regionCode: Region Code
+  goldTransactionRecord: Currency Issue Record
+  pleaseSelectCurrencyTypeBeforeUpload: Please select currency type before uploading file
+  afterTotalBalance: After Total Balance
+  prompt: Prompt
+  selectObjectId: Select Object
+  customPayType: Custom Channel
+  customOperationReason: Custom Operation Reason
+  balance: Balance
+  maxDeductibleAmount: Max Deductible Amount
+
+  issueBtn: Issue
+  cancelWithdrawBtn: Cancel Issue
+  withdrawBtn: Withdraw
+  submitApprovalBtn: Submit Approval
+  withdrawAllBtn: Withdraw All
+
+  # Status
+  pending: Pending
+  cancel: Cancelled
+  issue: Issued
+  pendingApproval: Pending Approval
+  reject: Rejected
+  withdraw: Withdrawn
+  fail: Issuance Failed
+
+  # Operation Reasons
+  activityReward: Event Reward
+  userCompensation: User Compensation
+  officialRecharge: Official Top-up
+  balanceModification: Balance Adjustment
+  test: Test
+  custom: Custom
+  badReturnAdd: Fraud Refund Recovery
+  misIssueDeduction: Mistaken Issuance Deduction
+  officialRefund: Official Refund
+  testDeduction: Test Deduction
+  salary: Salary
+  coinWithdrawal: Reseller Withdrawal
+  consultationFee: Consultation Fee
+  coinWithdrawalDeduction: Reseller Withdrawal Deduction
+  officialIssue: Official Distribution
+  backgroundDeduction: Backend Deduction
+
+  # Buy Channels
+  userRecharge: User Recharge
+  activity: Activity
+  bankAccountRecharge: Bank Account Recharge
+  agentCommissionRecharge: Agent Commission Recharge
+  bankAccountRechargeDeduction: Bank Account Recharge Deduction
+  agentCommissionRechargeDeduction: Agent Commission Recharge Deduction
+
+  # Form Validation Messages
+  pleaseSelectCurrencyType: Please select currency type
+  uploadFailed: Upload failed
+  pleaseSelectObjectId: Please select object ID
+  pleaseSelectOperationType: Please select operation type
+  pleaseSelectOperationReason: Please select operation reason
+  pleaseInputPositiveInteger: Please input positive integer
+  pleaseInputOperationTitle: Please input operation title
+  pleaseInputApproveName: Please input approver name
+  thatUserDoesNotExist: That user does not exist
+  validateUserIdError: Error occurred while validating user ID
+  getUserBalanceError: Error occurred while getting user balance
+  pleaseInputUserId: Please input user/coin merchant ID
+  pleaseInputOperationChannelCustom: Please input custom channel
+  pleaseInputOperationReasonCustom: Please input custom operation reason
+
+  goldTransactionRecordXlsx: Gold Issue Record
+  integralTransactionRecord: Integral Issue Record
+  coinTransactionRecord: Coin Issue Record
+  tips: Please refresh the page after 5 minutes to view the latest issuance status!
+
+  goldType:
+    gold: Coins
+    integral: Points
+    coin: Reseller Coins

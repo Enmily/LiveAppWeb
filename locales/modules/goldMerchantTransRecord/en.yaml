@@ -39,3 +39,7 @@ wallet:
     usdPurchase: USD Purchase
     whatsapp: Whatsapp
     withdrawOrder: Withdraw Order
+    transactionType: Transaction Type
+    income: Income
+    outcome: Outcome
+    operationTitle: Operation Title

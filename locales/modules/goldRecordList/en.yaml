@@ -1,0 +1,24 @@
+goldRecordList:
+  userName: User Name
+  goldType: Gold Type
+  timeRange: Time Range
+  type: Type
+  sign: Sign
+  receiveGiftIdNum: Receive Gift IdNum
+  goldNum: Gold Num
+  goldBalance: Gold Balance
+  createTime: Create Time
+  nickname: Nickname
+  getGoldRecordListFailed: Get Gold Record List Failed
+  operationTitle: Operation Title
+  goldTypeLabel:
+    gift: Gift
+    recharge: Recharge
+    background: Background
+    game: Game
+    backgroundBatchAdd: Background Batch Add
+    rebate: Rebate
+    rechargeRefund: Recharge Refund
+    activity: Activity
+    voiceRoomGift: Voice Room Gift
+    integralToGold: Integral To Gold

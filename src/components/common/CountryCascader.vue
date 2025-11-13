@@ -84,6 +84,16 @@ const countryOptions = computed(() => {
 const countries = defineModel<string[][]>()
 const emit = defineEmits(['change'])
 
+/** 自定义过滤逻辑：按节点 label 文本包含匹配 */
+const filterMethod = (node: any, keyword: string) => {
+  if (!keyword) {
+    return true
+  }
+  const label = node.label || ''
+
+  return label.toLowerCase().includes(keyword.toLowerCase())
+}
+
 /** 处理国家选择变化，支持 ALL 互斥逻辑和禁用 */
 const handleCountryChange = (val: string[][]) => {
   const flatSet = new Set(val.flat(2))
@@ -124,6 +134,7 @@ defineExpose({
       :class="itemClass"
       :style="itemStyle"
       filterable
+      :filter-method="filterMethod"
       clearable
       collapse-tags
       collapse-tags-tooltip

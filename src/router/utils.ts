@@ -331,6 +331,10 @@ function addAsyncRoutes(arrRoutes: Array<RouteRecordRaw>) {
   const modulesRoutesKeys = Object.keys(modulesRoutes)
 
   arrRoutes.forEach((v: RouteRecordRaw) => {
+    // 判断v如果不是一个对象就跳过
+    if (!v || typeof v !== 'object') {
+      return
+    }
     // 将backstage属性加入meta，标识此路由为后端返回路由
     v.meta.backstage = true
     // 父级的redirect属性取值：如果子级存在且父级的redirect属性不存在，默认取第一个子级的path；
