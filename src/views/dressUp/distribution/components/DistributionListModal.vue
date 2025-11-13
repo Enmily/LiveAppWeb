@@ -47,7 +47,7 @@ const defaultRow = (): DistributionAddItem => ({
   itemName: '',
   itemContent: '',
   effectiveType: EffectiveTypeEnum.DURATION,
-  effectiveDays: 1,
+  effectiveDays: undefined,
   itemNum: 1
 })
 
