@@ -1,0 +1,18 @@
+gameActivityConfig:
+  activityPeriod: Activity Period
+  activityTime: Activity Time
+  activityArea: Activity Area
+  teamTotalNum: Team Total Number
+  activityStatus: Activity Status
+  activityOnlineTime: Activity Online Time
+  tr: TR
+  online: Online
+  offline: Offline
+  end: End
+  activityParticipationTeamInfo: Activity Participation Team Info
+  assignMenu: Assign Menu
+  exportMenu: Export Menu
+  captain: Captain
+  members: Members
+  view: View
+  activityParticipationTeamInfoRequired: Please upload activity participation team information

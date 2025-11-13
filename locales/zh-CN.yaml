@@ -229,6 +229,7 @@ menus:
   withdrawAndPoint: 提现 & 积分管理
   payChannelManage: '支付渠道管理&定价后台'
   withdrawalAudit: 提现审核
+  gameActivityConfig: 游戏活动配置
 panel:
   clearCache: 清空缓存
   clearCacheAndToLogin: 清空缓存并返回登录页

@@ -228,6 +228,7 @@ menus:
   withdrawAndPoint: Withdrawal & Points
   payChannelManage: 'Payment Channel Management & Pricing Backend'
   withdrawalAudit: Withdrawal Audit
+  gameActivityConfig: Game Activity Config
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page
