@@ -35,6 +35,10 @@ const getGoldTypeOptions = () => [
     value: 30
   },
   {
+    label: t('goldRecordList.goldTypeLabel.voiceRoomGiftReturn'),
+    value: 31
+  },
+  {
     label: t('goldRecordList.goldTypeLabel.integralToGold'),
     value: 90
   }
@@ -133,7 +137,7 @@ export const getTableColumns = (): TableColumnList => [
     formatter: row => {
       const typeMap = optionArrayToMap(getGoldTypeOptions())
 
-      return typeMap[row.type] || '-'
+      return typeMap[row.getType] || '-'
     }
   },
   {

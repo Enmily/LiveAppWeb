@@ -16,9 +16,10 @@ goldRecordList:
     recharge: 充值
     background: 后台
     game: 游戏
-    backgroundBatchAdd: 后台批量增加
+    backgroundBatchAdd: 后台批量操作
     rebate: 返利
     rechargeRefund: 充值退款
     activity: 活动
     voiceRoomGift: 语音房送礼
     integralToGold: 积分换金币
+    voiceRoomGiftReturn: 幸运礼物返奖
