@@ -211,7 +211,7 @@ defineExpose({
     <div class="batch-upload-container">
       <div v-if="uploadResult">
         <el-alert
-          :title="`本次一共导入数据：${uploadResult.totalCount}条，成功数：${uploadResult.successCount}，失败数：${uploadResult.failCount}`"
+          :title="`本次一共导入数据：${uploadResult.totalCount}条，预计导入成功数：${uploadResult.successCount}，预计导入失败数：${uploadResult.failCount}`"
           type="primary"
           :closable="false"
         />

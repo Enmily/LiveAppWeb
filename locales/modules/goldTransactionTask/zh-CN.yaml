@@ -22,7 +22,7 @@ goldTransactionTask:
   successData: 成功的数据
   failData: 失败的数据
   noUploadResult: 暂无上传结果
-  batchAddResult: 批量发放结果
+  batchAddResult: 结果预览（需确认）
   approveName: 审批人
   batchAdd: 批量发放
   reset: 重置

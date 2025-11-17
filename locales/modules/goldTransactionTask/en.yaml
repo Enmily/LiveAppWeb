@@ -22,7 +22,7 @@ goldTransactionTask:
   successData: Success Data
   failData: Failed Data
   noUploadResult: No Upload Result
-  batchAddResult: Batch Issue Result
+  batchAddResult: Result Preview (Requires Confirmation)
   approveName: Approver Name
   batchAdd: Batch Issue
   reset: Reset
