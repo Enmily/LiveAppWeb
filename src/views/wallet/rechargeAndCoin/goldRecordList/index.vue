@@ -8,6 +8,10 @@ import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'GoldRecordList'
+})
+
 const filterDefaults = () => ({
   nickName: '',
   realName: '',

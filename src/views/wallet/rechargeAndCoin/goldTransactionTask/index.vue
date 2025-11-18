@@ -29,6 +29,10 @@ import { t } from '@/plugins/i18n'
 import { useNav } from '@/layout/hooks/useNav'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'GoldTransactionTask'
+})
+
 const filterDefaults = () => ({
   taskId: null,
   userId: null,

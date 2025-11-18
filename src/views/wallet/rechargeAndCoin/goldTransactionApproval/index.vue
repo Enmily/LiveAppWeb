@@ -24,6 +24,10 @@ import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+defineOptions({
+  name: 'GoldTransactionApproval'
+})
+
 const filterDefaults = () => ({
   taskId: null,
   userId: null,
