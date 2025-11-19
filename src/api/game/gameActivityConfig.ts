@@ -35,21 +35,6 @@ export const editActivityApi = (data: GameConfigEditFormData) =>
   })
 
 /**
- * 活动成员excel解析
- */
-export const parseActivityMemberExcelApi = (data: {
-  id: string
-  sort: number
-}) =>
-  http.request<BaseResponse>(
-    'post',
-    '/api/goldRushActivityInfo/parseActivityMemberExcel',
-    {
-      data
-    }
-  )
-
-/**
  * 活动成员excel导出
  */
 export const activityMemberExportApi = (data: { activityId: number }) =>
@@ -70,3 +55,16 @@ export const activityDetailApi = (data: { activityId: number }) =>
     'post',
     `/api/goldRushActivityInfo/activityDetail?activityId=${data.activityId}`
   )
+
+export const activityRankRewardExportApi = (data: { activityId: number }) =>
+  http
+    .request<Blob>(
+      'post',
+      `/api/goldRushActivityInfo/activityRankRewardExport?activityId=${data.activityId}`,
+      {
+        responseType: 'blob'
+      }
+    )
+    .then(res => {
+      downloadBlob(res, '列表.xls')
+    })

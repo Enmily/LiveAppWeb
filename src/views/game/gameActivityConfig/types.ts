@@ -1,6 +1,7 @@
 export interface GameConfigListItem {
   id: number
   teamsInfo: GameConfigTeamInfo[]
+  rankRewardInfo: GameConfigRankRewardInfo[]
   activityStartDate: string | Date
   activityEndDate: string | Date
   time: [string | Date, string | Date]
@@ -14,8 +15,15 @@ export interface GameConfigTeamInfo {
   teamName: string
   teamNum: number
 }
+
+export interface GameConfigRankRewardInfo {
+  topOrder: number
+  topAmount: string
+  topRebateRate: string
+}
 export interface GameConfigBasePayload {
   teamsInfo: GameConfigTeamInfo[]
+  rankRewardInfo: GameConfigRankRewardInfo[]
   activityStartDate: string | Date
   activityEndDate: string | Date
   region: string

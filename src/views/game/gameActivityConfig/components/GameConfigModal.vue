@@ -3,6 +3,7 @@ import type { GameConfigAddFormData, GameConfigEditFormData } from '../types'
 import {
   activityDetailApi,
   activityMemberExportApi,
+  activityRankRewardExportApi,
   editActivityApi,
   saveActivityApi
 } from '@/api/game/gameActivityConfig'
@@ -27,9 +28,12 @@ const pageLoading = ref(false)
 const type = ref<'add' | 'edit' | 'view'>('add')
 const formRef = ref<ElFormInstance>()
 const uploadLoading = ref(false)
+const rankRewardLoading = ref(false)
 const previewTable = ref([])
 const originPreviewTable = ref([])
+const rankRewardPreviewTable = ref([])
 const uploadRef = ref()
+const rankRewardUploadRef = ref()
 
 type FormModel = {
   id?: number
@@ -52,11 +56,16 @@ const activityAreaOptions = [
   {
     label: t('gameActivityConfig.tr'),
     value: 'TR'
+  },
+  {
+    label: t('gameActivityConfig.me'),
+    value: 'AR'
   }
 ]
 
 const resetForm = () => {
   previewTable.value = []
+  rankRewardPreviewTable.value = []
   originPreviewTable.value = []
   formRef.value?.resetFields()
 }
@@ -67,6 +76,7 @@ const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
   if (modalType === 'add') {
     previewTable.value = []
     originPreviewTable.value = []
+    rankRewardPreviewTable.value = []
     formData.value = {
       id: null,
       time: null,
@@ -83,6 +93,7 @@ const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
         const response = res.result
 
         previewTable.value = groupMembersByLeader(response.teamsInfo || [])
+        rankRewardPreviewTable.value = response.rankRewardInfo || []
         originPreviewTable.value = response.teamsInfo || []
         formData.value = {
           id: response.id,
@@ -124,10 +135,19 @@ const handleConfirm = async () => {
     })
     return
   }
+
+  if (rankRewardPreviewTable.value.length === 0) {
+    message(t('gameActivityConfig.rankRewardInfoRequired'), {
+      type: 'warning'
+    })
+    return
+  }
+
   try {
     loading.value = true
     const baseData = {
       teamsInfo: originPreviewTable.value,
+      rankRewardInfo: rankRewardPreviewTable.value,
       activityStartDate: formData.value.time[0],
       activityEndDate: formData.value.time[1],
       region: formData.value.region,
@@ -173,16 +193,29 @@ const modalTitle = computed(() => {
   return t('gameActivityConfig.view')
 })
 
-const handleExportMenu = async () => {
+const handleExportMenu = async type => {
   try {
     const res = await activityMemberExportApi({
-      activityId: formData.value.id
+      activityId: type === 'detail' ? formData.value.id : -1
+    })
+  } catch (error) {}
+}
+
+const handleRankRewardExport = async type => {
+  try {
+    const res = await activityRankRewardExportApi({
+      activityId: type === 'detail' ? formData.value.id : -1
     })
   } catch (error) {}
 }
 
 const handleUploadBefore = () => {
   uploadLoading.value = true
+  return true
+}
+
+const handleRankRewardUploadBefore = () => {
+  rankRewardLoading.value = true
   return true
 }
 
@@ -228,9 +261,26 @@ const handleUploadSuccess = response => {
   }
 }
 
+const handleRankRewardUploadSuccess = response => {
+  rankRewardLoading.value = false
+  rankRewardUploadRef.value?.clearFiles()
+  if (response.resultCode === 1) {
+    message('文件上传成功', { type: 'success' })
+    rankRewardPreviewTable.value = response.result || []
+  } else {
+    message(response.message, { type: 'error' })
+  }
+}
+
 const handleUploadError = error => {
   uploadLoading.value = false
   uploadRef.value?.clearFiles()
+  message(error.message, { type: 'error' })
+}
+
+const handleRankRewardUploadError = error => {
+  rankRewardLoading.value = false
+  rankRewardUploadRef.value?.clearFiles()
   message(error.message, { type: 'error' })
 }
 
@@ -251,6 +301,24 @@ const tableColumns = [
   }
 ]
 
+const rankRewardTableColumns = [
+  {
+    label: t('gameActivityConfig.topOrder'),
+    prop: 'topOrder',
+    minWidth: 150
+  },
+  {
+    label: t('gameActivityConfig.topAmount'),
+    prop: 'topAmount',
+    minWidth: 150
+  },
+  {
+    label: t('gameActivityConfig.topRebateRate'),
+    prop: 'topRebateRate',
+    minWidth: 150
+  }
+]
+
 defineExpose({
   open,
   close
@@ -260,7 +328,7 @@ defineExpose({
 <template>
   <el-dialog
     v-model="visible"
-    width="600px"
+    width="700px"
     :title="modalTitle"
     :close-on-click-modal="false"
     @closed="close"
@@ -306,7 +374,7 @@ defineExpose({
         <el-select
           v-model="formData.region"
           style="width: 100%"
-          disabled
+          :disabled="type === 'view'"
         >
           <el-option
             v-for="option in activityAreaOptions"
@@ -347,9 +415,13 @@ defineExpose({
 
           <el-button
             v-if="formData.id"
-            @click="handleExportMenu()"
+            @click="handleExportMenu('detail')"
           >
             {{ t('gameActivityConfig.exportMenu') }}
+          </el-button>
+
+          <el-button @click="handleExportMenu('tpl')">
+            {{ t('gameActivityConfig.downloadTemplate') }}
           </el-button>
         </el-space>
 
@@ -362,7 +434,58 @@ defineExpose({
           max-height="50vh"
           :data="previewTable"
           :columns="tableColumns"
-          :loading="loading"
+        />
+      </el-form-item>
+
+      <el-form-item
+        :label="t('gameActivityConfig.gameSortConfig')"
+        prop="gameSortConfig"
+        class="required-field"
+      >
+        <el-space>
+          <el-upload
+            v-if="type === 'add' || type === 'edit'"
+            ref="rankRewardUploadRef"
+            accept=".xlsx, .xls"
+            action="/kiti-newadmin/api/goldRushActivityInfo/parseActivityRankReward"
+            :headers="tokenHeader"
+            :limit="1"
+            :before-upload="handleRankRewardUploadBefore"
+            :on-success="handleRankRewardUploadSuccess"
+            :on-error="handleRankRewardUploadError"
+            :show-file-list="false"
+          >
+            <template #trigger>
+              <el-button
+                type="primary"
+                :loading="rankRewardLoading"
+              >
+                {{ t('gameActivityConfig.assignMenu') }}
+              </el-button>
+            </template>
+          </el-upload>
+
+          <el-button
+            v-if="formData.id"
+            @click="handleRankRewardExport('detail')"
+          >
+            {{ t('gameActivityConfig.exportMenu') }}
+          </el-button>
+
+          <el-button @click="handleRankRewardExport('tpl')">
+            {{ t('gameActivityConfig.downloadTemplate') }}
+          </el-button>
+        </el-space>
+
+        <PureTable
+          v-if="rankRewardPreviewTable.length"
+          class="mt-2"
+          border
+          row-key="id"
+          align-whole="center"
+          max-height="50vh"
+          :data="rankRewardPreviewTable"
+          :columns="rankRewardTableColumns"
         />
       </el-form-item>
 

@@ -6,9 +6,11 @@ gameActivityConfig:
   activityStatus: Activity Status
   activityOnlineTime: Activity Online Time
   tr: TR
+  me: ME
   online: Online
   offline: Offline
   end: End
+  gameSortConfig: Game Sort Config
   activityParticipationTeamInfo: Activity Participation Team Info
   assignMenu: Assign Menu
   exportMenu: Export Menu
@@ -16,3 +18,8 @@ gameActivityConfig:
   members: Members
   view: View
   activityParticipationTeamInfoRequired: Please upload activity participation team information
+  topOrder: Top Order
+  topAmount: Top Amount
+  topRebateRate: Top Rebate Rate
+  rankRewardInfoRequired: Please upload rank reward configuration
+  downloadTemplate: Download Template

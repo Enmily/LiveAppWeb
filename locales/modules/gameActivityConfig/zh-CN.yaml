@@ -6,9 +6,11 @@ gameActivityConfig:
   activityStatus: 活动状态
   activityOnlineTime: 活动上线时间
   tr: 土耳其
+  me: 中东 ME
   online: 上架
   offline: 下架
   end: 结束
+  gameSortConfig: 榜单奖励配置
   activityParticipationTeamInfo: 活动参与团队信息
   assignMenu: 一键导入
   exportMenu: 一键导出
@@ -16,3 +18,8 @@ gameActivityConfig:
   members: 团队成员
   view: 查看
   activityParticipationTeamInfoRequired: 请上传活动参与团队信息
+  topOrder: top排名
+  topAmount: top奖励金额
+  topRebateRate: top返现比例
+  rankRewardInfoRequired: 请上传榜单奖励配置
+  downloadTemplate: 下载模版
