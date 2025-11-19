@@ -177,6 +177,11 @@ export const getTableColumns = (): TableColumnList => [
     }
   },
   {
+    label: t('wallet.withdrawalAudit.localCurrencyFee'),
+    prop: 'localCurrencyFee',
+    width: 110
+  },
+  {
     label: t('wallet.withdrawalAudit.applyTime'),
     prop: 'createTime',
     width: 120

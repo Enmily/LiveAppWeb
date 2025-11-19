@@ -37,3 +37,4 @@ wallet:
     withdrawIntegral: 提现积分
     withdrawStatus: 提现状态
     beneficiaryCurrency: 币种
+    localCurrencyFee: 提现手续费（本地币）
