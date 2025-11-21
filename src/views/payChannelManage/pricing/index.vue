@@ -184,7 +184,7 @@ const handleAdd = () => {
 // 处理套餐详情预览
 const handleViewDetails = (row: PayChannelPricingRecord) => {
   packageDetailsModalRef.value.open({
-    id: row.id
+    orderNo: row.orderNo
   })
 }
 
@@ -277,7 +277,7 @@ const handleApproval = (row: PayChannelPricingRecord) => {
 
       .then(async () => {
         const res = await postPayChannelSetDo({
-          setId: row.id,
+          orderNo: row.orderNo,
           approvalComments: 1 // 提交
         })
 
@@ -311,7 +311,7 @@ const handleApproval = (row: PayChannelPricingRecord) => {
     .then(async () => {
       // 通过
       const res = await postPayChannelSetDo({
-        setId: row.id,
+        orderNo: row.orderNo,
         approvalComments: 1
       })
 
@@ -326,7 +326,7 @@ const handleApproval = (row: PayChannelPricingRecord) => {
       if (action === 'cancel') {
         // 驳回
         const res = await postPayChannelSetDo({
-          setId: row.id,
+          orderNo: row.orderNo,
           approvalComments: 2
         })
 
