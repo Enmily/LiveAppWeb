@@ -229,7 +229,8 @@ const fetchConfigData = async () => {
       // 使用 pricing/types 中的最小类型
       const result = res.result as PayChannelConfigResult
 
-      const currencyString = result.coinType?.settingsPrize ?? ''
+      const currencyString =
+        result.coinType?.settingsPrize ?? result.coinType?.configValue ?? ''
 
       currencyList.value = parseCurrencyData(currencyString)
 
@@ -240,14 +241,14 @@ const fetchConfigData = async () => {
         // 如果是数组，使用 map 处理
         whiteList.value = wl.map(item => ({
           value: item.id,
-          label: `${item.id}-${item.rubric}`
+          label: `${item.id}-${item.rubric ?? item.title}`
         }))
       } else if (wl && typeof wl === 'object') {
         // 如果是对象，使用现有逻辑
         whiteList.value = [
           {
             value: wl.id,
-            label: `${wl.id}-${wl.rubric}`
+            label: `${wl.id}-${wl.rubric ?? wl.title}`
           }
         ]
       } else {

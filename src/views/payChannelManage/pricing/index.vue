@@ -364,7 +364,10 @@ const fetchCurrencyList = async () => {
 
   if (res.resultCode === 1 && res.result) {
     // 解析币种数据
-    const currencyString = (res.result as any).coinType?.settingsPrize || ''
+    const currencyString =
+      (res.result as any).coinType?.settingsPrize ||
+      (res.result as any).coinType?.configValue ||
+      ''
 
     currencyList.value = parseCurrencyData(currencyString)
   }
