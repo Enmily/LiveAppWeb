@@ -76,7 +76,13 @@ axiosInstance.interceptors.request.use(
     }
 
     /** 请求白名单，放置一些不需要`token`的接口（通过设置请求白名单，防止`token`过期后再请求造成的死循环问题） */
-    const whiteList = ['/refresh-token', '/login']
+    const whiteList = [
+      '/refresh-token',
+      '/login',
+      '/api/auth/token/refresh',
+      '/api/auth/logout',
+      '/api/auth/login-mode'
+    ]
 
     return whiteList.some(url => config.url?.endsWith(url))
       ? config
@@ -85,15 +91,18 @@ axiosInstance.interceptors.request.use(
 
           if (data) {
             const now = new Date().getTime()
-            const expired = parseInt(data.expires) - now <= 0
+            const remaining = parseInt(data.expires) - now
+            // 提前刷新：剩余时间 < 1 分钟时刷新，避免请求失败
+            const shouldRefresh = remaining <= 60 * 1000
 
-            if (expired) {
+            if (shouldRefresh) {
               if (!isRefreshing) {
                 isRefreshing = true
                 // token过期刷新
                 useUserStoreHook()
                   .handRefreshToken()
                   .then(token => {
+                    console.warn('token refreshed:', token)
                     if (config.headers) {
                       config.headers['Authorization'] = formatToken(token)
                     }

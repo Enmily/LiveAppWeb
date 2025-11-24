@@ -6,7 +6,6 @@ import {
   setUserInfo,
   userKey
 } from '@/utils/auth'
-import { type LoginParams, getUserInfo, postLogin } from '@/api/user'
 import {
   type UserInfo,
   type UserType,
@@ -16,9 +15,19 @@ import {
   storageLocal,
   store
 } from '../utils'
+
+import { getUserInfo, postLogin } from '@/api/user'
+import { isSSOEnabled, logoutFromSSO } from '@/utils/sso'
+import { postSsoRefresh } from '@/api/sso'
+
+import type { LoginParams } from '@/api/user'
+
 import { defineStore } from 'pinia'
-import { message } from '@/utils/message'
+
 import { t } from '@/plugins/i18n'
+
+import { message } from '@/utils/message'
+
 import { useMultiTagsStoreHook } from './multiTags'
 
 export const useUserStore = defineStore('pure-user', {
@@ -66,14 +75,20 @@ export const useUserStore = defineStore('pure-user', {
       })
     },
     /** 前端登出（不调用接口） */
-    logOut() {
+    async logOut() {
       this.user = null
       removeToken()
       // 停止用户信息轮询
       this.stopUserInfoPolling()
       useMultiTagsStoreHook().handleTags('equal', [...routerArrays])
       resetRouter()
-      router.push('/login')
+
+      // 如果启用了SSO，使用SSO登出
+      if (await isSSOEnabled()) {
+        await logoutFromSSO()
+      } else {
+        router.push('/login')
+      }
     },
     /** （已登录状态）获取最新用户信息 */
     async getNewUserInfo() {
@@ -90,6 +105,54 @@ export const useUserStore = defineStore('pure-user', {
     },
     /** 刷新`token` */
     async handRefreshToken() {
+      const tokenData = getToken()
+
+      // 如果是SSO登录且有refreshToken，使用SSO的refreshToken API
+      if ((await isSSOEnabled()) && tokenData?.refreshToken) {
+        try {
+          const response = await postSsoRefresh({
+            refreshToken: tokenData.refreshToken
+          })
+
+          if (response.result?.accessToken) {
+            // 更新token数据
+            // 优先使用后端返回的过期时间，否则使用固定时间或旧值
+            let expires: Date
+
+            if (response.result.expireTime) {
+              // 使用后端返回的过期时间
+              expires = new Date(response.result.expireTime)
+            } else if (response.result.refreshToken) {
+              // 如果没有返回过期时间但有新的 refreshToken，默认 15 分钟
+              expires = new Date(Date.now() + 15 * 60 * 1000)
+            } else {
+              // 保持旧的过期时间
+              expires = new Date(tokenData.expires)
+            }
+
+            const newTokenData: DataInfo<Date> = {
+              token: response.result.accessToken,
+              userInfo: tokenData.userInfo,
+              expires,
+              refreshToken:
+                response.result.refreshToken || tokenData.refreshToken
+            }
+
+            setToken(newTokenData)
+            return response.result.accessToken
+          }
+
+          console.error('Invalid SSO refresh response')
+          this.logOut()
+          return Promise.reject('Invalid SSO refresh response')
+        } catch (error) {
+          console.error('SSO token refresh failed:', error)
+          this.logOut()
+          return Promise.reject(error)
+        }
+      }
+
+      // 保持原有逻辑（非SSO或没有refreshToken的情况）
       return Promise.resolve(getToken().token)
     },
     /** 启动用户信息轮询 */
