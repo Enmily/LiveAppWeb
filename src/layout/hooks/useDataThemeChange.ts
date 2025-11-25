@@ -1,4 +1,5 @@
 import { darken, lighten, storageLocal, useGlobal } from '@pureadmin/utils'
+import { isSSOEnabled, redirectToSSOLogin } from '@/utils/sso'
 import { resetRouter, router } from '@/router'
 import { getConfig } from '@/config'
 import { ref } from 'vue'
@@ -112,7 +113,7 @@ export function useDataThemeChange() {
   }
 
   /** 清空缓存并返回登录页 */
-  function onReset() {
+  async function onReset() {
     removeToken()
     storageLocal().clear()
     const { Grey, Weak, MultiTagsCache, EpThemeColor, Layout } = getConfig()
@@ -122,7 +123,12 @@ export function useDataThemeChange() {
     useMultiTagsStoreHook().multiTagsCacheChange(MultiTagsCache)
     toggleClass(Grey, 'html-grey', document.querySelector('html'))
     toggleClass(Weak, 'html-weakness', document.querySelector('html'))
-    router.push('/login')
+    // router.push('/login')
+    if (await isSSOEnabled()) {
+      await redirectToSSOLogin()
+    } else {
+      router.push('/login')
+    }
     useMultiTagsStoreHook().handleTags('equal', [...routerArrays])
     resetRouter()
   }

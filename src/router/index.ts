@@ -251,6 +251,11 @@ router.beforeEach(async (to: ToRouteType, _from, next) => {
         next({ path: '/login' })
       }
     } else {
+      // 访问 /login 页面，如果启用了 SSO，跳转到 SSO 登录
+      if (await isSSOEnabled()) {
+        await redirectToSSOLogin()
+        return
+      }
       next()
     }
   }
