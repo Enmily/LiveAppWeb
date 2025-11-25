@@ -1,6 +1,6 @@
 import {
   type DataInfo,
-  getToken,
+  // getToken,
   multipleTabsKey,
   removeToken,
   userKey
@@ -229,20 +229,21 @@ router.beforeEach(async (to: ToRouteType, _from, next) => {
         next()
       } else {
         // 如果存在token（即使暂时没有userInfo），优先尝试拉取用户信息，避免SSO回调后立刻再次跳转SSO
-        const tokenData = getToken()
+        // const tokenData = getToken()
 
-        if (tokenData?.token) {
-          try {
-            await useUserStoreHook().getNewUserInfo()
-            toCorrectRoute()
-            return
-          } catch {
-            // 拉取失败再按原逻辑处理
-          }
-        }
+        // if (tokenData?.token) {
+        //   try {
+        //     await useUserStoreHook().getNewUserInfo()
+        //     toCorrectRoute()
+        //     return
+        //   } catch {
+        //     // 拉取失败再按原逻辑处理
+        //   }
+        // }
         // 避免刷新过程中误清 token
         // 如果启用了SSO且不在SSO白名单中，跳转到SSO登录
         if ((await isSSOEnabled()) && ssoWhiteList.indexOf(to.path) === -1) {
+          removeToken()
           await redirectToSSOLogin()
           return
         }

@@ -69,18 +69,14 @@ export function setToken(data: DataInfo<Date>) {
   const cookieString = JSON.stringify({ token, expires, refreshToken })
 
   console.log('cookieString', cookieString, expires)
-  if (expires > 0) {
-    // 计算 Cookie 过期时间（天数），添加最小值保护，避免负数或过小的值
-    const cookieExpiresDays = Math.max((expires - Date.now()) / 86400000, 0.01)
+  expires > 0
+    ? Cookies.set(TokenKey, cookieString, {
+        expires: (expires - Date.now()) / 86400000
+      })
+    : Cookies.set(TokenKey, cookieString, {
+        expires: 2
+      })
 
-    Cookies.set(TokenKey, cookieString, {
-      expires: cookieExpiresDays
-    })
-  } else {
-    Cookies.set(TokenKey, cookieString, {
-      expires: 2
-    })
-  }
   console.log('Cookies.get(TokenKey)', Cookies.get(TokenKey))
 
   Cookies.set(
