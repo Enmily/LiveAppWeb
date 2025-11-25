@@ -89,6 +89,11 @@ export const getMenuList = () =>
     .request<BaseResponse<MenuItem[]>>('get', '/api/menu/list')
     .then(checkResponse)
 
+export const getAllMenuList = () =>
+  http
+    .request<BaseResponse<MenuItem[]>>('get', '/api/menu/getAllMenuList')
+    .then(checkResponse)
+
 /** 系统管理-角色管理-新增菜单 */
 export const addMenu = (data: MenuItemForm) =>
   http

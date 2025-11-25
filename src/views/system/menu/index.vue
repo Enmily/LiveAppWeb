@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MenuItem, MenuTreeItem } from '../types'
-import { deleteMenu, getMenuList } from '@/api/system'
+import { deleteMenu, getAllMenuList } from '@/api/system'
 import { Icon } from '@iconify/vue'
 import MenuModal from './components/MenuModal.vue'
 import { cloneDeep } from '@pureadmin/utils'
@@ -31,7 +31,7 @@ const { loading, tableData, headerCellStyle, fetchData } = useTable({
   searchParams: searchForm,
   isPagination: false,
   fetchNonPaginationApi: () =>
-    getMenuList().then(res => ({
+    getAllMenuList().then(res => ({
       success: true,
       message: res.message,
       code: res.resultCode,
@@ -97,7 +97,7 @@ const onSearch = () => {
   }
 
   loading.value = true
-  getMenuList()
+  getAllMenuList()
     .then(res => {
       const records = res.result || []
       let newData = records

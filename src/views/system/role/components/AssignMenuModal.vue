@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MenuTreeItem, RoleItem } from '../../types'
-import { assignMenus, getMenuList } from '@/api/system'
+import { assignMenus, getAllMenuList } from '@/api/system'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { ElTreeV2 } from 'element-plus'
 import { handleTree } from '@/utils/tree'
@@ -71,7 +71,7 @@ const onQueryChanged = (query: string) => {
 const filterMethod = (query: string, node: any) => t(node.title).includes(query)
 
 onMounted(() => {
-  getMenuList()
+  getAllMenuList()
     .then(({ result }) => {
       treeIds.value = result.map(item => item.id)
       treeData.value = handleTree(result)
