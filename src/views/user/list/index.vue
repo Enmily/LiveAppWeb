@@ -62,7 +62,7 @@ const clearSelection = () => {
 }
 
 const searchForm = ref<UserListSearchParams>({
-  status: '0',
+  status: null,
   minAge: null,
   maxAge: null
 })

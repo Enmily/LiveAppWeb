@@ -162,7 +162,7 @@ defineExpose({ addAnchor, editAnchor })
       </el-form-item>
 
       <el-form-item
-        :label="t('anchorList.unionName')"
+        :label="t('anchorList.publicLeaderUid')"
         prop="unionId"
       >
         <el-select
@@ -173,7 +173,7 @@ defineExpose({ addAnchor, editAnchor })
           <el-option
             v-for="item in props.unionList"
             :key="item.id"
-            :label="item.name"
+            :label="item.idNum"
             :value="item.id"
           />
         </el-select>
