@@ -26,3 +26,4 @@ wallet:
     sortPriority: Sort Priority
     testAccount: Test Account
     supportGoldMerchantTransfer: Support Gold Merchant Transfer
+    parentMerchantId: Parent Merchant ID

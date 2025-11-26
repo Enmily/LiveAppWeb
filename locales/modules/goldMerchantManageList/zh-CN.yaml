@@ -26,3 +26,4 @@ wallet:
     sortPriority: 排序优先级
     testAccount: 测试账号
     supportGoldMerchantTransfer: 是否支持币商金币转积分
+    parentMerchantId: 上级币商 ID

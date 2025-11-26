@@ -101,6 +101,16 @@ export const getTableColumns = (): TableColumnList => [
     minWidth: 100
   },
   {
+    label: t('common.parentMerchant'),
+    prop: 'parentNickname',
+    minWidth: 120
+  },
+  {
+    label: t('wallet.goldMerchantManageList.parentMerchantId'),
+    prop: 'parentIdNum',
+    minWidth: 120
+  },
+  {
     label: t('wallet.goldMerchantManageList.maxChildNum'),
     prop: 'maxChildNum',
     minWidth: 140
