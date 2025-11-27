@@ -9,10 +9,15 @@ import type {
   PureHttpResponse,
   RequestMethods
 } from './types.d'
-import { formatToken, getToken } from '@/utils/auth'
 import NProgress from '../progress'
 import { stringify } from 'qs'
+
 import { useUserStoreHook } from '@/store/modules/user'
+
+import { formatToken, getToken } from '@/utils/auth'
+import { isSSOEnabled } from '@/utils/sso'
+
+type RequestWithRetry = PureHttpRequestConfig & { _retry?: boolean }
 
 // 相关配置请参考：www.axios-js.com/zh-cn/docs/#axios-request-config-1
 const defaultConfig: AxiosRequestConfig = {
@@ -151,16 +156,44 @@ class PureHttp {
         }
         return response.data
       },
-      (error: PureHttpError) => {
+      async (error: PureHttpError) => {
         const $error = error
 
         $error.isCancelRequest = Axios.isCancel($error)
         // 关闭进度条动画
         NProgress.done()
+        const ssoEnabled = await isSSOEnabled()
+
+        const originalRequest = ($error.config as RequestWithRetry) ?? undefined
+
+        if (
+          ssoEnabled &&
+          error.response?.status === 401 &&
+          originalRequest &&
+          !originalRequest._retry
+        ) {
+          originalRequest._retry = true
+
+          return useUserStoreHook()
+            .handRefreshToken()
+            .then(token => {
+              if (originalRequest.headers) {
+                originalRequest.headers['Authorization'] = formatToken(token)
+              }
+              return PureHttp.axiosInstance.request(originalRequest)
+            })
+            .catch(refreshError => {
+              console.error(
+                'Refresh token failed on 401 response:',
+                refreshError
+              )
+              useUserStoreHook().logOut()
+              return Promise.reject($error)
+            })
+        }
 
         // 处理401未授权错误 - 登录已过期
         if (error.response?.status === 401) {
-          // 清除用户信息并跳转到登录页面
           useUserStoreHook().logOut()
           return Promise.reject($error)
         }

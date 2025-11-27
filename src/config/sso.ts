@@ -24,7 +24,11 @@ let RUNTIME_SSO_ENABLED: boolean | null = null
 
 /** SSO开关缓存key */
 const SSO_ENABLED_CACHE_KEY = 'sso-enabled-cache'
-const SSO_SERVER_URL = 'https://sso-manage.dimivolve.com/sso/auth/wecom/qrcode'
+const TEST_SSO_HOST_MODES = new Set(['test', 'development', 'staging'])
+const SSO_HOST = TEST_SSO_HOST_MODES.has(import.meta.env.MODE)
+  ? 'https://sso-manage-test.dimivolve.com'
+  : 'https://sso-manage.dimivolve.com'
+const SSO_SERVER_URL = `${SSO_HOST}/sso/auth/wecom/qrcode`
 
 /**
  * 从URL参数获取SSO开关
@@ -138,7 +142,7 @@ export async function getSSOConfig(): Promise<SSOConfig> {
   // 基础配置（从.env获取）
   const baseConfig: SSOConfig = {
     enabled: import.meta.env.VITE_SSO_ENABLED === 'true',
-    serverUrl: import.meta.env.VITE_SSO_SERVER_URL || SSO_SERVER_URL,
+    serverUrl: SSO_SERVER_URL,
     subsystem: import.meta.env.VITE_SSO_APP_ID || 'new-admin',
     loginPath: '/login',
     redirectUri: `${window.location.href}`
@@ -206,7 +210,7 @@ export function getSSOConfigSync(): SSOConfig {
   // 基础配置（从.env获取）
   const baseConfig: SSOConfig = {
     enabled: import.meta.env.VITE_SSO_ENABLED === 'true',
-    serverUrl: import.meta.env.VITE_SSO_SERVER_URL || SSO_SERVER_URL,
+    serverUrl: SSO_SERVER_URL,
     subsystem: import.meta.env.VITE_SSO_APP_ID || 'new-admin',
     loginPath: '/login',
     redirectUri: `${window.location.href}`
@@ -227,18 +231,3 @@ export function getSSOConfigSync(): SSOConfig {
 
   return baseConfig
 }
-
-/**
- * 环境变量配置说明
- * 
- * 在 .env 文件中添加以下配置：
-
- * # SSO Configuration
- * VITE_SSO_ENABLED=true                    # 是否启用SSO
- * VITE_SSO_SERVER_URL=https://sso-manage.dimivolve.com/sso/auth/wecom/qrcode  # SSO服务器地址
- * VITE_SSO_APP_ID=new-admin           # 应用ID
- * 
- * 使用示例：
- * 1. 开发环境：VITE_SSO_ENABLED=false（使用本地登录）
- * 2. 生产环境：VITE_SSO_ENABLED=true（使用SSO登录）
- */

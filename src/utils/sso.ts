@@ -104,7 +104,7 @@ export async function handleSSOCallback(): Promise<boolean> {
       userInfo: null, // 用户信息通过接口获取
       expires: params.expires
         ? new Date(parseInt(params.expires))
-        : new Date(Date.now() + 15 * 60 * 1000),
+        : new Date(Date.now() + 24 * 60 * 60 * 1000),
       refreshToken: params.sso_refresh_token
     }
 

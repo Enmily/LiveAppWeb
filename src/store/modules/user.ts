@@ -123,8 +123,8 @@ export const useUserStore = defineStore('pure-user', {
               // 使用后端返回的过期时间
               expires = new Date(response.result.expireTime)
             } else if (response.result.refreshToken) {
-              // 如果没有返回过期时间但有新的 refreshToken，默认 15 分钟
-              expires = new Date(Date.now() + 15 * 60 * 1000)
+              // 如果没有返回过期时间但有新的 refreshToken，默认 1 天
+              expires = new Date(Date.now() + 24 * 60 * 60 * 1000)
             } else {
               // 保持旧的过期时间
               expires = new Date(tokenData.expires)
