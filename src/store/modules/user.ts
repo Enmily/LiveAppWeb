@@ -17,7 +17,7 @@ import {
 } from '../utils'
 
 import { getUserInfo, postLogin } from '@/api/user'
-import { isSSOEnabled, logoutFromSSO } from '@/utils/sso'
+import { isSSOEnabled, redirectToSSOLogin } from '@/utils/sso'
 import { postSsoRefresh } from '@/api/sso'
 
 import type { LoginParams } from '@/api/user'
@@ -85,7 +85,7 @@ export const useUserStore = defineStore('pure-user', {
 
       // 如果启用了SSO，使用SSO登出
       if (await isSSOEnabled()) {
-        await logoutFromSSO()
+        await redirectToSSOLogin()
       } else {
         router.push('/login')
       }
