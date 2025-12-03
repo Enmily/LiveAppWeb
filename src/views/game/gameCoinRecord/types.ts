@@ -10,6 +10,8 @@ export enum GameCoinTypeEnum {
   /** 充值退款 */
   // PAY_REFUND = 22, // 二期功能，暂时注释
   /** 活动 */
+  /** 额度解冻 */
+  UNFREEZE = 22,
   ACTIVITY = 23
 }
 

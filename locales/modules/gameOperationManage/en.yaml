@@ -1,6 +1,9 @@
 game:
   operationManage:
     # Basic fields
+    threshold: Unfreeze Amount
+    manualUnlock: Manual Unlock
+    maxUnlockAmount: Max Unlock Amount
     edit: Edit Operation Management
     taskId: Task ID
     userId: User ID
@@ -11,10 +14,23 @@ game:
     operator: Operator
     isThreshold: Modify Frozen Amount
     isLock: Unlock Status
-
-    # Unlock status
+    hasDeducted: Has Deducted
+    expired: Expired
+    used: Used
+    using: Using
+    unlocking: Unlocking
     unlocked: Unlocked
     locked: Locked
+
+    coinType: Coin Type
+    sendCoins: Send Coins
+    remainCoins: Remain Coins
+    availableTime: Available Time
+    expireTime: Expire Time
+    availableCoins: Available Coins
+    frozenCoins: Frozen Coins
+    availableTimeExpired: Expired
+    availableTimeValid: Valid
 
     # Operations
     options:

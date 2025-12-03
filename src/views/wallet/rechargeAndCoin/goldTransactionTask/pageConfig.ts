@@ -1,6 +1,18 @@
+import dayjs from 'dayjs'
 import { hasAuth } from '@/router/utils'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
+
+export const sendTimeTypeOptions = [
+  {
+    label: 'utc+3',
+    value: 'UTC+3'
+  },
+  {
+    label: 'utc+8',
+    value: 'UTC+8'
+  }
+]
 
 export const getStatusOptions = () => [
   {
@@ -36,9 +48,8 @@ export const getStatusOptions = () => [
 export const getDefaultGoldTypeMap = () => ({
   1: t('goldTransactionTask.goldType.gold'),
   2: t('goldTransactionTask.goldType.integral'),
-  3: t('goldTransactionTask.goldType.coin')
-  // 4: '游戏币',
-  // 5: '币商游戏币'
+  3: t('goldTransactionTask.goldType.coin'),
+  4: t('goldTransactionTask.goldType.gameCoin')
 })
 
 export const getDefaultGoldTypeOptions = () => [
@@ -53,16 +64,11 @@ export const getDefaultGoldTypeOptions = () => [
   {
     label: t('goldTransactionTask.goldType.coin'),
     value: 3
+  },
+  {
+    label: t('goldTransactionTask.goldType.gameCoin'),
+    value: 4
   }
-  // 游戏相关的
-  // {
-  //   label: '游戏币',
-  //   value: 4
-  // },
-  // {
-  //   label: '币商游戏币',
-  //   value: 5
-  // }
 ]
 
 // 获取货币类型选项
@@ -231,6 +237,63 @@ export const getOperationReasonOptions = (
         }
       ]
     }
+
+    if (currencyType === 4 && operationType === 1) {
+      // 如果货币类型是游戏币并且操作类型是增加(1)
+      return [
+        {
+          label: t('goldTransactionTask.userIncentive'),
+          value: 'GAME_COIN_INC_USER_INCENTIVES'
+        },
+        {
+          label: t('goldTransactionTask.userCompensation'),
+          value: 'GAME_COIN_INC_USER_COMPENSATION'
+        },
+        {
+          label: t('goldTransactionTask.officialRecharge'),
+          value: 'GAME_COIN_INC_OFFICIAL_RECHARGE'
+        },
+        {
+          label: t('goldTransactionTask.balanceModification'),
+          value: 'GAME_COIN_INC_CHANGE_BALANCE'
+        },
+        {
+          label: t('goldTransactionTask.test'),
+          value: 'GAME_COIN_INC_TEST'
+        },
+        {
+          label: t('goldTransactionTask.custom'),
+          value: 'custom'
+        }
+      ]
+    }
+
+    // 如果货币类型是游戏币并且操作类型是减少(2)
+    if (currencyType === 4 && operationType === 2) {
+      return [
+        {
+          label: t('goldTransactionTask.badReturnAdd'),
+          value: 'GAME_COIN_DEC_CHARGE_BACK'
+        },
+        {
+          label: t('goldTransactionTask.misIssueDeduction'),
+          value: 'GAME_COIN_DEC_WRONG_GRANT'
+        },
+        {
+          label: t('goldTransactionTask.officialRefund'),
+          value: 'GAME_COIN_DEC_OFFICIAL_REFUND'
+        },
+        {
+          label: t('goldTransactionTask.testDeduction'),
+          value: 'GAME_COIN_DEC_TEST'
+        },
+        {
+          label: t('goldTransactionTask.custom'),
+          value: 'custom'
+        }
+      ]
+    }
+
     return []
   }
   if (hasAuth('content:hrPersonReasonOption:goldTransactionTask')) {
@@ -438,39 +501,26 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('goldTransactionTask.availableBalance'),
     prop: 'withdrawablePointsBalance',
-    minWidth: 90
+    minWidth: 90,
+    formatter: row =>
+      row.currencyType === 4
+        ? row?.unLockGameCoinBalance
+        : row?.withdrawablePointsBalance
   },
   {
     label: t('goldTransactionTask.frozenBalance'),
     prop: 'delayedPointsBalance',
-    minWidth: 90
+    minWidth: 90,
+    formatter: row =>
+      row.currencyType === 4
+        ? row?.lockGameCoinBalance
+        : row.delayedPointsBalance
   },
   {
     label: t('goldTransactionTask.totalBalance'),
     minWidth: 90,
     slot: 'allCountSlot'
   },
-  // 游戏币相关的
-  // {
-  //   label: '解锁余额',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
-  // {
-  //   label: '冻结余额',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
-  // {
-  //   label: '总余额',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
-  // {
-  //   label: '有效期',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
   {
     label: t('goldTransactionTask.operationReason'),
     prop: 'operationReason',
@@ -486,6 +536,37 @@ export const getTableColumns = (): TableColumnList => [
     prop: 'operationTitle',
     minWidth: 120
   },
+  {
+    label: t('goldTransactionTask.validPeriod'),
+    slot: 'validPeriodSlot',
+    minWidth: 120
+  },
+  {
+    label: t('goldTransactionTask.isPopup'),
+    prop: 'showPopup',
+    slot: 'showPopupSlot',
+    minWidth: 100
+  },
+  {
+    label: t('goldTransactionTask.timedIssue'),
+    prop: 'scheduled',
+    minWidth: 90,
+    formatter: (row: any) =>
+      row.scheduled
+        ? dayjs(row.sendTime).format('YYYY-MM-DD HH:mm:ss')
+        : t('common.no')
+  },
+  // {
+  //   label: t('goldTransactionTask.timeZone'),
+  //   prop: 'timeZone',
+  //   minWidth: 100,
+  //   formatter: row => (row.scheduled ? row.timeZone : '/')
+  // },
+  // {
+  //   label: t('goldTransactionTask.utc8SendTime'),
+  //   prop: 'utc8SendTime',
+  //   minWidth: 130
+  // },
   {
     label: t('goldTransactionTask.time'),
     prop: 'createdAt',
@@ -519,3 +600,17 @@ export const getTableColumns = (): TableColumnList => [
     slot: 'operation'
   }
 ]
+
+export const CUSTOM_OPERATION_REASON_MAP: Record<string, string> = {
+  '1-1': 'GOLD_INC_CUSTOM',
+  '1-2': 'GOLD_DEC_CUSTOM',
+  '2-1': 'POINT_INC_CUSTOM',
+  '2-2': 'POINT_DEC_CUSTOM',
+  '4-1': 'GAME_COIN_INC_CUSTOM',
+  '4-2': 'GAME_COIN_DEC_CUSTOM'
+}
+
+export const CUSTOM_CHANNEL_MAP: Record<string, string> = {
+  '3-1': 'MG_INC_CHANNEL_CUSTOM',
+  '3-2': 'MG_DEC_CHANNEL_CUSTOM'
+}

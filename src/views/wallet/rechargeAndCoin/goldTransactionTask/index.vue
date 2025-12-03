@@ -1,5 +1,14 @@
 <script lang="ts" setup>
 import {
+  CUSTOM_CHANNEL_MAP,
+  CUSTOM_OPERATION_REASON_MAP,
+  getOperationReasonOptions,
+  getPayTypeOperation,
+  getSearchColumns,
+  getStatusOptions,
+  getTableColumns
+} from './pageConfig'
+import {
   cancelAllTaskApi,
   cancelTaskApi,
   downloadFile,
@@ -10,16 +19,10 @@ import {
 } from '@/api/wallet/goldTransactionTask'
 import { computed, ref, watch } from 'vue'
 import { downloadBlob, optionArrayToMap } from '@kiti/utils'
-import {
-  getOperationReasonOptions,
-  getPayTypeOperation,
-  getSearchColumns,
-  getStatusOptions,
-  getTableColumns
-} from './pageConfig'
 import BatchUploadModal from './components/BatchUploadModal.vue'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import DownloadModal from './components/DownloadModal.vue'
+import GameCoinValidityInfo from './components/GameCoinValidityInfo.vue'
 import { QuestionFilled } from '@element-plus/icons-vue'
 import SingleIssueModal from './components/SingleIssueModal.vue'
 import dayjs from 'dayjs'
@@ -81,23 +84,21 @@ const formatCustom = params => {
 
   // 操作原因选自定义的处理
   if (params.operationReasonCode === 'custom') {
-    if (params.currencyType === 1 && params.operationType === 1) {
-      realOperationReasonCode = 'GOLD_INC_CUSTOM'
-    } else if (params.currencyType === 1 && params.operationType === 2) {
-      realOperationReasonCode = 'GOLD_DEC_CUSTOM'
-    } else if (params.currencyType === 2 && params.operationType === 1) {
-      realOperationReasonCode = 'POINT_INC_CUSTOM'
-    } else if (params.currencyType === 2 && params.operationType === 2) {
-      realOperationReasonCode = 'POINT_DEC_CUSTOM'
+    const key = `${params.currencyType}-${params.operationType}`
+    const mapped = CUSTOM_OPERATION_REASON_MAP[key]
+
+    if (mapped) {
+      realOperationReasonCode = mapped
     }
   }
 
   // 渠道选自定义处理
   if (params.operationChannelCode === 'custom') {
-    if (params.currencyType === 3 && params.operationType === 1) {
-      realOperationChannelCode = 'MG_INC_CHANNEL_CUSTOM'
-    } else if (params.currencyType === 3 && params.operationType === 2) {
-      realOperationChannelCode = 'MG_DEC_CHANNEL_CUSTOM'
+    const key = `${params.currencyType}-${params.operationType}`
+    const mapped = CUSTOM_CHANNEL_MAP[key]
+
+    if (mapped) {
+      realOperationChannelCode = mapped
     }
   }
 
@@ -424,18 +425,28 @@ const searchColumns = computed(() =>
                 </div>
               </div>
 
-              <div v-else>
-                <el-text
-                  v-if="row.operationType === 2"
-                  type="danger"
-                >
-                  {{ row.amount }}
-                </el-text>
+              <div v-else-if="row.currencyType === 4">
+                <div>
+                  {{ t('goldTransactionTask.availableBalance') }}:
+                  <el-text
+                    :type="row.operationType === 2 ? 'danger' : 'success'"
+                  >
+                    {{ row.unLockGameCoin }}
+                  </el-text>
+                </div>
 
-                <el-text
-                  v-else-if="row.operationType === 1"
-                  type="success"
-                >
+                <div>
+                  {{ t('goldTransactionTask.frozenBalance') }}:
+                  <el-text
+                    :type="row.operationType === 2 ? 'danger' : 'success'"
+                  >
+                    {{ row.lockGameCoin }}
+                  </el-text>
+                </div>
+              </div>
+
+              <div v-else>
+                <el-text :type="row.operationType === 2 ? 'danger' : 'success'">
                   {{ row.amount }}
                 </el-text>
               </div>
@@ -444,13 +455,36 @@ const searchColumns = computed(() =>
             <template #allCountSlot="{ row }">
               <el-text
                 v-if="row.totalBalance < 0"
-                class="mx-1"
                 type="danger"
               >
                 {{ row.totalBalance }}
               </el-text>
 
               <span v-else>{{ row.totalBalance }}</span>
+            </template>
+
+            <template #validPeriodSlot="{ row }">
+              <template v-if="row.currencyType === 4">
+                <GameCoinValidityInfo :row="row" />
+              </template>
+
+              <div v-else>/</div>
+            </template>
+
+            <template #showPopupSlot="{ row }">
+              <div v-if="row.currencyType === 4 && row.operationType === 1">
+                <div>
+                  {{ t('goldTransactionTask.unLockGameCoinShowPopup') }}:
+                  {{ row.unLockGameCoinPop ? t('common.yes') : t('common.no') }}
+                </div>
+
+                <div>
+                  {{ t('goldTransactionTask.lockGameCoinShowPopup') }}:
+                  {{ row.lockGameCoinPop ? t('common.yes') : t('common.no') }}
+                </div>
+              </div>
+
+              <span v-else>/</span>
             </template>
 
             <template #statusSlot="{ row }">

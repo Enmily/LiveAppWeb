@@ -22,6 +22,16 @@ goldTransactionApproval:
   delayedChangeAmount: Frozen Balance
   allCount: Total Balance
   fail: Issuance Failed
+  validPeriod: Valid Period
+  availableBalanceExpireTime: Available Balance Expire Time
+  frozenBalanceExpireTime: Frozen Balance Expire Time
+  availableBalanceValidPeriod: Available Balance Valid Period
+  frozenBalanceValidPeriod: Frozen Balance Valid Period
+  unLockGameCoinShowPopup: Unlock Game Coin Show Popup
+  lockGameCoinShowPopup: Lock Game Coin Show Popup
+  isPopup: Is Popup
+  permanent: Permanent
+  day: Day
 
   # Buttons
   pass: Pass
@@ -56,6 +66,7 @@ goldTransactionApproval:
   coinWithdrawalDeduction: Reseller Withdrawal Deduction
   officialIssue: Official Distribution
   backgroundDeduction: Backend Deduction
+  userIncentive: User Incentive
 
   # Buy Channels
   userRecharge: User Recharge
@@ -64,8 +75,10 @@ goldTransactionApproval:
   agentCommissionRecharge: Agent Commission Recharge
   bankAccountRechargeDeduction: Bank Account Recharge Deduction
   agentCommissionRechargeDeduction: Agent Commission Recharge Deduction
+  tips: Please refresh the page after 5 minutes to view the latest issuance status!
 
   goldType:
     gold: Coins
     integral: Points
     coin: Reseller Coins
+    gameCoin: Game Coin

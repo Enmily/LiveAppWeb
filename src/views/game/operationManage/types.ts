@@ -58,16 +58,17 @@ export interface OperationManageItem {
   dateTime: string
   /** 更新人 */
   updateUser: string
+  coinType: number
+  status: number
+  availableType: number
+  expireTime: string
+  createTime: string
 }
 
 /** 统一操作接口参数（支持修改门槛和解锁） */
 export interface OperationManageActionParams {
   /** 记录id */
   id: number
-  /** 是否修改门槛 0-否 1-是 */
-  isThreshold: IsThresholdStatus
-  /** 修改门槛金额（当isThreshold为1时必填） */
-  threshold?: number
-  /** 是否解锁 0-否 1-是 */
-  isLock: isLockStatus
+  /** 操作金额 */
+  amount: number
 }

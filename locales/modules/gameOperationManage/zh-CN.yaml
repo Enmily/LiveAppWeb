@@ -1,6 +1,9 @@
 game:
   operationManage:
     # 基本字段
+    threshold: 解冻额
+    manualUnlock: 人工解冻
+    maxUnlockAmount: 最大可解冻：
     edit: 编辑运营管理
     taskId: 任务ID
     userId: 用户ID
@@ -11,10 +14,23 @@ game:
     operator: 操作人
     isThreshold: 是否修改冻结额度
     isLock: 是否解锁
-
-    # 解锁状态
+    hasDeducted: 已扣除
+    expired: 已过期
+    used: 已使用
+    using: 使用中
+    unlocking: 解锁中
     unlocked: 已解锁
     locked: 已锁定
+
+    coinType: 额度类型
+    sendCoins: 发放额度
+    remainCoins: 剩余额度
+    availableTime: 有效期
+    expireTime: 发放时间-永久
+    availableCoins: 可用额度
+    frozenCoins: 冻结额度
+    availableTimeExpired: 过期
+    availableTimeValid: 有效
 
     # 操作相关
     options:
@@ -52,7 +68,7 @@ game:
 
     # 消息
     messages:
-      thresholdTooHigh: 冻结额度过高，最大值为 {max}
+      thresholdTooHigh: 解冻额最大值为 {max}
       unlockConfirm: 确认解锁此项目？
       editFailed: 编辑失败
       noChanges: 没有变更

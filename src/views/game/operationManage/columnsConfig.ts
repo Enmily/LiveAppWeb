@@ -1,66 +1,73 @@
-import { type OperationManageItem, isLockStatus } from './types'
-import { ElTag } from 'element-plus'
-import { h } from 'vue'
+import type { OperationManageItem } from './types'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
+
+const getCoinTypeOption = () => [
+  { label: t('game.operationManage.availableCoins'), value: 0 },
+  { label: t('game.operationManage.frozenCoins'), value: 1 }
+]
+
+const getAvailableTypeOption = () => [
+  { label: t('game.operationManage.availableTimeExpired'), value: 2 },
+  { label: t('game.operationManage.availableTimeValid'), value: 1 }
+]
 
 export const getSearchColumns = (): SearchColumns => [
   {
     label: t('game.operationManage.taskId'),
-    prop: 'id',
-    fieldProps: {
-      placeholder: t('game.operationManage.placeholder.taskId')
-    }
+    prop: 'id'
   },
   {
     label: t('game.operationManage.userId'),
-    prop: 'userId',
-    fieldProps: {
-      placeholder: t('game.operationManage.placeholder.userId')
-    }
+    prop: 'userId'
   },
   {
-    label: t('game.operationManage.rewardAmount'),
-    prop: 'amount',
-    fieldProps: {
-      placeholder: t('game.operationManage.placeholder.rewardAmount')
-    }
-  },
-  {
-    label: t('game.operationManage.unlock'),
-    prop: 'isLock',
+    label: t('game.operationManage.coinType'),
+    prop: 'coinType',
     valueType: 'select',
-    options: getisLockOptions(),
+    options: getCoinTypeOption(),
     fieldProps: {
-      placeholder: t('game.operationManage.placeholder.unlock'),
       clearable: true
     }
   },
   {
-    label: t('game.operationManage.date'),
-    prop: 'timeRange',
-    valueType: 'date-picker',
+    label: t('game.operationManage.sendCoins'),
+    prop: 'sendCoins'
+  },
+  {
+    label: t('game.operationManage.remainCoins'),
+    prop: 'remainCoins'
+  },
+  {
+    label: t('game.operationManage.availableTime'),
+    prop: 'availableType',
+    valueType: 'select',
+    options: getAvailableTypeOption(),
     fieldProps: {
-      type: 'daterange',
-      startPlaceholder: t('game.operationManage.placeholder.startTime'),
-      endPlaceholder: t('game.operationManage.placeholder.endTime'),
-      clearable: true,
-      format: 'YYYY-MM-DD',
-      valueFormat: 'YYYY-MM-DD'
+      clearable: true
+    }
+  },
+  {
+    label: t('common.status'),
+    prop: 'status',
+    valueType: 'select',
+    options: getStatusOption(),
+    fieldProps: {
+      clearable: true
     }
   },
   {
     label: t('game.operationManage.operator'),
-    prop: 'updateUser',
-    fieldProps: {
-      placeholder: t('game.operationManage.placeholder.operator')
-    }
+    prop: 'updateUser'
   }
 ]
 
-const getisLockOptions = () => [
-  { label: t('game.operationManage.unlocked'), value: isLockStatus.UNLOCKED },
-  { label: t('game.operationManage.locked'), value: isLockStatus.LOCKED }
+const getStatusOption = () => [
+  { label: t('game.operationManage.expired'), value: 1 },
+  { label: t('game.operationManage.using'), value: 2 },
+  { label: t('game.operationManage.used'), value: 3 },
+  { label: t('game.operationManage.unlocking'), value: 4 },
+  { label: t('game.operationManage.unlocked'), value: 5 }
 ]
 
 export const getTableColumns = (): TableColumnList => [
@@ -81,40 +88,37 @@ export const getTableColumns = (): TableColumnList => [
     minWidth: 120
   },
   {
-    label: t('game.operationManage.rewardAmount'),
-    prop: 'amount',
+    label: t('game.operationManage.coinType'),
+    prop: 'coinType',
     minWidth: 150,
-    formatter: (row: OperationManageItem) => row.amount + ''
+    formatter: (row: OperationManageItem) =>
+      optionArrayToMap(getCoinTypeOption())[row.coinType] || ''
   },
   {
-    label: t('game.operationManage.unlock'),
-    prop: 'isLock',
+    label: t('game.operationManage.sendCoins'),
+    prop: 'sendCoins',
+    minWidth: 120
+  },
+  {
+    label: t('game.operationManage.remainCoins'),
+    prop: 'remainCoins',
+    minWidth: 120
+  },
+  {
+    label: t('common.status'),
+    prop: 'status',
     width: 100,
-    formatter: (row: OperationManageItem) => {
-      // 创建枚举值到文案的映射
-      const isLockMap = optionArrayToMap(getisLockOptions())
-
-      // 确保 isLock 值能正确映射到枚举
-      const lockStatus = row.isLock as isLockStatus
-
-      return h(
-        ElTag,
-        {
-          type: lockStatus === isLockStatus.UNLOCKED ? 'success' : 'danger'
-        },
-        () =>
-          isLockMap[lockStatus] ||
-          (lockStatus === isLockStatus.UNLOCKED
-            ? t('game.operationManage.unlocked')
-            : t('game.operationManage.locked'))
-      )
-    }
+    formatter: (row: OperationManageItem) =>
+      optionArrayToMap(getStatusOption())[row.status] || ''
   },
   {
-    label: t('game.operationManage.time'),
-    prop: 'dateTime',
-    minWidth: 180,
-    formatter: (row: OperationManageItem) => row.dateTime
+    label: t('game.operationManage.availableTime'),
+    prop: 'availableType',
+    width: 100,
+    formatter: (row: OperationManageItem) =>
+      row.expireTime
+        ? `${row.dateTime}-${row.expireTime}`
+        : t('game.operationManage.expireTime')
   },
   {
     label: t('game.operationManage.operator'),
