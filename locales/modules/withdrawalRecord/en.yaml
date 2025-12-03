@@ -1,0 +1,18 @@
+wallet:
+  withdrawalRecord:
+    tabTitle: Anchor & Union Channel Withdrawal Records
+    orderId: Order ID
+    nickname: Nickname
+    applyTime: Apply Time
+    unionId: Union ID
+    unionName: Union Name
+    bossId: Boss ID
+    bossNickname: Boss Nickname
+    applyIntegral: Apply Points
+    orderStatus: Order Status
+    userWithdrawn: User Withdrawn
+    withdrawSuccess: Withdrawal Success
+    agentRejected: Agent Rejected
+    agentOperateTime: Agent Operate Time
+    officialWithdraw: Official Withdraw
+    confirmOfficialWithdraw: Confirm to officially withdraw this record?

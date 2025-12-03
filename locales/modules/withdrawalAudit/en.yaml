@@ -38,3 +38,4 @@ wallet:
     withdrawStatus: Withdrawal Status
     beneficiaryCurrency: Beneficiary Currency
     localCurrencyFee: Withdrawal Fee (Local Currency)
+    userWithdrawn: User Withdrawn

@@ -1,0 +1,18 @@
+wallet:
+  withdrawalRecord:
+    tabTitle: 主播工会渠道提现记录
+    orderId: 订单 ID
+    nickname: 用户昵称
+    applyTime: 申请时间
+    unionId: 工会 ID
+    unionName: 工会昵称
+    bossId: 工会长 ID
+    bossNickname: 工会长昵称
+    applyIntegral: 申请积分
+    orderStatus: 订单状态
+    userWithdrawn: 用户撤回
+    withdrawSuccess: 提现成功
+    agentRejected: 代理拒收
+    agentOperateTime: 代理操作时间
+    officialWithdraw: 官方撤回
+    confirmOfficialWithdraw: 是否确认官方撤回该笔提现？
