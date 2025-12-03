@@ -106,3 +106,12 @@ export const updateEmail = (data: object) =>
   http.request<ApiBaseResponse>('post', 'zhongben-admin/userEmail/change', {
     data
   })
+
+export const addExemptionTimes = (data: object) =>
+  http.request<ApiBaseResponse>(
+    'post',
+    '/api/auth/verificationCode/addExemptionTimes',
+    {
+      data
+    }
+  )
