@@ -1,12 +1,7 @@
 export interface GameConfigListItem {
   id: number
-  teamsInfo: GameConfigTeamInfo[]
-  rankRewardInfo: GameConfigRankRewardInfo[]
-  activityStartDate: string | Date
-  activityEndDate: string | Date
-  time: [string | Date, string | Date]
+  calendarList: any[]
   region: string
-  /** 状态 */
   status: string
 }
 
@@ -22,10 +17,7 @@ export interface GameConfigRankRewardInfo {
   topRebateRate: string
 }
 export interface GameConfigBasePayload {
-  teamsInfo: GameConfigTeamInfo[]
-  rankRewardInfo: GameConfigRankRewardInfo[]
-  activityStartDate: string | Date
-  activityEndDate: string | Date
+  calendarList: any[]
   region: string
   status: string
 }
@@ -34,4 +26,15 @@ export type GameConfigAddFormData = GameConfigBasePayload
 
 export interface GameConfigEditFormData extends GameConfigBasePayload {
   id: number
+}
+
+export interface GameConfigTeamLeaderOperation {
+  operationType: string
+  teamLeaderNumIds: string
+}
+
+export interface GameConfigMemberOperation {
+  operationType: string
+  teamLeaderNumId: string
+  memberIdNums: string
 }

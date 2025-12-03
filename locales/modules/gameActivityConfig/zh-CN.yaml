@@ -4,7 +4,7 @@ gameActivityConfig:
   activityArea: 活动区域
   teamTotalNum: 团队总计数量
   activityStatus: 活动状态
-  activityOnlineTime: 活动上线时间
+  activityOnlineTime: 活动上线日期（区域时间）
   tr: 土耳其
   me: 中东 ME
   online: 上架
@@ -23,3 +23,31 @@ gameActivityConfig:
   topRebateRate: top返现比例
   rankRewardInfoRequired: 请上传榜单奖励配置
   downloadTemplate: 下载模版
+  specifiedGame: 指定游戏
+  teamOperation: 团队操作
+  memberOperation: 成员操作
+  operationType: 操作类型
+  captainId: 队长ID
+  memberId: 成员ID
+  add: 增加
+  delete: 删除
+  addGame: 新增游戏
+  deleteGame: 删除游戏
+  gameName: 游戏名称
+  rushTime: 冲榜时间（区域时间）
+  todayMultiRoomRebateTime: 今日多人房返利时间段（区域时间）
+  todayMultiRoomRebateDuration: 今日多人房返利时长
+  pleaseSelect: 请选择
+  pleaseUploadFile: 请上传文件
+  removeGroup: 删除活动组
+  teamManage: 团队管理
+  teamName: 团队名称
+  pleaseInputTeamLeaderNumId: 请输入队长ID，多个ID用逗号隔开
+  confirmDeleteTeam: 确认删除队伍吗？
+  confirmDeleteMember: 确认删除ID吗？
+  tips: 提示
+  teamLeaderNumIds: 队长ID：{teamLeaderNumIds}
+  teamLeaderNumId: 队长ID：{teamLeaderNumId}
+  memberIdNums: 成员ID：{memberIdNums}
+  deleteTips: 删除为立即删除，不需要点击保存即生效，确认删除吗?
+
