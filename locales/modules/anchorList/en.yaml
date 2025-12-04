@@ -10,3 +10,6 @@ anchorList:
   fileUploadSuccess: File upload success
   confirmRecovery: Confirm recovery ?
   getUserListFailed: Failed to get user list
+  isPublic: Is Public
+  hasUnion: Has Union
+  noUnion: No Union

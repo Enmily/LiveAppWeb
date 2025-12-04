@@ -3,23 +3,23 @@ import { t } from '@/plugins/i18n'
 export const getSearchColumns = (): SearchColumns => [
   {
     label: t('common.mobile'),
-    prop: 'mobile',
-    valueType: 'copy'
+    prop: 'mobile'
   },
   {
     label: t('common.userNickname'),
-    prop: 'nickname',
-    valueType: 'copy'
+    prop: 'nickname'
   },
   {
     label: t('common.memberID'),
-    prop: 'idNum',
-    valueType: 'copy'
+    prop: 'idNum'
   },
   {
     label: t('common.userId'),
-    prop: 'id',
-    valueType: 'copy'
+    prop: 'id'
+  },
+  {
+    label: '邮箱',
+    prop: 'email'
   },
   {
     label: t('common.sex'),

@@ -221,7 +221,7 @@ export const getTableColumns = (): TableColumnList => [
   },
   {
     label: t('wallet.withdrawalAudit.completeTime'),
-    prop: 'withdrawalTime',
+    prop: 'updateTime',
     width: 90
   }
 ]
