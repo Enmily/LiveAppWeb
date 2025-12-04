@@ -6,6 +6,7 @@ import type {
 import { getSearchColumns, getTableColumns } from './pageConfig'
 import {
   getWithdrawalRecordOfficialRecall,
+  getWithdrawalRecordRecallPreview,
   postWithdrawalRecordPage
 } from '@/api/withdrawalRecord'
 import { ElMessageBox } from 'element-plus'
@@ -84,29 +85,66 @@ const handleExport = async () => {
     })
 }
 
-const handleOfficialWithdraw = (row: WithdrawalRecordTableRow) => {
+// 构建确认消息
+const buildConfirmMessage = (
+  currentPoints: number,
+  withdrawalPoints: number,
+  afterRecallPoints: number
+) =>
+  `
+    <div style="line-height: 1.8;">
+      <div>${t('wallet.withdrawalRecord.realtimeBalance')}: <strong>${currentPoints}</strong></div>
+      <div>${t('wallet.withdrawalRecord.withdrawAmount')}: <strong>${withdrawalPoints}</strong></div>
+      <div>${t('wallet.withdrawalRecord.balanceAfterChange')}: <strong>${afterRecallPoints}</strong></div>
+    </div>
+  `
+
+// 执行撤回操作
+const executeRecall = async (withdrawalId: string) => {
+  const res = await getWithdrawalRecordOfficialRecall({
+    withdrawalId
+  })
+
+  if (res.resultCode === 1) {
+    message(t('tips.operateSuccess'), {
+      type: 'success'
+    })
+    fetchData()
+  } else {
+    message(res.message, { type: 'warning' })
+  }
+}
+
+// 处理确认后的撤回逻辑
+const handleRecallConfirm = async (
+  withdrawalId: string,
+  canRecall: boolean
+) => {
+  if (!canRecall) {
+    message(t('wallet.withdrawalRecord.insufficientPoints'), {
+      type: 'error'
+    })
+    return
+  }
+
+  await executeRecall(withdrawalId)
+}
+
+// 显示确认弹窗
+const showRecallConfirmDialog = (
+  confirmMessage: string,
+  withdrawalId: string,
+  canRecall: boolean
+) => {
   ElMessageBox.confirm(
-    t('wallet.withdrawalRecord.confirmOfficialWithdraw'),
-    t('wallet.withdrawalRecord.officialWithdraw'),
+    confirmMessage,
+    t('wallet.withdrawalRecord.confirmTitle'),
     {
-      type: 'warning'
+      type: 'warning',
+      dangerouslyUseHTMLString: true
     }
   )
-    .then(() =>
-      getWithdrawalRecordOfficialRecall({
-        withdrawalId: row.orderId
-      })
-    )
-    .then(res => {
-      if (res.resultCode === 1) {
-        message(t('tips.operateSuccess'), {
-          type: 'success'
-        })
-        fetchData()
-      } else {
-        message(res.message, { type: 'warning' })
-      }
-    })
+    .then(() => handleRecallConfirm(withdrawalId, canRecall))
     .catch(err => {
       if (err === 'cancel') {
         return
@@ -116,6 +154,38 @@ const handleOfficialWithdraw = (row: WithdrawalRecordTableRow) => {
         type: 'error'
       })
     })
+}
+
+// 主函数：处理官方撤回
+const handleOfficialWithdraw = async (row: WithdrawalRecordTableRow) => {
+  try {
+    const preview = await getWithdrawalRecordRecallPreview({
+      withdrawalId: row.orderId
+    })
+
+    if (preview.resultCode !== 1) {
+      message(preview.message || t('tips.withdrawFailed'), {
+        type: 'error'
+      })
+      return
+    }
+
+    const { currentPoints, withdrawalPoints, afterRecallPoints, canRecall } =
+      preview.result
+
+    const confirmMessage = buildConfirmMessage(
+      currentPoints,
+      withdrawalPoints,
+      afterRecallPoints
+    )
+
+    showRecallConfirmDialog(confirmMessage, row.orderId, canRecall)
+  } catch (error) {
+    console.error(error)
+    message(t('tips.withdrawFailed'), {
+      type: 'error'
+    })
+  }
 }
 </script>
 
@@ -170,8 +240,7 @@ const handleOfficialWithdraw = (row: WithdrawalRecordTableRow) => {
           >
             <template #operation="{ row }">
               <el-button
-                type="primary"
-                link
+                type="danger"
                 @click="handleOfficialWithdraw(row)"
               >
                 {{ t('wallet.withdrawalRecord.officialWithdraw') }}

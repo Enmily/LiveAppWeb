@@ -387,7 +387,142 @@ export const postWithdrawalRecordExport = makeRequest<
 >(postWithdrawalRecordExportRequestConfig)
 
 /**
- * 接口 [官方撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5343) 的 **请求类型**
+ * 接口 [官方撤回前预览&校验（主播提现到公会长）↗](https://yapi.test.4dim.ai/project/76/interface/api/5357) 的 **请求类型**
+ *
+ * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
+ * @标签 `AdminAnchorWithdrawalToUnion`
+ * @请求头 `GET /kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview`
+ */
+export interface GetWithdrawalRecordRecallPreviewRequest {
+  /**
+   * 提现订单ID（anchor_withdrawal_order.id）
+   */
+  withdrawalId: string
+}
+
+/**
+ * 接口 [官方撤回前预览&校验（主播提现到公会长）↗](https://yapi.test.4dim.ai/project/76/interface/api/5357) 的 **返回类型**
+ *
+ * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
+ * @标签 `AdminAnchorWithdrawalToUnion`
+ * @请求头 `GET /kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview`
+ */
+/**
+ * 统一返回包装：BaseResponse<AnchorUnionRecallPreviewVo>
+ */
+export interface GetWithdrawalRecordRecallPreviewResponse {
+  /**
+   * 主状态码（0 通常表示成功，具体以服务端定义为准）
+   */
+  resultCode?: number
+  /**
+   * 子状态码
+   */
+  subCode?: number
+  /**
+   * 提示信息；当余额不足或状态不符合时，会返回如“操作失败，该用户积分不足”等文案
+   */
+  message?: string
+  /**
+   * 时间戳（毫秒字符串）
+   */
+  time?: string
+  /**
+   * 链路追踪ID
+   */
+  traceId?: string
+  /**
+   * 官方撤回前预览结果：工会长实时积分、订单撤回积分、撤回后的积分以及是否允许撤回
+   */
+  result?: {
+    /**
+     * 工会长用户ID
+     */
+    unionBossId?: string
+    /**
+     * 工会长昵称
+     */
+    unionBossNickname?: string
+    /**
+     * 工会长UID（idNum）
+     */
+    unionBossIdNum?: number
+    /**
+     * 工会长当前可提现积分余额（实时查询 unified wallet）
+     */
+    currentPoints?: number
+    /**
+     * 本次提现订单准备撤回的积分
+     */
+    withdrawalPoints?: number
+    /**
+     * 撤回后工会长积分余额 = currentPoints - withdrawalPoints
+     */
+    afterRecallPoints?: number
+    /**
+     * 是否允许撤回：afterRecallPoints >= 0 为 true，否则 false
+     */
+    canRecall?: boolean
+  }
+}
+
+/**
+ * 接口 [官方撤回前预览&校验（主播提现到公会长）↗](https://yapi.test.4dim.ai/project/76/interface/api/5357) 的 **请求配置的类型**
+ *
+ * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
+ * @标签 `AdminAnchorWithdrawalToUnion`
+ * @请求头 `GET /kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview`
+ */
+type GetWithdrawalRecordRecallPreviewRequestConfig = Readonly<
+  RequestConfig<
+    'https://yapi.test.4dim.ai/mock/76',
+    '',
+    '',
+    '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview',
+    undefined,
+    string,
+    'withdrawalId',
+    false
+  >
+>
+
+/**
+ * 接口 [官方撤回前预览&校验（主播提现到公会长）↗](https://yapi.test.4dim.ai/project/76/interface/api/5357) 的 **请求配置**
+ *
+ * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
+ * @标签 `AdminAnchorWithdrawalToUnion`
+ * @请求头 `GET /kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview`
+ */
+const getWithdrawalRecordRecallPreviewRequestConfig: GetWithdrawalRecordRecallPreviewRequestConfig = {
+  mockUrl: mockUrl_0_3_0_0,
+  devUrl: devUrl_0_3_0_0,
+  prodUrl: prodUrl_0_3_0_0,
+  prodPrefix: prodPrefix_0_3_0_0,
+  path: '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview',
+  method: Method.GET,
+  requestBodyType: RequestBodyType.query,
+  responseBodyType: ResponseBodyType.json,
+  dataKey: dataKey_0_3_0_0,
+  paramNames: [],
+  queryNames: ['withdrawalId'],
+  requestDataOptional: false,
+}
+
+/**
+ * 接口 [官方撤回前预览&校验（主播提现到公会长）↗](https://yapi.test.4dim.ai/project/76/interface/api/5357) 的 **请求函数**
+ *
+ * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
+ * @标签 `AdminAnchorWithdrawalToUnion`
+ * @请求头 `GET /kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview`
+ */
+export const getWithdrawalRecordRecallPreview = makeRequest<
+  GetWithdrawalRecordRecallPreviewRequest,
+  GetWithdrawalRecordRecallPreviewResponse,
+  GetWithdrawalRecordRecallPreviewRequestConfig
+>(getWithdrawalRecordRecallPreviewRequestConfig)
+
+/**
+ * 接口 [官方执行撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5364) 的 **请求类型**
  *
  * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
  * @标签 `AdminAnchorWithdrawalToUnion`
@@ -401,7 +536,7 @@ export interface GetWithdrawalRecordOfficialRecallRequest {
 }
 
 /**
- * 接口 [官方撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5343) 的 **返回类型**
+ * 接口 [官方执行撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5364) 的 **返回类型**
  *
  * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
  * @标签 `AdminAnchorWithdrawalToUnion`
@@ -413,17 +548,20 @@ export interface GetWithdrawalRecordOfficialRecallRequest {
 export interface GetWithdrawalRecordOfficialRecallResponse {
   resultCode?: number
   subCode?: number
+  /**
+   * 当工会长积分不足时，这里会返回："操作失败，该用户积分不足"
+   */
   message?: string
   time?: string
   traceId?: string
   /**
-   * 操作是否成功
+   * 撤回是否成功；失败时通常为 false
    */
   result?: boolean
 }
 
 /**
- * 接口 [官方撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5343) 的 **请求配置的类型**
+ * 接口 [官方执行撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5364) 的 **请求配置的类型**
  *
  * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
  * @标签 `AdminAnchorWithdrawalToUnion`
@@ -443,7 +581,7 @@ type GetWithdrawalRecordOfficialRecallRequestConfig = Readonly<
 >
 
 /**
- * 接口 [官方撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5343) 的 **请求配置**
+ * 接口 [官方执行撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5364) 的 **请求配置**
  *
  * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
  * @标签 `AdminAnchorWithdrawalToUnion`
@@ -465,7 +603,7 @@ const getWithdrawalRecordOfficialRecallRequestConfig: GetWithdrawalRecordOfficia
 }
 
 /**
- * 接口 [官方撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5343) 的 **请求函数**
+ * 接口 [官方执行撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5364) 的 **请求函数**
  *
  * @分类 [AdminAnchorWithdrawalToUnion↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_437)
  * @标签 `AdminAnchorWithdrawalToUnion`

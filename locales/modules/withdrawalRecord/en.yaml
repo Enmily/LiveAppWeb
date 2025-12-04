@@ -14,5 +14,10 @@ wallet:
     withdrawSuccess: Withdrawal Success
     agentRejected: Agent Rejected
     agentOperateTime: Agent Operate Time
-    officialWithdraw: Official Withdraw
+    officialWithdraw: Withdraw
     confirmOfficialWithdraw: Confirm to officially withdraw this record?
+    confirmTitle: Secondary Confirmation
+    realtimeBalance: Real-time points balance
+    withdrawAmount: Points to withdraw from this order
+    balanceAfterChange: Union boss points balance after deduction
+    insufficientPoints: Operation failed, insufficient user points
