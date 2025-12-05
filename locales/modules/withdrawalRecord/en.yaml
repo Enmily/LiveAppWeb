@@ -14,7 +14,7 @@ wallet:
     withdrawSuccess: Withdrawal Success
     agentRejected: Agent Rejected
     agentOperateTime: Agent Operate Time
-    officialWithdraw: Withdraw
+    officialWithdraw: Official Withdraw
     confirmOfficialWithdraw: Confirm to officially withdraw this record?
     confirmTitle: Secondary Confirmation
     realtimeBalance: Real-time points balance

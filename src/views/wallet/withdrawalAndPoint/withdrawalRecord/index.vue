@@ -240,6 +240,7 @@ const handleOfficialWithdraw = async (row: WithdrawalRecordTableRow) => {
           >
             <template #operation="{ row }">
               <el-button
+                v-if="row.status === 1"
                 type="danger"
                 @click="handleOfficialWithdraw(row)"
               >

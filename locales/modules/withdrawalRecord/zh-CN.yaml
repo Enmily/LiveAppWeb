@@ -14,7 +14,7 @@ wallet:
     withdrawSuccess: 提现成功
     agentRejected: 代理拒收
     agentOperateTime: 代理操作时间
-    officialWithdraw: 撤回
+    officialWithdraw: 官方撤回
     confirmOfficialWithdraw: 是否确认官方撤回该笔提现？
     confirmTitle: 二次确认
     realtimeBalance: 实时积分余额
