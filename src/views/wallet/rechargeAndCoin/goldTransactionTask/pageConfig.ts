@@ -551,10 +551,7 @@ export const getTableColumns = (): TableColumnList => [
     label: t('goldTransactionTask.timedIssue'),
     prop: 'scheduled',
     minWidth: 90,
-    formatter: (row: any) =>
-      row.scheduled
-        ? dayjs(row.sendTime).format('YYYY-MM-DD HH:mm:ss')
-        : t('common.no')
+    formatter: (row: any) => (row.scheduled ? row.utc8SendTime : t('common.no'))
   },
   // {
   //   label: t('goldTransactionTask.timeZone'),
