@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { getDefaultGoldTypeOptions, getGoldOperationType } from '../pageConfig'
+import GameCoinValidityInfo from './GameCoinValidityInfo.vue'
+import dayjs from 'dayjs'
 import { importConfirmApi } from '@/api/wallet/goldTransactionTask'
 import { message } from '@/utils/message'
 import { optionArrayToMap } from '@kiti/utils'
@@ -87,6 +89,8 @@ const showTableColumns = type => {
 
   const payTypeCols = []
 
+  const gameCols = []
+
   if (props.currencyType === 3) {
     payTypeCols.push({
       label: t('goldTransactionTask.payType'),
@@ -106,6 +110,32 @@ const showTableColumns = type => {
         label: t('goldTransactionTask.frozenBalance'),
         prop: 'afterDelayedPoints',
         minWidth: 90
+      }
+    )
+  }
+
+  if (props.currencyType === 4) {
+    gameCols.push(
+      {
+        label: t('goldTransactionTask.validPeriod'),
+        prop: 'gameCoinValidityDays',
+        minWidth: 110,
+        slot: 'gameCoinValidityDaysSlot'
+      },
+      {
+        label: t('goldTransactionTask.isPopup'),
+        prop: 'showPopup',
+        slot: 'showPopupSlot',
+        minWidth: 110
+      },
+      {
+        label: t('goldTransactionTask.timedIssue'),
+        prop: 'scheduled',
+        minWidth: 90,
+        formatter: (row: any) =>
+          row.scheduled
+            ? dayjs(row.sendTime).format('YYYY-MM-DD HH:mm:ss')
+            : t('common.no')
       }
     )
   }
@@ -149,17 +179,7 @@ const showTableColumns = type => {
       slot: 'afterBalance',
       minWidth: 110
     },
-    // 游戏币
-    // {
-    //   label: '有效期',
-    //   prop: 'validityDays',
-    //   minWidth: 90
-    // },
-    // {
-    //   label: '是否弹窗',
-    //   prop: 'showPopup',
-    //   minWidth: 90
-    // },
+    ...gameCols,
     {
       label: t('goldTransactionTask.operationReason'),
       prop: 'operationReason',
@@ -220,10 +240,7 @@ defineExpose({
           v-if="uploadResult.failCount > 0"
           class="mt-4"
         >
-          <el-text
-            class="mx-1"
-            type="danger"
-          >
+          <el-text type="danger">
             {{ $t('goldTransactionTask.failData') }}
           </el-text>
 
@@ -247,13 +264,55 @@ defineExpose({
                 </div>
               </div>
 
+              <div v-else-if="row.currencyType === 4">
+                <div v-if="row.unLockGameCoin !== null">
+                  {{ t('goldTransactionTask.availableBalance') }}:
+                  {{ row.unLockGameCoin }}
+                </div>
+
+                <div v-if="row.lockGameCoin !== null">
+                  {{ t('goldTransactionTask.frozenBalance') }}:
+                  {{ row.lockGameCoin }}
+                </div>
+              </div>
+
               <div v-else>{{ row.amount }}</div>
+            </template>
+
+            <template #gameCoinValidityDaysSlot="{ row }">
+              <GameCoinValidityInfo :row="row" />
+            </template>
+
+            <template #showPopupSlot="{ row }">
+              <div v-if="row.operationType === 1">
+                <template
+                  v-if="
+                    row.unLockGameCoinPop !== null ||
+                    row.lockGameCoinPop !== null
+                  "
+                >
+                  <div v-if="row.unLockGameCoinPop !== null">
+                    {{ t('goldTransactionTask.unLockGameCoinShowPopup') }}:
+                    {{
+                      row.unLockGameCoinPop ? t('common.yes') : t('common.no')
+                    }}
+                  </div>
+
+                  <div v-if="row.lockGameCoinPop !== null">
+                    {{ t('goldTransactionTask.lockGameCoinShowPopup') }}:
+                    {{ row.lockGameCoinPop ? t('common.yes') : t('common.no') }}
+                  </div>
+                </template>
+
+                <span v-else>/</span>
+              </div>
+
+              <span v-else>/</span>
             </template>
 
             <template #afterBalance="{ row }">
               <el-text
                 v-if="row.afterBalance < 0"
-                class="mx-1"
                 type="danger"
               >
                 {{ row.afterBalance }}
@@ -268,10 +327,7 @@ defineExpose({
           v-if="uploadResult.successCount > 0"
           class="mt-4"
         >
-          <el-text
-            class="mx-1"
-            type="success"
-          >
+          <el-text type="success">
             {{ $t('goldTransactionTask.successData') }}
           </el-text>
 
@@ -295,13 +351,55 @@ defineExpose({
                 </div>
               </div>
 
+              <div v-else-if="row.currencyType === 4">
+                <div v-if="row.unLockGameCoin !== null">
+                  {{ t('goldTransactionTask.availableBalance') }}:
+                  {{ row.unLockGameCoin }}
+                </div>
+
+                <div v-if="row.lockGameCoin !== null">
+                  {{ t('goldTransactionTask.frozenBalance') }}:
+                  {{ row.lockGameCoin }}
+                </div>
+              </div>
+
               <div v-else>{{ row.amount }}</div>
+            </template>
+
+            <template #gameCoinValidityDaysSlot="{ row }">
+              <GameCoinValidityInfo :row="row" />
+            </template>
+
+            <template #showPopupSlot="{ row }">
+              <div v-if="row.operationType === 1">
+                <template
+                  v-if="
+                    row.unLockGameCoinPop !== null ||
+                    row.lockGameCoinPop !== null
+                  "
+                >
+                  <div v-if="row.unLockGameCoinPop !== null">
+                    {{ t('goldTransactionTask.unLockGameCoinShowPopup') }}:
+                    {{
+                      row.unLockGameCoinPop ? t('common.yes') : t('common.no')
+                    }}
+                  </div>
+
+                  <div v-if="row.lockGameCoinPop !== null">
+                    {{ t('goldTransactionTask.lockGameCoinShowPopup') }}:
+                    {{ row.lockGameCoinPop ? t('common.yes') : t('common.no') }}
+                  </div>
+                </template>
+
+                <span v-else>/</span>
+              </div>
+
+              <span v-else>/</span>
             </template>
 
             <template #afterBalance="{ row }">
               <el-text
                 v-if="row.afterBalance < 0"
-                class="mx-1"
                 type="danger"
               >
                 {{ row.afterBalance }}

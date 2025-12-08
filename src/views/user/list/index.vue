@@ -6,6 +6,7 @@ import { getSearchColumns, tableColumns } from './columnsConfig'
 import { onMounted, provide, reactive, ref } from 'vue'
 import DealFormModal from '@/components/user/DealFormModal.vue'
 import DetailInfoModal from '@/components/user/DetailInfoModal.vue'
+import SetPhoneExemptionModal from '@/components/user/SetPhoneExemptionModal.vue'
 import SetSexModal from '@/components/user/SetSexModal.vue'
 import SetUserDistributionModal from '@/components/user/SetUserDistributionModal.vue'
 import SetUserEmailModal from '@/components/user/SetUserEmailModal.vue'
@@ -25,6 +26,7 @@ const setSexRef = ref<typeof SetSexModal>()
 const setUserVipRef = ref<typeof SetUserVipModal>()
 const setUserDistributionRef = ref<typeof SetUserDistributionModal>()
 const setEmailRef = ref<typeof SetUserEmailModal>()
+const setPhoneExemptionRef = ref<typeof SetPhoneExemptionModal>()
 const detailInfoRef = ref<typeof DetailInfoModal>()
 
 const tableData = ref([])
@@ -138,6 +140,12 @@ const handleEditLevel = (row: UserListTableRow) => {
 const handleEditEmail = (row: UserListTableRow) => {
   if (setEmailRef.value) {
     setEmailRef.value.open(row)
+  }
+}
+
+const handleSetPhoneExemption = (row: UserListTableRow) => {
+  if (setPhoneExemptionRef.value) {
+    setPhoneExemptionRef.value.edit(row)
   }
 }
 
@@ -315,6 +323,15 @@ provide('fetchData', fetchData)
                           邮箱修改
                         </el-button>
                       </el-dropdown-item>
+
+                      <el-dropdown-item>
+                        <el-button
+                          link
+                          @click="handleSetPhoneExemption(row)"
+                        >
+                          手机号豁免
+                        </el-button>
+                      </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
                 </el-dropdown>
@@ -341,5 +358,7 @@ provide('fetchData', fetchData)
     />
 
     <SetUserEmailModal ref="setEmailRef" />
+
+    <SetPhoneExemptionModal ref="setPhoneExemptionRef" />
   </div>
 </template>

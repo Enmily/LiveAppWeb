@@ -23,6 +23,8 @@ const handleTemplateDownload = async currencyType => {
       filename = t('goldTransactionTask.integralTransactionRecord') + '.xlsx'
     } else if (currencyType === 3) {
       filename = t('goldTransactionTask.coinTransactionRecord') + '.xlsx'
+    } else if (currencyType === 4) {
+      filename = t('goldTransactionTask.gameCoinTransactionRecord') + '.xlsx'
     }
     downloadBlob(res, filename)
     visible.value = false
@@ -63,9 +65,9 @@ defineExpose({
           {{ t('goldTransactionTask.coinTemplate') }}
         </el-button>
 
-        <!-- <el-button @click="handleTemplateDownload(4)">
+        <el-button @click="handleTemplateDownload(4)">
           {{ t('goldTransactionTask.gameCoinTemplate') }}
-        </el-button> -->
+        </el-button>
       </el-space>
     </div>
   </el-dialog>

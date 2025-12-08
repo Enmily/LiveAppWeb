@@ -1,4 +1,6 @@
 goldTransactionTask:
+  timeZone: Time Zone
+  utc8SendTime: UTC+8 Send Time
   officialWithdraw: Official Withdraw
   singleIssue: Single Issue
   templateDownload: Template Download
@@ -45,6 +47,20 @@ goldTransactionTask:
   customOperationReason: Custom Operation Reason
   balance: Balance
   maxDeductibleAmount: Max Deductible Amount
+  validPeriod: Valid Period
+  permanent: Permanent
+  temporary: Temporary
+  day: Day
+  isPopup: Is Popup
+  yesTips: User will receive a popup reminder the next time they enter the app
+  timedIssue: Timed Issue
+  frozenBalanceExpireTime: Frozen Balance Expire Time
+  availableBalanceExpireTime: Available Balance Expire Time
+  availableBalanceValidPeriod: Available Balance Valid Period
+  frozenBalanceValidPeriod: Frozen Balance Valid Period
+  unLockGameCoinShowPopup: Unlock Game Coin Show Popup
+  lockGameCoinShowPopup: Lock Game Coin Show Popup
+  fixedTime: Fixed Time
 
   issueBtn: Issue
   cancelWithdrawBtn: Cancel Issue
@@ -78,6 +94,7 @@ goldTransactionTask:
   coinWithdrawalDeduction: Reseller Withdrawal Deduction
   officialIssue: Official Distribution
   backgroundDeduction: Backend Deduction
+  userIncentive: User Incentive
 
   # Buy Channels
   userRecharge: User Recharge
@@ -102,13 +119,25 @@ goldTransactionTask:
   pleaseInputUserId: Please input user/coin merchant ID
   pleaseInputOperationChannelCustom: Please input custom channel
   pleaseInputOperationReasonCustom: Please input custom operation reason
+  pleaseInputSendTime: Please input send time
+  pleaseInputLockTime: Please input freeze time limit
+  pleaseInputUnlockTime: Please input thaw time limit
+  pleaseSelectLockGameCoinValidityType: Please select freeze balance validity period
+  pleaseSelectLockGameCoinPop: Please select freeze balance popup
+  pleaseSelectUnlockGameCoinValidityType: Please select thaw balance validity period
+  pleaseSelectUnlockGameCoinPop: Please select thaw balance popup
+  leaseInputUnlockGameCoin: Please input thaw balance
+  pleaseInputLockGameCoin: Please input freeze balance
 
   goldTransactionRecordXlsx: Gold Issue Record
   integralTransactionRecord: Integral Issue Record
   coinTransactionRecord: Coin Issue Record
+  gameCoinTransactionRecord: Game Coin Issue Record
   tips: Please refresh the page after 5 minutes to view the latest issuance status!
+  timedIssueTips: To the specified time, the 5-minute buffer period begins
 
   goldType:
     gold: Coins
     integral: Points
     coin: Reseller Coins
+    gameCoin: Game Coin

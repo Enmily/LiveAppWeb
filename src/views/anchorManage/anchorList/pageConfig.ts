@@ -11,6 +11,21 @@ export const getPageConfig = unionList => {
       prop: 'nickName'
     },
     {
+      label: t('anchorList.isPublic'),
+      prop: 'unionFlag',
+      valueType: 'select',
+      options: [
+        {
+          label: t('anchorList.hasUnion'),
+          value: 1
+        },
+        {
+          label: t('anchorList.noUnion'),
+          value: 0
+        }
+      ]
+    },
+    {
       label: t('anchorList.unionName'),
       prop: 'unionId',
       valueType: 'select',

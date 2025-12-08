@@ -23,3 +23,30 @@ gameActivityConfig:
   topRebateRate: Top Rebate Rate
   rankRewardInfoRequired: Please upload rank reward configuration
   downloadTemplate: Download Template
+  specifiedGame: Specified Game
+  teamOperation: Team Operation
+  memberOperation: Member Operation
+  operationType: Operation Type
+  captainId: Captain ID
+  memberId: Member ID
+  add: Add
+  delete: Delete
+  addGame: Add Game
+  deleteGame: Delete Game
+  gameName: Game Name
+  rushTime: Rush Time (Area Time)
+  todayMultiRoomRebateTime: Today Multi-Room Rebate Time (Area Time)
+  todayMultiRoomRebateDuration: Today Multi-Room Rebate Duration
+  pleaseSelect: Please Select
+  pleaseUploadFile: Please Upload File
+  removeGroup: Remove Group
+  teamManage: Team Manage
+  teamName: Team Name
+  pleaseInputTeamLeaderNumId: Please input captain ID, multiple IDs separated by commas
+  confirmDeleteTeam: Confirm delete team?
+  confirmDeleteMember: Confirm delete member?
+  tips: Tips
+  teamLeaderNumIds: "captainID: {teamLeaderNumIds}"
+  teamLeaderNumId: "captainID: {teamLeaderNumId}"
+  memberIdNums: "memberIDs: {memberIdNums}"
+  deleteTips: Delete is immediate, no need to click save to take effect. Confirm delete?

@@ -10,3 +10,6 @@ anchorList:
   fileUploadSuccess: 文件上传成功
   confirmRecovery: 确认恢复吗 ?
   getUserListFailed: 获取用户列表失败
+  isPublic: 是否公号
+  hasUnion: 有工会
+  noUnion: 无工会

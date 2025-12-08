@@ -8,7 +8,7 @@ wallet:
     auditTime: Audit Time
     boss: Boss
     channelPaySuccess: Channel Payment Success, Bank Receipt Failed
-    completeTime: Complete Time
+    completeTime: Update Time
     firstChannel: First Channel
     getWithdrawalAuditListFailed: Failed to get withdrawal audit list
     hashSelectedData: has selected

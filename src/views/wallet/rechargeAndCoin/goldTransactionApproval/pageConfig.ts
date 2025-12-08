@@ -47,6 +47,10 @@ export const getGoldTypeOptions = () => {
       {
         label: t('goldTransactionApproval.goldType.coin'),
         value: 3
+      },
+      {
+        label: t('goldTransactionApproval.goldType.gameCoin'),
+        value: 4
       }
     ]
   }
@@ -208,6 +212,62 @@ export const getOperationReasonOptions = (
         {
           label: t('goldTransactionApproval.backgroundDeduction'),
           value: 'MERCHANT_GOLD_DEC_BACKOFFICE_DEDUCT'
+        }
+      ]
+    }
+
+    if (currencyType === 4 && operationType === 1) {
+      // 如果货币类型是游戏币并且操作类型是增加(1)
+      return [
+        {
+          label: t('goldTransactionApproval.userIncentive'),
+          value: 'GAME_COIN_INC_USER_INCENTIVES'
+        },
+        {
+          label: t('goldTransactionApproval.userCompensation'),
+          value: 'GAME_COIN_INC_USER_COMPENSATION'
+        },
+        {
+          label: t('goldTransactionApproval.officialRecharge'),
+          value: 'GAME_COIN_INC_OFFICIAL_RECHARGE'
+        },
+        {
+          label: t('goldTransactionApproval.balanceModification'),
+          value: 'GAME_COIN_INC_CHANGE_BALANCE'
+        },
+        {
+          label: t('goldTransactionApproval.test'),
+          value: 'GAME_COIN_INC_TEST'
+        },
+        {
+          label: t('goldTransactionApproval.custom'),
+          value: 'custom'
+        }
+      ]
+    }
+
+    // 如果货币类型是游戏币并且操作类型是减少(2)
+    if (currencyType === 4 && operationType === 2) {
+      return [
+        {
+          label: t('goldTransactionApproval.badReturnAdd'),
+          value: 'GAME_COIN_DEC_CHARGE_BACK'
+        },
+        {
+          label: t('goldTransactionApproval.misIssueDeduction'),
+          value: 'GAME_COIN_DEC_WRONG_GRANT'
+        },
+        {
+          label: t('goldTransactionApproval.officialRefund'),
+          value: 'GAME_COIN_DEC_OFFICIAL_REFUND'
+        },
+        {
+          label: t('goldTransactionApproval.testDeduction'),
+          value: 'GAME_COIN_DEC_TEST'
+        },
+        {
+          label: t('goldTransactionApproval.custom'),
+          value: 'custom'
         }
       ]
     }
@@ -415,39 +475,26 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('goldTransactionApproval.availableBalance'),
     prop: 'withdrawablePointsBalance',
-    minWidth: 90
+    minWidth: 90,
+    formatter: row =>
+      row.currencyType === 4
+        ? row?.unLockGameCoinBalance
+        : row?.withdrawablePointsBalance
   },
   {
     label: t('goldTransactionApproval.delayedChangeAmount'),
     prop: 'delayedPointsBalance',
-    minWidth: 90
+    minWidth: 90,
+    formatter: row =>
+      row.currencyType === 4
+        ? row?.lockGameCoinBalance
+        : row.delayedPointsBalance
   },
   {
     label: t('goldTransactionApproval.allCount'),
     slot: 'allCountSlot',
     minWidth: 90
   },
-  // 游戏币相关的
-  // {
-  //   label: '解锁余额',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
-  // {
-  //   label: '冻结余额',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
-  // {
-  //   label: '总余额',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
-  // {
-  //   label: '有效期',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
   {
     label: t('goldTransactionApproval.operationReason'),
     prop: 'operationReason',
@@ -462,6 +509,17 @@ export const getTableColumns = (): TableColumnList => [
     label: t('goldTransactionApproval.operationTitle'),
     prop: 'operationTitle',
     minWidth: 120
+  },
+  {
+    label: t('goldTransactionApproval.validPeriod'),
+    slot: 'validPeriodSlot',
+    minWidth: 120
+  },
+  {
+    label: t('goldTransactionApproval.isPopup'),
+    prop: 'showPopup',
+    slot: 'showPopupSlot',
+    minWidth: 100
   },
   {
     label: t('goldTransactionApproval.time'),
@@ -491,3 +549,17 @@ export const getTableColumns = (): TableColumnList => [
     slot: 'operation'
   }
 ]
+
+export const CUSTOM_OPERATION_REASON_MAP: Record<string, string> = {
+  '1-1': 'GOLD_INC_CUSTOM',
+  '1-2': 'GOLD_DEC_CUSTOM',
+  '2-1': 'POINT_INC_CUSTOM',
+  '2-2': 'POINT_DEC_CUSTOM',
+  '4-1': 'GAME_COIN_INC_CUSTOM',
+  '4-2': 'GAME_COIN_DEC_CUSTOM'
+}
+
+export const CUSTOM_CHANNEL_MAP: Record<string, string> = {
+  '3-1': 'MG_INC_CHANNEL_CUSTOM',
+  '3-2': 'MG_DEC_CHANNEL_CUSTOM'
+}
