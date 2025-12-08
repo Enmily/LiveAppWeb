@@ -1,11 +1,14 @@
+import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
-// export const getOrderStatusList = () => [
-//   { value: -1, label: 'All' },
-//   { value: 0, label: t('wallet.withdrawalRecord.userWithdrawn') },
-//   { value: 1, label: t('wallet.withdrawalRecord.withdrawSuccess') },
-//   { value: 2, label: t('wallet.withdrawalRecord.agentRejected') }
-// ]
+export const getOrderStatusList = () => [
+  { value: 0, label: t('wallet.withdrawalRecord.pending') },
+  { value: 1, label: t('wallet.withdrawalRecord.withdrawSuccess') },
+  { value: 2, label: t('wallet.withdrawalRecord.agentRejected') },
+  { value: 3, label: t('wallet.withdrawalRecord.userWithdrawn') },
+  { value: 4, label: t('wallet.withdrawalRecord.officialWithdraw') },
+  { value: 5, label: t('wallet.withdrawalRecord.systemCancelled') }
+]
 
 export const getSearchColumns = (): SearchColumns => [
   {
@@ -65,7 +68,9 @@ export const getTableColumns = (): TableColumnList => [
   },
   {
     label: t('wallet.withdrawalRecord.orderStatus'),
-    prop: 'statusDesc'
+    prop: 'status',
+    formatter: (row, column, cellValue) =>
+      optionArrayToMap(getOrderStatusList())[cellValue] || '-'
   },
   {
     label: t('wallet.withdrawalRecord.agentOperateTime'),

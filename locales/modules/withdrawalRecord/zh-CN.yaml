@@ -10,11 +10,13 @@ wallet:
     bossNickname: 工会长昵称
     applyIntegral: 申请积分
     orderStatus: 订单状态
+    pending: 待处理
     userWithdrawn: 用户撤回
     withdrawSuccess: 提现成功
     agentRejected: 代理拒收
     agentOperateTime: 代理操作时间
     officialWithdraw: 官方撤回
+    systemCancelled: 系统取消
     confirmOfficialWithdraw: 是否确认官方撤回该笔提现？
     confirmTitle: 二次确认
     realtimeBalance: 实时积分余额

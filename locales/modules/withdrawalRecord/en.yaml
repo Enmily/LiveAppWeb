@@ -10,11 +10,13 @@ wallet:
     bossNickname: Boss Nickname
     applyIntegral: Apply Points
     orderStatus: Order Status
+    pending: Pending
     userWithdrawn: User Withdrawn
     withdrawSuccess: Withdrawal Success
     agentRejected: Agent Rejected
     agentOperateTime: Agent Operate Time
     officialWithdraw: Official Withdraw
+    systemCancelled: System Cancelled
     confirmOfficialWithdraw: Confirm to officially withdraw this record?
     confirmTitle: Secondary Confirmation
     realtimeBalance: Real-time points balance
