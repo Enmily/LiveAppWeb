@@ -122,7 +122,7 @@ export default defineConfig([
           },
           {
             id: 437,
-            isNewFile: true,
+            // isNewFile: true,
             getRequestFunctionName(interfaceInfo, changeCase) {
               return changeCase.camelCase(
                 `${interfaceInfo.method} withdrawalRecord ${interfaceInfo.parsedPath.name}`
