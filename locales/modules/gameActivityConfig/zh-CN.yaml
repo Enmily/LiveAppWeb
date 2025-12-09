@@ -43,6 +43,7 @@ gameActivityConfig:
   teamManage: 团队管理
   teamName: 团队名称
   pleaseInputTeamLeaderNumId: 请输入队长ID，多个ID用逗号隔开
+  pleaseInputMemberIdNums: 请输入成员ID，多个ID用英文逗号隔开
   confirmDeleteTeam: 确认删除队伍吗？
   confirmDeleteMember: 确认删除ID吗？
   tips: 提示
@@ -50,4 +51,4 @@ gameActivityConfig:
   teamLeaderNumId: 队长ID：{teamLeaderNumId}
   memberIdNums: 成员ID：{memberIdNums}
   deleteTips: 删除为立即删除，不需要点击保存即生效，确认删除吗?
-
+  teamOperationTips: 仅支持1个队长ID

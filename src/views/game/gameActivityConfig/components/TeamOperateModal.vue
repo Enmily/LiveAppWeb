@@ -19,7 +19,10 @@ defineOptions({
 
 const emits = defineEmits<{
   confirm: []
-  cancel: []
+}>()
+
+const props = defineProps<{
+  teamRegion: string
 }>()
 
 const visible = ref(false)
@@ -34,13 +37,15 @@ type FormModel = {
   teamLeaderNumId: string
   memberIdNums: string
   teamLeaderNumIds: string
+  teamNameForAdd: string
 }
 
 const formData = ref<FormModel>({
   operationType: '',
   teamLeaderNumId: '',
   memberIdNums: '',
-  teamLeaderNumIds: ''
+  teamLeaderNumIds: '',
+  teamNameForAdd: ''
 })
 
 const operateType = [
@@ -68,7 +73,8 @@ const open = async () => {
     operationType: '',
     teamLeaderNumId: '',
     memberIdNums: '',
-    teamLeaderNumIds: ''
+    teamLeaderNumIds: '',
+    teamNameForAdd: ''
   }
 }
 
@@ -78,8 +84,10 @@ const close = () => {
     operationType: '',
     teamLeaderNumId: '',
     memberIdNums: '',
-    teamLeaderNumIds: ''
+    teamLeaderNumIds: '',
+    teamNameForAdd: ''
   }
+  type.value = 'team'
   visible.value = false
 }
 
@@ -146,7 +154,12 @@ const handleConfirm = async () => {
     if (type.value === 'team') {
       const payload: GameConfigTeamLeaderOperation = {
         operationType: formData.value.operationType,
-        teamLeaderNumIds: formatData(formData.value.teamLeaderNumIds)
+        teamLeaderNumIds: formatData(formData.value.teamLeaderNumIds),
+        regionForAdd: props.teamRegion
+      }
+
+      if (formData.value.operationType === 'add') {
+        payload.teamNameForAdd = formData.value.teamNameForAdd
       }
 
       res = await teamLeaderOperationsApi(payload)
@@ -179,11 +192,6 @@ const handleConfirm = async () => {
 // 多个值用回车空格或逗号分隔，处理成用逗号分隔的值返回
 const formatData = (value: string) =>
   value.replace(/\s+/g, ',').replace(/,+/g, ',')
-
-const handleCancel = () => {
-  close()
-  emits('cancel')
-}
 
 defineExpose({
   open,
@@ -237,7 +245,18 @@ defineExpose({
       </el-form-item>
 
       <el-form-item
-        v-if="type === 'team'"
+        v-if="type === 'team' && formData.operationType === 'add'"
+        :label="t('gameActivityConfig.captainId')"
+        prop="teamLeaderNumIds"
+      >
+        <el-input
+          v-model="formData.teamLeaderNumIds"
+          :placeholder="t('gameActivityConfig.teamOperationTips')"
+        />
+      </el-form-item>
+
+      <el-form-item
+        v-if="type === 'team' && formData.operationType === 'delete'"
         :label="t('gameActivityConfig.captainId')"
         prop="teamLeaderNumIds"
       >
@@ -249,11 +268,25 @@ defineExpose({
       </el-form-item>
 
       <el-form-item
+        v-if="type === 'team' && formData.operationType === 'add'"
+        :label="t('gameActivityConfig.teamName')"
+        prop="teamNameForAdd"
+      >
+        <el-input
+          v-model="formData.teamNameForAdd"
+          :placeholder="t('common.pleaseInput')"
+        />
+      </el-form-item>
+
+      <el-form-item
         v-if="type === 'member'"
         :label="t('gameActivityConfig.captainId')"
         prop="teamLeaderNumId"
       >
-        <el-input v-model="formData.teamLeaderNumId" />
+        <el-input
+          v-model="formData.teamLeaderNumId"
+          :placeholder="t('gameActivityConfig.teamOperationTips')"
+        />
       </el-form-item>
 
       <el-form-item
@@ -272,7 +305,7 @@ defineExpose({
     <template #footer>
       <el-button
         type="info"
-        @click="handleCancel"
+        @click="close"
       >
         {{ t('buttons.cancel') }}
       </el-button>
