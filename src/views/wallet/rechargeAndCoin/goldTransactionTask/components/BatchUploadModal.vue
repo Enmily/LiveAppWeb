@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { formatToken, getToken } from '@/utils/auth'
-import BatchUploadPreviewModal from './BatchUploadPreviewModal.vue'
+import AxiosUpload from '@/components/common/AxiosUpload.vue'
 import { RefreshRight } from '@element-plus/icons-vue'
-import { getDefaultGoldTypeOptions } from '../pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useUserStoreHook } from '@/store/modules/user'
+
+import BatchUploadPreviewModal from './BatchUploadPreviewModal.vue'
+
+import { getDefaultGoldTypeOptions } from '../pageConfig'
 
 const props = defineProps<{
   fetchData: () => void
@@ -66,7 +69,7 @@ const selectOption = computed(() => {
   return getDefaultGoldTypeOptions()
 })
 
-const handleUploadError = error => {
+const handleUploadError = (error: any) => {
   uploadLoading.value = false
   uploadRef.value?.clearFiles()
   message(error.message, { type: 'error' })
@@ -132,19 +135,19 @@ defineExpose({
         </el-form-item>
       </el-form>
 
-      <el-upload
+      <AxiosUpload
         ref="uploadRef"
-        accept=".xlsx, .xls"
         action="/kiti-newadmin/api/auth/wallet-transaction-tasks/import/check"
+        accept=".xlsx, .xls"
         :data="{ currencyType: formModel.currencyType }"
         :headers="tokenHeader"
         :limit="1"
         :before-upload="handleUploadBefore"
-        :on-success="handleUploadSuccess"
-        :on-error="handleUploadError"
         :show-file-list="false"
+        @success="handleUploadSuccess"
+        @error="handleUploadError"
       >
-        <template #trigger>
+        <template #default>
           <el-button
             :disabled="!formModel.currencyType"
             style="margin: 0 10px"
@@ -154,7 +157,7 @@ defineExpose({
             {{ t('buttons.import') }}
           </el-button>
         </template>
-      </el-upload>
+      </AxiosUpload>
     </div>
 
     <template #footer>
