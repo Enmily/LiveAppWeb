@@ -233,6 +233,7 @@ menus:
   withdrawalAudit: Withdrawal Audit
   currencyManage: Currency Manage
   gameActivityConfig: Game Activity Config
+  metabaseBoard: Metabase Board
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page

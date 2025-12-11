@@ -65,6 +65,9 @@ Tokelau
 zhangluyi
 Futuna
 wangeditor
+METABASE
+metabase
+allowtransparency
 BACKOFFICE
 rvalue
 gvalue

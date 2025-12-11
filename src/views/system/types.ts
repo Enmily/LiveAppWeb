@@ -116,6 +116,8 @@ export interface MenuItem {
   showLink: boolean
   /** 菜单是否显示父级 */
   showParent: boolean
+  // 看板 ID
+  dashboardId: number
 }
 
 /** 菜单树结构 */

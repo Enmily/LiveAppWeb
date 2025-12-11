@@ -25,7 +25,8 @@ export const getAsyncRoutes = () =>
           menuRank: rank,
           i18nModule,
           showParent,
-          showLink
+          showLink,
+          dashboardId
         } = route
         const routeItem = {
           path,
@@ -39,8 +40,8 @@ export const getAsyncRoutes = () =>
             ...(i18nModule ? { i18nModule } : {}),
             ...(showParent !== undefined ? { showParent } : {}),
             ...(showLink !== undefined ? { showLink } : {}),
-            auths: [],
-            keepAlive: true
+            ...(dashboardId !== undefined ? { dashboardId } : {}),
+            auths: []
           },
           children: []
         }

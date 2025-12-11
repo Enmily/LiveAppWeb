@@ -236,6 +236,7 @@ menus:
   withdrawalAudit: 提现审核
   currencyManage: 货币管理
   gameActivityConfig: 游戏活动配置
+  metabaseBoard: Metabase 看板
 panel:
   clearCache: 清空缓存
   clearCacheAndToLogin: 清空缓存并返回登录页
