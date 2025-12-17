@@ -41,7 +41,8 @@ export const getAsyncRoutes = () =>
             ...(showParent !== undefined ? { showParent } : {}),
             ...(showLink !== undefined ? { showLink } : {}),
             ...(dashboardId !== undefined ? { dashboardId } : {}),
-            auths: []
+            auths: [],
+            keepAlive: true
           },
           children: []
         }
