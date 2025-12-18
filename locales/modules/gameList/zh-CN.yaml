@@ -1,6 +1,9 @@
 game:
   list:
     # 游戏基本信息
+    multiRoomGame: 多人房休闲小游戏
+    normalGame: 普通小游戏
+    country: 上线国家
     gameName: 名称
     gameId: 游戏 ID
     gameType: 游戏类型
