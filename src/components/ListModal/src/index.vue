@@ -377,7 +377,6 @@ const onCurrentChange = (row: TData) => {
  * 表格多选行变化处理
  */
 const onSelectionChange = (val: TData[]) => {
-  console.log('onSelectionChange', val)
   selectedRows.value = val
 }
 

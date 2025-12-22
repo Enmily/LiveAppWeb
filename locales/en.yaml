@@ -67,6 +67,7 @@ common:
   decrease: Decrease
   editFailed: Modification failed
   editSuccess: Modification successful
+  effectivePeriod: Effective period
   endTime: End Time
   female: Female
   fileDownloadFailed: File Download Failed
@@ -84,6 +85,7 @@ common:
   mobile: Mobile
   'no': 'No'
   operate: Operate
+  operationTime: Operation Time
   operator: Operator
   orderNum: Order Num
   parentMerchant: Parent Merchant
@@ -140,99 +142,99 @@ gift:
     winMultiplier: Win Multiplier
   packageConfig:
     list:
-      title: Package Gift Settings
       fields:
-        id: Package Gift ID
-        type: Package Gift Type
-        name: Package Gift Name
-        coinValue: Coin Price
-        scoreValue: Received Credits
-        icon: Icon Image
-        status: Online Status
-        remark: Remark
         action: Action
-      types:
-        free: Free Package Gift
-        paid: Paid Package Gift
-      status:
-        on: Online
-        off: Offline
+        coinValue: Coin Price
+        icon: Icon Image
+        id: Package Gift ID
+        name: Package Gift Name
+        remark: Remark
+        scoreValue: Received Credits
+        status: Online Status
+        type: Package Gift Type
       search:
         id: Package ID
         idPlaceholder: Please enter package ID
         name: Package Name
         namePlaceholder: Please enter package name
-        type: Package Type
-        typePlaceholder: Please select package type
         status: Online Status
         statusPlaceholder: Please select online status
+        type: Package Type
+        typePlaceholder: Please select package type
+      status:
+        'off': Offline
+        'on': Online
       tips:
         copySuccess: Copy succeeded
         requestFailed: Request failed
-
-    modal:
-      title:
-        add: Add
-        edit: Edit
-        i18n: Multilingual
-      fields:
-        type: Package Gift Type
-        name: Package Gift Name
-        desc: Package Gift Description
-        currency: Gift Currency
-        coinValue: Coin Price
-        scoreValue: Host receives points
-        icon: Gift Icon
-        resource: Gift Resources
-        effectLow: Low Effect
-        effectMid: Medium Effect
-        effectHigh: High Effect
-        remark: Remark
-      placeholders:
-        selectType: Please select package gift type
-        enterName: Please enter package gift name
-        enterDesc: Please enter package gift description
-        enterCoin: Please enter coin price
-        enterScore: Please enter points obtained by the host for this package gift
-        uploadIcon: Please upload gift icon
-        enterRemark: Please enter remark
-      relation:
-        notNumber: Coin price and credits must be numbers
-        scoreGtCoin: Received credits must be less than or equal to coin price
-        confirmTitle: Notice
-        confirmContent: The points received by the host you entered do not equal the gift coin price you set, are you sure to set it this way?
-        confirm: Confirm
-        cancel: Cancel
-        cancelMessage: Canceled. Please re-enter credits
-      saveSuccess: Saved successfully
-      buttons:
-        i18n: Multilingual
-        oneClickUpload: One-click Upload
-        cancel: Cancel
-        save: Save
-      currency:
-        gold: Gold
-
+      title: Package Gift Settings
+      types:
+        free: Free Package Gift
+        paid: Paid Package Gift
     localeEditModal:
+      buttons:
+        addCustom: Add Custom Item
+        close: Close
+        confirm: Confirm
+        delete: Delete
       labels:
-        turkish: Turkish tr
         arabic: Arabic ar
         chinese: Simplified Chinese cn
         customPrefix: Custom
+        turkish: Turkish tr
       placeholders:
-        enterTurkish: Please enter Turkish content
         enterArabic: Please enter Arabic content
         enterChinese: Please enter Simplified Chinese content
         enterLanguageCode: Please enter language code (e.g. EN)
         enterTranslation: Please enter translation content
-      buttons:
-        addCustom: Add Custom Item
-        delete: Delete
-        close: Close
-        confirm: Confirm
+        enterTurkish: Please enter Turkish content
       validation:
         fieldEmpty: Field cannot be empty
         fieldExists: The field already exists or conflicts with fixed languages
+    modal:
+      buttons:
+        cancel: Cancel
+        i18n: Multilingual
+        oneClickUpload: One-click Upload
+        save: Save
+      currency:
+        gold: Gold
+      fields:
+        coinValue: Coin Price
+        currency: Gift Currency
+        desc: Package Gift Description
+        effectHigh: High Effect
+        effectLow: Low Effect
+        effectMid: Medium Effect
+        icon: Gift Icon
+        name: Package Gift Name
+        remark: Remark
+        resource: Gift Resources
+        scoreValue: Host receives points
+        type: Package Gift Type
+      placeholders:
+        enterCoin: Please enter coin price
+        enterDesc: Please enter package gift description
+        enterName: Please enter package gift name
+        enterRemark: Please enter remark
+        enterScore: Please enter points obtained by the host for this package gift
+        selectType: Please select package gift type
+        uploadIcon: Please upload gift icon
+      relation:
+        cancel: Cancel
+        cancelMessage: Canceled. Please re-enter credits
+        confirm: Confirm
+        confirmContent: >-
+          The points received by the host you entered do not equal the gift coin
+          price you set, are you sure to set it this way?
+        confirmTitle: Notice
+        notNumber: Coin price and credits must be numbers
+        scoreGtCoin: Received credits must be less than or equal to coin price
+      saveSuccess: Saved successfully
+      title:
+        add: Add
+        edit: Edit
+        i18n: Multilingual
 login:
   confirmPassword: Confirm Password
   confirmPasswordReg: Please enter confirm password
@@ -249,39 +251,42 @@ login:
   usernameReg: Please enter username
 menus:
   abnormal: Abnormal Page
-  beautyList: Beauty List
-  activityConfig: Activity Config
-  anchorManage: Anchor Manage
-  anchorPkList: PK List
   accountBillList: Points Flow Records
-  withdrawalRecord: Withdrawal Records
+  activityConfig: Activity Config
   anchorDailySalaryList: Anchor Daily Salary List
   anchorGiftInfo: Anchor Gift Info
   anchorList: Anchor List
+  anchorManage: Anchor Manage
   anchorOperationLog: Anchor Operation Log
+  anchorPkList: PK List
+  anchorProtection: Anchor Protection
   anchorSigningLevel: Anchor Signing Level (Final Review)
   anchorViewSimpleList: Anchor View Simple List
   appConfig: App Config
-  beautyLicenseList: Beauty License List
-  configList: Config List
-  contentManage: Content Manage
   bannerConfig: Banner Config
   bannerLiveRoom: Live Room
   bannerSplashScreen: Splash Screen
-  dressUpList: Dress-up List
+  beautyLicenseList: Beauty License List
+  beautyList: Beauty List
+  configList: Config List
+  contentManage: Content Manage
+  currencyManage: Currency Manage
   dressDistributionList: Dress-up Distribution List
+  dressUpList: Dress-up List
   dressUpManage: Dress-up Manage
   equipmentList: Equipment Registration Record
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
+  gameActivityConfig: Game Activity Config
   gameCoinRecord: Game Coin Record
   gameList: Game List
-  gameOperationManage: Game Operation Manage
   gameManage: Game Manage
+  gameOperationManage: Game Operation Manage
   gift: Gift
   giftConfig: Gift Config
   giftLuckyGiftList: Lucky Gift Prize Records
+  giftPackageConfig: Package Gift Settings
   goldManage: Recharge Package Price
   goldMerchantList: Reseller List
   goldMerchantManage: Reseller Management
@@ -290,18 +295,22 @@ menus:
   goldRechargeOrderList: Recharge Record Query
   goldRecord: Coin Distribution
   goldRecordList: Gold Record List
+  goldTransactionApproval: Currency Grant Approval
+  goldTransactionTask: Currency Grant
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
   home: Home
   levelConfig: User Level Config
   live: Live Management
-  log: Log Records
-  login: Login
   liveBeauty: Live Beauty
   liveManage: Live Manage
+  log: Log Records
+  login: Login
   luckyGiftList: Lucky Gift Prize Records
   menu: Menu Manage
   messageList: Message List
+  metabaseBoard: Metabase Board
+  payChannelManage: Payment Channel Management & Pricing Backend
   permission: Permission Manage
   permissionButton: Button Permission
   permissionButtonLogin: Login interface return button permission
@@ -314,23 +323,17 @@ menus:
   system: System Manage
   systemConfig: System Config
   systemMessage: System Message
-  giftPackageConfig: Package Gift Settings
-  user: User Manage
-  userFeedbackList: User Feedback
   union: Union Management
   unionList: Union List
+  user: User Manage
+  userFeedbackList: User Feedback
   userList: User List
   userManage: User Management
   vipManage: VIP Management
   wallet: Payment & Currency
   withdrawAndPoint: Withdrawal & Points
-  goldTransactionTask: Currency Grant
-  goldTransactionApproval: Currency Grant Approval
-  payChannelManage: 'Payment Channel Management & Pricing Backend'
   withdrawalAudit: Withdrawal Audit
-  currencyManage: Currency Manage
-  gameActivityConfig: Game Activity Config
-  metabaseBoard: Metabase Board
+  withdrawalRecord: Withdrawal Records
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page
@@ -368,6 +371,8 @@ panel:
   weakModel: Weak Model
 permissions:
   menu: Menu Permissions
+regions:
+  ar: AR
 search:
   collect: Collect
   dragSort: （Drag Sort）
@@ -378,7 +383,9 @@ search:
 status:
   activate: Activate
   disabled: Disabled
+  effective: Effective
   enabled: Enabled
+  expired: Expired
   freeze: Freeze
   load: Loading...
   logout: Logout
@@ -418,6 +425,7 @@ tips:
   loadMenuFailed: Failed to load menu list
   loadUserInfoFailed: Failed to get user information, please login again
   noChange: No change
+  notExist: Not Exist
   onlySupportEffect: Only gif, jpeg, jpg, png, mp4, and svga formats are supported
   operateFailed: Operate Failed
   operateSuccess: Operate Successful

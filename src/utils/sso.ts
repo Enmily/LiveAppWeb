@@ -92,7 +92,6 @@ export async function handleSSOCallback(): Promise<boolean> {
     console.warn('No SSO token parameter found in URL')
     return false
   }
-  // console.log('params', params)
 
   try {
     // 清空本地旧信息
@@ -107,8 +106,6 @@ export async function handleSSOCallback(): Promise<boolean> {
         : new Date(Date.now() + 24 * 60 * 60 * 1000),
       refreshToken: params.sso_refresh_token
     }
-
-    // console.log('tokenData', tokenData)
 
     // 保存到cookie
     setToken(tokenData)

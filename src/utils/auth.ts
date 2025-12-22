@@ -42,16 +42,11 @@ export function setUserInfo(
   const expires = _expires ?? oldData?.expires
 
   useUserStoreHook().SET_USER(userInfo)
-  console.log('setUserInfo', userInfo)
   storageLocal().setItem(userKey, {
     refreshToken,
     expires,
     userInfo
   })
-  console.log(
-    'storageLocal().getItem(userKey)',
-    storageLocal().getItem(userKey)
-  )
 }
 
 /**
@@ -68,7 +63,6 @@ export function setToken(data: DataInfo<Date>) {
   expires = new Date(data.expires).getTime() // 如果后端直接设置时间戳，将此处代码改为expires = data.expires，然后把上面的DataInfo<Date>改成DataInfo<number>即可
   const cookieString = JSON.stringify({ token, expires, refreshToken })
 
-  console.log('cookieString', cookieString, expires)
   expires > 0
     ? Cookies.set(TokenKey, cookieString, {
         expires: (expires - Date.now()) / 86400000
@@ -76,8 +70,6 @@ export function setToken(data: DataInfo<Date>) {
     : Cookies.set(TokenKey, cookieString, {
         expires: 2
       })
-
-  console.log('Cookies.get(TokenKey)', Cookies.get(TokenKey))
 
   Cookies.set(
     multipleTabsKey,

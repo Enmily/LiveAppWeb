@@ -78,8 +78,6 @@ const handleFormatParams = (
     pageSize: pagination?.pageSize || 10
   }
 
-  console.log(formattedParams)
-
   // 处理国家参数，转换为数组格式
   if (
     formattedParams.countryList &&

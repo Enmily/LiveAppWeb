@@ -65,7 +65,7 @@ export const getPageConfig = unionList => {
       fixed: 'left'
     },
     {
-      label: 'UID',
+      label: t('common.userId'),
       prop: 'idNum',
       minWidth: 80,
       fixed: 'left'
