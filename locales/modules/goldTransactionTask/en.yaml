@@ -1,4 +1,8 @@
 goldTransactionTask:
+  issueType: Issue Type
+  personalIssue: Personal Issue
+  teamIssue: Team Issue
+  teamVault: Team Vault
   timeZone: Time Zone
   utc8SendTime: UTC+8 Send Time
   officialWithdraw: Official Withdraw

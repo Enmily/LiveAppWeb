@@ -134,8 +134,6 @@ const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
         activityGroups.value = serverGroups.map(item => ({
           ...item,
           activityDay: item.activityDay || undefined,
-          rebateStart: item.rebateStart || undefined,
-          rebateHours: item.rebateHours || undefined,
           calendarGameList: (item.calendarGameList || []).map(gameItem => ({
             ...gameItem,
             gameId: gameItem.gameId,
@@ -195,8 +193,6 @@ const handleConfirm = async () => {
     const calendarList = activityGroups.value.map(group => ({
       ...group,
       activityDay: group.activityDay,
-      rebateStart: normalizeHourString(group.rebateStart),
-      rebateHours: group.rebateHours,
       calendarGameList: (group.calendarGameList || []).map(g => ({
         ...g,
         gameId: g.gameId,

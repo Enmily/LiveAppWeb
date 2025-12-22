@@ -166,11 +166,6 @@ const rankRewardTableColumns = [
     label: t('gameActivityConfig.topAmount'),
     prop: 'topAmount',
     minWidth: 150
-  },
-  {
-    label: t('gameActivityConfig.topRebateRate'),
-    prop: 'topRebateRate',
-    minWidth: 150
   }
 ]
 

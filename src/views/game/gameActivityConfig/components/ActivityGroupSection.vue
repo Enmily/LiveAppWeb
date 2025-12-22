@@ -24,20 +24,12 @@ const props = withDefaults(
 const rules: FormRules = {
   activityDay: [
     { required: true, message: t('validator.required'), trigger: 'blur' }
-  ],
-  rebateStart: [
-    { required: true, message: t('validator.required'), trigger: 'blur' }
-  ],
-  rebateHours: [
-    { required: true, message: t('validator.required'), trigger: 'blur' }
   ]
 }
 
 const model = defineModel<any>({
   default: {
     activityDay: undefined,
-    rebateStart: undefined,
-    rebateHours: undefined,
     calendarGameList: []
   }
 })
@@ -80,33 +72,6 @@ const validate = async () => {
 }
 
 defineExpose({ validate })
-
-const pad2 = (n: number) => String(n).padStart(2, '0')
-const formatDate = (d: Date) =>
-  `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
-
-const onlyOnlineDate = (date: Date) => {
-  const online = model.value.activityDay
-
-  if (!online) {
-    return false
-  }
-  return formatDate(date) !== online
-}
-
-const handleOnlineDateChange = (val: string) => {
-  const current = model.value.rebateStart
-
-  if (!current) {
-    return
-  }
-  const hour =
-    typeof current === 'string'
-      ? current.slice(-2)
-      : pad2(new Date(current as any).getHours())
-
-  model.value.rebateStart = `${val} ${hour}`
-}
 </script>
 
 <template>
@@ -117,7 +82,7 @@ const handleOnlineDateChange = (val: string) => {
         :inline="true"
         :model="model"
         :rules="rules"
-        label-position="top"
+        label-position="left"
         label-width="auto"
       >
         <el-form-item
@@ -132,37 +97,6 @@ const handleOnlineDateChange = (val: string) => {
             format="YYYY-MM-DD"
             value-format="YYYY-MM-DD"
             :start-placeholder="t('common.startTime')"
-            @change="handleOnlineDateChange"
-          />
-        </el-form-item>
-
-        <el-form-item
-          :label="t('gameActivityConfig.todayMultiRoomRebateTime')"
-          prop="rebateStart"
-        >
-          <el-date-picker
-            v-model="model.rebateStart"
-            :disabled="props.disabled"
-            type="datetime"
-            format="YYYY-MM-DD HH"
-            value-format="YYYY-MM-DD HH"
-            popper-class="only-hour-popper"
-            :disabled-date="onlyOnlineDate"
-            :placeholder="t('gameActivityConfig.pleaseSelect')"
-          />
-        </el-form-item>
-
-        <el-form-item
-          :label="t('gameActivityConfig.todayMultiRoomRebateDuration')"
-          prop="rebateHours"
-        >
-          <el-input-number
-            v-model="model.rebateHours"
-            :disabled="props.disabled"
-            :min="1"
-            :step="1"
-            controls-position="right"
-            :placeholder="t('common.pleaseInput')"
           />
         </el-form-item>
 
@@ -195,7 +129,7 @@ const handleOnlineDateChange = (val: string) => {
           :game-options="props.gameOptions"
           :row-data="props.rowData"
           :activity-day="model.activityDay"
-          @remove="removeGame(idx)"
+          @remove="removeGame(idx as number)"
         />
       </div>
     </div>
@@ -229,11 +163,5 @@ const handleOnlineDateChange = (val: string) => {
   flex-direction: column;
   gap: 12px;
   margin-top: 12px;
-}
-</style>
-<style>
-.only-hour-popper .el-time-panel .el-time-spinner__wrapper:nth-child(2),
-.only-hour-popper .el-time-panel .el-time-spinner__wrapper:nth-child(3) {
-  display: none;
 }
 </style>
