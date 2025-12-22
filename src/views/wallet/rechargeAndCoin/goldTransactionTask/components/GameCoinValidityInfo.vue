@@ -16,7 +16,9 @@
           }}
         </div>
 
-        <div v-if="row.lockGameCoinValidityType !== null">
+        <div
+          v-if="row.lockGameCoinValidityType !== null && row.targetIdType === 1"
+        >
           {{ t('goldTransactionTask.frozenBalanceExpireTime') }}:
           {{
             row.lockGameCoinValidityType === 1
@@ -49,7 +51,9 @@
           }}
         </div>
 
-        <div v-if="row.lockGameCoinValidityType !== null">
+        <div
+          v-if="row.lockGameCoinValidityType !== null && row.targetIdType === 1"
+        >
           {{ t('goldTransactionTask.frozenBalanceValidPeriod') }}:
           {{
             row.lockGameCoinValidityType === 1

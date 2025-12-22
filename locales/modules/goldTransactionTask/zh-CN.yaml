@@ -11,7 +11,7 @@ goldTransactionTask:
   mine: 我的
   cancelAll: 一键取消
   taskId: 任务 ID
-  userId: 用户/币商 ID
+  userId: 用户/币商/团队 ID
   currencyType: 货币类型
   operationType: 货币增减
   operationReason: 操作原因
@@ -120,7 +120,7 @@ goldTransactionTask:
   thatUserDoesNotExist: 该用户不存在
   validateUserIdError: 验证对象ID时发生错误
   getUserBalanceError: 获取用户余额时发生错误
-  pleaseInputUserId: 请输入用户/币商 ID
+  pleaseInputUserId: 请输入用户/币商/团队 ID
   pleaseInputOperationChannelCustom: 请输入自定义渠道
   pleaseInputOperationReasonCustom: 请输入自定义操作原因
   pleaseInputSendTime: 请输入发送时间

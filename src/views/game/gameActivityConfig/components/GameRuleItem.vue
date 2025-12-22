@@ -300,6 +300,8 @@ watch(
           value-format="YYYY-MM-DD HH"
           popper-class="only-hour-popper"
           unlink-panels
+          arrow-control
+          :show-confirm="false"
           :disabled-date="onlyOnlineDateRange"
           :start-placeholder="t('common.startTime')"
           :end-placeholder="t('common.endTime')"

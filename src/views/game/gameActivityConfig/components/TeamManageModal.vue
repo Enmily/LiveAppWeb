@@ -133,6 +133,7 @@ watch(
   <el-dialog
     v-model="visible"
     width="900px"
+    draggable
     :title="t('gameActivityConfig.teamManage')"
     :close-on-click-modal="false"
     @closed="close"

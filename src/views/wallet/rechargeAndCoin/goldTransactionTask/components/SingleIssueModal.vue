@@ -4,6 +4,7 @@ import {
   CUSTOM_OPERATION_REASON_MAP,
   getGoldOperationType,
   getGoldTypeOptions,
+  getIdTypeOptions,
   getOperationReasonOptions,
   getPayTypeOperation
 } from '../pageConfig'
@@ -29,6 +30,7 @@ const seniorOptions = ref([])
 const userStore = useUserStoreHook()
 
 const filterDefaults = () => ({
+  idType: 1,
   operationChannelCode: null,
   targetUserId: null,
   currencyType: null,
@@ -50,9 +52,7 @@ const filterDefaults = () => ({
   unLockGameCoinValidityDays: null,
   unLockGameCoinValidityType: null,
   unLockGameCoin: null,
-  // 定时发送时间默认当前时间（与 el-date-picker value-format="x" 对齐）
   sendTime: null
-  // timeZone: 'UTC+8'
 })
 
 const formModel = ref(filterDefaults())
@@ -161,7 +161,8 @@ const handleValidateUserId = async () => {
   isValidatingUserId.value = true
   try {
     let validateResponse = await validateTargetUserId({
-      idNum: formModel.value.targetUserId
+      idNum: formModel.value.targetUserId,
+      idType: formModel.value.idType
     })
 
     if (validateResponse.resultCode === 1) {
@@ -186,7 +187,8 @@ const handleCurrencyTypeChange = async () => {
 
   try {
     let balanceResponse = await getUserBalance({
-      idNum: formModel.value.targetUserId
+      idNum: formModel.value.targetUserId,
+      idType: formModel.value.idType
     })
 
     if (balanceResponse.resultCode === 1) {
@@ -208,7 +210,9 @@ const currencyTypeOptions = computed(() =>
 const operationReasonOptions = computed(() =>
   getOperationReasonOptions(
     formModel.value.currencyType,
-    formModel.value.operationType
+    formModel.value.operationType,
+    formModel.value.idType,
+    'issue'
   )
 )
 
@@ -369,6 +373,16 @@ watch(
     if (!shouldShowCustomInput) {
       formModel.value.operationChannelCustom = null
       formModel.value.operationReasonCustom = null
+    }
+  }
+)
+
+watch(
+  () => formModel.value.idType,
+  idType => {
+    if (idType === 2) {
+      formModel.value.unLockGameCoinValidityType = 1
+      formModel.value.unLockGameCoinValidityDays = null
     }
   }
 )
@@ -583,6 +597,20 @@ defineExpose({ open })
       label-width="auto"
       class="gender-form"
     >
+      <el-form-item
+        :label="t('goldTransactionTask.issueType')"
+        prop="idType"
+      >
+        <el-select v-model="formModel.idType">
+          <el-option
+            v-for="item in getIdTypeOptions()"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          />
+        </el-select>
+      </el-form-item>
+
       <el-form-item
         :label="t('goldTransactionTask.selectObjectId')"
         prop="targetUserId"
@@ -823,7 +851,7 @@ defineExpose({ open })
           </span>
         </el-row>
 
-        <el-row>
+        <el-row v-if="formModel.idType === 1">
           <span class="mr-2">{{ t('goldTransactionTask.frozenBalance') }}</span>
 
           <el-form-item prop="lockGameCoin">
@@ -881,7 +909,10 @@ defineExpose({ open })
                   {{ t('goldTransactionTask.permanent') }}
                 </el-radio>
 
-                <el-radio :value="2">
+                <el-radio
+                  v-if="formModel.idType === 1"
+                  :value="2"
+                >
                   {{ t('goldTransactionTask.temporary') }}
                   <el-input-number
                     v-model="formModel.unLockGameCoinValidityDays"
@@ -902,7 +933,8 @@ defineExpose({ open })
           <el-col
             v-if="
               formModel.unLockGameCoin !== null &&
-              formModel.unLockGameCoin !== undefined
+              formModel.unLockGameCoin !== undefined &&
+              formModel.idType === 1
             "
             :span="24"
             class="mt-3 mb-3"
@@ -924,7 +956,10 @@ defineExpose({ open })
           </el-col>
         </el-row>
 
-        <el-row class="mb-2">
+        <el-row
+          v-if="formModel.idType === 1"
+          class="mb-2"
+        >
           <span class="mr-2">{{ t('goldTransactionTask.frozenBalance') }}</span>
 
           <el-form-item prop="lockGameCoin">

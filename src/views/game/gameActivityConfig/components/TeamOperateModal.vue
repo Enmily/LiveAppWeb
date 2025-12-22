@@ -204,6 +204,7 @@ defineExpose({
     v-model="visible"
     width="700px"
     title="操作"
+    draggable
     :close-on-click-modal="false"
     @closed="close"
   >

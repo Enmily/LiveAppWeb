@@ -276,6 +276,7 @@ defineExpose({
   <el-dialog
     v-model="visible"
     width="950px"
+    draggable
     :title="modalTitle"
     :close-on-click-modal="false"
     @closed="close"

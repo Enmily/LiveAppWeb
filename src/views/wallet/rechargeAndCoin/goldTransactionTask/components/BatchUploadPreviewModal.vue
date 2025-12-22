@@ -185,7 +185,7 @@ const showTableColumns = type => {
       prop: 'operationReason',
       minWidth: 100,
       formatter: (row: any) => {
-        if (row.operationReasonCode.includes('CUSTOM')) {
+        if (row.operationReasonCode?.includes('CUSTOM')) {
           return row.operationReasonCustom
         }
         return row.operationReason

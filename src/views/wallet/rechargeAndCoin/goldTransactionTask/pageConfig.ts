@@ -1,4 +1,3 @@
-import dayjs from 'dayjs'
 import { hasAuth } from '@/router/utils'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
@@ -11,6 +10,17 @@ export const sendTimeTypeOptions = [
   {
     label: 'utc+8',
     value: 'UTC+8'
+  }
+]
+
+export const getIdTypeOptions = () => [
+  {
+    label: t('goldTransactionTask.personalIssue'),
+    value: 1
+  },
+  {
+    label: t('goldTransactionTask.teamIssue'),
+    value: 2
   }
 ]
 
@@ -101,11 +111,13 @@ export const getGoldOperationType = () => [
 // 根据货币类型和操作类型动态返回操作原因选项
 export const getOperationReasonOptions = (
   currencyType?: number,
-  operationType?: number
+  operationType?: number,
+  idType?: number,
+  type?: string
 ) => {
   if (hasAuth('content:normalReasonOption:goldTransactionTask')) {
+    // 如果货币类型是金币(1)并且操作类型是增加(1)
     if (currencyType === 1 && operationType === 1) {
-      // 如果货币类型是金币(1)并且操作类型是增加(1)
       return [
         {
           label: t('goldTransactionTask.activityReward'),
@@ -127,6 +139,14 @@ export const getOperationReasonOptions = (
           label: t('goldTransactionTask.test'),
           value: 'GOLD_INC_TEST'
         },
+        ...(type === 'issue' && idType === 2
+          ? [
+              {
+                label: t('goldTransactionTask.teamVault'),
+                value: 'GOLD_INC_GROUP'
+              }
+            ]
+          : []),
         {
           label: t('goldTransactionTask.custom'),
           value: 'custom'
@@ -153,6 +173,14 @@ export const getOperationReasonOptions = (
           label: t('goldTransactionTask.testDeduction'),
           value: 'GOLD_DEC_TEST'
         },
+        ...(type === 'issue' && idType === 2
+          ? [
+              {
+                label: t('goldTransactionTask.teamVault'),
+                value: 'GOLD_DEC_GROUP'
+              }
+            ]
+          : []),
         {
           label: t('goldTransactionTask.custom'),
           value: 'custom'
@@ -261,6 +289,14 @@ export const getOperationReasonOptions = (
           label: t('goldTransactionTask.test'),
           value: 'GAME_COIN_INC_TEST'
         },
+        ...(type === 'issue' && idType === 2
+          ? [
+              {
+                label: t('goldTransactionTask.teamVault'),
+                value: 'GAME_COIN_INC_GROUP'
+              }
+            ]
+          : []),
         {
           label: t('goldTransactionTask.custom'),
           value: 'custom'
@@ -283,10 +319,18 @@ export const getOperationReasonOptions = (
           label: t('goldTransactionTask.officialRefund'),
           value: 'GAME_COIN_DEC_OFFICIAL_REFUND'
         },
-        {
-          label: t('goldTransactionTask.testDeduction'),
-          value: 'GAME_COIN_DEC_TEST'
-        },
+        ...(type === 'issue' && idType === 2
+          ? [
+              {
+                label: t('goldTransactionTask.testDeduction'),
+                value: 'GAME_COIN_DEC_TEST'
+              },
+              {
+                label: t('goldTransactionTask.teamVault'),
+                value: 'GAME_COIN_DEC_GROUP'
+              }
+            ]
+          : []),
         {
           label: t('goldTransactionTask.custom'),
           value: 'custom'
@@ -557,17 +601,6 @@ export const getTableColumns = (): TableColumnList => [
     minWidth: 90,
     formatter: (row: any) => (row.scheduled ? row.utc8SendTime : t('common.no'))
   },
-  // {
-  //   label: t('goldTransactionTask.timeZone'),
-  //   prop: 'timeZone',
-  //   minWidth: 100,
-  //   formatter: row => (row.scheduled ? row.timeZone : '/')
-  // },
-  // {
-  //   label: t('goldTransactionTask.utc8SendTime'),
-  //   prop: 'utc8SendTime',
-  //   minWidth: 130
-  // },
   {
     label: t('goldTransactionTask.time'),
     prop: 'createdAt',

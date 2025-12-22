@@ -9,7 +9,7 @@ import { useUserStoreHook } from '@/store/modules/user'
 
 import BatchUploadPreviewModal from './BatchUploadPreviewModal.vue'
 
-import { getDefaultGoldTypeOptions } from '../pageConfig'
+import { getDefaultGoldTypeOptions, getIdTypeOptions } from '../pageConfig'
 
 const props = defineProps<{
   fetchData: () => void
@@ -23,7 +23,8 @@ const batchUploadPreviewModalRef = ref<typeof BatchUploadPreviewModal>()
 const uploadRef = ref()
 const formRef = ref<ElFormInstance>()
 const formModel = ref({
-  currencyType: null
+  currencyType: null,
+  idType: 1
 })
 
 const formRules: ElFormRules = {
@@ -82,7 +83,8 @@ const open = () => {
 const handleReset = () => {
   uploadRef.value?.clearFiles()
   formModel.value = {
-    currencyType: null
+    currencyType: null,
+    idType: 1
   }
   formRef.value?.resetFields()
 }
@@ -133,13 +135,30 @@ defineExpose({
             />
           </el-select>
         </el-form-item>
+
+        <el-form-item
+          :label="t('goldTransactionTask.issueType')"
+          prop="idType"
+        >
+          <el-select v-model="formModel.idType">
+            <el-option
+              v-for="item in getIdTypeOptions()"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
+        </el-form-item>
       </el-form>
 
       <AxiosUpload
         ref="uploadRef"
         action="/kiti-newadmin/api/auth/wallet-transaction-tasks/import/check"
         accept=".xlsx, .xls"
-        :data="{ currencyType: formModel.currencyType }"
+        :data="{
+          currencyType: formModel.currencyType,
+          idType: formModel.idType
+        }"
         :headers="tokenHeader"
         :limit="1"
         :before-upload="handleUploadBefore"

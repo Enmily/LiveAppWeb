@@ -11,7 +11,7 @@ goldTransactionTask:
   mine: My
   cancelAll: Cancel All
   taskId: Task ID
-  userId: User/Coins ID
+  userId: User/Coins/Team ID
   currencyType: Currency Type
   operationType: Operation Type
   operationReason: Operation Reason
@@ -120,7 +120,7 @@ goldTransactionTask:
   thatUserDoesNotExist: That user does not exist
   validateUserIdError: Error occurred while validating user ID
   getUserBalanceError: Error occurred while getting user balance
-  pleaseInputUserId: Please input user/coin merchant ID
+  pleaseInputUserId: Please input user/coin/team ID
   pleaseInputOperationChannelCustom: Please input custom channel
   pleaseInputOperationReasonCustom: Please input custom operation reason
   pleaseInputSendTime: Please input send time

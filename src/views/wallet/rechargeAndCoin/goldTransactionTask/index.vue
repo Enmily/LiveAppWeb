@@ -279,7 +279,9 @@ const handleIssue = async row => {
 const operationReasonOptions = computed(() =>
   getOperationReasonOptions(
     searchForm.value.currencyType,
-    searchForm.value.operationType
+    searchForm.value.operationType,
+    null,
+    'list'
   )
 )
 
@@ -473,7 +475,13 @@ const searchColumns = computed(() =>
             </template>
 
             <template #showPopupSlot="{ row }">
-              <div v-if="row.currencyType === 4 && row.operationType === 1">
+              <div
+                v-if="
+                  row.currencyType === 4 &&
+                  row.operationType === 1 &&
+                  row.targetIdType === 1
+                "
+              >
                 <div>
                   {{ t('goldTransactionTask.unLockGameCoinShowPopup') }}:
                   {{ row.unLockGameCoinPop ? t('common.yes') : t('common.no') }}
