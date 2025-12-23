@@ -131,6 +131,7 @@ onMounted(async () => {
         label-width="auto"
         label-position="right"
         :has-error-tip="false"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="handleReset"
       />

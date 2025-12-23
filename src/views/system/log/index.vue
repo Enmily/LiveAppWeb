@@ -58,6 +58,7 @@ const handleDetail = (row: LogItem) => {
         :col-props="colProps"
         :has-unfold="false"
         :columns="searchColumns"
+        @keydown.enter="onSearch"
         @search="fetchData"
         @reset="fetchData"
       />

@@ -185,6 +185,7 @@ onMounted(async () => {
         :show-number="12"
         label-width="100"
         label-position="right"
+        @keydown.enter="listTable"
         @search="listTable"
         @reset="handleReset"
       />

@@ -181,6 +181,7 @@ provide('fetchData', fetchData)
         :show-number="12"
         label-width="100"
         label-position="right"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="onReset"
       >

@@ -103,6 +103,7 @@ const rules = {
         label-width="auto"
         label-position="right"
         :hasErrorTip="false"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="handleReset"
       >

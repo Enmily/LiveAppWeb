@@ -1,8 +1,8 @@
 export interface AnchorListFilter {
-  idNum: number
-  nickname: string
-  unionId: string
-  time: string[]
+  idNum?: number
+  nickname?: string
+  unionId?: string
+  time?: string[]
   shortCountryCodeList?: string[]
 }
 export interface AnchorInfo {

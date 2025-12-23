@@ -135,6 +135,7 @@ const onFullscreen = () => {
         :col-props="colProps"
         :has-unfold="false"
         :columns="searchColumns"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="fetchData"
       />

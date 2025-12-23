@@ -1,5 +1,5 @@
 /** 用户额外信息 */
-interface UserExtraInfo {
+export interface UserExtraInfo {
   id: string
   userId: string
   countryCode: string

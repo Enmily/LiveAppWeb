@@ -56,6 +56,7 @@ const handleEdit = (row: LevelConfigFormData) => {
         :columns="getSearchColumns()"
         label-position="right"
         label-width="auto"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="onReset"
       />

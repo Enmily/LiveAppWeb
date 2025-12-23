@@ -115,6 +115,7 @@ const handleWithdraw = async (data: { orderId: string }) => {
         :has-unfold="false"
         label-width="auto"
         label-position="right"
+        @keydown.enter="fetchData"
         @search="fetchData"
         @reset="onReset"
       />

@@ -464,6 +464,7 @@ defineExpose({
         :label-width="searchLabelWidth"
         :label-position="searchLabelPosition"
         :default-values="defaultSearchParams as FieldValues"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="onReset"
       >

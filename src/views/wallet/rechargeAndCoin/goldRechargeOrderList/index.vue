@@ -146,6 +146,7 @@ const handleSearch = () => {
         label-width="auto"
         label-position="right"
         :hasErrorTip="false"
+        @keydown.enter="onSearch"
         @search="handleSearch"
         @reset="handleReset"
       >
