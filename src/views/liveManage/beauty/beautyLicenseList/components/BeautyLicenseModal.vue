@@ -5,6 +5,7 @@ import {
   editLicenseApi
 } from '@/api/liveManage/beautyLicenseList'
 import { computed, nextTick, ref } from 'vue'
+import { formatToken, getToken } from '@/utils/auth'
 import { formLicenseParamsType } from '../types'
 import { genFileId } from 'element-plus'
 import { message } from '@/utils/message'
@@ -176,42 +177,11 @@ const typeOption = [
   }
 ]
 
-const getCookies = () => {
-  const cookies = {}
-
-  if (typeof document !== 'undefined') {
-    document.cookie.split(';').forEach(cookie => {
-      const [name, value] = cookie.split('=').map(c => c.trim())
-
-      cookies[name] = decodeURIComponent(value)
-    })
-  }
-  return cookies
-}
-
-const getTokenFromCookies = () => {
-  try {
-    const authToken = getCookies()['authorized-token']
-
-    if (!authToken) {
-      return ''
-    }
-    return JSON.parse(authToken).token || ''
-  } catch (e) {
-    console.error('解析 token 失败:', e)
-    return ''
-  }
-}
-
-const tokenHeader = ref({
-  TOKEN: getTokenFromCookies()
-})
-
 const handleLicenseUrl = res => {
   formModel.value.fileUrl = [
     {
-      name: getFileName(res.message),
-      url: res.message
+      name: getFileName(res.result?.url || ''),
+      url: res.result?.url || ''
     }
   ]
 }
@@ -298,9 +268,11 @@ defineExpose({ addLicense, editLicense })
       >
         <el-upload
           ref="upload"
-          action="/kiti-newadmin/zhongben-admin/sys/common/uploadAli"
-          :data="{ biz: 'temp' }"
-          :headers="tokenHeader"
+          action="/kiti-newadmin/api/admin/file/upload/v2"
+          :data="{ type: 'common' }"
+          :headers="{
+            Authorization: formatToken(getToken().token || '')
+          }"
           :limit="1"
           :file-list="formModel.fileUrl"
           :on-exceed="handleExceed"

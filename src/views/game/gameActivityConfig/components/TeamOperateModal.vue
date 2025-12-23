@@ -263,8 +263,18 @@ defineExpose({
       >
         <el-input
           v-model="formData.teamLeaderNumIds"
-          type="textarea"
-          :placeholder="t('gameActivityConfig.pleaseInputTeamLeaderNumId')"
+          :placeholder="t('gameActivityConfig.teamOperationTips')"
+        />
+      </el-form-item>
+
+      <el-form-item
+        v-if="type === 'team' && formData.operationType === 'add'"
+        :label="t('gameActivityConfig.teamName')"
+        prop="teamNameForAdd"
+      >
+        <el-input
+          v-model="formData.teamNameForAdd"
+          :placeholder="t('common.pleaseInput')"
         />
       </el-form-item>
 
