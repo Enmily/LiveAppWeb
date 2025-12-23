@@ -44,6 +44,10 @@ export const getPageConfig = unionList => {
       fieldProps: {
         type: 'datetimerange',
         valueFormat: 'YYYY-MM-DD HH:mm:ss'
+      },
+      colProps: {
+        md: 24,
+        lg: 16
       }
     },
     {

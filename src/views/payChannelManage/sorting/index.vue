@@ -278,7 +278,7 @@ onMounted(async () => {
                   v-for="(item, index) in row.sortList"
                   :key="item.id"
                 >
-                  {{ index + 1 }}. {{ item.name }}
+                  {{ (index as number) + 1 }}. {{ item.name }}
                 </div>
               </div>
             </template>

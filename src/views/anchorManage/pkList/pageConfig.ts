@@ -38,7 +38,8 @@ export const getPageConfig = () => {
       prop: 'time',
       valueType: 'date-picker',
       colProps: {
-        span: 12
+        md: 24,
+        lg: 16
       },
       fieldProps: {
         type: 'datetimerange',
@@ -48,7 +49,8 @@ export const getPageConfig = () => {
     {
       label: t('anchorManage.pkList.pointRange'),
       colProps: {
-        span: 12
+        md: 24,
+        lg: 16
       },
       prop: 'chargeNum'
     }

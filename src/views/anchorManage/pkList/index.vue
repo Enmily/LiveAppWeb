@@ -113,6 +113,8 @@ const rules = {
               v-model="searchForm.pointRangeStart"
               style="width: 150px"
               :min="1"
+              :step="1"
+              step-strictly
               controls-position="right"
             />
 
@@ -122,6 +124,8 @@ const rules = {
               v-model="searchForm.pointRangeEnd"
               style="width: 150px"
               :min="1"
+              :step="1"
+              step-strictly
               controls-position="right"
             />
           </div>
@@ -184,10 +188,11 @@ const rules = {
                     v-for="(item, index) in row.teamAMembers"
                     :key="item.id"
                   >
-                    <div>ID {{ index + 1 }}: {{ item.id }}</div>
+                    <div>ID {{ +index + 1 }}: {{ item.id }}</div>
 
                     <div>
-                      ID {{ index + 1 }} {{ t('anchorManage.pkList.pkPoint') }}:
+                      ID {{ +index + 1 }}
+                      {{ t('anchorManage.pkList.pkPoint') }}:
                       {{ item.score }}
                     </div>
                   </div>
@@ -220,10 +225,11 @@ const rules = {
                     v-for="(item, index) in row.teamBMembers"
                     :key="item.id"
                   >
-                    <div>ID {{ index + 1 }}: {{ item.id }}</div>
+                    <div>ID {{ +index + 1 }}: {{ item.id }}</div>
 
                     <div>
-                      ID {{ index + 1 }} {{ t('anchorManage.pkList.pkPoint') }}:
+                      ID {{ +index + 1 }}
+                      {{ t('anchorManage.pkList.pkPoint') }}:
                       {{ item.score }}
                     </div>
                   </div>
