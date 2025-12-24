@@ -7,11 +7,7 @@ import {
   TargetTypeEnum,
   TypeEnum
 } from '../types'
-import {
-  DressTagTypeEnum,
-  DressUpListItem,
-  UseFlagEnum
-} from '../../list/types'
+import { DressUpListItem, UseFlagEnum } from '../../list/types'
 import {
   addDistribution,
   getBusinessList,
@@ -20,11 +16,14 @@ import {
 import { getSearchColumns, getTableColumns } from '../../list/columnsConfig'
 import { provide, ref, useTemplateRef } from 'vue'
 import DistributionItem from './DistributionItem.vue'
+import { GiftPackageConfig } from '@/views/gift/packageConfig/type'
 import { UploadProps } from 'element-plus'
 import { getDressUpList } from '@/api/dressUp/list'
 import { message } from '@/utils/message'
 import { store } from '../store'
 import { t } from '@/plugins/i18n'
+
+import PackageGiftListModal from './PackageGiftListModal.vue'
 
 defineOptions({ name: 'DistributionListModal' })
 
@@ -120,6 +119,30 @@ const handleSelectDressUp = (selectedRows: DressUpListItem[]) => {
         itemId: item.dressId,
         itemName: item.dressName,
         itemContent: item.dressImg
+      })
+    )
+
+    rows.value.splice(index, selectedRows.length, ...items)
+  }
+}
+
+const handleSelectPackageGift = (selectedRows: GiftPackageConfig[]) => {
+  const index = store.value.index
+
+  if (selectedRows.length === 1) {
+    rows.value[index].itemId = selectedRows[0].id
+    rows.value[index].itemType = selectedRows[0].type
+    rows.value[index].itemName = selectedRows[0].name?.en || ''
+    rows.value[index].itemContent = selectedRows[0].icon || ''
+  }
+  if (selectedRows.length > 1) {
+    const items: DistributionAddItem[] = selectedRows.map(item =>
+      Object.assign(defaultRow(), {
+        type: TypeEnum.GIFT,
+        itemType: item.type,
+        itemId: item.id,
+        itemName: item.name?.en || '',
+        itemContent: item.icon || ''
       })
     )
 
@@ -260,6 +283,11 @@ const handleConfirm = async () => {
 defineExpose({ open, close })
 
 getBusiness()
+
+const PackageGiftListModalRef = ref<typeof PackageGiftListModal>()
+const openPackageGiftListModal = () => {
+  PackageGiftListModalRef.value?.open()
+}
 </script>
 
 <template>
@@ -278,6 +306,7 @@ getBusiness()
         v-model="rows[index - 1]"
         :index="index - 1"
         class="flex-1 mb-4"
+        @openGiftModal="openPackageGiftListModal"
       />
 
       <el-button
@@ -412,5 +441,10 @@ getBusiness()
         </div>
       </template>
     </ListModal>
+
+    <PackageGiftListModal
+      ref="PackageGiftListModalRef"
+      @confirm="handleSelectPackageGift"
+    />
   </el-dialog>
 </template>

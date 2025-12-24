@@ -41,7 +41,8 @@ const defaults = (): MenuItemForm => ({
   auths: '',
   i18nModule: '',
   showLink: true,
-  showParent: true
+  showParent: true,
+  dashboardId: null
 })
 const form = ref<MenuItemForm>(defaults())
 const formRules: ElFormRules = {
@@ -145,6 +146,7 @@ defineExpose({ showAdd, showEdit })
     :title="title"
     :width="680"
     draggable
+    :close-on-click-modal="false"
     :before-close="closeDialog"
   >
     <el-form
@@ -436,6 +438,35 @@ defineExpose({ showAdd, showEdit })
                   form.showParent = value
                 }
               "
+            />
+          </el-form-item>
+        </ReCol>
+
+        <ReCol
+          v-if="!isInner"
+          :value="12"
+          :xs="24"
+          :sm="24"
+        >
+          <el-form-item
+            label-width="150px"
+            prop="dashboardId"
+          >
+            <template #label>
+              <el-tooltip
+                content="e.g. `12`"
+                placement="top"
+              >
+                <span>metabase看板ID</span>
+              </el-tooltip>
+            </template>
+
+            <el-input-number
+              v-model="form.dashboardId"
+              class="w-full!"
+              :min="1"
+              :max="9999"
+              controls-position="right"
             />
           </el-form-item>
         </ReCol>

@@ -43,6 +43,7 @@ gameActivityConfig:
   teamManage: Team Manage
   teamName: Team Name
   pleaseInputTeamLeaderNumId: Please input captain ID, multiple IDs separated by commas
+  pleaseInputMemberIdNums: Please input member ID, multiple IDs separated by commas
   confirmDeleteTeam: Confirm delete team?
   confirmDeleteMember: Confirm delete member?
   tips: Tips
@@ -50,3 +51,4 @@ gameActivityConfig:
   teamLeaderNumId: "captainID: {teamLeaderNumId}"
   memberIdNums: "memberIDs: {memberIdNums}"
   deleteTips: Delete is immediate, no need to click save to take effect. Confirm delete?
+  teamOperationTips: Only 1 captain ID is supported

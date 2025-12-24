@@ -31,6 +31,8 @@ export interface GameConfigEditFormData extends GameConfigBasePayload {
 export interface GameConfigTeamLeaderOperation {
   operationType: string
   teamLeaderNumIds: string
+  teamNameForAdd?: string
+  regionForAdd?: string
 }
 
 export interface GameConfigMemberOperation {

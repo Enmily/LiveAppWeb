@@ -138,6 +138,101 @@ gift:
     sendUserId: Sender ID
     winAmount: Win Amount
     winMultiplier: Win Multiplier
+  packageConfig:
+    list:
+      title: Package Gift Settings
+      fields:
+        id: Package Gift ID
+        type: Package Gift Type
+        name: Package Gift Name
+        coinValue: Coin Price
+        scoreValue: Received Credits
+        icon: Icon Image
+        status: Online Status
+        remark: Remark
+        action: Action
+      types:
+        free: Free Package Gift
+        paid: Paid Package Gift
+      status:
+        on: Online
+        off: Offline
+      search:
+        id: Package ID
+        idPlaceholder: Please enter package ID
+        name: Package Name
+        namePlaceholder: Please enter package name
+        type: Package Type
+        typePlaceholder: Please select package type
+        status: Online Status
+        statusPlaceholder: Please select online status
+      tips:
+        copySuccess: Copy succeeded
+        requestFailed: Request failed
+
+    modal:
+      title:
+        add: Add
+        edit: Edit
+        i18n: Multilingual
+      fields:
+        type: Package Gift Type
+        name: Package Gift Name
+        desc: Package Gift Description
+        currency: Gift Currency
+        coinValue: Coin Price
+        scoreValue: Host receives points
+        icon: Gift Icon
+        resource: Gift Resources
+        effectLow: Low Effect
+        effectMid: Medium Effect
+        effectHigh: High Effect
+        remark: Remark
+      placeholders:
+        selectType: Please select package gift type
+        enterName: Please enter package gift name
+        enterDesc: Please enter package gift description
+        enterCoin: Please enter coin price
+        enterScore: Please enter points obtained by the host for this package gift
+        uploadIcon: Please upload gift icon
+        enterRemark: Please enter remark
+      relation:
+        notNumber: Coin price and credits must be numbers
+        scoreGtCoin: Received credits must be less than or equal to coin price
+        confirmTitle: Notice
+        confirmContent: The points received by the host you entered do not equal the gift coin price you set, are you sure to set it this way?
+        confirm: Confirm
+        cancel: Cancel
+        cancelMessage: Canceled. Please re-enter credits
+      saveSuccess: Saved successfully
+      buttons:
+        i18n: Multilingual
+        oneClickUpload: One-click Upload
+        cancel: Cancel
+        save: Save
+      currency:
+        gold: Gold
+
+    localeEditModal:
+      labels:
+        turkish: Turkish tr
+        arabic: Arabic ar
+        chinese: Simplified Chinese cn
+        customPrefix: Custom
+      placeholders:
+        enterTurkish: Please enter Turkish content
+        enterArabic: Please enter Arabic content
+        enterChinese: Please enter Simplified Chinese content
+        enterLanguageCode: Please enter language code (e.g. EN)
+        enterTranslation: Please enter translation content
+      buttons:
+        addCustom: Add Custom Item
+        delete: Delete
+        close: Close
+        confirm: Confirm
+      validation:
+        fieldEmpty: Field cannot be empty
+        fieldExists: The field already exists or conflicts with fixed languages
 login:
   confirmPassword: Confirm Password
   confirmPasswordReg: Please enter confirm password
@@ -219,6 +314,7 @@ menus:
   system: System Manage
   systemConfig: System Config
   systemMessage: System Message
+  giftPackageConfig: Package Gift Settings
   user: User Manage
   userFeedbackList: User Feedback
   union: Union Management
@@ -234,6 +330,7 @@ menus:
   withdrawalAudit: Withdrawal Audit
   currencyManage: Currency Manage
   gameActivityConfig: Game Activity Config
+  metabaseBoard: Metabase Board
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page

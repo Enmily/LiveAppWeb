@@ -1,4 +1,8 @@
 goldTransactionTask:
+  issueType: 发放类型
+  personalIssue: 个人发放
+  teamIssue: 团队发放
+  teamVault: 团队金库
   timeZone: 时区
   utc8SendTime: utc+8 发放时间
   officialWithdraw: 官方提现
@@ -116,7 +120,7 @@ goldTransactionTask:
   thatUserDoesNotExist: 该用户不存在
   validateUserIdError: 验证对象ID时发生错误
   getUserBalanceError: 获取用户余额时发生错误
-  pleaseInputUserId: 请输入用户/币商id
+  pleaseInputUserId: 请输入用户/币商 ID
   pleaseInputOperationChannelCustom: 请输入自定义渠道
   pleaseInputOperationReasonCustom: 请输入自定义操作原因
   pleaseInputSendTime: 请输入发送时间

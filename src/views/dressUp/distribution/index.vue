@@ -43,6 +43,9 @@ const {
     if (params?.req.createTimeRange?.length) {
       params.req.createTimeBegin = params.req.createTimeRange[0]
       params.req.createTimeEnd = params.req.createTimeRange[1]
+    } else {
+      params.req.createTimeBegin = ''
+      params.req.createTimeEnd = ''
     }
     return {
       ...params,
@@ -149,7 +152,7 @@ const batchAdd: UploadRequestHandler = async options => {
             <el-link
               type="primary"
               underline="hover"
-              download="装扮批量发放模板"
+              :download="t('dressUp.distribution.buttons.template')"
               :href="templateUrl"
             >
               {{ t('dressUp.distribution.buttons.template') }}

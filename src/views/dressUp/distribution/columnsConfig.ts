@@ -1,5 +1,6 @@
-import { EffectiveTypeEnum, GiftTypeEnum, TypeEnum } from './types'
+import { EffectiveTypeEnum, TypeEnum } from './types'
 import { DressTypeEnum } from '../list/types'
+import { GiftPackageType } from '@/views/gift/packageConfig/config'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
@@ -44,16 +45,12 @@ export const getEffectiveTypeOptions = () => [
 
 export const getGiftTypeOptions = () => [
   {
-    label: t('dressUp.distribution.giftTypes.normal'),
-    value: GiftTypeEnum.NORMAL
+    label: t('gift.packageConfig.list.types.free'),
+    value: GiftPackageType.FREE
   },
   {
-    label: t('dressUp.distribution.giftTypes.lucky'),
-    value: GiftTypeEnum.LUCKY
-  },
-  {
-    label: t('dressUp.distribution.giftTypes.exclusive'),
-    value: GiftTypeEnum.EXCLUSIVE
+    label: t('gift.packageConfig.list.types.paid'),
+    value: GiftPackageType.PAID
   }
 ]
 

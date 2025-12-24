@@ -3,7 +3,6 @@ import {
   activityMemberExportApi,
   teamPageListApi
 } from '@/api/game/gameActivityConfig'
-import { formatToken, getToken } from '@/utils/auth'
 import { ref, watch } from 'vue'
 import TeamOperationModal from './TeamOperateModal.vue'
 import { getActivityAreaOptions } from '../columnsConfig'
@@ -21,11 +20,9 @@ const emits = defineEmits<{
 }>()
 
 const teamOperateModalRef = ref<typeof TeamOperationModal>()
-const uploadLoading = ref(false)
 const visible = ref(false)
 const pageLoading = ref(false)
 const formRef = ref<ElFormInstance>()
-const uploadRef = ref()
 
 type FormModel = {
   teamRegion: string
@@ -95,32 +92,6 @@ const tableColumns = [
 
 const handleTeamOperation = () => {
   teamOperateModalRef.value.open()
-}
-
-const handleUploadBefore = () => {
-  uploadLoading.value = true
-  return true
-}
-
-const tokenHeader = ref({
-  Authorization: formatToken(getToken().token || '')
-})
-
-const handleUploadSuccess = response => {
-  uploadLoading.value = false
-  uploadRef.value?.clearFiles()
-  if (response.resultCode === 1) {
-    message('文件上传成功', { type: 'success' })
-    fetchData()
-  } else {
-    message(response.message, { type: 'error' })
-  }
-}
-
-const handleUploadError = error => {
-  uploadLoading.value = false
-  uploadRef.value?.clearFiles()
-  message(error.message, { type: 'error' })
 }
 
 const handleExportMenu = async (type: 'export' | 'tpl') => {
@@ -197,28 +168,6 @@ watch(
         class="required-field"
       >
         <el-space>
-          <el-upload
-            ref="uploadRef"
-            accept=".xlsx, .xls"
-            action="/kiti-newadmin/api/teamManage/teamsImport"
-            :data="formData"
-            :headers="tokenHeader"
-            :limit="1"
-            :before-upload="handleUploadBefore"
-            :on-success="handleUploadSuccess"
-            :on-error="handleUploadError"
-            :show-file-list="false"
-          >
-            <template #trigger>
-              <el-button
-                type="primary"
-                :loading="uploadLoading"
-              >
-                {{ t('gameActivityConfig.assignMenu') }}
-              </el-button>
-            </template>
-          </el-upload>
-
           <el-button @click="handleExportMenu('export')">
             {{ t('gameActivityConfig.exportMenu') }}
           </el-button>
@@ -226,10 +175,10 @@ watch(
           <el-button @click="handleExportMenu('tpl')">
             {{ t('gameActivityConfig.downloadTemplate') }}
           </el-button>
-          <!--
+
           <el-button @click="handleTeamOperation">
             {{ t('gameActivityConfig.teamOperation') }}
-          </el-button> -->
+          </el-button>
         </el-space>
 
         <PureTable
@@ -252,6 +201,7 @@ watch(
 
     <TeamOperationModal
       ref="teamOperateModalRef"
+      :team-region="formData.teamRegion"
       @confirm="fetchData"
     />
   </el-dialog>

@@ -59,22 +59,14 @@ export const activityDetailApi = (data: { activityId: number }) =>
   )
 
 export const memberOperationsApi = (data: GameConfigMemberOperation) =>
-  http.request<BaseResponse>(
-    'post',
-    '/api/goldRushActivityInfo/memberOperations',
-    {
-      data
-    }
-  )
+  http.request<BaseResponse>('post', '/api/teamManage/memberOperations', {
+    data
+  })
 
 export const teamLeaderOperationsApi = (data: GameConfigTeamLeaderOperation) =>
-  http.request<BaseResponse>(
-    'post',
-    '/api/goldRushActivityInfo/teamLeaderOperations',
-    {
-      data
-    }
-  )
+  http.request<BaseResponse>('post', '/api/teamManage/teamLeaderOperations', {
+    data
+  })
 
 export const specifiedGameOptionsApi = () =>
   http.request<BaseResponse<any>>(

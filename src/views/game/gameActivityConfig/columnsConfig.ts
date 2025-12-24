@@ -15,6 +15,10 @@ export const getActivityAreaOptions = () => [
   {
     label: t('gameActivityConfig.me'),
     value: 'AR'
+  },
+  {
+    label: 'CN',
+    value: 'CN'
   }
 ]
 

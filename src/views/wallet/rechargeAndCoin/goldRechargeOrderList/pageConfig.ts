@@ -37,6 +37,10 @@ export const getPageConfig = () => {
     {
       label: t('wallet.goldRechargeOrderList.officialRecharge'),
       value: 7
+    },
+    {
+      label: 'payermax',
+      value: 8
     }
   ]
 
