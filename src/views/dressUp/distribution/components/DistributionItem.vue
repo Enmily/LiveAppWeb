@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { DistributionAddItem, EffectiveTypeEnum, TypeEnum } from '../types'
 import { computed, inject, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+
 import {
   getDressTypeOptions,
   getEffectiveTypeOptions,
@@ -8,6 +10,7 @@ import {
   getTypeOptions
 } from '../columnsConfig'
 import { getDressUpList } from '@/api/dressUp/list'
+import { getList as getGiftPackageList } from '@/api/gift/packageConfig'
 import { store } from '../store'
 
 defineOptions({
@@ -18,15 +21,20 @@ const props = defineProps<{
   index: number
 }>()
 
+const emits = defineEmits(['openGiftModal'])
+
 const modelValue = defineModel<DistributionAddItem>()
 
 const dressUpListModalRef = inject<any>('dressUpListModalRef')
 
-const itemTypeOptions = computed(() =>
-  modelValue.value.type === TypeEnum.GIFT
+const { locale } = useI18n()
+const itemTypeOptions = computed(() => {
+  // 依赖当前语言，使选项在切换语言时重建
+  void locale.value
+  return modelValue.value.type === TypeEnum.GIFT
     ? getGiftTypeOptions()
     : getDressTypeOptions()
-)
+})
 
 // 只有选择了物品时，才可以填写物品ID
 const isItemIdDisabled = computed(() => !modelValue.value.type)
@@ -40,6 +48,9 @@ const handleViewItemId = () => {
   store.value.index = props.index
   if (modelValue.value.type === TypeEnum.DRESSUP) {
     dressUpListModalRef.value.open()
+  }
+  if (modelValue.value.type === TypeEnum.GIFT) {
+    emits('openGiftModal')
   }
 }
 
@@ -60,6 +71,22 @@ const onItemIdChange = async () => {
         modelValue.value.itemName = item.dressName
         modelValue.value.itemType = item.dressType
         modelValue.value.itemContent = item.dressImg
+      }
+    }
+    // 礼物类型
+    else if (modelValue.value.type === TypeEnum.GIFT) {
+      const res = await getGiftPackageList({
+        id: modelValue.value.itemId,
+        pageNo: 1,
+        pageSize: 10
+      })
+
+      if (res.result.records.length === 1) {
+        const item = res.result.records[0]
+
+        modelValue.value.itemName = item.name?.en || ''
+        modelValue.value.itemType = item.type
+        modelValue.value.itemContent = item?.icon || ''
       }
     }
   } catch (error) {
@@ -122,7 +149,7 @@ watch(
             type="primary"
             @click="handleViewItemId"
           >
-            查看ID
+            {{ $t('dressUp.distribution.buttons.viewId') }}
           </el-button>
         </el-form-item>
       </el-col>

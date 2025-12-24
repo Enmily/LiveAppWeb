@@ -1,4 +1,5 @@
 import type { DressTypeEnum } from '../list/types'
+import type { GiftPackageType } from '@/views/gift/packageConfig/config'
 
 export enum TypeEnum {
   /** 装扮 */
@@ -31,7 +32,7 @@ export enum GiftTypeEnum {
 
 export type ItemTypeEnum<T extends TypeEnum> = T extends TypeEnum.DRESSUP
   ? DressTypeEnum
-  : GiftTypeEnum
+  : GiftPackageType
 
 export interface DistributionSearchParams<T extends TypeEnum> {
   req: {
@@ -107,7 +108,7 @@ export type DistributionAddItem =
     }
   | {
       type: TypeEnum.GIFT
-      itemType: GiftTypeEnum
+      itemType: GiftPackageType
       itemId: number
       itemName: string
       itemContent: string

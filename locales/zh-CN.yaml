@@ -138,6 +138,101 @@ gift:
     sendUserId: 送礼ID
     winAmount: 出奖金额
     winMultiplier: 出奖倍数
+  packageConfig:
+    list:
+      title: 礼物包裹设置
+      fields:
+        id: 包裹礼物ID
+        type: 包裹礼物类型
+        name: 包裹礼物名称
+        coinValue: 包裹金币价格
+        scoreValue: 包裹收礼积分数
+        icon: 展示ICON图片
+        status: 是否上架
+        remark: 备注
+        action: 操作
+      types:
+        free: 免费礼物包裹
+        paid: 付费礼物包裹
+      status:
+        on: 上架
+        off: 下架
+      search:
+        id: 包裹ID
+        idPlaceholder: 请输入包裹ID
+        name: 包裹名称
+        namePlaceholder: 请输入包裹名称
+        type: 包裹类型
+        typePlaceholder: 请选择包裹类型
+        status: 是否上架
+        statusPlaceholder: 请选择是否上架
+      tips:
+        copySuccess: 复制成功
+        requestFailed: 请求失败
+
+    modal:
+      title:
+        add: 新增
+        edit: 编辑
+        i18n: 多语言内容
+      fields:
+        type: 包裹礼物类型
+        name: 包裹礼物名称
+        desc: 包裹礼物描述
+        currency: 礼物货币
+        coinValue: 礼物金币价格
+        scoreValue: 主播收到积分
+        icon: 礼物ICON
+        resource: 礼物资源
+        effectLow: 低配动效
+        effectMid: 中配动效
+        effectHigh: 高配动效
+        remark: 备注
+      placeholders:
+        selectType: 请选择包裹礼物类型
+        enterName: 请输入包裹礼物名称
+        enterDesc: 请输入包裹礼物描述
+        enterCoin: 请输入礼物金币价格
+        enterScore: 请输入主播收到积分
+        uploadIcon: 请上传礼物ICON
+        enterRemark: 请输入备注
+      relation:
+        notNumber: 金币价格与积分必须为数字
+        scoreGtCoin: 主播收到积分必须小于等于金币价格
+        confirmTitle: 提示
+        confirmContent: 您输入的主播收到积分不等于您设置的礼物金币价格数，确认这样设置吗？
+        confirm: 确认
+        cancel: 取消
+        cancelMessage: 已取消设置，请重新输入积分
+      saveSuccess: 保存成功
+      buttons:
+        i18n: 多语言
+        oneClickUpload: 一键上传
+        cancel: 取消
+        save: 保存
+      currency:
+        gold: 金币
+
+    localeEditModal:
+      labels:
+        turkish: 土耳其语 tr
+        arabic: 阿拉伯语 ar
+        chinese: 简体中文 cn
+        customPrefix: 自定义
+      placeholders:
+        enterTurkish: 请输入土耳其语内容
+        enterArabic: 请输入阿拉伯语内容
+        enterChinese: 请输入简体中文内容
+        enterLanguageCode: 请输入字段(如 EN)
+        enterTranslation: 请输入翻译内容
+      buttons:
+        addCustom: 新增自定义项
+        delete: 删除
+        close: 关闭
+        confirm: 确定
+      validation:
+        fieldEmpty: 字段不能为空
+        fieldExists: 该字段已存在或与固定语言冲突
 goldTransactionApproval:
   issueBtn: goldTransactionApproval
 login:
@@ -218,6 +313,7 @@ menus:
   permissionPage: 页面权限
   purchaseTransfer: 收购 & 转赠记录
   pushList: push 列表
+  giftPackageConfig: 礼物包裹设置
   rechargeAndCoin: 充值 & 金币管理
   role: 角色管理
   system: 系统管理

@@ -153,9 +153,13 @@ dressUp:
 
     buttons:
       template: Template
+      viewId: View ID
 
     errors:
       distributionFailed: Distribution failed
       readFileFailed: Read file failed
       hasEmptyField: Please fill in all required fields
       hasEmptyUserIds: Please fill in user IDs or business lists
+
+    packageGiftList:
+      title: Gift Package List
