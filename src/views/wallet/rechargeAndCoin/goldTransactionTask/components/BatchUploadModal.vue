@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue'
 import { formatToken, getToken } from '@/utils/auth'
 import AxiosUpload from '@/components/common/AxiosUpload.vue'
-import { RefreshRight } from '@element-plus/icons-vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useUserStoreHook } from '@/store/modules/user'
@@ -23,9 +22,12 @@ const batchUploadPreviewModalRef = ref<typeof BatchUploadPreviewModal>()
 const uploadRef = ref()
 const formRef = ref<ElFormInstance>()
 const formModel = ref({
-  currencyType: null,
+  currencyType: undefined,
   idType: 1
 })
+
+// 屏蔽批量发放的团队发放
+const idTypeOptions = computed(() => [getIdTypeOptions()[0]])
 
 const formRules: ElFormRules = {
   currencyType: [
@@ -83,7 +85,7 @@ const open = () => {
 const handleReset = () => {
   uploadRef.value?.clearFiles()
   formModel.value = {
-    currencyType: null,
+    currencyType: undefined,
     idType: 1
   }
   formRef.value?.resetFields()
@@ -142,7 +144,7 @@ defineExpose({
         >
           <el-select v-model="formModel.idType">
             <el-option
-              v-for="item in getIdTypeOptions()"
+              v-for="item in idTypeOptions"
               :key="item.value"
               :label="item.label"
               :value="item.value"
@@ -182,7 +184,7 @@ defineExpose({
     <template #footer>
       <div class="dialog-footer">
         <el-button
-          :icon="RefreshRight"
+          type="info"
           @click="handleReset"
         >
           {{ t('goldTransactionTask.reset') }}

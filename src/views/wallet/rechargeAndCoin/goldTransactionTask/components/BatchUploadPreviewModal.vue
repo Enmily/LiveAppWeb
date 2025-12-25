@@ -9,7 +9,7 @@ import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
 const props = defineProps<{
-  currencyType: number
+  currencyType: number | undefined
   fetchData: () => void
   closeUpload: () => void
 }>()
