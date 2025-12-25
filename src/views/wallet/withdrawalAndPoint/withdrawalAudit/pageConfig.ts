@@ -57,6 +57,10 @@ export const getSearchColumns = (unionList): SearchColumns => [
     label: t('wallet.withdrawalAudit.applyTime'),
     prop: 'applyTime',
     valueType: 'date-picker',
+    colProps: {
+      md: 24,
+      lg: 16
+    },
     fieldProps: {
       type: 'datetimerange',
       valueFormat: 'YYYY-MM-DD HH:mm:ss'

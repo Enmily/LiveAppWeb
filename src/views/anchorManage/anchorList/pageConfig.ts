@@ -41,13 +41,13 @@ export const getPageConfig = unionList => {
       label: t('anchorList.joinDate'),
       prop: 'time',
       valueType: 'date-picker',
-      fieldProps: {
-        type: 'datetimerange',
-        valueFormat: 'YYYY-MM-DD HH:mm:ss'
-      },
       colProps: {
         md: 24,
         lg: 16
+      },
+      fieldProps: {
+        type: 'datetimerange',
+        valueFormat: 'YYYY-MM-DD HH:mm:ss'
       }
     },
     {

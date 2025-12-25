@@ -26,11 +26,14 @@ const searchColumns = ref<SearchColumns>([
     label: t('gift.luckyGiftList.sendTime'),
     prop: 'timeRanger',
     valueType: 'date-picker',
+    colProps: {
+      md: 24,
+      lg: 16
+    },
     fieldProps: {
       type: 'datetimerange',
       valueFormat: 'YYYY-MM-DD HH:mm:ss'
-    },
-    colProps: { span: 8 }
+    }
   },
   {
     label: t('gift.luckyGiftList.sendCount'),

@@ -48,10 +48,6 @@ export const getPageConfig = () => {
     },
     {
       label: t('anchorManage.pkList.pointRange'),
-      colProps: {
-        md: 24,
-        lg: 16
-      },
       prop: 'chargeNum'
     }
   ]

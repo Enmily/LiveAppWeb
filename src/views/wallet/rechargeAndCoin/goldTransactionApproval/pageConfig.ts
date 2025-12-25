@@ -401,6 +401,10 @@ export const getSearchColumns = (
     label: t('goldTransactionApproval.timeRange'),
     prop: 'timeRange',
     valueType: 'date-picker',
+    colProps: {
+      md: 24,
+      lg: 16
+    },
     fieldProps: {
       type: 'datetimerange',
       valueFormat: 'YYYY-MM-DD HH:mm:ss'
