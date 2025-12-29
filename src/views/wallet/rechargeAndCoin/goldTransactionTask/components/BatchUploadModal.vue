@@ -26,9 +26,6 @@ const formModel = ref({
   idType: 1
 })
 
-// 屏蔽批量发放的团队发放
-const idTypeOptions = computed(() => [getIdTypeOptions()[0]])
-
 const formRules: ElFormRules = {
   currencyType: [
     {
@@ -144,7 +141,7 @@ defineExpose({
         >
           <el-select v-model="formModel.idType">
             <el-option
-              v-for="item in idTypeOptions"
+              v-for="item in getIdTypeOptions()"
               :key="item.value"
               :label="item.label"
               :value="item.value"
