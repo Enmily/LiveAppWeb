@@ -396,6 +396,7 @@ const onScheduledChange = (val: boolean) => {
 }
 
 const open = () => {
+  handleReset()
   visible.value = true
 }
 
@@ -415,7 +416,6 @@ const handleReset = () => {
 }
 
 const handleCancel = () => {
-  handleReset()
   visible.value = false
 }
 
@@ -496,11 +496,10 @@ const handleConfirm = async () => {
           return
         }
       }
-    }
-
-    if (formModel.value.currencyType !== 4) {
+    } else {
       delete submitData.scheduled
-      // delete submitData.timeZone
+      delete submitData.lockGameCoin
+      delete submitData.unLockGameCoin
     }
 
     const res: any = await postSingleGoldTransactionTask(
