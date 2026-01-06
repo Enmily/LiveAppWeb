@@ -140,6 +140,7 @@ defineExpose({
       <el-tree-v2
         ref="treeRef"
         show-checkbox
+        :height="400"
         :data="treeData"
         :props="treeProps"
         :check-strictly="!isLinkage"
