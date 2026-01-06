@@ -283,6 +283,7 @@ menus:
   gameList: Game List
   gameManage: Game Manage
   gameOperationManage: Game Operation Manage
+  gameWhiteList: Game White List
   gift: Gift
   giftConfig: Gift Config
   giftLuckyGiftList: Lucky Gift Prize Records

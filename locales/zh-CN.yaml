@@ -284,6 +284,7 @@ menus:
   gameList: 游戏列表
   gameManage: 游戏管理
   gameOperationManage: 游戏运营后台
+  gameWhiteList: 游戏白名单
   gift: 礼物
   giftConfig: 礼物配置
   giftLuckyGiftList: 幸运礼物出奖记录
