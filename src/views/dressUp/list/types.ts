@@ -16,7 +16,13 @@ export enum DressTypeEnum {
   /** 头像框 */
   AVATAR_FRAME = 4,
   /** 进场横幅 */
-  ENTRANCE_BANNER = 5
+  ENTRANCE_BANNER = 5,
+  /** 房间背景 */
+  ROOM_BACKGROUND = 6,
+  /** 直播间边框 */
+  LIVEROOM_BORDER = 7,
+  /** 视频边框 */
+  VIDEO_BORDER = 8
 }
 
 /** 装扮标签类型枚举 */

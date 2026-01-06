@@ -47,6 +47,18 @@ export const getDressTypeOptions = () => [
   {
     label: t('dressUp.list.types.entranceBanner'),
     value: DressTypeEnum.ENTRANCE_BANNER
+  },
+  {
+    label: t('dressUp.list.types.roomBackground'),
+    value: DressTypeEnum.ROOM_BACKGROUND
+  },
+  {
+    label: t('dressUp.list.types.liveRoomBorder'),
+    value: DressTypeEnum.LIVEROOM_BORDER
+  },
+  {
+    label: t('dressUp.list.types.videoBorder'),
+    value: DressTypeEnum.VIDEO_BORDER
   }
 ]
 

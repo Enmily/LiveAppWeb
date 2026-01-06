@@ -16,6 +16,9 @@ dressUp:
       medal: 勋章
       avatarFrame: 头像框
       entranceBanner: 进场横幅
+      roomBackground: 房间背景
+      liveRoomBorder: 直播间边框
+      videoBorder: 视频边框
 
     # 标签类型
     tagTypes:

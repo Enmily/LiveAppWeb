@@ -16,6 +16,9 @@ dressUp:
       medal: Medal
       avatarFrame: Avatar Frame
       entranceBanner: Entrance Banner
+      roomBackground: Room Background
+      liveRoomBorder: Live Room Border
+      videoBorder: Video Border
 
     # Tag types
     tagTypes:
