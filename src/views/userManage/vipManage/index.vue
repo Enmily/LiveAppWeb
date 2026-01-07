@@ -187,7 +187,7 @@ onMounted(() => {
       <PlusSearch
         v-model="searchForm"
         :columns="dynamicSearchColumns"
-        :show-number="12"
+        :show-number="5"
         label-width="auto"
         label-position="right"
         @keydown.enter="onSearch"
@@ -254,6 +254,21 @@ onMounted(() => {
               />
             </template>
 
+            <template #info="{ row }">
+              <div
+                v-for="item in row.latestSvipUserInfo?.externalIdentity"
+                :key="item.accountId"
+              >
+                <div>{{ item.appName }}-{{ item.level }}</div>
+
+                <div>{{ item.accountId }}</div>
+              </div>
+
+              <div v-if="!row.latestSvipUserInfo?.externalIdentity.length">
+                -
+              </div>
+            </template>
+
             <template #screenshots="{ row }">
               <el-image
                 v-if="row.latestSvipUserInfo?.screenshots?.[0]"
@@ -263,6 +278,7 @@ onMounted(() => {
                 :initial-index="0"
                 fit="contain"
                 style="max-height: 100px"
+                preview-teleported
               />
 
               <div v-else>-</div>

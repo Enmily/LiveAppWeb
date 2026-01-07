@@ -1,4 +1,3 @@
-import { h } from 'vue'
 import { t } from '@/plugins/i18n'
 
 // SVIP等级枚举
@@ -77,6 +76,10 @@ export const getPageConfig = () => {
       ]
     },
     {
+      label: t('vipManage.search.country'),
+      prop: 'country'
+    },
+    {
       label: t('vipManage.search.registerTime'),
       prop: 'registerTime',
       valueType: 'date-picker',
@@ -89,14 +92,6 @@ export const getPageConfig = () => {
         valueFormat: 'YYYY-MM-DD HH:mm:ss',
         placeholder: t('vipManage.placeholders.registerTime')
       }
-    },
-    {
-      label: t('vipManage.search.country'),
-      prop: 'country'
-    },
-    {
-      label: t('vipManage.search.whatsapp'),
-      prop: 'whatsapp'
     },
     {
       label: t('vipManage.search.svipEffectiveTime'),
@@ -121,6 +116,10 @@ export const getPageConfig = () => {
         { value: true, label: t('common.yes') },
         { value: false, label: t('common.no') }
       ]
+    },
+    {
+      label: t('vipManage.search.whatsapp'),
+      prop: 'whatsapp'
     }
   ]
 
@@ -138,7 +137,9 @@ export const getPageConfig = () => {
     },
     {
       label: t('vipManage.table.whatsapp'),
-      prop: 'whatsapp'
+      prop: 'latestSvipUserInfo.whatsapp',
+      formatter: row => row.latestSvipUserInfo?.whatsapp || '-',
+      width: 120
     },
     { label: t('vipManage.table.nickname'), prop: 'nickname' },
     {
@@ -218,20 +219,8 @@ export const getPageConfig = () => {
     {
       label: t('vipManage.table.info'),
       prop: 'latestSvipUserInfo.externalIdentity',
-      cellRenderer: ({ row }) => {
-        const list = row?.latestSvipUserInfo?.externalIdentity
-
-        if (!Array.isArray(list) || list.length === 0) {
-          return '-'
-        }
-        return h(
-          'div',
-          null,
-          list.map(item =>
-            h('div', null, `${item.appName}-${item.level} ${item.accountId}`)
-          )
-        )
-      }
+      slot: 'info',
+      minWidth: 160
     },
     {
       label: t('vipManage.table.screenshots'),
