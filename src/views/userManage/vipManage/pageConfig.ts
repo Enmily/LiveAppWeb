@@ -1,3 +1,4 @@
+import { h } from 'vue'
 import { t } from '@/plugins/i18n'
 
 // SVIP等级枚举
@@ -81,7 +82,7 @@ export const getPageConfig = () => {
       valueType: 'date-picker',
       colProps: {
         md: 24,
-        lg: 16
+        lg: 12
       },
       fieldProps: {
         type: 'datetimerange',
@@ -92,6 +93,34 @@ export const getPageConfig = () => {
     {
       label: t('vipManage.search.country'),
       prop: 'country'
+    },
+    {
+      label: t('vipManage.search.whatsapp'),
+      prop: 'whatsapp'
+    },
+    {
+      label: t('vipManage.search.svipEffectiveTime'),
+      prop: 'svipStartTime',
+      valueType: 'date-picker',
+      colProps: {
+        md: 16,
+        lg: 12
+      },
+      fieldProps: {
+        type: 'datetimerange',
+        valueFormat: 'YYYY-MM-DD HH:mm:ss',
+        endPlaceholder: t('common.endTime'),
+        startPlaceholder: t('common.startTime')
+      }
+    },
+    {
+      label: t('vipManage.search.svipEffectiveStatus'),
+      prop: 'svipEffectiveStatus',
+      valueType: 'select',
+      options: [
+        { value: true, label: t('common.yes') },
+        { value: false, label: t('common.no') }
+      ]
     }
   ]
 
@@ -106,6 +135,10 @@ export const getPageConfig = () => {
       label: t('vipManage.table.userId'),
       prop: 'idNum',
       fixed: 'left'
+    },
+    {
+      label: t('vipManage.table.whatsapp'),
+      prop: 'whatsapp'
     },
     { label: t('vipManage.table.nickname'), prop: 'nickname' },
     {
@@ -130,6 +163,22 @@ export const getPageConfig = () => {
         SVP_LEVEL_OPTIONS.find(item => item.value === row.vipLevel)?.label
     },
     {
+      label: t('vipManage.table.svipPointBalance'),
+      prop: 'svipPointBalance',
+      formatter: row => row.svipPointBalance?.toFixed(2) || '0'
+    },
+    {
+      label: t('vipManage.table.svipStartTime'),
+      minWidth: 120,
+      formatter: row => `${row.svipStartTime}-${row.svipEndTime}`
+    },
+    {
+      label: t('vipManage.table.svipEffectiveStatus'),
+      prop: 'status',
+      formatter: row =>
+        row.svipEffectiveStatus ? t('common.yes') : t('common.no')
+    },
+    {
       label: t('vipManage.table.promotionType'),
       prop: 'promotionType',
       formatter: row => {
@@ -143,12 +192,19 @@ export const getPageConfig = () => {
       }
     },
     {
-      label: t('vipManage.table.promotionTime'),
-      prop: 'promotionTime'
+      label: t('vipManage.table.interveneEndTime'),
+      prop: 'interveneEndTime',
+      formatter: row => `${row.interveneStartTime}-${row.interveneEndTime}`
     },
     {
-      label: t('vipManage.table.interveneEndTime'),
-      prop: 'interveneEndTime'
+      label: t('vipManage.table.status'),
+      prop: 'status',
+      formatter: row => {
+        if (row.status === 1) {
+          return t('status.effective')
+        }
+        return t('status.expired')
+      }
     },
     {
       label: t('vipManage.table.updateBy'),
@@ -160,19 +216,33 @@ export const getPageConfig = () => {
     },
     { label: t('vipManage.table.remake'), prop: 'remake' },
     {
-      label: '生效状态',
-      prop: 'status',
-      formatter: row => {
-        if (row.status === 1) {
-          return '生效'
+      label: t('vipManage.table.info'),
+      prop: 'latestSvipUserInfo.externalIdentity',
+      cellRenderer: ({ row }) => {
+        const list = row?.latestSvipUserInfo?.externalIdentity
+
+        if (!Array.isArray(list) || list.length === 0) {
+          return '-'
         }
-        return '失效'
+        return h(
+          'div',
+          null,
+          list.map(item =>
+            h('div', null, `${item.appName}-${item.level} ${item.accountId}`)
+          )
+        )
       }
+    },
+    {
+      label: t('vipManage.table.screenshots'),
+      prop: 'latestSvipUserInfo.screenshots',
+      slot: 'screenshots'
     },
     {
       label: t('vipManage.table.operation'),
       fixed: 'right',
-      slot: 'operation'
+      slot: 'operation',
+      minWidth: 200
     }
   ]
 

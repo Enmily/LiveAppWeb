@@ -14,6 +14,7 @@ vipManage:
   startTime: Start Time
   endTime: End Time
   id: id
+  viewHistoryForm: View Submitted Records
   search:
     idNum: User ID
     nickname: User Nickname
@@ -23,18 +24,28 @@ vipManage:
     promotionType: Promotion Type
     registerTime: Promotion Time
     status: Status
+    whatsapp: WhatsApp
+    svipEffectiveStatus: SVIP Effective Status
+    svipEffectiveTime: SVIP Effective Time
   table:
     serialNumber: Serial Number
     userId: User ID
+    whatsapp: WhatsApp
     nickname: User Nickname
     country: Country
     unionName: Union Name
     vipLevel: SVIP Level
+    svipPointBalance: SVIP Points Balance
+    svipStartTime: SVIP Effective Time
+    svipEffectiveStatus: SVIP Effective Status
     promotionType: Promotion Type
     promotionTime: Promotion Time
     interveneEndTime: Intervene End Time
+    status: Intervene Status
     updateBy: Update By
     remake: Remark
+    info: Competitive Platform Info
+    screenshots: Evidence Screenshots
     operation: Operation
   userTable:
     memberId: Member ID
@@ -84,3 +95,7 @@ vipManage:
     promotionType: Please select promotion type
     registerTime: Please select date range
     status: Please select status
+  historyForm:
+    appName: Application Name
+    vipLevel: SVIP Level
+    accountId: Account ID

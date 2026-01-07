@@ -14,6 +14,7 @@ import { useTable } from '@/hooks/useTable'
 
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import EditVipModal from './components/EditVipModal.vue'
+import HistoryFormDrawer from '@/views/userManage/vipManage/components/HistoryFormDrawer.vue'
 import { t } from '@/plugins/i18n'
 
 defineOptions({
@@ -104,6 +105,7 @@ const {
 
 // 编辑/新增弹窗引用
 const editVipRef = ref<InstanceType<typeof EditVipModal>>()
+const historyDrawerRef = ref<InstanceType<typeof HistoryFormDrawer>>()
 
 // 搜索方法
 const onSearch = () => {
@@ -139,6 +141,12 @@ const handleExport = async () => {
 // 编辑
 const handleEdit = (row: VipRecord) => {
   editVipRef.value?.open({ ...row })
+}
+
+const handleViewHistory = (row: VipRecord) => {
+  const id = row.userId
+
+  historyDrawerRef.value?.open(id)
 }
 
 // 弹窗提交回调
@@ -246,13 +254,38 @@ onMounted(() => {
               />
             </template>
 
+            <template #screenshots="{ row }">
+              <el-image
+                v-if="row.latestSvipUserInfo?.screenshots?.[0]"
+                :src="row.latestSvipUserInfo.screenshots[0]"
+                :preview-src-list="row.latestSvipUserInfo.screenshots"
+                show-progress
+                :initial-index="0"
+                fit="contain"
+                style="max-height: 100px"
+              />
+
+              <div v-else>-</div>
+            </template>
+
             <template #operation="{ row }">
-              <el-button
-                link
-                type="primary"
-                @click="() => handleEdit(row)"
-                >{{ t('buttons.edit') }}</el-button
-              >
+              <el-space direction="vertical">
+                <el-button
+                  link
+                  type="primary"
+                  @click="() => handleEdit(row)"
+                >
+                  {{ t('buttons.edit') }}
+                </el-button>
+
+                <el-button
+                  link
+                  type="primary"
+                  @click="() => handleViewHistory(row)"
+                >
+                  {{ t('vipManage.viewHistoryForm') }}
+                </el-button>
+              </el-space>
             </template>
           </PureTable>
         </template>
@@ -263,6 +296,8 @@ onMounted(() => {
       ref="editVipRef"
       @ok="onEditOk"
     />
+
+    <HistoryFormDrawer ref="historyDrawerRef" />
   </div>
 </template>
 

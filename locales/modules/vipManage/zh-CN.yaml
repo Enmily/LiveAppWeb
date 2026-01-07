@@ -14,6 +14,7 @@ vipManage:
   startTime: 开始时间
   endTime: 结束时间
   id: id
+  viewHistoryForm: 查看填写记录
   search:
     idNum: 用户ID
     nickname: 用户昵称
@@ -23,18 +24,28 @@ vipManage:
     promotionType: 晋升方式
     registerTime: 晋升时间
     status: 状态
+    whatsapp: WhatsApp
+    svipEffectiveStatus: SVIP生效状态
+    svipEffectiveTime: SVIP生效时间
   table:
     serialNumber: 序号
     userId: 用户ID
+    whatsapp: WhatsApp
     nickname: 用户昵称
     country: 国家
     unionName: 所属工会
     vipLevel: SVIP等级
+    svipPointBalance: SVIP积分余额
+    svipStartTime: SVIP生效时间
+    svipEffectiveStatus: SVIP生效状态
     promotionType: 晋升方式
     promotionTime: 晋升时间
     interveneEndTime: 干预有效期
+    status: 干预状态
     updateBy: 操作人
     remake: 备注
+    info: 竞品平台信息
+    screenshots: 证明截图
     operation: 操作
   userTable:
     memberId: 会员ID
@@ -84,3 +95,8 @@ vipManage:
     promotionType: 请选择晋升方式
     registerTime: 请选择日期范围
     status: 请选择状态
+  historyForm:
+    title: 填写记录详情
+    accountId: 账号ID
+    appName: 应用名称
+    vipLevel: SVIP等级

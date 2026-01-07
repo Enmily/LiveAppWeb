@@ -1,4 +1,5 @@
 import type {
+  LatestSvipUserInfo,
   QueryInterveneVipResponse,
   VipManageSearchParams,
   VipRecord
@@ -14,12 +15,21 @@ export const getUnionList = () =>
   )
 
 // 获取VIP用户列表 (mock)
-export const getVipUserList = (params: VipManageSearchParams) =>
+// export const getVipUserList = (params: VipManageSearchParams) =>
+//   http.request<ApiBaseResponse<BaseListResponse>>(
+//     'get',
+//     '/zhongben-admin/user/userVipManage/list-vip',
+//     {
+//       params
+//     }
+//   )
+
+export const getVipUserList = (data: VipManageSearchParams) =>
   http.request<ApiBaseResponse<BaseListResponse>>(
-    'get',
-    '/zhongben-admin/user/userVipManage/list-vip',
+    'post',
+    '/api/auth/svip/selectUserVipList',
     {
-      params
+      data
     }
   )
 
@@ -27,7 +37,7 @@ export const getVipUserList = (params: VipManageSearchParams) =>
 export const queryInterveneVip = (params: { userId: string | number }) =>
   http.request<ApiBaseResponse<QueryInterveneVipResponse>>(
     'get',
-    '/zhongben-admin/user/userVipManage/query-intervene-vip',
+    '/api/auth/svip/queryInterveneVip',
     {
       params
     }
@@ -35,23 +45,15 @@ export const queryInterveneVip = (params: { userId: string | number }) =>
 
 // 新增VIP干预记录
 export const addInterveneVip = (data: VipRecord) =>
-  http.request<ApiBaseResponse>(
-    'post',
-    '/zhongben-admin/user/userVipManage/add-intervene-vip',
-    {
-      data
-    }
-  )
+  http.request<ApiBaseResponse>('post', '/api/auth/svip/addInterveneVip', {
+    data
+  })
 
 // 编辑VIP干预记录
 export const editInterveneVip = (data: VipRecord) =>
-  http.request<ApiBaseResponse>(
-    'post',
-    '/zhongben-admin/user/userVipManage/edit-intervene-vip',
-    {
-      data
-    }
-  )
+  http.request<ApiBaseResponse>('post', '/api/auth/svip/editInterveneVip', {
+    data
+  })
 
 export const downloadFile = (data: VipManageSearchParams) =>
   http
@@ -67,3 +69,12 @@ export const downloadFile = (data: VipManageSearchParams) =>
       // 处理文件下载
       downloadBlob(res as Blob, 'VIP管理列表.xls')
     })
+
+export const getHistoryForm = (params: { userId: string | number }) =>
+  http.request<ApiBaseResponse<LatestSvipUserInfo[]>>(
+    'get',
+    '/api/auth/svip/svipUserInfoList',
+    {
+      params
+    }
+  )
