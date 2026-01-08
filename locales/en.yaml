@@ -300,6 +300,7 @@ menus:
   goldTransactionTask: Currency Grant
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
+  grafanaRankListApp: Grafana Rank List (App Ranking)
   home: Home
   levelConfig: User Level Config
   live: Live Management

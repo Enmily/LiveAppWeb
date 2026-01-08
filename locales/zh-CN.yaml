@@ -301,6 +301,7 @@ menus:
   goldTransactionTask: 货币发放
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
+  grafanaRankListApp: Grafana 榜单列表(app端排名)
   home: 首页
   levelConfig: 用户等级配置
   live: 直播管理
