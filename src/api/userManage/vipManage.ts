@@ -14,16 +14,6 @@ export const getUnionList = () =>
     '/zhongben-admin/anchor/allList'
   )
 
-// 获取VIP用户列表 (mock)
-// export const getVipUserList = (params: VipManageSearchParams) =>
-//   http.request<ApiBaseResponse<BaseListResponse>>(
-//     'get',
-//     '/zhongben-admin/user/userVipManage/list-vip',
-//     {
-//       params
-//     }
-//   )
-
 export const getVipUserList = (data: VipManageSearchParams) =>
   http.request<ApiBaseResponse<BaseListResponse>>(
     'post',
@@ -52,6 +42,11 @@ export const addInterveneVip = (data: VipRecord) =>
 // 编辑VIP干预记录
 export const editInterveneVip = (data: VipRecord) =>
   http.request<ApiBaseResponse>('post', '/api/auth/svip/editInterveneVip', {
+    data
+  })
+
+export const saveInterveneVip = (data: VipRecord) =>
+  http.request<ApiBaseResponse>('post', '/api/auth/svip/saveInterveneVip', {
     data
   })
 
