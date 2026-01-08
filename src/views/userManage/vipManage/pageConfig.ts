@@ -171,7 +171,12 @@ export const getPageConfig = () => {
     {
       label: t('vipManage.table.svipStartTime'),
       minWidth: 120,
-      formatter: row => `${row.svipStartTime}-${row.svipEndTime}`
+      formatter: row => {
+        const startTime = row.svipStartTime || ''
+        const endTime = row.svipEndTime || ''
+
+        return `${startTime}-${endTime}`
+      }
     },
     {
       label: t('vipManage.table.svipEffectiveStatus'),
@@ -195,7 +200,12 @@ export const getPageConfig = () => {
     {
       label: t('vipManage.table.interveneEndTime'),
       prop: 'interveneEndTime',
-      formatter: row => `${row.interveneStartTime}-${row.interveneEndTime}`
+      formatter: row => {
+        const startTime = row.interveneStartTime || ''
+        const endTime = row.interveneEndTime || ''
+
+        return `${startTime}-${endTime}`
+      }
     },
     {
       label: t('vipManage.table.status'),
