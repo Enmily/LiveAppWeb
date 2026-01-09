@@ -35,6 +35,8 @@ export enum DressTagTypeEnum {
   RANK = 3,
   /** 首冲 */
   FIRST_CHARGE = 4,
+  /** 家族 */
+  FAMILY = 6,
   /** 其他 */
   OTHER = 5
 }

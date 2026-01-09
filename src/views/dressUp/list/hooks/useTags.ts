@@ -11,7 +11,8 @@ export function useTags() {
     [DressTagTypeEnum.HONOR_LEVEL]: 'dress_up_honor_tag',
     [DressTagTypeEnum.SVIP]: 'dress_up_svip_tag',
     [DressTagTypeEnum.RANK]: 'dress_up_rank_tag',
-    [DressTagTypeEnum.FIRST_CHARGE]: 'dress_up_first_charge_tag'
+    [DressTagTypeEnum.FIRST_CHARGE]: 'dress_up_first_charge_tag',
+    [DressTagTypeEnum.FAMILY]: 'dress_up_family_tag'
   }
 
   const getTagDict = async (tagType: DressTagTypeEnum) => {

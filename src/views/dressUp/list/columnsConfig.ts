@@ -22,6 +22,10 @@ export const getDressTagTypeOptions = () => [
     value: DressTagTypeEnum.FIRST_CHARGE
   },
   {
+    label: t('dressUp.list.tagTypes.family'),
+    value: DressTagTypeEnum.FAMILY
+  },
+  {
     label: t('dressUp.list.tagTypes.other'),
     value: DressTagTypeEnum.OTHER
   }

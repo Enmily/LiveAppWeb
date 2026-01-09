@@ -26,6 +26,7 @@ dressUp:
       svip: SVIP
       rank: 榜单
       firstCharge: 首充
+      family: 家族
       other: 其他
 
     # 提示信息
