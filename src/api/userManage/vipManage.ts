@@ -53,10 +53,10 @@ export const saveInterveneVip = (data: VipRecord) =>
 export const downloadFile = (data: VipManageSearchParams) =>
   http
     .request(
-      'get',
-      'zhongben-admin/user/userVipManage/exportXls',
+      'post',
+      '/api/auth/svip/exportUserVipList',
       {
-        params: data
+        data
       },
       { responseType: 'blob' }
     )

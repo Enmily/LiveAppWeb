@@ -71,13 +71,13 @@ const handleFormatParams = (
 ): VipManageSearchParams => {
   const paramsVal = {
     ...params,
-    promotionStart: params?.registerTime?.[0] || '',
-    promotionEnd: params?.registerTime?.[1] || '',
+    // promotionStart: params?.registerTime?.[0] || '',
+    // promotionEnd: params?.registerTime?.[1] || '',
     pageNo: pagination?.currentPage || 1,
     pageSize: pagination?.pageSize || 10
   }
 
-  delete paramsVal['registerTime']
+  // delete paramsVal['registerTime']
 
   // 处理国家参数
   if (paramsVal.country && Array.isArray(paramsVal.country)) {
@@ -273,7 +273,9 @@ onMounted(() => {
               <el-image
                 v-if="row.latestSvipUserInfo?.screenshots?.[0]"
                 :src="row.latestSvipUserInfo.screenshots[0]"
-                :preview-src-list="row.latestSvipUserInfo.screenshots"
+                :preview-src-list="
+                  row.latestSvipUserInfo.screenshots.filter(Boolean)
+                "
                 show-progress
                 :initial-index="0"
                 fit="contain"

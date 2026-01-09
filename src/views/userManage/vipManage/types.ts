@@ -7,6 +7,7 @@ export interface VipManageSearchParams {
   country?: string[] | string
   vipLevel?: number | string
   promotionType?: number | string
+  /** @deprecated */
   registerTime?: [string, string]
   status?: number | string
   startRegisterTime?: string
