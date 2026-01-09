@@ -84,4 +84,6 @@ export interface LatestSvipUserInfo {
   }>
   /** 截图 */
   screenshots: string[]
+  /** 提交时间 */
+  createTime: string
 }

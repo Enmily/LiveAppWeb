@@ -96,6 +96,8 @@ vipManage:
     registerTime: Please select date range
     status: Please select status
   historyForm:
+    title: Submission Record Details
     appName: Application Name
     vipLevel: SVIP Level
     accountId: Account ID
+    createTime: Submission Time

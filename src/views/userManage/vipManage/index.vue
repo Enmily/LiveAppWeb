@@ -187,7 +187,7 @@ onMounted(() => {
       <PlusSearch
         v-model="searchForm"
         :columns="dynamicSearchColumns"
-        :show-number="5"
+        :show-number="12"
         label-width="auto"
         label-position="right"
         @keydown.enter="onSearch"

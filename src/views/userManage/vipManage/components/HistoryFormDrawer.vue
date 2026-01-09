@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 import { getHistoryForm } from '@/api/userManage/vipManage'
 import { t } from '@/plugins/i18n'
@@ -16,7 +16,11 @@ const open = async (userId: string) => {
   try {
     const res = await getHistoryForm({ userId })
 
-    list.value = res?.result ?? []
+    list.value =
+      res?.result?.map(item => ({
+        ...item,
+        screenshots: item.screenshots?.filter(s => s) ?? []
+      })) ?? []
   } finally {
     loading.value = false
   }
@@ -122,7 +126,7 @@ defineExpose({ open, close })
               </el-descriptions-item>
 
               <el-descriptions-item :label="t('vipManage.table.screenshots')">
-                <template v-if="item.screenshots?.length > 0">
+                <template v-if="item.screenshots.length">
                   <el-image
                     v-for="screenshot in item.screenshots"
                     :key="screenshot"
@@ -136,6 +140,12 @@ defineExpose({ open, close })
                 </template>
 
                 <div v-else>-</div>
+              </el-descriptions-item>
+
+              <el-descriptions-item
+                :label="t('vipManage.historyForm.createTime')"
+              >
+                {{ item.createTime || '-' }}
               </el-descriptions-item>
             </el-descriptions>
           </el-card>

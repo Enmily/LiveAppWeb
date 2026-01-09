@@ -79,20 +79,20 @@ export const getPageConfig = () => {
       label: t('vipManage.search.country'),
       prop: 'country'
     },
-    {
-      label: t('vipManage.search.registerTime'),
-      prop: 'registerTime',
-      valueType: 'date-picker',
-      colProps: {
-        md: 24,
-        lg: 12
-      },
-      fieldProps: {
-        type: 'datetimerange',
-        valueFormat: 'YYYY-MM-DD HH:mm:ss',
-        placeholder: t('vipManage.placeholders.registerTime')
-      }
-    },
+    // {
+    //   label: t('vipManage.search.registerTime'),
+    //   prop: 'registerTime',
+    //   valueType: 'date-picker',
+    //   colProps: {
+    //     md: 24,
+    //     lg: 12
+    //   },
+    //   fieldProps: {
+    //     type: 'datetimerange',
+    //     valueFormat: 'YYYY-MM-DD HH:mm:ss',
+    //     placeholder: t('vipManage.placeholders.registerTime')
+    //   }
+    // },
     {
       label: t('vipManage.search.svipEffectiveTime'),
       prop: 'svipStartTime',
