@@ -23,13 +23,76 @@ export function usePreview(formData: Ref<DressUpFormData>) {
     })
   })
 
+  const pickUrlFromJson = (value: string) => {
+    if (!value) {
+      return ''
+    }
+    const v = value.trim()
+
+    if (!(v.startsWith('[') || v.startsWith('{'))) {
+      return value
+    }
+    try {
+      const data = JSON.parse(v)
+
+      if (Array.isArray(data)) {
+        const items = data.filter(i => typeof i?.url === 'string')
+
+        if (!items.length) {
+          return ''
+        }
+        const withSize = items.map(i => {
+          const url = i.url as string
+          const raw = i.size
+          let size = 0
+
+          if (typeof raw === 'number' && Number.isFinite(raw)) {
+            size = raw
+          } else if (typeof raw === 'string') {
+            const s = raw.trim().replace('×', 'x')
+            const m = s.match(/^(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)/i)
+
+            if (m) {
+              const w = parseFloat(m[1])
+              const h = parseFloat(m[2])
+
+              size = Number.isFinite(w) && Number.isFinite(h) ? w * h : 0
+            } else {
+              const f = parseFloat(s)
+
+              size = Number.isFinite(f) ? f : 0
+            }
+          }
+          return { url, size }
+        })
+        const chosen = withSize.sort((a, b) => b.size - a.size)[0] ?? items[0]
+
+        return chosen.url
+      }
+      if (typeof data?.url === 'string') {
+        return data.url
+      }
+    } catch {}
+    return ''
+  }
+
   const getSrc = (key: string) => {
     if (key.includes('I18n')) {
       const [k, i18nKey] = key.split('-')
 
-      return formData.value[k]?.[i18nKey] ?? ''
+      const raw = formData.value[k]?.[i18nKey] ?? ''
+
+      if (k === 'dressEffectsMp4I18n' || k === 'dressImgBigI18n') {
+        return pickUrlFromJson(raw)
+      }
+      return raw
     }
-    return formData.value[key] ?? ''
+    const raw = formData.value[key] ?? ''
+
+    if (key === 'dressEffectsMp4' || key === 'dressImgBig') {
+      return pickUrlFromJson(raw)
+    }
+    return raw
   }
 
   const removePreview = (key: string) => {
@@ -42,18 +105,20 @@ export function usePreview(formData: Ref<DressUpFormData>) {
     }
   }
 
-  const classifyPreviewKey = (key: string) => {
-    if (!formData.value[key] && !key.includes('I18n')) {
+  const classifyPreviewKey = (key: string): 'img' | 'effect' => {
+    if (!getSrc(key)) {
       return null
     }
 
     const IMG_EXT = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp']
-    const ext = getSrc(key).split('.').pop()?.toLowerCase()
+    const src = getSrc(key) || ''
+    const cleaned = src.split('?')[0].split('#')[0]
+    const ext = cleaned.split('.').pop()?.toLowerCase()
 
     if (IMG_EXT.includes(ext)) {
       return 'img'
     }
-    const EFFECTS_EXT = ['svga', 'mp4']
+    const EFFECTS_EXT = ['svga', 'mp4', 'pag']
 
     if (EFFECTS_EXT.includes(ext)) {
       return 'effect'

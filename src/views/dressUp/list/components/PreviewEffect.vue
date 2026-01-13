@@ -1,11 +1,19 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, useTemplateRef } from 'vue'
+import {
+  computed,
+  onMounted,
+  onUnmounted,
+  shallowRef,
+  useTemplateRef
+} from 'vue'
 import SVGA from 'svgaplayerweb'
 import X from '~icons/ep/close'
+import { usePag } from '../hooks/usePag'
 
 enum EffectsExtEnum {
   SVGA = 'svga',
-  MP4 = 'mp4'
+  MP4 = 'mp4',
+  PAG = 'pag'
 }
 
 defineOptions({
@@ -20,9 +28,14 @@ const props = defineProps<{
 defineEmits<{
   remove: []
 }>()
-// svga 或 mp4
-const ext = computed(() => props.src.split('.').pop())
+const ext = computed(() => {
+  const src = props.src || ''
+  const cleaned = src.split('?')[0].split('#')[0]
+
+  return cleaned.split('.').pop()?.toLowerCase()
+})
 const svgaPlayerRef = useTemplateRef('svgaPlayer')
+const pagRef = useTemplateRef('pagView')
 
 const initSvgaplayer = () => {
   const parser = new SVGA.Parser()
@@ -33,16 +46,76 @@ const initSvgaplayer = () => {
     player.setContentMode('AspectFit')
     player.startAnimation()
   })
-
-  onUnmounted(() => {
-    player.stopAnimation(true)
-  })
 }
+
+const pagView = shallowRef(null)
+const { getPag } = usePag()
+let destroyed = false
+const abortControllerRef = shallowRef(null)
+const destroyPag = () => {
+  destroyed = true
+  try {
+    abortControllerRef.value?.abort?.()
+  } catch {}
+  try {
+    pagView.value?.destroy?.()
+    pagView.value = null
+  } catch {}
+}
+
+const playPag = async (url: string) => {
+  const pagContainer = pagRef.value
+  const cleanedUrl = (url || '').split('?')[0].split('#')[0]
+
+  if (!pagContainer || !/\.pag$/i.test(cleanedUrl)) {
+    return
+  }
+
+  try {
+    destroyPag()
+  } catch {}
+
+  const PAG = await getPag()
+
+  destroyed = false
+  const controller = new AbortController()
+
+  abortControllerRef.value = controller
+
+  fetch(cleanedUrl, { signal: controller.signal })
+    .then(res => res.blob())
+    .then(async blob => {
+      if (destroyed) {
+        return
+      }
+      const file = new window.File(
+        [blob],
+        cleanedUrl.replace(/(.*\/)*([^.]+)/i, '$2')
+      )
+      const pagFile = await PAG.PAGFile.load(file)
+
+      if (destroyed) {
+        return
+      }
+      pagView.value = await PAG.PAGView.init(pagFile, pagContainer)
+
+      pagView.value.setRepeatCount(0)
+      await pagView.value.play()
+    })
+}
+
+defineExpose({ destroyPag })
 
 onMounted(() => {
   if (ext.value === EffectsExtEnum.SVGA) {
     initSvgaplayer()
+  } else if (ext.value === EffectsExtEnum.PAG) {
+    playPag(props.src)
   }
+})
+
+onUnmounted(() => {
+  destroyPag()
 })
 </script>
 
@@ -71,6 +144,12 @@ onMounted(() => {
           class="max-w-full max-h-full object-cover"
         />
       </div>
+
+      <canvas
+        v-if="ext === EffectsExtEnum.PAG"
+        ref="pagView"
+        class="w-full h-28"
+      />
     </div>
 
     <div
