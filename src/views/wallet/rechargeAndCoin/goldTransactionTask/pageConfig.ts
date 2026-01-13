@@ -290,10 +290,6 @@ export const getOperationReasonOptions = (
         {
           label: t('goldTransactionTask.officialIssue'),
           value: WalletOperationReason.MERCHANT_GOLD_INC_OFFICIAL_GRANT
-        },
-        {
-          label: t('goldTransactionTask.gameActivityReward'),
-          value: WalletOperationReason.MERCHANT_GOLD_INC_GAME_ACTIVITY_REWARD
         }
       ]
     }
@@ -306,10 +302,6 @@ export const getOperationReasonOptions = (
         {
           label: t('goldTransactionTask.backgroundDeduction'),
           value: WalletOperationReason.MERCHANT_GOLD_DEC_BACKOFFICE_DEDUCT
-        },
-        {
-          label: t('goldTransactionTask.gameActivityDeduction'),
-          value: WalletOperationReason.MERCHANT_GOLD_DEC_GAME_ACTIVITY_REWARD
         }
       ]
     }
