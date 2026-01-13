@@ -270,18 +270,29 @@ onMounted(() => {
             </template>
 
             <template #screenshots="{ row }">
-              <el-image
-                v-if="row.latestSvipUserInfo?.screenshots?.[0]"
-                :src="row.latestSvipUserInfo.screenshots[0]"
-                :preview-src-list="
-                  row.latestSvipUserInfo.screenshots.filter(Boolean)
+              <template
+                v-if="
+                  row.latestSvipUserInfo?.screenshots.filter(Boolean).length
                 "
-                show-progress
-                :initial-index="0"
-                fit="contain"
-                style="max-height: 100px"
-                preview-teleported
-              />
+              >
+                <el-space>
+                  <el-image
+                    v-for="(
+                      screenshot, index
+                    ) in row.latestSvipUserInfo?.screenshots.filter(Boolean)"
+                    :key="screenshot"
+                    :src="screenshot"
+                    :preview-src-list="
+                      row.latestSvipUserInfo?.screenshots.filter(Boolean)
+                    "
+                    :initial-index="index as number"
+                    show-progress
+                    fit="contain"
+                    style="max-height: 100px"
+                    preview-teleported
+                  />
+                </el-space>
+              </template>
 
               <div v-else>-</div>
             </template>

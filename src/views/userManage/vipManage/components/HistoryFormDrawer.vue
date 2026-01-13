@@ -127,16 +127,18 @@ defineExpose({ open, close })
 
               <el-descriptions-item :label="t('vipManage.table.screenshots')">
                 <template v-if="item.screenshots.length">
-                  <el-image
-                    v-for="screenshot in item.screenshots"
-                    :key="screenshot"
-                    :src="screenshot"
-                    :preview-src-list="[screenshot]"
-                    show-progress
-                    :initial-index="0"
-                    fit="cover"
-                    style="width: 120px; height: 120px"
-                  />
+                  <el-space>
+                    <el-image
+                      v-for="(screenshot, index) in item.screenshots"
+                      :key="screenshot"
+                      :src="screenshot"
+                      :preview-src-list="item.screenshots"
+                      show-progress
+                      :initial-index="index"
+                      fit="cover"
+                      style="width: 120px; height: 120px"
+                    />
+                  </el-space>
                 </template>
 
                 <div v-else>-</div>

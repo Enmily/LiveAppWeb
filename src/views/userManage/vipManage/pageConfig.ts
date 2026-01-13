@@ -235,7 +235,8 @@ export const getPageConfig = () => {
     {
       label: t('vipManage.table.screenshots'),
       prop: 'latestSvipUserInfo.screenshots',
-      slot: 'screenshots'
+      slot: 'screenshots',
+      minWidth: 180
     },
     {
       label: t('vipManage.table.operation'),
