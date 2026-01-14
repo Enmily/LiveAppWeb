@@ -94,3 +94,11 @@ export const RANK_CYCLE_TYPE_MAP = {
   [RANK_CYCLE_TYPE_ENUM.DAY]: '日榜',
   [RANK_CYCLE_TYPE_ENUM.WEEK]: '周榜'
 }
+
+/** 是否在保护区枚举 */
+export enum IS_IN_PROTECT_ENUM {
+  /** 否 */
+  NO = 0,
+  /** 是 */
+  YES = 1
+}

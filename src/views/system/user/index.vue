@@ -124,6 +124,7 @@ const handleRole = async (row: UserInfo) => {
         :col-props="colProps"
         :has-unfold="false"
         :columns="searchColumns"
+        @keydown.enter="fetchData"
         @search="fetchData"
         @reset="fetchData"
       />

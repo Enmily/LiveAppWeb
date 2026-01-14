@@ -104,6 +104,33 @@ export default defineConfig([
             outputFilePath: 'src/api/gameCoinManage.ts' // 输出文件路径
           }
         ]
+      },
+      {
+        // kiti-admin公共空间
+        token:
+          '1df26f28433740145b2debdd242700f40e55737148fdc47ddd005bd27200101e',
+        categories: [
+          {
+            id: 392,
+            // isNewFile: true,
+            getRequestFunctionName(interfaceInfo, changeCase) {
+              return changeCase.camelCase(
+                `${interfaceInfo.method} sso ${interfaceInfo.parsedPath.name}`
+              )
+            },
+            outputFilePath: 'src/api/sso.ts' // 输出文件路径
+          },
+          {
+            id: 437,
+            // isNewFile: true,
+            getRequestFunctionName(interfaceInfo, changeCase) {
+              return changeCase.camelCase(
+                `${interfaceInfo.method} withdrawalRecord ${interfaceInfo.parsedPath.name}`
+              )
+            },
+            outputFilePath: 'src/api/withdrawalRecord.ts'
+          }
+        ]
       }
     ]
   }

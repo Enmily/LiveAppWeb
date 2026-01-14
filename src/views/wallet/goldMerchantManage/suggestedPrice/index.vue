@@ -58,6 +58,8 @@ const handleDelete = async (row: GoldMerchantSuggestedPriceListItem) => {
         v-model="searchParams"
         :columns="getSearchColumns()"
         label-width="auto"
+        label-position="right"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="onSearch"
       />

@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import type { GameConfigAddFormData, GameConfigEditFormData } from '../types'
 import {
+  activityDeleteInfoApi,
   activityDetailApi,
-  activityMemberExportApi,
-  activityRankRewardExportApi,
   editActivityApi,
-  saveActivityApi
+  saveActivityApi,
+  specifiedGameOptionsApi
 } from '@/api/game/gameActivityConfig'
-import { computed, ref } from 'vue'
-import { formatToken, getToken } from '@/utils/auth'
+import { computed, onMounted, ref } from 'vue'
+import ActivityGroupSection from './ActivityGroupSection.vue'
+import { ElMessageBox } from 'element-plus'
 import type { FormRules } from 'element-plus'
+import { getActivityAreaOptions } from '../columnsConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
@@ -27,17 +29,13 @@ const loading = ref(false)
 const pageLoading = ref(false)
 const type = ref<'add' | 'edit' | 'view'>('add')
 const formRef = ref<ElFormInstance>()
-const uploadLoading = ref(false)
-const rankRewardLoading = ref(false)
-const previewTable = ref([])
-const originPreviewTable = ref([])
-const rankRewardPreviewTable = ref([])
-const uploadRef = ref()
-const rankRewardUploadRef = ref()
+const rowData = ref()
+const activityGroups = ref<any[]>([])
+const groupRefs = ref<any[]>([])
+const groupDeleteLoading = ref<boolean[]>([])
 
 type FormModel = {
   id?: number
-  time?: [string | Date, string | Date]
   region: string
   status?: string
 }
@@ -49,24 +47,64 @@ const formData = ref<FormModel>({
 })
 
 const rules: FormRules = {
-  time: [{ required: true, message: t('validator.required'), trigger: 'blur' }]
+  region: [
+    { required: true, message: t('validator.required'), trigger: 'blur' }
+  ]
 }
 
-const activityAreaOptions = [
-  {
-    label: t('gameActivityConfig.tr'),
-    value: 'TR'
-  },
-  {
-    label: t('gameActivityConfig.me'),
-    value: 'AR'
+const addActivityGroup = () => {
+  activityGroups.value.push({ calendarGameList: [] })
+  groupDeleteLoading.value.push(false)
+}
+
+const removeActivityGroup = async (index: number) => {
+  const group = activityGroups.value[index]
+
+  if (group?.id && formData.value.id) {
+    try {
+      await ElMessageBox.confirm(
+        t('gameActivityConfig.deleteTips'),
+        t('gameActivityConfig.tips'),
+        {
+          confirmButtonText: t('buttons.confirm'),
+          cancelButtonText: t('buttons.cancel'),
+          type: 'warning'
+        }
+      )
+    } catch {
+      return
+    }
+
+    groupDeleteLoading.value[index] = true
+    try {
+      const res = await activityDeleteInfoApi({
+        activityId: formData.value.id,
+        deleteType: 'calendar',
+        calendarId: group.id
+      })
+
+      if (res.resultCode === 1) {
+        message(res.message || '删除成功', { type: 'success' })
+        activityGroups.value.splice(index, 1)
+        groupDeleteLoading.value.splice(index, 1)
+      } else {
+        message(res.message, { type: 'warning' })
+      }
+    } catch (error) {
+      message(t('tips.operateFailed'), { type: 'error' })
+    } finally {
+      groupDeleteLoading.value[index] = false
+    }
+  } else {
+    activityGroups.value.splice(index, 1)
+    groupDeleteLoading.value.splice(index, 1)
   }
-]
+}
 
 const resetForm = () => {
-  previewTable.value = []
-  rankRewardPreviewTable.value = []
-  originPreviewTable.value = []
+  activityGroups.value = []
+  groupRefs.value = []
+  groupDeleteLoading.value = []
   formRef.value?.resetFields()
 }
 
@@ -74,30 +112,40 @@ const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
   visible.value = true
   type.value = modalType
   if (modalType === 'add') {
-    previewTable.value = []
-    originPreviewTable.value = []
-    rankRewardPreviewTable.value = []
+    activityGroups.value = []
+    groupRefs.value = []
     formData.value = {
       id: null,
-      time: null,
       region: 'TR',
       status: 'normal'
     }
   }
   if (modalType === 'view' || modalType === 'edit') {
     pageLoading.value = true
+    rowData.value = row
     try {
       const res = await activityDetailApi({ activityId: row.id })
 
       if (res.resultCode === 1) {
         const response = res.result
 
-        previewTable.value = groupMembersByLeader(response.teamsInfo || [])
-        rankRewardPreviewTable.value = response.rankRewardInfo || []
-        originPreviewTable.value = response.teamsInfo || []
+        const serverGroups = response.calendarList || []
+
+        activityGroups.value = serverGroups.map(item => ({
+          ...item,
+          activityDay: item.activityDay || undefined,
+          calendarGameList: (item.calendarGameList || []).map(gameItem => ({
+            ...gameItem,
+            gameId: gameItem.gameId,
+            rushTime: [gameItem.rankingStart, gameItem.rankingEnd],
+            calendarGameRewards: gameItem.calendarGameRewards || []
+          }))
+        }))
+
+        groupDeleteLoading.value = serverGroups.map(() => false)
+
         formData.value = {
           id: response.id,
-          time: [response.activityStartDate, response.activityEndDate],
           region: response.region,
           status: response.status
         }
@@ -114,7 +162,6 @@ const close = () => {
   resetForm()
   formData.value = {
     id: undefined,
-    time: undefined,
     region: 'TR',
     status: 'normal'
   }
@@ -129,27 +176,38 @@ const handleConfirm = async () => {
     return
   }
 
-  if (originPreviewTable.value.length === 0) {
-    message(t('gameActivityConfig.activityParticipationTeamInfoRequired'), {
-      type: 'warning'
-    })
-    return
-  }
+  for (const comp of groupRefs.value) {
+    const ok = await comp?.validate()
 
-  if (rankRewardPreviewTable.value.length === 0) {
-    message(t('gameActivityConfig.rankRewardInfoRequired'), {
-      type: 'warning'
-    })
-    return
+    if (ok === false) {
+      message('表单校验失败，请检查必填项后重新提交', { type: 'warning' })
+      return
+    }
   }
 
   try {
     loading.value = true
+    const normalizeHourString = (v?: string) =>
+      v && /^\d{4}-\d{2}-\d{2} \d{2}$/.test(v) ? `${v}:00:00` : v
+
+    const calendarList = activityGroups.value.map(group => ({
+      ...group,
+      activityDay: group.activityDay,
+      calendarGameList: (group.calendarGameList || []).map(g => ({
+        ...g,
+        gameId: g.gameId,
+        rankingStart: normalizeHourString(
+          Array.isArray(g.rushTime) ? g.rushTime[0] : g.rankingStart
+        ),
+        rankingEnd: normalizeHourString(
+          Array.isArray(g.rushTime) ? g.rushTime[1] : g.rankingEnd
+        ),
+        gameSortConfig: g.gameSortConfig,
+        calendarGameRewards: g.calendarGameRewards
+      }))
+    }))
+
     const baseData = {
-      teamsInfo: originPreviewTable.value,
-      rankRewardInfo: rankRewardPreviewTable.value,
-      activityStartDate: formData.value.time[0],
-      activityEndDate: formData.value.time[1],
       region: formData.value.region,
       status: formData.value.status
     }
@@ -159,7 +217,8 @@ const handleConfirm = async () => {
         ? await saveActivityApi(baseData as GameConfigAddFormData)
         : await editActivityApi({
             ...(baseData as GameConfigEditFormData),
-            id: formData.value.id
+            id: formData.value.id,
+            calendarList
           } as GameConfigEditFormData)
 
     if (res.resultCode === 1) {
@@ -193,131 +252,19 @@ const modalTitle = computed(() => {
   return t('gameActivityConfig.view')
 })
 
-const handleExportMenu = async type => {
-  try {
-    const res = await activityMemberExportApi({
-      activityId: type === 'detail' ? formData.value.id : -1
-    })
-  } catch (error) {}
-}
+const specifiedGameOptions = ref([])
 
-const handleRankRewardExport = async type => {
-  try {
-    const res = await activityRankRewardExportApi({
-      activityId: type === 'detail' ? formData.value.id : -1
-    })
-  } catch (error) {}
-}
+const getGameList = async () => {
+  const res = await specifiedGameOptionsApi()
 
-const handleUploadBefore = () => {
-  uploadLoading.value = true
-  return true
-}
-
-const handleRankRewardUploadBefore = () => {
-  rankRewardLoading.value = true
-  return true
-}
-
-// 将扁平成员列表处理为按队长编号分组的预览表数据
-// 仅保留 roleType === 'member' 的记录，并按 teamLeaderNumId 分组，成员值为 memberIdNum 列表（逗号分隔）
-const groupMembersByLeader = data => {
-  if (!Array.isArray(data)) {
-    return []
-  }
-  const map = new Map()
-
-  for (const item of data) {
-    if (
-      item &&
-      item.roleType === 'member' &&
-      item.teamLeaderNumId !== null &&
-      item.memberIdNum !== null
-    ) {
-      const key = item.teamLeaderNumId
-      const arr = map.get(key) || []
-
-      arr.push(item.memberIdNum)
-      map.set(key, arr)
-    }
-  }
-  return Array.from(map.entries()).map(([teamLeaderNumId, members]) => ({
-    id: teamLeaderNumId,
-    teamLeaderNumId,
-    members: members.join(', ')
-  }))
-}
-
-const handleUploadSuccess = response => {
-  uploadLoading.value = false
-  uploadRef.value?.clearFiles()
-  if (response.resultCode === 1) {
-    message('文件上传成功', { type: 'success' })
-    // 将上传返回的成员列表转为预览表数据
-    previewTable.value = groupMembersByLeader(response.result || [])
-    originPreviewTable.value = response.result
-  } else {
-    message(response.message, { type: 'error' })
+  if (res.resultCode === 1) {
+    specifiedGameOptions.value = res.result || []
   }
 }
 
-const handleRankRewardUploadSuccess = response => {
-  rankRewardLoading.value = false
-  rankRewardUploadRef.value?.clearFiles()
-  if (response.resultCode === 1) {
-    message('文件上传成功', { type: 'success' })
-    rankRewardPreviewTable.value = response.result || []
-  } else {
-    message(response.message, { type: 'error' })
-  }
-}
-
-const handleUploadError = error => {
-  uploadLoading.value = false
-  uploadRef.value?.clearFiles()
-  message(error.message, { type: 'error' })
-}
-
-const handleRankRewardUploadError = error => {
-  rankRewardLoading.value = false
-  rankRewardUploadRef.value?.clearFiles()
-  message(error.message, { type: 'error' })
-}
-
-const tokenHeader = ref({
-  Authorization: formatToken(getToken().token || '')
+onMounted(() => {
+  getGameList()
 })
-
-const tableColumns = [
-  {
-    label: t('gameActivityConfig.captain'),
-    prop: 'teamLeaderNumId',
-    minWidth: 150
-  },
-  {
-    label: t('gameActivityConfig.members'),
-    prop: 'members',
-    minWidth: 150
-  }
-]
-
-const rankRewardTableColumns = [
-  {
-    label: t('gameActivityConfig.topOrder'),
-    prop: 'topOrder',
-    minWidth: 150
-  },
-  {
-    label: t('gameActivityConfig.topAmount'),
-    prop: 'topAmount',
-    minWidth: 150
-  },
-  {
-    label: t('gameActivityConfig.topRebateRate'),
-    prop: 'topRebateRate',
-    minWidth: 150
-  }
-]
 
 defineExpose({
   open,
@@ -328,7 +275,8 @@ defineExpose({
 <template>
   <el-dialog
     v-model="visible"
-    width="700px"
+    width="950px"
+    draggable
     :title="modalTitle"
     :close-on-click-modal="false"
     @closed="close"
@@ -342,32 +290,6 @@ defineExpose({
       label-width="auto"
     >
       <el-form-item
-        v-if="formData.id"
-        :label="t('gameActivityConfig.activityPeriod')"
-        prop="name"
-      >
-        <el-input
-          v-model="formData.id"
-          disabled
-        />
-      </el-form-item>
-
-      <el-form-item
-        :label="t('gameActivityConfig.activityOnlineTime')"
-        prop="time"
-      >
-        <el-date-picker
-          v-model="formData.time"
-          :disabled="type === 'view'"
-          type="daterange"
-          format="YYYY-MM-DD"
-          value-format="YYYY-MM-DD"
-          :start-placeholder="t('common.startTime')"
-          :end-placeholder="t('common.endTime')"
-        />
-      </el-form-item>
-
-      <el-form-item
         :label="t('gameActivityConfig.activityArea')"
         prop="region"
       >
@@ -377,7 +299,7 @@ defineExpose({
           :disabled="type === 'view'"
         >
           <el-option
-            v-for="option in activityAreaOptions"
+            v-for="option in getActivityAreaOptions()"
             :key="option.value"
             :label="option.label"
             :value="option.value"
@@ -386,108 +308,35 @@ defineExpose({
       </el-form-item>
 
       <el-form-item
-        :label="t('gameActivityConfig.activityParticipationTeamInfo')"
-        prop="teamInfo"
-        class="required-field"
+        v-if="type === 'edit'"
+        label=" "
       >
-        <el-space>
-          <el-upload
-            v-if="type === 'add' || type === 'edit'"
-            ref="uploadRef"
-            accept=".xlsx, .xls"
-            action="/kiti-newadmin/api/goldRushActivityInfo/parseActivityMemberExcel"
-            :headers="tokenHeader"
-            :limit="1"
-            :before-upload="handleUploadBefore"
-            :on-success="handleUploadSuccess"
-            :on-error="handleUploadError"
-            :show-file-list="false"
-          >
-            <template #trigger>
-              <el-button
-                type="primary"
-                :loading="uploadLoading"
-              >
-                {{ t('gameActivityConfig.assignMenu') }}
-              </el-button>
-            </template>
-          </el-upload>
-
-          <el-button
-            v-if="formData.id"
-            @click="handleExportMenu('detail')"
-          >
-            {{ t('gameActivityConfig.exportMenu') }}
-          </el-button>
-
-          <el-button @click="handleExportMenu('tpl')">
-            {{ t('gameActivityConfig.downloadTemplate') }}
-          </el-button>
-        </el-space>
-
-        <PureTable
-          v-if="previewTable.length"
-          class="mt-2"
-          border
-          row-key="id"
-          align-whole="center"
-          max-height="50vh"
-          :data="previewTable"
-          :columns="tableColumns"
-        />
+        <el-button
+          type="primary"
+          @click="addActivityGroup"
+        >
+          {{ t('buttons.add') }}
+        </el-button>
       </el-form-item>
 
-      <el-form-item
-        :label="t('gameActivityConfig.gameSortConfig')"
-        prop="gameSortConfig"
-        class="required-field"
-      >
-        <el-space>
-          <el-upload
-            v-if="type === 'add' || type === 'edit'"
-            ref="rankRewardUploadRef"
-            accept=".xlsx, .xls"
-            action="/kiti-newadmin/api/goldRushActivityInfo/parseActivityRankReward"
-            :headers="tokenHeader"
-            :limit="1"
-            :before-upload="handleRankRewardUploadBefore"
-            :on-success="handleRankRewardUploadSuccess"
-            :on-error="handleRankRewardUploadError"
-            :show-file-list="false"
-          >
-            <template #trigger>
-              <el-button
-                type="primary"
-                :loading="rankRewardLoading"
-              >
-                {{ t('gameActivityConfig.assignMenu') }}
-              </el-button>
-            </template>
-          </el-upload>
-
-          <el-button
-            v-if="formData.id"
-            @click="handleRankRewardExport('detail')"
-          >
-            {{ t('gameActivityConfig.exportMenu') }}
-          </el-button>
-
-          <el-button @click="handleRankRewardExport('tpl')">
-            {{ t('gameActivityConfig.downloadTemplate') }}
-          </el-button>
-        </el-space>
-
-        <PureTable
-          v-if="rankRewardPreviewTable.length"
+      <template v-if="type === 'edit' || type === 'view'">
+        <div
+          v-for="(group, idx) in activityGroups"
+          :key="idx"
           class="mt-2"
-          border
-          row-key="id"
-          align-whole="center"
-          max-height="50vh"
-          :data="rankRewardPreviewTable"
-          :columns="rankRewardTableColumns"
-        />
-      </el-form-item>
+        >
+          <ActivityGroupSection
+            ref="groupRefs"
+            v-model="activityGroups[idx]"
+            :disabled="type === 'view'"
+            :type="type"
+            :row-data="rowData"
+            :game-options="specifiedGameOptions"
+            :delete-loading="groupDeleteLoading[idx]"
+            @remove="removeActivityGroup(idx)"
+          />
+        </div>
+      </template>
 
       <el-form-item
         :label="t('common.status')"

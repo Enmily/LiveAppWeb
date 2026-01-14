@@ -75,6 +75,7 @@ const handleEdit = (row: OperationManageItem) => {
         :show-number="12"
         label-width="auto"
         label-position="right"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="onReset"
       />
@@ -106,15 +107,20 @@ const handleEdit = (row: OperationManageItem) => {
           >
             <!-- 操作列 -->
             <template #operation="{ row }">
-              <el-space>
-                <el-button
-                  link
-                  type="primary"
-                  @click="handleEdit(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
-              </el-space>
+              <el-button
+                v-if="row.status === 4"
+                link
+                type="primary"
+                @click="handleEdit(row)"
+              >
+                {{ t('buttons.edit') }}
+              </el-button>
+
+              <el-text v-else-if="row.status === 1">
+                {{ t('game.operationManage.hasDeducted') }}
+              </el-text>
+
+              <span v-else>-</span>
             </template>
           </PureTable>
         </template>

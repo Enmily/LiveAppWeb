@@ -1,6 +1,34 @@
 import { hasAuth } from '@/router/utils'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
+import {
+  CurrencyType,
+  OperationType,
+  WalletOperationChannel,
+  WalletOperationReason
+} from './types'
+
+export const sendTimeTypeOptions = [
+  {
+    label: 'utc+3',
+    value: 'UTC+3'
+  },
+  {
+    label: 'utc+8',
+    value: 'UTC+8'
+  }
+]
+
+export const getIdTypeOptions = () => [
+  {
+    label: t('goldTransactionTask.personalIssue'),
+    value: 1
+  },
+  {
+    label: t('goldTransactionTask.teamIssue'),
+    value: 2
+  }
+]
 
 export const getStatusOptions = () => [
   {
@@ -34,35 +62,29 @@ export const getStatusOptions = () => [
 ]
 
 export const getDefaultGoldTypeMap = () => ({
-  1: t('goldTransactionTask.goldType.gold'),
-  2: t('goldTransactionTask.goldType.integral'),
-  3: t('goldTransactionTask.goldType.coin')
-  // 4: '游戏币',
-  // 5: '币商游戏币'
+  [CurrencyType.GOLD]: t('goldTransactionTask.goldType.gold'),
+  [CurrencyType.POINT]: t('goldTransactionTask.goldType.integral'),
+  [CurrencyType.MERCHANT_GOLD]: t('goldTransactionTask.goldType.coin'),
+  [CurrencyType.GAME_COIN]: t('goldTransactionTask.goldType.gameCoin')
 })
 
 export const getDefaultGoldTypeOptions = () => [
   {
     label: t('goldTransactionTask.goldType.gold'),
-    value: 1
+    value: CurrencyType.GOLD
   },
   {
     label: t('goldTransactionTask.goldType.integral'),
-    value: 2
+    value: CurrencyType.POINT
   },
   {
     label: t('goldTransactionTask.goldType.coin'),
-    value: 3
+    value: CurrencyType.MERCHANT_GOLD
+  },
+  {
+    label: t('goldTransactionTask.goldType.gameCoin'),
+    value: CurrencyType.GAME_COIN
   }
-  // 游戏相关的
-  // {
-  //   label: '游戏币',
-  //   value: 4
-  // },
-  // {
-  //   label: '币商游戏币',
-  //   value: 5
-  // }
 ]
 
 // 获取货币类型选项
@@ -84,43 +106,60 @@ export const getGoldTypeOptions = (validationResult?) => {
 export const getGoldOperationType = () => [
   {
     label: t('common.increase'),
-    value: 1
+    value: OperationType.INCREASE
   },
   {
     label: t('common.decrease'),
-    value: 2
+    value: OperationType.DECREASE
   }
 ]
 
 // 根据货币类型和操作类型动态返回操作原因选项
 export const getOperationReasonOptions = (
   currencyType?: number,
-  operationType?: number
+  operationType?: number,
+  idType?: number,
+  type?: string
 ) => {
   if (hasAuth('content:normalReasonOption:goldTransactionTask')) {
-    if (currencyType === 1 && operationType === 1) {
-      // 如果货币类型是金币(1)并且操作类型是增加(1)
+    // 如果货币类型是金币(1)并且操作类型是增加(1)
+    if (
+      currencyType === CurrencyType.GOLD &&
+      operationType === OperationType.INCREASE
+    ) {
       return [
         {
           label: t('goldTransactionTask.activityReward'),
-          value: 'GOLD_INC_ACTIVITY_REWARD'
+          value: WalletOperationReason.GOLD_INC_ACTIVITY_REWARD
         },
         {
           label: t('goldTransactionTask.userCompensation'),
-          value: 'GOLD_INC_USER_COMPENSATION'
+          value: WalletOperationReason.GOLD_INC_USER_COMPENSATION
         },
         {
           label: t('goldTransactionTask.officialRecharge'),
-          value: 'GOLD_INC_OFFICIAL_RECHARGE'
+          value: WalletOperationReason.GOLD_INC_OFFICIAL_RECHARGE
         },
         {
           label: t('goldTransactionTask.balanceModification'),
-          value: 'GOLD_INC_BALANCE_ADJUST'
+          value: WalletOperationReason.GOLD_INC_BALANCE_ADJUST
         },
         {
           label: t('goldTransactionTask.test'),
-          value: 'GOLD_INC_TEST'
+          value: WalletOperationReason.GOLD_INC_TEST
         },
+        {
+          label: t('goldTransactionTask.gameActivityReward'),
+          value: WalletOperationReason.GOLD_INC_GAME_ACTIVITY_REWARD
+        },
+        ...(type === 'issue' && idType === 2
+          ? [
+              {
+                label: t('goldTransactionTask.teamVault'),
+                value: WalletOperationReason.GOLD_INC_GROUP
+              }
+            ]
+          : []),
         {
           label: t('goldTransactionTask.custom'),
           value: 'custom'
@@ -129,24 +168,39 @@ export const getOperationReasonOptions = (
     }
 
     // 如果货币类型是金币(1)并且操作类型是减少(2)
-    if (currencyType === 1 && operationType === 2) {
+    if (
+      currencyType === CurrencyType.GOLD &&
+      operationType === OperationType.DECREASE
+    ) {
       return [
         {
           label: t('goldTransactionTask.badReturnAdd'),
-          value: 'GOLD_DEC_CHARGE_BACK'
+          value: WalletOperationReason.GOLD_DEC_CHARGE_BACK
         },
         {
           label: t('goldTransactionTask.misIssueDeduction'),
-          value: 'GOLD_DEC_WRONG_GRANT'
+          value: WalletOperationReason.GOLD_DEC_WRONG_GRANT
         },
         {
           label: t('goldTransactionTask.officialRefund'),
-          value: 'GOLD_DEC_OFFICIAL_REFUND'
+          value: WalletOperationReason.GOLD_DEC_OFFICIAL_REFUND
         },
         {
           label: t('goldTransactionTask.testDeduction'),
-          value: 'GOLD_DEC_TEST'
+          value: WalletOperationReason.GOLD_DEC_TEST
         },
+        {
+          label: t('goldTransactionTask.gameActivityDeduction'),
+          value: WalletOperationReason.GOLD_DEC_GAME_ACTIVITY_REWARD
+        },
+        ...(type === 'issue' && idType === 2
+          ? [
+              {
+                label: t('goldTransactionTask.teamVault'),
+                value: WalletOperationReason.GOLD_DEC_GROUP
+              }
+            ]
+          : []),
         {
           label: t('goldTransactionTask.custom'),
           value: 'custom'
@@ -155,31 +209,38 @@ export const getOperationReasonOptions = (
     }
 
     // 如果货币类型是积分(2)并且操作类型是增加(1)
-    if (currencyType === 2 && operationType === 1) {
+    if (
+      currencyType === CurrencyType.POINT &&
+      operationType === OperationType.INCREASE
+    ) {
       return [
         {
           label: t('goldTransactionTask.salary'),
-          value: 'POINT_INC_SALARY'
+          value: WalletOperationReason.POINT_INC_SALARY
         },
         {
           label: t('goldTransactionTask.activityReward'),
-          value: 'POINT_INC_ACTIVITY_REWARD'
+          value: WalletOperationReason.POINT_INC_ACTIVITY_REWARD
         },
         {
           label: t('goldTransactionTask.userCompensation'),
-          value: 'POINT_INC_USER_COMPENSATION'
+          value: WalletOperationReason.POINT_INC_USER_COMPENSATION
         },
         {
           label: t('goldTransactionTask.coinWithdrawal'),
-          value: 'POINT_INC_MARKET_WITHDRAW'
+          value: WalletOperationReason.POINT_INC_MARKET_WITHDRAW
         },
         {
           label: t('goldTransactionTask.test'),
-          value: 'POINT_INC_TEST'
+          value: WalletOperationReason.POINT_INC_TEST
+        },
+        {
+          label: t('goldTransactionTask.gameActivityReward'),
+          value: WalletOperationReason.POINT_INC_GAME_ACTIVITY_REWARD
         },
         {
           label: t('goldTransactionTask.consultationFee'),
-          value: 'POINT_INC_CONSULTING_FEE'
+          value: WalletOperationReason.POINT_INC_CONSULTING_FEE
         },
         {
           label: t('goldTransactionTask.custom'),
@@ -188,23 +249,30 @@ export const getOperationReasonOptions = (
       ]
     }
     // 如果货币类型是金币(2)并且操作类型是减少(2)
-    if (currencyType === 2 && operationType === 2) {
+    if (
+      currencyType === CurrencyType.POINT &&
+      operationType === OperationType.DECREASE
+    ) {
       return [
         {
           label: t('goldTransactionTask.badReturnAdd'),
-          value: 'POINT_DEC_CHARGE_BACK'
+          value: WalletOperationReason.POINT_DEC_CHARGE_BACK
         },
         {
           label: t('goldTransactionTask.misIssueDeduction'),
-          value: 'POINT_DEC_WRONG_GRANT'
+          value: WalletOperationReason.POINT_DEC_WRONG_GRANT
         },
         {
           label: t('goldTransactionTask.coinWithdrawalDeduction'),
-          value: 'POINT_DEC_MERCHANT_WITHDRAW_DEDUCT'
+          value: WalletOperationReason.POINT_DEC_MERCHANT_WITHDRAW_DEDUCT
         },
         {
           label: t('goldTransactionTask.testDeduction'),
-          value: 'POINT_DEC_TEST'
+          value: WalletOperationReason.POINT_DEC_TEST
+        },
+        {
+          label: t('goldTransactionTask.gameActivityDeduction'),
+          value: WalletOperationReason.POINT_DEC_GAME_ACTIVITY_REWARD
         },
         {
           label: t('goldTransactionTask.custom'),
@@ -214,23 +282,116 @@ export const getOperationReasonOptions = (
     }
 
     // 如果货币类型是币商金币(3)并且操作类型是增加(1)
-    if (currencyType === 3 && operationType === 1) {
+    if (
+      currencyType === CurrencyType.MERCHANT_GOLD &&
+      operationType === OperationType.INCREASE
+    ) {
       return [
         {
           label: t('goldTransactionTask.officialIssue'),
-          value: 'MERCHANT_GOLD_INC_OFFICIAL_GRANT'
+          value: WalletOperationReason.MERCHANT_GOLD_INC_OFFICIAL_GRANT
         }
       ]
     }
 
-    if (currencyType === 3 && operationType === 2) {
+    if (
+      currencyType === CurrencyType.MERCHANT_GOLD &&
+      operationType === OperationType.DECREASE
+    ) {
       return [
         {
           label: t('goldTransactionTask.backgroundDeduction'),
-          value: 'MERCHANT_GOLD_DEC_BACKOFFICE_DEDUCT'
+          value: WalletOperationReason.MERCHANT_GOLD_DEC_BACKOFFICE_DEDUCT
         }
       ]
     }
+
+    if (
+      currencyType === CurrencyType.GAME_COIN &&
+      operationType === OperationType.INCREASE
+    ) {
+      // 如果货币类型是游戏币并且操作类型是增加(1)
+      return [
+        {
+          label: t('goldTransactionTask.userIncentive'),
+          value: WalletOperationReason.GAME_COIN_INC_USER_INCENTIVES
+        },
+        {
+          label: t('goldTransactionTask.userCompensation'),
+          value: WalletOperationReason.GAME_COIN_INC_USER_COMPENSATION
+        },
+        {
+          label: t('goldTransactionTask.officialRecharge'),
+          value: WalletOperationReason.GAME_COIN_INC_OFFICIAL_RECHARGE
+        },
+        {
+          label: t('goldTransactionTask.balanceModification'),
+          value: WalletOperationReason.GAME_COIN_INC_CHANGE_BALANCE
+        },
+        {
+          label: t('goldTransactionTask.test'),
+          value: WalletOperationReason.GAME_COIN_INC_TEST
+        },
+        {
+          label: t('goldTransactionTask.gameActivityReward'),
+          value: WalletOperationReason.GAME_COIN_INC_GAME_ACTIVITY_REWARD
+        },
+        ...(type === 'issue' && idType === 2
+          ? [
+              {
+                label: t('goldTransactionTask.teamVault'),
+                value: WalletOperationReason.GAME_COIN_INC_GROUP
+              }
+            ]
+          : []),
+        {
+          label: t('goldTransactionTask.custom'),
+          value: 'custom'
+        }
+      ]
+    }
+
+    // 如果货币类型是游戏币并且操作类型是减少(2)
+    if (
+      currencyType === CurrencyType.GAME_COIN &&
+      operationType === OperationType.DECREASE
+    ) {
+      return [
+        {
+          label: t('goldTransactionTask.badReturnAdd'),
+          value: WalletOperationReason.GAME_COIN_DEC_CHARGE_BACK
+        },
+        {
+          label: t('goldTransactionTask.misIssueDeduction'),
+          value: WalletOperationReason.GAME_COIN_DEC_WRONG_GRANT
+        },
+        {
+          label: t('goldTransactionTask.officialRefund'),
+          value: WalletOperationReason.GAME_COIN_DEC_OFFICIAL_REFUND
+        },
+        {
+          label: t('goldTransactionTask.testDeduction'),
+          value: WalletOperationReason.GAME_COIN_DEC_TEST
+        },
+        {
+          label: t('goldTransactionTask.gameActivityDeduction'),
+          value: WalletOperationReason.GAME_COIN_DEC_GAME_ACTIVITY_REWARD
+        },
+        ...(type === 'issue' && idType === 2
+          ? [
+              {
+                label: t('goldTransactionTask.teamVault'),
+                value: WalletOperationReason.GAME_COIN_DEC_GROUP
+              }
+            ]
+          : []),
+        {
+          label: t('goldTransactionTask.custom'),
+          value: 'custom'
+        }
+      ]
+    }
+
     return []
   }
   if (hasAuth('content:hrPersonReasonOption:goldTransactionTask')) {
@@ -257,31 +418,35 @@ export const getOperationReasonOptions = (
 
 // 买入渠道
 export const getPayTypeOperation = operationType => {
-  if (operationType === 1) {
+  if (operationType === OperationType.INCREASE) {
     return [
       {
         label: t('goldTransactionTask.userRecharge'),
-        value: 'MG_INC_CHANNEL_U_RECHARGE'
+        value: WalletOperationChannel.MG_INC_CHANNEL_U_RECHARGE
       },
       {
         label: t('goldTransactionTask.officialWithdraw'),
-        value: 'MG_INC_CHANNEL_CUSTOMER_WITHDRAW'
+        value: WalletOperationChannel.MG_INC_CHANNEL_CUSTOMER_WITHDRAW
       },
       {
         label: t('goldTransactionTask.activity'),
-        value: 'MG_INC_CHANNEL_ACTIVITY'
+        value: WalletOperationChannel.MG_INC_CHANNEL_ACTIVITY
       },
       {
         label: t('goldTransactionTask.bankAccountRecharge'),
-        value: 'MG_INC_CHANNEL_BANK_ACCOUNT_RECHARGE'
+        value: WalletOperationChannel.MG_INC_CHANNEL_BANK_ACCOUNT_RECHARGE
       },
       {
         label: t('goldTransactionTask.agentCommissionRecharge'),
-        value: 'MG_INC_CHANNEL_AGENT_COMMISSION_RECHARGE'
+        value: WalletOperationChannel.MG_INC_CHANNEL_AGENT_COMMISSION_RECHARGE
       },
       {
         label: t('goldTransactionTask.test'),
-        value: 'MG_INC_CHANNEL_TEST'
+        value: WalletOperationChannel.MG_INC_CHANNEL_TEST
+      },
+      {
+        label: t('goldTransactionTask.gameActivityReward'),
+        value: WalletOperationChannel.MG_INC_CHANNEL_GAME_ACTIVITY_REWARD
       },
       {
         label: t('goldTransactionTask.custom'),
@@ -289,19 +454,24 @@ export const getPayTypeOperation = operationType => {
       }
     ]
   }
-  if (operationType === 2) {
+  if (operationType === OperationType.DECREASE) {
     return [
       {
         label: t('goldTransactionTask.bankAccountRechargeDeduction'),
-        value: 'MG_DEC_CHANNEL_BANK_ACCOUNT_RECHARGE_DEDUCT'
+        value: WalletOperationChannel.MG_DEC_CHANNEL_BANK_ACCOUNT_RECHARGE_DEDUCT
       },
       {
         label: t('goldTransactionTask.agentCommissionRechargeDeduction'),
-        value: 'MG_DEC_CHANNEL_AGENT_COMMISSION_RECHARGE_DEDUCT'
+        value:
+          WalletOperationChannel.MG_DEC_CHANNEL_AGENT_COMMISSION_RECHARGE_DEDUCT
       },
       {
         label: t('goldTransactionTask.test'),
-        value: 'MG_DEC_CHANNEL_TEST'
+        value: WalletOperationChannel.MG_DEC_CHANNEL_TEST
+      },
+      {
+        label: t('goldTransactionTask.gameActivityDeduction'),
+        value: WalletOperationChannel.MG_DEC_CHANNEL_GAME_ACTIVITY_REWARD
       },
       {
         label: t('goldTransactionTask.custom'),
@@ -359,6 +529,10 @@ export const getSearchColumns = (
     label: t('goldTransactionTask.timeRange'),
     prop: 'timeRange',
     valueType: 'date-picker',
+    colProps: {
+      md: 24,
+      lg: 16
+    },
     fieldProps: {
       type: 'datetimerange',
       valueFormat: 'YYYY-MM-DD HH:mm:ss'
@@ -438,39 +612,26 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('goldTransactionTask.availableBalance'),
     prop: 'withdrawablePointsBalance',
-    minWidth: 90
+    minWidth: 90,
+    formatter: row =>
+      row.currencyType === 4
+        ? row?.unLockGameCoinBalance
+        : row?.withdrawablePointsBalance
   },
   {
     label: t('goldTransactionTask.frozenBalance'),
     prop: 'delayedPointsBalance',
-    minWidth: 90
+    minWidth: 90,
+    formatter: row =>
+      row.currencyType === 4
+        ? row?.lockGameCoinBalance
+        : row.delayedPointsBalance
   },
   {
     label: t('goldTransactionTask.totalBalance'),
     minWidth: 90,
     slot: 'allCountSlot'
   },
-  // 游戏币相关的
-  // {
-  //   label: '解锁余额',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
-  // {
-  //   label: '冻结余额',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
-  // {
-  //   label: '总余额',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
-  // {
-  //   label: '有效期',
-  //   prop: 'sign',
-  //   minWidth: 90
-  // },
   {
     label: t('goldTransactionTask.operationReason'),
     prop: 'operationReason',
@@ -485,6 +646,23 @@ export const getTableColumns = (): TableColumnList => [
     label: t('goldTransactionTask.operationTitle'),
     prop: 'operationTitle',
     minWidth: 120
+  },
+  {
+    label: t('goldTransactionTask.validPeriod'),
+    slot: 'validPeriodSlot',
+    minWidth: 120
+  },
+  {
+    label: t('goldTransactionTask.isPopup'),
+    prop: 'showPopup',
+    slot: 'showPopupSlot',
+    minWidth: 100
+  },
+  {
+    label: t('goldTransactionTask.timedIssue'),
+    prop: 'scheduled',
+    minWidth: 90,
+    formatter: (row: any) => (row.scheduled ? row.utc8SendTime : t('common.no'))
   },
   {
     label: t('goldTransactionTask.time'),
@@ -519,3 +697,25 @@ export const getTableColumns = (): TableColumnList => [
     slot: 'operation'
   }
 ]
+
+export const CUSTOM_OPERATION_REASON_MAP: Record<string, string> = {
+  [`${CurrencyType.GOLD}-${OperationType.INCREASE}`]:
+    WalletOperationReason.GOLD_INC_CUSTOM,
+  [`${CurrencyType.GOLD}-${OperationType.DECREASE}`]:
+    WalletOperationReason.GOLD_DEC_CUSTOM,
+  [`${CurrencyType.POINT}-${OperationType.INCREASE}`]:
+    WalletOperationReason.POINT_INC_CUSTOM,
+  [`${CurrencyType.POINT}-${OperationType.DECREASE}`]:
+    WalletOperationReason.POINT_DEC_CUSTOM,
+  [`${CurrencyType.GAME_COIN}-${OperationType.INCREASE}`]:
+    WalletOperationReason.GAME_COIN_INC_CUSTOM,
+  [`${CurrencyType.GAME_COIN}-${OperationType.DECREASE}`]:
+    WalletOperationReason.GAME_COIN_DEC_CUSTOM
+}
+
+export const CUSTOM_CHANNEL_MAP: Record<string, string> = {
+  [`${CurrencyType.MERCHANT_GOLD}-${OperationType.INCREASE}`]:
+    WalletOperationChannel.MG_INC_CHANNEL_CUSTOM,
+  [`${CurrencyType.MERCHANT_GOLD}-${OperationType.DECREASE}`]:
+    WalletOperationChannel.MG_DEC_CHANNEL_CUSTOM
+}

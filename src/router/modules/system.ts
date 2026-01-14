@@ -37,7 +37,7 @@ export default {
       meta: {
         icon: 'ri/menu-line',
         title: $t('menus.menu'),
-        roles: ['developer']
+        roles: ['sysadmin', 'admin', 'developer']
       }
     },
     {
@@ -47,7 +47,7 @@ export default {
       meta: {
         icon: 'ri/book-shelf-fill',
         title: $t('menus.log'),
-        roles: ['developer']
+        roles: ['sysadmin', 'admin', 'developer']
       }
     }
   ]

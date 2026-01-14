@@ -78,8 +78,6 @@ const handleFormatParams = (
     pageSize: pagination?.pageSize || 10
   }
 
-  console.log(formattedParams)
-
   // 处理国家参数，转换为数组格式
   if (
     formattedParams.countryList &&
@@ -190,6 +188,7 @@ onMounted(async () => {
         :show-number="12"
         label-width="auto"
         label-position="right"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="handleReset"
       >
@@ -277,7 +276,7 @@ onMounted(async () => {
                   v-for="(item, index) in row.sortList"
                   :key="item.id"
                 >
-                  {{ index + 1 }}. {{ item.name }}
+                  {{ (index as number) + 1 }}. {{ item.name }}
                 </div>
               </div>
             </template>

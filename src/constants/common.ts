@@ -1,4 +1,6 @@
 import type { CountryOptionsItem } from '@/types/common'
+import { optionArrayToMap } from '@kiti/utils'
+import { t } from '@/plugins/i18n'
 
 /** 国家选项，ME、TR、OTHER、ALL */
 const COUNTRY_OPTIONS: CountryOptionsItem[] = [
@@ -49,4 +51,17 @@ const COUNTRY_OPTIONS: CountryOptionsItem[] = [
   }
 ]
 
-export { COUNTRY_OPTIONS }
+/** 区域选项，仅 AR、TR */
+const REGIONS = [
+  {
+    label: t('regions.ar'),
+    value: 'AR'
+  },
+  {
+    label: t('regions.tr'),
+    value: 'TR'
+  }
+]
+const regionMap = optionArrayToMap(REGIONS)
+
+export { COUNTRY_OPTIONS, REGIONS, regionMap }

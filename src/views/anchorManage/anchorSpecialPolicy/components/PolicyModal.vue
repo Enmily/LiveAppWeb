@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { EditParamsType, EffectCycle } from '../types'
 import {
   addAnchorSpecialPolicyApi,
   editAnchorSpecialPolicyApi,
   queryAreaCodeAndProductIdByAnchorId
 } from '@/api/anchorManage/anchorSpecialPolicy'
+
 import { computed, nextTick, ref } from 'vue'
+
 import dayjs, { type Dayjs } from 'dayjs'
-import { EditParamsType, EffectCycle } from '../types'
+
 import { getAreaOptions } from '../pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -98,9 +101,14 @@ const getCycleStartDate = (date: Dayjs, weekStart: number) => {
 }
 
 const computeCycleRange = (cycle: EffectCycle | null) => {
-  if (cycle !== 0 && cycle !== -1) return ''
+  if (cycle !== 0 && cycle !== -1) {
+    return ''
+  }
   const areaCode = formModel.value.areaCode
-  if (!areaCode) return ''
+
+  if (!areaCode) {
+    return ''
+  }
   const weekStart = areaCode === 'AR' ? 4 : 1
   let startDate = getCycleStartDate(dayjs(), weekStart)
 
@@ -143,8 +151,7 @@ const editPolicy = row => {
     formModel.value.productId = row.productId || ''
     formModel.value.anchorIdNum = row.anchorIdNum || ''
     formModel.value.areaCode = row.areaCode || ''
-    formModel.value.effectCycle =
-      row.effectCycle ?? DEFAULT_EFFECT_CYCLE
+    formModel.value.effectCycle = row.effectCycle ?? DEFAULT_EFFECT_CYCLE
     handleAnchorIdBlur()
   })
 }
@@ -289,8 +296,8 @@ defineExpose({ addPolicy, editPolicy })
 
         <p class="policy-cycle__note">
           请注意，在榜单周期结束后的13个小时内录入的本周期都属于已经结算的当周期。
-          如: 榜单周期为 11/3-11/9，在 11/10 下午 1 点前录入的本周期会影响 11/3-11/9 当周的结薪。
-              选择下周期则会影响是11/10-11/16当周结薪
+          如: 榜单周期为 11/3-11/9，在 11/10 下午 1 点前录入的本周期会影响
+          11/3-11/9 当周的结薪。 选择下周期则会影响是11/10-11/16当周结薪
         </p>
       </el-form-item>
     </el-form>
@@ -317,8 +324,8 @@ defineExpose({ addPolicy, editPolicy })
 <style scoped>
 .policy-cycle {
   display: inline-flex;
-  align-items: center;
   gap: 8px;
+  align-items: center;
 }
 
 .policy-cycle__select {
@@ -326,15 +333,15 @@ defineExpose({ addPolicy, editPolicy })
 }
 
 .policy-cycle__hint {
-  color: var(--el-color-info);
   font-size: 13px;
+  color: var(--el-color-info);
   white-space: nowrap;
 }
 
 .policy-cycle__note {
   margin-top: 8px;
-  color: var(--el-color-danger);
   font-size: 12px;
   line-height: 1.5;
+  color: var(--el-color-danger);
 }
 </style>

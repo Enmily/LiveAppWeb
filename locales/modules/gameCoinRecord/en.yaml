@@ -1,6 +1,10 @@
 game:
   gameCoinRecord:
     title: Game Coin Transaction Records
+    coinType: Coin Type
+    coinTypeOptions:
+      available: Available Coins
+      frozen: Frozen Coins
     search:
       userId: User ID
       gameName: Game Name
@@ -26,9 +30,11 @@ game:
       type: Type
       coinType: Coin Type
       amount: Amount
-      balance: Balance
+      balance: Total Balance
       subType: Transaction Type
       dateTime: Date Time
+      availableBalance: Available Balance
+      frozenBalance: Frozen Balance
     signOptions:
       income: Income
       outcome: Outcome
@@ -42,6 +48,7 @@ game:
       reward: Reward
       activity: Activity
       background: Background
+      unfreeze: Unfreeze
     modal:
       title: Modify User Game Coins
       user: User

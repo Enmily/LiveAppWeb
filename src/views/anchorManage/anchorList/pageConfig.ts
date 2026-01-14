@@ -11,6 +11,21 @@ export const getPageConfig = unionList => {
       prop: 'nickName'
     },
     {
+      label: t('anchorList.isPublic'),
+      prop: 'unionFlag',
+      valueType: 'select',
+      options: [
+        {
+          label: t('anchorList.hasUnion'),
+          value: 1
+        },
+        {
+          label: t('anchorList.noUnion'),
+          value: 0
+        }
+      ]
+    },
+    {
       label: t('anchorList.unionName'),
       prop: 'unionId',
       valueType: 'select',
@@ -26,6 +41,10 @@ export const getPageConfig = unionList => {
       label: t('anchorList.joinDate'),
       prop: 'time',
       valueType: 'date-picker',
+      colProps: {
+        md: 24,
+        lg: 16
+      },
       fieldProps: {
         type: 'datetimerange',
         valueFormat: 'YYYY-MM-DD HH:mm:ss'
@@ -46,7 +65,7 @@ export const getPageConfig = unionList => {
       fixed: 'left'
     },
     {
-      label: 'UID',
+      label: t('common.userId'),
       prop: 'idNum',
       minWidth: 80,
       fixed: 'left'

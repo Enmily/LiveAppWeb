@@ -7,6 +7,21 @@ const getStatusOptions = () => [
   { label: t('gameActivityConfig.end'), value: 'end' }
 ]
 
+export const getActivityAreaOptions = () => [
+  {
+    label: t('gameActivityConfig.tr'),
+    value: 'TR'
+  },
+  {
+    label: t('gameActivityConfig.me'),
+    value: 'AR'
+  },
+  {
+    label: 'CN',
+    value: 'CN'
+  }
+]
+
 export const getTableColumns = (): TableColumnList => [
   {
     label: '#',
@@ -20,19 +35,8 @@ export const getTableColumns = (): TableColumnList => [
     minWidth: 100
   },
   {
-    label: t('gameActivityConfig.activityTime'),
-    prop: 'time',
-    minWidth: 120,
-    formatter: row => `${row.activityStartDate} - ${row.activityEndDate}`
-  },
-  {
     label: t('gameActivityConfig.activityArea'),
     prop: 'region',
-    minWidth: 100
-  },
-  {
-    label: t('gameActivityConfig.teamTotalNum'),
-    prop: 'teamCnt',
     minWidth: 100
   },
   {
@@ -44,6 +48,11 @@ export const getTableColumns = (): TableColumnList => [
 
       return statusMap[row.status]
     }
+  },
+  {
+    label: t('common.createTime'),
+    prop: 'createTime',
+    minWidth: 110
   },
   {
     label: t('common.operate'),

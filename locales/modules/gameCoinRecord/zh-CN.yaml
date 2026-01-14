@@ -1,6 +1,10 @@
 game:
   gameCoinRecord:
     title: 游戏币流水记录
+    coinType: 额度类型
+    coinTypeOptions:
+      available: 可用额度
+      frozen: 冻结额度
     search:
       userId: 用户 ID
       gameName: 游戏名称
@@ -26,9 +30,11 @@ game:
       type: 类型
       coinType: 币种
       amount: 数量
-      balance: 余额
+      balance: 总余额
       subType: 收支类型
       dateTime: 时间
+      availableBalance: 可用余额
+      frozenBalance: 冻结余额
     signOptions:
       income: 收入
       outcome: 支出
@@ -42,6 +48,7 @@ game:
       reward: 返奖
       activity: 活动
       background: 后台
+      unfreeze: 额度解冻
     modal:
       title: 修改用户游戏币
       user: 用户

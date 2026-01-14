@@ -1,4 +1,13 @@
 <script setup lang="ts">
+import {
+  CUSTOM_CHANNEL_MAP,
+  CUSTOM_OPERATION_REASON_MAP,
+  getGoldOperationType,
+  getGoldTypeOptions,
+  getIdTypeOptions,
+  getOperationReasonOptions,
+  getPayTypeOperation
+} from '../pageConfig'
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   getApproverOptionsApi,
@@ -6,13 +15,8 @@ import {
   postSingleGoldTransactionTask,
   validateTargetUserId
 } from '@/api/wallet/goldTransactionTask'
-import {
-  getGoldOperationType,
-  getGoldTypeOptions,
-  getOperationReasonOptions,
-  getPayTypeOperation
-} from '../pageConfig'
 import { ElMessageBox } from 'element-plus'
+import dayjs from 'dayjs'
 import { filterEmptyParams } from '@kiti/utils'
 import { hasAuth } from '@/router/utils'
 import { message } from '@/utils/message'
@@ -26,6 +30,7 @@ const seniorOptions = ref([])
 const userStore = useUserStoreHook()
 
 const filterDefaults = () => ({
+  idType: 1,
   operationChannelCode: null,
   targetUserId: null,
   currencyType: null,
@@ -37,7 +42,17 @@ const filterDefaults = () => ({
   operationTitle: null,
   withdrawableChangeAmount: 0,
   delayedChangeAmount: 0,
-  approver: null
+  approver: null,
+  lockGameCoinValidityDays: null,
+  scheduled: false,
+  lockGameCoinPop: null,
+  lockGameCoinValidityType: null,
+  lockGameCoin: null,
+  unLockGameCoinPop: null,
+  unLockGameCoinValidityDays: null,
+  unLockGameCoinValidityType: null,
+  unLockGameCoin: null,
+  sendTime: null
 })
 
 const formModel = ref(filterDefaults())
@@ -99,6 +114,36 @@ const formRules: ElFormRules = {
       required: true,
       message: t('goldTransactionTask.pleaseInputApproveName')
     }
+  ],
+  scheduled: [
+    {
+      required: true,
+      message: t('goldTransactionTask.pleaseInputSendTime')
+    }
+  ],
+  unLockGameCoinValidityType: [
+    {
+      required: true,
+      message: t('goldTransactionTask.pleaseSelectUnlockGameCoinType')
+    }
+  ],
+  unLockGameCoinPop: [
+    {
+      required: true,
+      message: t('goldTransactionTask.pleaseSelectUnlockCoinPop')
+    }
+  ],
+  lockGameCoinValidityType: [
+    {
+      required: true,
+      message: t('goldTransactionTask.pleaseSelectLockGameCoinValidityType')
+    }
+  ],
+  lockGameCoinPop: [
+    {
+      required: true,
+      message: t('goldTransactionTask.pleaseSelectLockCoinPop')
+    }
   ]
 }
 
@@ -116,7 +161,8 @@ const handleValidateUserId = async () => {
   isValidatingUserId.value = true
   try {
     let validateResponse = await validateTargetUserId({
-      idNum: formModel.value.targetUserId
+      idNum: formModel.value.targetUserId,
+      idType: formModel.value.idType
     })
 
     if (validateResponse.resultCode === 1) {
@@ -141,7 +187,8 @@ const handleCurrencyTypeChange = async () => {
 
   try {
     let balanceResponse = await getUserBalance({
-      idNum: formModel.value.targetUserId
+      idNum: formModel.value.targetUserId,
+      idType: formModel.value.idType
     })
 
     if (balanceResponse.resultCode === 1) {
@@ -163,7 +210,9 @@ const currencyTypeOptions = computed(() =>
 const operationReasonOptions = computed(() =>
   getOperationReasonOptions(
     formModel.value.currencyType,
-    formModel.value.operationType
+    formModel.value.operationType,
+    formModel.value.idType,
+    'issue'
   )
 )
 
@@ -328,7 +377,26 @@ watch(
   }
 )
 
+watch(
+  () => formModel.value.idType,
+  idType => {
+    if (idType === 2) {
+      formModel.value.unLockGameCoinValidityType = 1
+      formModel.value.unLockGameCoinValidityDays = null
+    }
+  }
+)
+
+const onScheduledChange = (val: boolean) => {
+  if (val) {
+    formModel.value.sendTime = dayjs().format('YYYY-MM-DD HH:mm:ss')
+  } else {
+    formModel.value.sendTime = null
+  }
+}
+
 const open = () => {
+  handleReset()
   visible.value = true
 }
 
@@ -348,7 +416,6 @@ const handleReset = () => {
 }
 
 const handleCancel = () => {
-  handleReset()
   visible.value = false
 }
 
@@ -373,51 +440,71 @@ const handleConfirm = async () => {
       delete submitData.withdrawableChangeAmount
     }
 
-    // 操作原因选自定义的处理
+    // 操作原因选自定义的处理（使用映射表简化分支）
     if (formModel.value.operationReasonCode === 'custom') {
-      if (
-        formModel.value.currencyType === 1 &&
-        formModel.value.operationType === 1
-      ) {
-        submitData.operationReasonCode = 'GOLD_INC_CUSTOM'
-      } else if (
-        formModel.value.currencyType === 1 &&
-        formModel.value.operationType === 2
-      ) {
-        submitData.operationReasonCode = 'GOLD_DEC_CUSTOM'
-      } else if (
-        formModel.value.currencyType === 2 &&
-        formModel.value.operationType === 1
-      ) {
-        submitData.operationReasonCode = 'POINT_INC_CUSTOM'
-      } else if (
-        formModel.value.currencyType === 2 &&
-        formModel.value.operationType === 2
-      ) {
-        submitData.operationReasonCode = 'POINT_DEC_CUSTOM'
+      const key = `${formModel.value.currencyType}-${formModel.value.operationType}`
+      const mapped = CUSTOM_OPERATION_REASON_MAP[key]
+
+      if (mapped) {
+        submitData.operationReasonCode = mapped
       }
     }
 
-    // 渠道选自定义处理
+    // 渠道选自定义处理（使用映射表简化分支）
     if (formModel.value.operationChannelCode === 'custom') {
-      if (
-        formModel.value.currencyType === 3 &&
-        formModel.value.operationType === 1
-      ) {
-        submitData.operationChannelCode = 'MG_INC_CHANNEL_CUSTOM'
-      } else if (
-        formModel.value.currencyType === 3 &&
-        formModel.value.operationType === 2
-      ) {
-        submitData.operationChannelCode = 'MG_DEC_CHANNEL_CUSTOM'
+      const key = `${formModel.value.currencyType}-${formModel.value.operationType}`
+      const mapped = CUSTOM_CHANNEL_MAP[key]
+
+      if (mapped) {
+        submitData.operationChannelCode = mapped
       }
     }
 
     submitData.approverId = selectedApprover.value?.value
     submitData.approverName = selectedApprover.value?.label
 
+    if (formModel.value.currencyType === 4) {
+      const lockVal = formModel.value.lockGameCoin
+      const unlockVal = formModel.value.unLockGameCoin
+      const hasLock = lockVal !== null && lockVal !== undefined
+      const hasUnlock = unlockVal !== null && unlockVal !== undefined
+
+      submitData.amount = Number(lockVal ?? 0) + Number(unlockVal ?? 0)
+
+      if (!hasLock) {
+        delete submitData.lockGameCoinValidityType
+        delete submitData.lockGameCoinValidityDays
+        delete submitData.lockGameCoinPop
+      } else if (formModel.value.lockGameCoinValidityType === 2) {
+        if (!formModel.value.lockGameCoinValidityDays) {
+          message(t('goldTransactionTask.pleaseInputLockTime'), {
+            type: 'warning'
+          })
+          return
+        }
+      }
+
+      if (!hasUnlock) {
+        delete submitData.unLockGameCoinValidityType
+        delete submitData.unLockGameCoinValidityDays
+        delete submitData.unLockGameCoinPop
+      } else if (formModel.value.unLockGameCoinValidityType === 2) {
+        if (!formModel.value.unLockGameCoinValidityDays) {
+          message(t('goldTransactionTask.pleaseInputUnlockTime'), {
+            type: 'warning'
+          })
+          return
+        }
+      }
+    } else {
+      delete submitData.scheduled
+      delete submitData.lockGameCoin
+      delete submitData.unLockGameCoin
+    }
+
     const res: any = await postSingleGoldTransactionTask(
-      filterEmptyParams(submitData)
+      // 保留 0 与 false 等有效值，避免布尔字段被过滤
+      filterEmptyParams(submitData, [0, false])
     )
 
     if (res.resultCode === 1) {
@@ -509,6 +596,20 @@ defineExpose({ open })
       label-width="auto"
       class="gender-form"
     >
+      <el-form-item
+        :label="t('goldTransactionTask.issueType')"
+        prop="idType"
+      >
+        <el-select v-model="formModel.idType">
+          <el-option
+            v-for="item in getIdTypeOptions()"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          />
+        </el-select>
+      </el-form-item>
+
       <el-form-item
         :label="t('goldTransactionTask.selectObjectId')"
         prop="targetUserId"
@@ -632,8 +733,6 @@ defineExpose({ open })
         :label="t('goldTransactionTask.amount')"
         class="amount-label"
       >
-        <!-- <el-row class="mb-2">变动数额：xx</el-row> -->
-
         <el-row class="mb-2">
           <span class="mr-2">
             {{ t('goldTransactionTask.availableBalance') }}
@@ -657,13 +756,17 @@ defineExpose({ open })
             v-if="formModel.operationType === 2"
             class="ml-2 text-gray-500"
           >
-            {{ t('goldTransactionTask.maxDeductibleAmount') }}：{{
-              userBalance?.withdrawablePoints || 0
-            }}
+            {{ t('goldTransactionTask.maxDeductibleAmount') }}：
+            {{ userBalance?.withdrawablePoints || 0 }}
           </span>
         </el-row>
 
-        <el-row v-if="!userStore.user.roles?.includes('hrPerson')">
+        <el-row
+          v-if="!userStore.user.roles?.includes('hrPerson')"
+          :style="{
+            marginLeft: formModel.operationType === 2 ? '-35px' : '0px'
+          }"
+        >
           <span class="mr-2">{{ t('goldTransactionTask.frozenBalance') }}</span>
 
           <el-input-number
@@ -684,17 +787,10 @@ defineExpose({ open })
             v-if="formModel.operationType === 2"
             class="ml-2 text-gray-500"
           >
-            {{ t('goldTransactionTask.maxDeductibleAmount') }}：{{
-              userBalance?.delayedPoints || 0
-            }}
+            {{ t('goldTransactionTask.maxDeductibleAmount') }}：
+            {{ userBalance?.delayedPoints || 0 }}
           </span>
         </el-row>
-
-        <!-- <el-row class="mb-2">
-          <span class="mr-2">变动数额</span>
-
-          <span>{{ totalChangeAmount }}</span>
-        </el-row> -->
       </el-form-item>
 
       <el-form-item
@@ -721,183 +817,220 @@ defineExpose({ open })
             v-if="formModel.operationType === 2"
             class="ml-2 text-gray-500"
           >
-            {{ t('goldTransactionTask.maxDeductibleAmount') }}：{{
-              userBalance?.merchantGold || 0
-            }}
+            {{ t('goldTransactionTask.maxDeductibleAmount') }}：
+            {{ userBalance?.merchantGold || 0 }}
           </span>
         </div>
       </el-form-item>
 
-      <!-- 游戏币相关的 不在本期做 4的枚举值待确认 减少
       <el-form-item
         v-if="formModel.currencyType === 4 && formModel.operationType === 2"
-        label="变动数额"
-        prop="amount4"
+        :label="t('goldTransactionTask.amount')"
+        class="amount-label"
       >
-        <div class="flex items-center">
-          <el-radio-group v-model="formModel.radio1">
-            <el-radio
-              value="1"
-              size="large"
-            >
-              解锁余额
-              <el-input-number
-                v-model="formModel.unlockAmount"
-                :min="1"
-                controls-position="right"
-                :disabled="!formModel.operationType"
-                placeholder="请输入正整数"
-                :max="userBalance ? userBalance : undefined"
-              />
+        <el-row class="mb-4">
+          <span class="mr-2">
+            {{ t('goldTransactionTask.availableBalance') }}
+          </span>
 
-              <span class="ml-2 text-gray-500">
-                最大可扣：{{ userBalance }}
-              </span>
-            </el-radio>
+          <el-form-item prop="unLockGameCoin">
+            <el-input-number
+              v-model="formModel.unLockGameCoin"
+              :min="0"
+              controls-position="right"
+              :disabled="!formModel.operationType"
+              :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
+              :max="userBalance?.gameCoin ? userBalance.gameCoin : undefined"
+            />
+          </el-form-item>
 
-            <el-radio
-              value="2"
-              size="large"
-            >
-              冻结余额
-              <el-input-number
-                v-model="formModel.freezeAmount"
-                :min="1"
-                controls-position="right"
-                :disabled="!formModel.operationType"
-                placeholder="请输入正整数"
-                :max="userBalance ? userBalance : undefined"
-              />
+          <span class="ml-2 text-gray-500">
+            {{ t('goldTransactionTask.maxDeductibleAmount') }}：
+            {{ userBalance?.gameCoin }}
+          </span>
+        </el-row>
 
-              <span class="ml-2 text-gray-500">
-                最大可扣：{{ userBalance }}
-              </span>
-            </el-radio>
-          </el-radio-group>
-        </div>
+        <el-row v-if="formModel.idType === 1">
+          <span class="mr-2">{{ t('goldTransactionTask.frozenBalance') }}</span>
+
+          <el-form-item prop="lockGameCoin">
+            <el-input-number
+              v-model="formModel.lockGameCoin"
+              :min="0"
+              controls-position="right"
+              :disabled="!formModel.operationType"
+              :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
+              :max="userBalance?.lockCoin ? userBalance?.lockCoin : undefined"
+            />
+          </el-form-item>
+
+          <span class="ml-2 text-gray-500">
+            {{ t('goldTransactionTask.maxDeductibleAmount') }}：
+            {{ userBalance?.lockCoin }}
+          </span>
+        </el-row>
       </el-form-item>
 
-      4的枚举值待确认 增加
       <el-form-item
         v-if="formModel.currencyType === 4 && formModel.operationType === 1"
-        label="变动数额"
-        prop="amount4"
+        :label="t('goldTransactionTask.amount')"
+        class="amount-label"
       >
-        <div class="flex items-center">
-          <el-radio-group
-            v-model="formModel.radio1"
-            style="height: 200px"
+        <el-row class="mb-2">
+          <span class="mr-2">
+            {{ t('goldTransactionTask.availableBalance') }}
+          </span>
+
+          <el-form-item prop="unLockGameCoin">
+            <el-input-number
+              v-model="formModel.unLockGameCoin"
+              :min="0"
+              controls-position="right"
+              :disabled="!formModel.operationType"
+              :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
+            />
+          </el-form-item>
+
+          <el-col
+            v-if="
+              formModel.unLockGameCoin !== null &&
+              formModel.unLockGameCoin !== undefined
+            "
+            class="mt-3"
+            :span="24"
           >
-            <el-radio
-              value="1"
-              size="large"
-              class="addAmountSty"
+            <el-form-item
+              :label="t('goldTransactionTask.validPeriod')"
+              prop="unLockGameCoinValidityType"
             >
-              解锁余额
-              <el-input-number
-                v-model="formModel.unlockAmount"
-                :min="1"
-                controls-position="right"
-                :disabled="!formModel.operationType"
-                placeholder="请输入正整数"
-                :max="userBalance ? userBalance : undefined"
-              />
+              <el-radio-group v-model="formModel.unLockGameCoinValidityType">
+                <el-radio :value="1">
+                  {{ t('goldTransactionTask.permanent') }}
+                </el-radio>
 
-              <el-form-item
-                label="是否弹窗"
-                prop="amount4"
-              >
-                <el-radio-group
-                  v-model="formModel.radio1"
-                  class="noMarginTop"
+                <el-radio
+                  v-if="formModel.idType === 1"
+                  :value="2"
                 >
-                  <el-radio
-                    value="1"
-                    size="large"
-                  >
-                    是
-                  </el-radio>
+                  {{ t('goldTransactionTask.temporary') }}
+                  <el-input-number
+                    v-model="formModel.unLockGameCoinValidityDays"
+                    :min="0"
+                    :max="30"
+                    controls-position="right"
+                    :disabled="!formModel.operationType"
+                    :placeholder="
+                      t('goldTransactionTask.pleaseInputPositiveInteger')
+                    "
+                  />
+                  {{ t('goldTransactionTask.day') }}
+                </el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
 
-                  <el-radio
-                    value="1"
-                    size="large"
-                  >
-                    否
-                  </el-radio>
-                </el-radio-group>
-              </el-form-item>
-            </el-radio>
-
-            <el-radio
-              value="2"
-              size="large"
-              class="freeAmountSty"
+          <el-col
+            v-if="
+              formModel.unLockGameCoin !== null &&
+              formModel.unLockGameCoin !== undefined &&
+              formModel.idType === 1
+            "
+            :span="24"
+            class="mt-3 mb-3"
+          >
+            <el-form-item
+              prop="unLockGameCoinPop"
+              :label="t('goldTransactionTask.isPopup')"
             >
-              冻结余额
-              <el-input-number
-                v-model="formModel.freezeAmount"
-                :min="1"
-                controls-position="right"
-                :disabled="!formModel.operationType"
-                placeholder="请输入正整数"
-                :max="userBalance ? userBalance : undefined"
-              />
+              <el-radio-group v-model="formModel.unLockGameCoinPop">
+                <el-radio :value="false">
+                  {{ t('common.no') }}
+                </el-radio>
 
-              <el-form-item
-                label="有效期"
-                prop="amount4"
-              >
-                <el-radio-group
-                  v-model="formModel.radio1"
-                  class="noMarginTop"
-                >
-                  <el-radio
-                    value="1"
-                    size="large"
-                  >
-                    永久
-                  </el-radio>
+                <el-radio :value="true">
+                  {{ t('common.yes') }}({{ t('goldTransactionTask.yesTips') }})
+                </el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
 
-                  <el-radio
-                    value="2"
-                    size="large"
-                  >
-                    展示日期选择器 选择一个时间区间
-                    <el-date-picker
-                      v-model="formModel.value1"
-                      type="daterange"
-                    />
-                  </el-radio>
-                </el-radio-group>
-              </el-form-item>
+        <el-row
+          v-if="formModel.idType === 1"
+          class="mb-2"
+        >
+          <span class="mr-2">{{ t('goldTransactionTask.frozenBalance') }}</span>
 
-              <el-form-item
-                label="是否弹窗"
-                prop="amount4"
-              >
-                <el-radio-group
-                  v-model="formModel.radio1"
-                  class="noMarginTop"
-                >
-                  <el-radio
-                    value="1"
-                    size="large"
-                  >
-                    是
-                  </el-radio>
+          <el-form-item prop="lockGameCoin">
+            <el-input-number
+              v-model="formModel.lockGameCoin"
+              :min="0"
+              controls-position="right"
+              :disabled="!formModel.operationType"
+              :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
+            />
+          </el-form-item>
 
-                  <el-radio
-                    value="1"
-                    size="large"
-                  >
-                    否
-                  </el-radio>
-                </el-radio-group>
-              </el-form-item>
-            </el-radio>
-          </el-radio-group>
-        </div>
-      </el-form-item> -->
+          <el-col
+            v-if="
+              formModel.lockGameCoin !== null &&
+              formModel.lockGameCoin !== undefined
+            "
+            class="mt-3"
+            :span="24"
+          >
+            <el-form-item
+              prop="lockGameCoinValidityType"
+              :label="t('goldTransactionTask.validPeriod')"
+            >
+              <el-radio-group v-model="formModel.lockGameCoinValidityType">
+                <el-radio :value="1">
+                  {{ t('goldTransactionTask.permanent') }}
+                </el-radio>
+
+                <el-radio :value="2">
+                  {{ t('goldTransactionTask.temporary') }}
+                  <el-input-number
+                    v-model="formModel.lockGameCoinValidityDays"
+                    :min="0"
+                    :max="30"
+                    controls-position="right"
+                    :disabled="!formModel.operationType"
+                    :placeholder="
+                      t('goldTransactionTask.pleaseInputPositiveInteger')
+                    "
+                  />
+                  {{ t('goldTransactionTask.day') }}
+                </el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+
+          <el-col
+            v-if="
+              formModel.lockGameCoin !== null &&
+              formModel.lockGameCoin !== undefined
+            "
+            :span="24"
+            class="mt-3 mb-3"
+          >
+            <el-form-item
+              :label="t('goldTransactionTask.isPopup')"
+              prop="lockGameCoinPop"
+            >
+              <el-radio-group v-model="formModel.lockGameCoinPop">
+                <el-radio :value="false">
+                  {{ t('common.no') }}
+                </el-radio>
+
+                <el-radio :value="true">
+                  {{ t('common.yes') }}({{ t('goldTransactionTask.yesTips') }})
+                </el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
+      </el-form-item>
 
       <el-form-item
         :label="t('goldTransactionTask.operationTitle')"
@@ -917,7 +1050,10 @@ defineExpose({ open })
         :label="t('goldTransactionTask.approveName')"
         prop="approver"
       >
-        <el-select v-model="formModel.approver">
+        <el-select
+          v-model="formModel.approver"
+          filterable
+        >
           <el-option
             v-for="item in approverOptions"
             :key="item.value"
@@ -925,6 +1061,45 @@ defineExpose({ open })
             :value="item.value"
           />
         </el-select>
+      </el-form-item>
+
+      <el-form-item
+        v-if="
+          formModel.currencyType === 4 &&
+          hasAuth('content:timedIssue:goldTransactionTask')
+        "
+        :label="t('goldTransactionTask.timedIssue')"
+        prop="scheduled"
+      >
+        <el-radio-group
+          v-model="formModel.scheduled"
+          @change="onScheduledChange"
+        >
+          <el-radio :value="false">
+            {{ t('common.no') }}
+          </el-radio>
+
+          <el-radio :value="true">
+            {{ t('goldTransactionTask.fixedTime') }}
+
+            <el-date-picker
+              v-if="formModel.scheduled"
+              v-model="formModel.sendTime"
+              class="mr-4"
+              type="datetime"
+              value-format="YYYY-MM-DD HH:mm:ss"
+              format="YYYY-MM-DD HH:mm:ss"
+              :placeholder="t('goldTransactionTask.pleaseInputSendTime')"
+            />
+
+            <el-text
+              v-if="formModel.scheduled"
+              type="danger"
+            >
+              {{ t('goldTransactionTask.timedIssueTips') }}
+            </el-text>
+          </el-radio>
+        </el-radio-group>
       </el-form-item>
     </el-form>
 
@@ -965,5 +1140,6 @@ defineExpose({ open })
 .amount-label :deep(.el-form-item__content) {
   flex-direction: column;
   align-content: flex-start;
+  align-items: start;
 }
 </style>

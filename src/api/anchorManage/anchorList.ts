@@ -6,13 +6,11 @@ import type {
 import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 
-export const getList = (data: AnchorListFilter) =>
-  http.request<ApiBaseResponse<BaseListResponse>>(
+export const getList = (params: AnchorListFilter) =>
+  http.request<ApiBaseResponse<BaseListResponse<AnchorInfo>>>(
     'get',
     '/zhongben-admin/userAnchor/list',
-    {
-      params: data
-    }
+    { params }
   )
 
 export const downloadFile = (data: AnchorListFilter) =>

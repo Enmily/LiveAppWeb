@@ -79,6 +79,10 @@ export const getPageConfig = () => {
       label: t('vipManage.search.registerTime'),
       prop: 'registerTime',
       valueType: 'date-picker',
+      colProps: {
+        md: 24,
+        lg: 16
+      },
       fieldProps: {
         type: 'datetimerange',
         valueFormat: 'YYYY-MM-DD HH:mm:ss',

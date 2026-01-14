@@ -67,6 +67,7 @@ const deleteConfig = (row: AppConfigRow) => {
         :show-number="5"
         label-width="100"
         label-position="right"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="onReset"
       />

@@ -189,6 +189,7 @@ defineExpose({ open })
         :show-number="5"
         label-width="100"
         label-position="right"
+        @keydown.enter="searchQuery"
         @search="searchQuery"
         @reset="searchReset"
       />

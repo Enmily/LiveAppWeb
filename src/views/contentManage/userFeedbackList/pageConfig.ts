@@ -66,7 +66,32 @@ export const getPageConfig = () => {
     }
   ]
 
+  const regionOptions = [
+    {
+      label: 'AR',
+      value: 'AR'
+    },
+    {
+      label: 'TR',
+      value: 'TR'
+    },
+    {
+      label: 'OTHER',
+      value: 'OTHER'
+    }
+  ]
+
   const searchColumns: SearchColumns = [
+    {
+      label: t('common.memberID'),
+      prop: 'idNum'
+    },
+    {
+      label: t('common.region'),
+      prop: 'regionCode',
+      valueType: 'select',
+      options: regionOptions
+    },
     {
       label: t('userFeedbackList.feedbackTypeLabel'),
       prop: 'feedbackType',
@@ -79,7 +104,6 @@ export const getPageConfig = () => {
       valueType: 'select',
       options: getHandleFlagOptions()
     },
-
     {
       label: t('userFeedbackList.timeLabel'),
       prop: 'time',

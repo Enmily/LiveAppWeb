@@ -9,10 +9,15 @@ import type {
   PureHttpResponse,
   RequestMethods
 } from './types.d'
-import { formatToken, getToken } from '@/utils/auth'
 import NProgress from '../progress'
 import { stringify } from 'qs'
+
 import { useUserStoreHook } from '@/store/modules/user'
+
+import { formatToken, getToken } from '@/utils/auth'
+import { isSSOEnabled } from '@/utils/sso'
+
+type RequestWithRetry = PureHttpRequestConfig & { _retry?: boolean }
 
 // 相关配置请参考：www.axios-js.com/zh-cn/docs/#axios-request-config-1
 const defaultConfig: AxiosRequestConfig = {
@@ -53,7 +58,9 @@ class PureHttp {
   private static retryOriginalRequest(config: PureHttpRequestConfig) {
     return new Promise(resolve => {
       PureHttp.requests.push((token: string) => {
-        config.headers['Authorization'] = formatToken(token)
+        if (config.headers) {
+          config.headers['Authorization'] = formatToken(token)
+        }
         resolve(config)
       })
     })
@@ -75,25 +82,36 @@ class PureHttp {
           return config
         }
         /** 请求白名单，放置一些不需要`token`的接口（通过设置请求白名单，防止`token`过期后再请求造成的死循环问题） */
-        const whiteList = ['/refresh-token', '/login']
+        const whiteList = [
+          '/refresh-token',
+          '/login',
+          '/api/auth/token/refresh',
+          '/api/auth/logout',
+          '/api/auth/login-mode'
+        ]
 
-        return whiteList.some(url => config.url.endsWith(url))
+        return whiteList.some(url => config.url?.endsWith(url))
           ? config
           : new Promise(resolve => {
               const data = getToken()
 
               if (data) {
                 const now = new Date().getTime()
-                const expired = parseInt(data.expires) - now <= 0
+                const remaining = parseInt(data.expires) - now
+                // 提前刷新：剩余时间 < 1 分钟时刷新，避免请求失败
+                const shouldRefresh = remaining <= 60 * 1000
 
-                if (expired) {
+                if (shouldRefresh) {
                   if (!PureHttp.isRefreshing) {
                     PureHttp.isRefreshing = true
                     // token过期刷新
                     useUserStoreHook()
                       .handRefreshToken()
                       .then(token => {
-                        config.headers['Authorization'] = formatToken(token)
+                        console.warn('token refreshed:', token)
+                        if (config.headers) {
+                          config.headers['Authorization'] = formatToken(token)
+                        }
                         PureHttp.requests.forEach(cb => cb(token))
                         PureHttp.requests = []
                       })
@@ -103,7 +121,9 @@ class PureHttp {
                   }
                   resolve(PureHttp.retryOriginalRequest(config))
                 } else {
-                  config.headers['Authorization'] = formatToken(data.token)
+                  if (config.headers) {
+                    config.headers['Authorization'] = formatToken(data.token)
+                  }
                   resolve(config)
                 }
               } else {
@@ -136,16 +156,44 @@ class PureHttp {
         }
         return response.data
       },
-      (error: PureHttpError) => {
+      async (error: PureHttpError) => {
         const $error = error
 
         $error.isCancelRequest = Axios.isCancel($error)
         // 关闭进度条动画
         NProgress.done()
+        const ssoEnabled = await isSSOEnabled()
+
+        const originalRequest = ($error.config as RequestWithRetry) ?? undefined
+
+        if (
+          ssoEnabled &&
+          error.response?.status === 401 &&
+          originalRequest &&
+          !originalRequest._retry
+        ) {
+          originalRequest._retry = true
+
+          return useUserStoreHook()
+            .handRefreshToken()
+            .then(token => {
+              if (originalRequest.headers) {
+                originalRequest.headers['Authorization'] = formatToken(token)
+              }
+              return PureHttp.axiosInstance.request(originalRequest)
+            })
+            .catch(refreshError => {
+              console.error(
+                'Refresh token failed on 401 response:',
+                refreshError
+              )
+              useUserStoreHook().logOut()
+              return Promise.reject($error)
+            })
+        }
 
         // 处理401未授权错误 - 登录已过期
         if (error.response?.status === 401) {
-          // 清除用户信息并跳转到登录页面
           useUserStoreHook().logOut()
           return Promise.reject($error)
         }

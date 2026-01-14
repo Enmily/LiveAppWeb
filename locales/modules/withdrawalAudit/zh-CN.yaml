@@ -8,7 +8,7 @@ wallet:
     auditTime: 审核时间
     boss: 代理
     channelPaySuccess: 渠道已打款，银行未收到
-    completeTime: 完成时间
+    completeTime: 更新时间
     firstChannel: 一级渠道
     getWithdrawalAuditListFailed: 获取提现审核列表失败
     hashSelectedData: 已选择
@@ -38,3 +38,4 @@ wallet:
     withdrawStatus: 提现状态
     beneficiaryCurrency: 币种
     localCurrencyFee: 提现手续费（本地币）
+    userWithdrawn: 用户撤回

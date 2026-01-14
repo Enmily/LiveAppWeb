@@ -1,11 +1,17 @@
 goldTransactionTask:
+  issueType: 发放类型
+  personalIssue: 个人发放
+  teamIssue: 团队发放
+  teamVault: 团队金库
+  timeZone: 时区
+  utc8SendTime: utc+8 发放时间
   officialWithdraw: 官方提现
   singleIssue: 单笔发放
   templateDownload: 模版下载
   mine: 我的
   cancelAll: 一键取消
   taskId: 任务 ID
-  userId: 用户/币商 ID
+  userId: 用户/币商/团队 ID
   currencyType: 货币类型
   operationType: 货币增减
   operationReason: 操作原因
@@ -45,6 +51,19 @@ goldTransactionTask:
   customOperationReason: 自定义操作原因
   balance: 余额
   maxDeductibleAmount: 最大可扣
+  validPeriod: 有效期
+  permanent: 永久
+  temporary: 限时
+  day: 天
+  isPopup: 是否弹窗
+  yesTips: 用户将在下次进入app时收到弹窗提醒
+  timedIssue: 定时发放
+  frozenBalanceExpireTime: 冻结余额过期时间
+  availableBalanceExpireTime: 可用余额过期时间
+  availableBalanceValidPeriod: 可用余额有效期
+  frozenBalanceValidPeriod: 冻结余额有效期
+  unLockGameCoinShowPopup: 可用余额是否弹窗
+  lockGameCoinShowPopup: 冻结余额是否弹窗
 
   issueBtn: 发放
   cancelWithdrawBtn: 取消发放
@@ -78,6 +97,10 @@ goldTransactionTask:
   coinWithdrawalDeduction: 币商提现扣除
   officialIssue: 官方发放
   backgroundDeduction: 后台扣除
+  userIncentive: 用户激励
+  gameActivityReward: 游戏活动奖励
+  gameActivityDeduction: 游戏活动扣除
+  fixedTime: 定时
 
   #买入渠道
   userRecharge: u充值
@@ -99,16 +122,28 @@ goldTransactionTask:
   thatUserDoesNotExist: 该用户不存在
   validateUserIdError: 验证对象ID时发生错误
   getUserBalanceError: 获取用户余额时发生错误
-  pleaseInputUserId: 请输入用户/币商id
+  pleaseInputUserId: 请输入用户/币商/团队 ID
   pleaseInputOperationChannelCustom: 请输入自定义渠道
   pleaseInputOperationReasonCustom: 请输入自定义操作原因
+  pleaseInputSendTime: 请输入发送时间
+  pleaseInputLockTime: 请输入冻结限时时间
+  pleaseInputUnlockTime: 请输入解冻限时时间
+  pleaseSelectUnlockGameCoinType: 请选择可用余额有效期
+  pleaseSelectUnlockCoinPop: 请选择可用余额是否弹窗
+  pleaseSelectLockGameCoinValidityType: 请选择冻结余额有效期
+  pleaseSelectLockCoinPop: 请选择冻结余额是否弹窗
+  pleaseInputUnlockGameCoin: 请输入可用余额
+  pleaseInputLockGameCoin: 请输入冻结余额
 
   goldTransactionRecordXlsx: 金币发放记录
   integralTransactionRecord: 积分发放记录
   coinTransactionRecord: 币商金币发放记录
+  gameCoinTransactionRecord: 游戏币发放记录
   tips: 发放5min之后请刷新页面查看最新发放状态！
+  timedIssueTips: 到了指定时间，开始进入5min缓冲期
 
   goldType:
     gold: 金币
     integral: 积分
     coin: 币商金币
+    gameCoin: 游戏币

@@ -1,4 +1,4 @@
-import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios'
+import type { AxiosRequestConfig, AxiosResponse } from 'axios'
 import type { RequestFunctionParams } from '@kiti/yapi-to-typescript'
 
 // 扩展 AxiosRequestConfig 类型，添加回调属性
@@ -7,9 +7,14 @@ interface ExtendedAxiosRequestConfig extends AxiosRequestConfig {
   beforeResponseCallback?: (response: AxiosResponse) => void
 }
 
+type RequestWithRetry = ExtendedAxiosRequestConfig & { _retry?: boolean }
+
 import { formatToken, getToken } from '@/utils/auth'
-import NProgress from '../progress'
+import { isSSOEnabled } from '@/utils/sso'
 import { useUserStoreHook } from '@/store/modules/user'
+
+import NProgress from '../progress'
+import axios from 'axios'
 
 // Mock 项目配置 - 开发环境使用
 const MOCK_PROJECTS = {
@@ -76,7 +81,13 @@ axiosInstance.interceptors.request.use(
     }
 
     /** 请求白名单，放置一些不需要`token`的接口（通过设置请求白名单，防止`token`过期后再请求造成的死循环问题） */
-    const whiteList = ['/refresh-token', '/login']
+    const whiteList = [
+      '/refresh-token',
+      '/login',
+      '/api/auth/token/refresh',
+      '/api/auth/logout',
+      '/api/auth/login-mode'
+    ]
 
     return whiteList.some(url => config.url?.endsWith(url))
       ? config
@@ -85,15 +96,18 @@ axiosInstance.interceptors.request.use(
 
           if (data) {
             const now = new Date().getTime()
-            const expired = parseInt(data.expires) - now <= 0
+            const remaining = parseInt(data.expires) - now
+            // 提前刷新：剩余时间 < 1 分钟时刷新，避免请求失败
+            const shouldRefresh = remaining <= 60 * 1000
 
-            if (expired) {
+            if (shouldRefresh) {
               if (!isRefreshing) {
                 isRefreshing = true
                 // token过期刷新
                 useUserStoreHook()
                   .handRefreshToken()
                   .then(token => {
+                    console.warn('token refreshed:', token)
                     if (config.headers) {
                       config.headers['Authorization'] = formatToken(token)
                     }
@@ -134,13 +148,46 @@ axiosInstance.interceptors.response.use(
     }
     return response.data
   },
-  error => {
+  async error => {
     const $error = error
 
     $error.isCancelRequest = axios.isCancel($error)
     // 关闭进度条动画
     NProgress.done()
-    // 所有的响应异常 区分来源为取消请求/非取消请求
+
+    const originalRequest = ($error.config as RequestWithRetry) ?? undefined
+
+    const ssoEnabled = await isSSOEnabled()
+
+    if (
+      ssoEnabled &&
+      error.response?.status === 401 &&
+      originalRequest &&
+      !originalRequest._retry
+    ) {
+      originalRequest._retry = true
+
+      return useUserStoreHook()
+        .handRefreshToken()
+        .then(token => {
+          if (originalRequest.headers) {
+            originalRequest.headers['Authorization'] = formatToken(token)
+          }
+          return axiosInstance.request(originalRequest)
+        })
+        .catch(refreshError => {
+          console.error('Refresh token failed on 401 response:', refreshError)
+          useUserStoreHook().logOut()
+          return Promise.reject($error)
+        })
+    }
+
+    // 处理401未授权错误 - 登录已过期
+    if (error.response?.status === 401) {
+      useUserStoreHook().logOut()
+      return Promise.reject($error)
+    }
+
     return Promise.reject($error)
   }
 )

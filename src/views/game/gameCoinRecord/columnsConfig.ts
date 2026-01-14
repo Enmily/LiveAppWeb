@@ -3,6 +3,17 @@ import { getGameList } from '@/api/game/list'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
+const getCoinType = () => [
+  {
+    label: t('game.gameCoinRecord.coinTypeOptions.available'),
+    value: 0
+  },
+  {
+    label: t('game.gameCoinRecord.coinTypeOptions.frozen'),
+    value: 1
+  }
+]
+
 const getTypeOptions = () => [
   {
     label: t('game.gameCoinRecord.typeOptions.adminChange'),
@@ -23,6 +34,10 @@ const getTypeOptions = () => [
   {
     label: t('game.gameCoinRecord.typeOptions.activity'),
     value: GameCoinTypeEnum.ACTIVITY
+  },
+  {
+    label: t('game.gameCoinRecord.typeOptions.unfreeze'),
+    value: GameCoinTypeEnum.UNFREEZE
   }
 ]
 
@@ -86,6 +101,12 @@ export const getSearchColumns = (): SearchColumns => [
     options: getSignOptions()
   },
   {
+    prop: 'isLock',
+    label: t('game.gameCoinRecord.coinType'),
+    valueType: 'select',
+    options: getCoinType()
+  },
+  {
     prop: 'timeRange',
     label: t('game.gameCoinRecord.search.startTime'),
     valueType: 'date-picker',
@@ -142,9 +163,29 @@ export const getTableColumns = (): TableColumnList => [
     }
   },
   {
+    label: t('game.gameCoinRecord.coinType'),
+    prop: 'isLock',
+    minWidth: 100,
+    formatter: row => {
+      const coinTypeMap = optionArrayToMap(getCoinType())
+
+      return coinTypeMap[row.isLock] || '-'
+    }
+  },
+  {
     label: t('game.gameCoinRecord.table.amount'),
     prop: 'amount',
     minWidth: 120
+  },
+  {
+    label: t('game.gameCoinRecord.table.availableBalance'),
+    prop: 'availableBalance',
+    minWidth: 110
+  },
+  {
+    label: t('game.gameCoinRecord.table.frozenBalance'),
+    prop: 'lockBalance',
+    minWidth: 110
   },
   {
     label: t('game.gameCoinRecord.table.balance'),

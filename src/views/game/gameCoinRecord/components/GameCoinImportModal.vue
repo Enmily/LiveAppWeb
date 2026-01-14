@@ -36,7 +36,6 @@ const customRequest: UploadProps['httpRequest'] = options => {
   const formData = new FormData()
 
   formData.append(options.filename, options.file, options.file.name)
-  console.log(formData.get('file') instanceof File)
   return batchAddGameCoin(formData)
 }
 

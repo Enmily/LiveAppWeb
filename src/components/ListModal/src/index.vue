@@ -377,7 +377,6 @@ const onCurrentChange = (row: TData) => {
  * 表格多选行变化处理
  */
 const onSelectionChange = (val: TData[]) => {
-  console.log('onSelectionChange', val)
   selectedRows.value = val
 }
 
@@ -464,6 +463,7 @@ defineExpose({
         :label-width="searchLabelWidth"
         :label-position="searchLabelPosition"
         :default-values="defaultSearchParams as FieldValues"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="onReset"
       >

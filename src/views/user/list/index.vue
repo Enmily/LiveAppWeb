@@ -6,6 +6,7 @@ import { getSearchColumns, tableColumns } from './columnsConfig'
 import { onMounted, provide, reactive, ref } from 'vue'
 import DealFormModal from '@/components/user/DealFormModal.vue'
 import DetailInfoModal from '@/components/user/DetailInfoModal.vue'
+import SetPhoneExemptionModal from '@/components/user/SetPhoneExemptionModal.vue'
 import SetSexModal from '@/components/user/SetSexModal.vue'
 import SetUserDistributionModal from '@/components/user/SetUserDistributionModal.vue'
 import SetUserEmailModal from '@/components/user/SetUserEmailModal.vue'
@@ -25,6 +26,7 @@ const setSexRef = ref<typeof SetSexModal>()
 const setUserVipRef = ref<typeof SetUserVipModal>()
 const setUserDistributionRef = ref<typeof SetUserDistributionModal>()
 const setEmailRef = ref<typeof SetUserEmailModal>()
+const setPhoneExemptionRef = ref<typeof SetPhoneExemptionModal>()
 const detailInfoRef = ref<typeof DetailInfoModal>()
 
 const tableData = ref([])
@@ -62,7 +64,7 @@ const clearSelection = () => {
 }
 
 const searchForm = ref<UserListSearchParams>({
-  status: '0',
+  status: null,
   minAge: null,
   maxAge: null
 })
@@ -141,6 +143,12 @@ const handleEditEmail = (row: UserListTableRow) => {
   }
 }
 
+const handleSetPhoneExemption = (row: UserListTableRow) => {
+  if (setPhoneExemptionRef.value) {
+    setPhoneExemptionRef.value.edit(row)
+  }
+}
+
 const handleSetUserVip = () => {
   if (setUserVipRef.value) {
     const ids = multipleSelection.value.map(item => item.id).join(',')
@@ -173,6 +181,7 @@ provide('fetchData', fetchData)
         :show-number="12"
         label-width="100"
         label-position="right"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="onReset"
       >
@@ -315,6 +324,15 @@ provide('fetchData', fetchData)
                           邮箱修改
                         </el-button>
                       </el-dropdown-item>
+
+                      <el-dropdown-item>
+                        <el-button
+                          link
+                          @click="handleSetPhoneExemption(row)"
+                        >
+                          手机号豁免
+                        </el-button>
+                      </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
                 </el-dropdown>
@@ -341,5 +359,7 @@ provide('fetchData', fetchData)
     />
 
     <SetUserEmailModal ref="setEmailRef" />
+
+    <SetPhoneExemptionModal ref="setPhoneExemptionRef" />
   </div>
 </template>

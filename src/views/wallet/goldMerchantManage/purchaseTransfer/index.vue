@@ -98,7 +98,7 @@ const handleWithdraw = async (data: { orderId: string }) => {
     message(t('tips.withdrawSuccess'), { type: 'success' })
   } catch (err) {
     console.error(err)
-    message(t('tips.withdrawFailed'), { type: 'error' })
+    message(err.message || t('tips.withdrawFailed'), { type: 'error' })
   } finally {
     withdrawLoading.value = false
     fetchData()
@@ -115,6 +115,7 @@ const handleWithdraw = async (data: { orderId: string }) => {
         :has-unfold="false"
         label-width="auto"
         label-position="right"
+        @keydown.enter="fetchData"
         @search="fetchData"
         @reset="onReset"
       />

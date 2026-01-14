@@ -1,7 +1,9 @@
 import type {
   GameConfigAddFormData,
   GameConfigEditFormData,
-  GameConfigListItem
+  GameConfigListItem,
+  GameConfigMemberOperation,
+  GameConfigTeamLeaderOperation
 } from '@/views/game/gameActivityConfig/types'
 import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
@@ -37,11 +39,11 @@ export const editActivityApi = (data: GameConfigEditFormData) =>
 /**
  * 活动成员excel导出
  */
-export const activityMemberExportApi = (data: { activityId: number }) =>
+export const activityRankRewardExportApi = (data: { calendarGameId: number }) =>
   http
     .request<Blob>(
       'post',
-      `/api/goldRushActivityInfo/activityMemberExport?activityId=${data.activityId}`,
+      `/api/goldRushActivityInfo/activityRankRewardExport?calendarGameId=${data.calendarGameId}`,
       {
         responseType: 'blob'
       }
@@ -56,15 +58,61 @@ export const activityDetailApi = (data: { activityId: number }) =>
     `/api/goldRushActivityInfo/activityDetail?activityId=${data.activityId}`
   )
 
-export const activityRankRewardExportApi = (data: { activityId: number }) =>
-  http
-    .request<Blob>(
-      'post',
-      `/api/goldRushActivityInfo/activityRankRewardExport?activityId=${data.activityId}`,
-      {
-        responseType: 'blob'
-      }
-    )
+export const memberOperationsApi = (data: GameConfigMemberOperation) =>
+  http.request<BaseResponse>('post', '/api/teamManage/memberOperations', {
+    data
+  })
+
+export const teamLeaderOperationsApi = (data: GameConfigTeamLeaderOperation) =>
+  http.request<BaseResponse>('post', '/api/teamManage/teamLeaderOperations', {
+    data
+  })
+
+export const specifiedGameOptionsApi = () =>
+  http.request<BaseResponse<any>>(
+    'get',
+    '/kiti-wallet/api/admin/game/get-simple-game-list'
+  )
+
+export const activityDeleteInfoApi = (data: {
+  activityId: number
+  deleteType: string
+  calendarId?: number
+  calendarGameId?: number
+}) =>
+  http.request<BaseResponse>(
+    'post',
+    '/api/goldRushActivityInfo/activityDeleteInfo',
+    {
+      data
+    }
+  )
+
+/**
+ * 活动成员excel导出
+ */
+export const activityMemberExportApi = (data: {
+  forTemplate?: number
+  teamRegion: string
+}) => {
+  const url = data.forTemplate
+    ? `/api/teamManage/teamsExport?forTemplate=${data.forTemplate}&teamRegion=${data.teamRegion}`
+    : `/api/teamManage/teamsExport?teamRegion=${data.teamRegion}`
+
+  return http
+    .request<Blob>('post', url, {
+      responseType: 'blob'
+    })
     .then(res => {
       downloadBlob(res, '列表.xls')
     })
+}
+
+export const teamPageListApi = (data: { teamRegion: string }) =>
+  http.request<BaseResponse<BaseListResponse<any>>>(
+    'post',
+    '/api/teamManage/teamPageList',
+    {
+      data
+    }
+  )

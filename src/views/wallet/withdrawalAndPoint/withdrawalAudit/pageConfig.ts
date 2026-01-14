@@ -9,7 +9,8 @@ export const getOrderStatusList = () => [
   { value: 13, label: t('wallet.withdrawalAudit.rejected') },
   { value: 1, label: t('wallet.withdrawalAudit.paySuccess') },
   { value: 2, label: t('wallet.withdrawalAudit.payFailed') },
-  { value: 3, label: t('wallet.withdrawalAudit.channelPaySuccess') }
+  { value: 3, label: t('wallet.withdrawalAudit.channelPaySuccess') },
+  { value: 14, label: t('wallet.withdrawalAudit.userWithdrawn') }
 ]
 
 export const getSearchColumns = (unionList): SearchColumns => [
@@ -56,6 +57,10 @@ export const getSearchColumns = (unionList): SearchColumns => [
     label: t('wallet.withdrawalAudit.applyTime'),
     prop: 'applyTime',
     valueType: 'date-picker',
+    colProps: {
+      md: 24,
+      lg: 16
+    },
     fieldProps: {
       type: 'datetimerange',
       valueFormat: 'YYYY-MM-DD HH:mm:ss'
@@ -221,7 +226,7 @@ export const getTableColumns = (): TableColumnList => [
   },
   {
     label: t('wallet.withdrawalAudit.completeTime'),
-    prop: 'withdrawalTime',
+    prop: 'updateTime',
     width: 90
   }
 ]

@@ -69,6 +69,10 @@ app.use(VueTippy)
 
 getPlatformConfig(app).then(async config => {
   setupStore(app)
+  const { initSSO } = await import('@/utils/sso')
+
+  // 初始化SSO（处理SSO回调和状态检查）
+  await initSSO()
   app.use(router)
   await router.isReady()
   injectResponsiveStorage(app, config)
@@ -85,5 +89,6 @@ getPlatformConfig(app).then(async config => {
   // 检查登录状态并启动用户信息轮询
   const { useUserStoreHook } = await import('@/store/modules/user')
 
+  // 检查登录状态并启动用户信息轮询
   useUserStoreHook().checkLoginStatusAndStartPolling()
 })

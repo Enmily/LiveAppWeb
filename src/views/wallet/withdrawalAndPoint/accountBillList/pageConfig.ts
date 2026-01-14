@@ -50,6 +50,10 @@ export const getPageConfig = billTypeList => {
       label: t('wallet.accountBillList.createTime'),
       prop: 'time',
       valueType: 'date-picker',
+      colProps: {
+        md: 24,
+        lg: 16
+      },
       fieldProps: {
         type: 'datetimerange',
         valueFormat: 'YYYY-MM-DD HH:mm:ss'

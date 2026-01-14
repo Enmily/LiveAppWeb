@@ -93,6 +93,19 @@ export default {
             showParent: true,
             i18nModule: 'withdrawalAudit'
           }
+        },
+        {
+          path: '/wallet/withdrawal-and-point/withdrawal-record',
+          name: 'WithdrawalRecord',
+          component: () =>
+            import(
+              '@/views/wallet/withdrawalAndPoint/withdrawalRecord/index.vue'
+            ),
+          meta: {
+            title: $t('menus.withdrawalRecord'),
+            showParent: true,
+            i18nModule: 'withdrawalRecord'
+          }
         }
       ]
     },

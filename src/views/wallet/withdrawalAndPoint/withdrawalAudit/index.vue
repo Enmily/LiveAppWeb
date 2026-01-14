@@ -208,6 +208,7 @@ onMounted(async () => {
         :hasUnfold="false"
         :hasErrorTip="false"
         label-position="right"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="handleReset"
       >

@@ -67,6 +67,7 @@ common:
   decrease: 减少
   editFailed: 修改失败
   editSuccess: 修改成功
+  effectivePeriod: 生效周期
   endTime: 结束时间
   female: 女
   fileDownloadFailed: 文件下载失败
@@ -84,6 +85,7 @@ common:
   mobile: 手机号
   'no': 否
   operate: 操作
+  operationTime: 操作时间
   operator: 操作人
   orderNum: 排序
   parentMerchant: 上级币商
@@ -138,6 +140,99 @@ gift:
     sendUserId: 送礼ID
     winAmount: 出奖金额
     winMultiplier: 出奖倍数
+  packageConfig:
+    list:
+      fields:
+        action: 操作
+        coinValue: 包裹金币价格
+        icon: 展示ICON图片
+        id: 包裹礼物ID
+        name: 包裹礼物名称
+        remark: 备注
+        scoreValue: 包裹收礼积分数
+        status: 是否上架
+        type: 包裹礼物类型
+      search:
+        id: 包裹ID
+        idPlaceholder: 请输入包裹ID
+        name: 包裹名称
+        namePlaceholder: 请输入包裹名称
+        status: 是否上架
+        statusPlaceholder: 请选择是否上架
+        type: 包裹类型
+        typePlaceholder: 请选择包裹类型
+      status:
+        'off': 下架
+        'on': 上架
+      tips:
+        copySuccess: 复制成功
+        requestFailed: 请求失败
+      title: 礼物包裹设置
+      types:
+        free: 免费礼物包裹
+        paid: 付费礼物包裹
+    localeEditModal:
+      buttons:
+        addCustom: 新增自定义项
+        close: 关闭
+        confirm: 确定
+        delete: 删除
+      labels:
+        arabic: 阿拉伯语 ar
+        chinese: 简体中文 cn
+        customPrefix: 自定义
+        turkish: 土耳其语 tr
+      placeholders:
+        enterArabic: 请输入阿拉伯语内容
+        enterChinese: 请输入简体中文内容
+        enterLanguageCode: 请输入字段(如 EN)
+        enterTranslation: 请输入翻译内容
+        enterTurkish: 请输入土耳其语内容
+      validation:
+        fieldEmpty: 字段不能为空
+        fieldExists: 该字段已存在或与固定语言冲突
+    modal:
+      buttons:
+        cancel: 取消
+        i18n: 多语言
+        oneClickUpload: 一键上传
+        save: 保存
+      currency:
+        gold: 金币
+      fields:
+        coinValue: 礼物金币价格
+        currency: 礼物货币
+        desc: 包裹礼物描述
+        effectHigh: 高配动效
+        effectLow: 低配动效
+        effectMid: 中配动效
+        icon: 礼物ICON
+        name: 包裹礼物名称
+        remark: 备注
+        resource: 礼物资源
+        scoreValue: 主播收到积分
+        type: 包裹礼物类型
+      placeholders:
+        enterCoin: 请输入礼物金币价格
+        enterDesc: 请输入包裹礼物描述
+        enterName: 请输入包裹礼物名称
+        enterRemark: 请输入备注
+        enterScore: 请输入主播收到积分
+        selectType: 请选择包裹礼物类型
+        uploadIcon: 请上传礼物ICON
+      relation:
+        cancel: 取消
+        cancelMessage: 已取消设置，请重新输入积分
+        confirm: 确认
+        confirmContent: 您输入的主播收到积分不等于您设置的礼物金币价格数，确认这样设置吗？
+        confirmTitle: 提示
+        notNumber: 金币价格与积分必须为数字
+        scoreGtCoin: 主播收到积分必须小于等于金币价格
+      saveSuccess: 保存成功
+      title:
+        add: 新增
+        edit: 编辑
+        i18n: 多语言内容
 goldTransactionApproval:
   issueBtn: goldTransactionApproval
 login:
@@ -156,15 +251,15 @@ login:
   usernameReg: 请输入账号
 menus:
   abnormal: 异常页面
-  beautyList: 美颜素材管理
-  activityConfig: 活动配置
   accountBillList: 积分流水记录
+  activityConfig: 活动配置
   anchorDailySalaryList: 主播日薪
   anchorGiftInfo: 主播送礼详情
   anchorList: 主播列表
   anchorManage: 主播管理
   anchorOperationLog: 签约主播定级操作记录
   anchorPkList: PK 列表
+  anchorProtection: 保护区主播
   anchorSigningLevel: 签约主播定级（终审）
   anchorSpecialPolicy: 特殊政策
   anchorViewSimpleList: 签约主播后台 (初审)
@@ -172,23 +267,28 @@ menus:
   bannerConfig: 轮播图管理
   bannerLiveRoom: 直播间轮播图
   bannerSplashScreen: 开屏页轮播图
+  beautyLicenseList: 美颜Licence下发
+  beautyList: 美颜素材管理
   configList: 系统配置管理
   contentManage: 内容管理
-  beautyLicenseList: 美颜Licence下发
-  dressUpList: 装扮列表
+  currencyManage: 货币管理
   dressDistributionList: 装扮发放列表
+  dressUpList: 装扮列表
   dressUpManage: 装扮管理
   equipmentList: 设备登记记录
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
+  gameActivityConfig: 游戏活动配置
   gameCoinRecord: 游戏币流水记录
   gameList: 游戏列表
   gameManage: 游戏管理
   gameOperationManage: 游戏运营后台
+  gameWhiteList: 游戏白名单
   gift: 礼物
   giftConfig: 礼物配置
   giftLuckyGiftList: 幸运礼物出奖记录
+  giftPackageConfig: 礼物包裹设置
   goldManage: 充值套餐定价
   goldMerchantList: 币商列表
   goldMerchantManage: 币商管理
@@ -201,16 +301,19 @@ menus:
   goldTransactionTask: 货币发放
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
+  grafanaRankListApp: Grafana 榜单列表(app端排名)
   home: 首页
   levelConfig: 用户等级配置
   live: 直播管理
-  log: 操作日志
-  login: 登录
   liveBeauty: 美颜管理
   liveManage: 直播管理
+  log: 操作日志
+  login: 登录
   luckyGiftList: 幸运礼物出奖记录
   menu: 菜单管理
   messageList: 系统消息
+  metabaseBoard: Metabase 看板
+  payChannelManage: 支付渠道管理&定价后台
   permission: 权限管理
   permissionButton: 按钮权限
   permissionButtonLogin: 登录接口返回按钮权限
@@ -223,19 +326,17 @@ menus:
   system: 系统管理
   systemConfig: 系统配置
   systemMessage: 系统消息
-  userFeedbackList: 意见反馈
   union: 工会管理
   unionList: 工会列表
   user: 用户管理
+  userFeedbackList: 意见反馈
   userList: 用户列表
   userManage: 用户管理
   vipManage: VIP 管理
   wallet: 支付 & 货币相关
   withdrawAndPoint: 提现 & 积分管理
-  payChannelManage: '支付渠道管理&定价后台'
   withdrawalAudit: 提现审核
-  currencyManage: 货币管理
-  gameActivityConfig: 游戏活动配置
+  withdrawalRecord: 主播工会渠道提现记录
 panel:
   clearCache: 清空缓存
   clearCacheAndToLogin: 清空缓存并返回登录页
@@ -273,6 +374,9 @@ panel:
   weakModel: 色弱模式
 permissions:
   menu: 菜单权限
+regions:
+  ar: 中东
+  tr: 土耳其
 search:
   collect: 收藏
   dragSort: （可拖拽排序）
@@ -283,7 +387,9 @@ search:
 status:
   activate: 激活
   disabled: 禁用
+  effective: 生效中
   enabled: 启用
+  expired: 失效
   freeze: 冻结
   load: 加载中...
   logout: 注销
@@ -323,6 +429,7 @@ tips:
   loadMenuFailed: 查询菜单列表失败
   loadUserInfoFailed: 获取用户信息失败，请重新登录
   noChange: 无变化
+  notExist: 不存在
   onlySupportEffect: 仅支持 gif、jpeg、jpg、png、mp4、svga 格式文件
   operateFailed: 操作失败
   operateSuccess: 操作成功

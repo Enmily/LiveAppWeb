@@ -17,14 +17,6 @@ export const postBatchGoldTransactionTask = async (data: object) =>
     { data }
   )
 
-// 批量导入校验
-export const validateBatchGoldTransactionTask = async (data: object) =>
-  http.request<BaseResponse<object>>(
-    'post',
-    '/api/auth/wallet-transaction-tasks/import/check',
-    { data }
-  )
-
 // 查询列表
 export const queryGoldList = (data: GoldRecordFilter) =>
   http.request<BaseResponse<BaseListResponse>>(
@@ -100,7 +92,7 @@ export const cancelAllTaskApi = async data =>
   )
 
 // 获取用户积分余额
-export const getUserBalance = (data: { idNum: string }) =>
+export const getUserBalance = (data: { idNum: string; idType: number }) =>
   http.request<BaseResponse<any>>(
     'get',
     `/api/auth/wallet-transaction-tasks/check-balance`,
@@ -117,7 +109,10 @@ export const postGoldTransactionTaskWithdraw = async (data: object) =>
   )
 
 // 验证对象ID接口
-export const validateTargetUserId = async (data: { idNum: string }) =>
+export const validateTargetUserId = async (data: {
+  idNum: string
+  idType: number
+}) =>
   http.request<BaseResponse<{ currencyTypeOptions: any[] }>>(
     'get',
     '/api/auth/wallet-transaction-tasks/check-currency-type',

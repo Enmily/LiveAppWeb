@@ -112,6 +112,7 @@ const rules = {
         label-width="130"
         label-position="right"
         :hasErrorTip="false"
+        @keydown.enter="onSearch"
         @search="onSearch"
         @reset="handleReset"
       />
