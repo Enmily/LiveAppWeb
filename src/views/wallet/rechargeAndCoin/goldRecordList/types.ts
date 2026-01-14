@@ -15,8 +15,8 @@ export interface GoldRecordApiParams {
   idNum?: string
   sign?: string
   getType?: string
-  startTime?: string
-  endTime?: string
+  startTimeStr?: string
+  endTimeStr?: string
   pageNo?: number
   pageSize?: number
 }

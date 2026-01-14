@@ -28,8 +28,8 @@ const exportConfirmLoading = ref(false)
 const handleFormatParams = (params, pagination) => {
   const paramsVal = {
     ...params,
-    startTime: params?.time ? params?.time?.[0] : '',
-    endTime: params?.time ? params?.time?.[1] : '',
+    startTimeStr: params?.time ? params?.time?.[0] : '',
+    endTimeStr: params?.time ? params?.time?.[1] : '',
     pageNo: pagination.currentPage,
     pageSize: pagination.pageSize
   }
