@@ -68,6 +68,7 @@ common:
   editFailed: 修改失败
   editSuccess: 修改成功
   effectivePeriod: 生效周期
+  email: 邮箱
   endTime: 结束时间
   female: 女
   fileDownloadFailed: 文件下载失败
@@ -96,6 +97,7 @@ common:
   rechargeNum: 充值金币
   region: 地区
   regions: 区域
+  registerDevice: 设备号
   registerTime: 注册时间
   remark: 备注
   select: 请选择

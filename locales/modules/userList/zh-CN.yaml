@@ -1,0 +1,60 @@
+userList:
+  title: 用户列表
+  platform:
+    android: 安卓
+    ios: 苹果
+  buttons:
+    setVip: 设置用户 VIP
+    more: 更多...
+    detail: 详情
+    handle: 处理
+    configLevel: 配置等级
+    editSex: 修改性别
+    editSuperior: 修改上级
+    editEmail: 邮箱修改
+    phoneExemption: 手机号豁免
+    close: 关闭
+  placeholders:
+    min: 最小值
+    max: 最大值
+  columns:
+    index: 序号
+    memberId: 会员 ID
+    userId: 用户 ID
+    nickname: 用户昵称
+    avatar: 头像
+    region: 区域
+    country: 国家
+    lastLoginTime: 最后登录时间
+  messages:
+    downloadFailed: 文件下载失败
+  common:
+    none: 无
+    unknown: 未知
+  detail:
+    title: 详情
+    sections:
+      basic: 基础信息
+      device: 设备信息
+      binding: 账号绑定信息
+    labels:
+      nickname: 昵称
+      avatar: 头像
+      sex: 性别
+      age: 年龄
+      registerTime: 注册时间
+      region: 区域
+      country: 国家
+      svipLevel: SVIP等级
+      unionName: 公会昵称
+      status: 状态
+      pointsBalance: 账户余额（积分）
+      goldBalance: 账号余额（金币）
+    device:
+      appVersion: 当前APP版本
+      sysVersion: 手机系统版本
+      registrationId: 设备号
+      platform: 设备类型
+      ip: IP
+    binding:
+      phone: 手机号
