@@ -279,6 +279,7 @@ menus:
   fourZeroFour: '404'
   fourZeroOne: '403'
   gameActivityConfig: Game Activity Config
+  familyLevelList: Family Level Rank
   gameCoinRecord: Game Coin Record
   gameList: Game List
   gameManage: Game Manage
@@ -300,6 +301,7 @@ menus:
   goldTransactionTask: Currency Grant
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
+  grafanaRankListApp: Grafana Rank List (App Ranking)
   home: Home
   levelConfig: User Level Config
   live: Live Management

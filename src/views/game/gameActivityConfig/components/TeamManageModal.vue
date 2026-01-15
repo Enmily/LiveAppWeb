@@ -83,6 +83,12 @@ const tableColumns = [
     width: 100
   },
   {
+    label: 'whatsApp',
+    prop: 'leaderWhatsapp',
+    minWidth: 250,
+    formatter: (row: any) => row.leaderWhatsapp || '-'
+  },
+  {
     label: t('gameActivityConfig.members'),
     prop: 'members',
     minWidth: 250,

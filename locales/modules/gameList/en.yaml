@@ -1,5 +1,8 @@
 game:
   list:
+    multiRoomGame: Multi-room Game
+    normalGame: Normal Game
+    country: Online Country
     # Game basic information
     gameName: Name
     gameId: Game ID

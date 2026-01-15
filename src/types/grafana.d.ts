@@ -1,3 +1,5 @@
+import type { IS_IN_PROTECT_ENUM } from '@/constants/grafana'
+
 /** 榜单查询请求参数 */
 export interface GetRankInfoReq {
   /** 榜单类型 */
@@ -38,6 +40,8 @@ export interface RankInfoItem {
   rankCycleType: number
   /** 地区 */
   region: string
+  /** 是否在保护区 1:是 0:否 */
+  isInProtect?: IS_IN_PROTECT_ENUM
 }
 
 /** grafana 接口基础响应结构 */

@@ -5,7 +5,9 @@ import type {
   RankInfoItem
 } from '@/types/grafana'
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
+
 import {
+  IS_IN_PROTECT_ENUM,
   RANK_CATEGORY_ENUM,
   RANK_CATEGORY_MAP,
   RANK_CYCLE_TYPE_ENUM,
@@ -109,6 +111,12 @@ const columns: TableColumnList = [
   {
     label: '地区',
     prop: 'region'
+  },
+  {
+    label: '是否在保护区内',
+    prop: 'isInProtect',
+    formatter: (row: RankInfoItem) =>
+      row.isInProtect === IS_IN_PROTECT_ENUM.YES ? 'prime protect' : '-'
   }
 ]
 

@@ -17,8 +17,8 @@ export type RechargePackage =
 
 // 配置接口返回的最小类型定义
 export interface PayChannelConfigResult {
-  coinType?: { settingsPrize?: string }
-  whiteList?: { id?: string | number; rubric?: string }
+  coinType?: { settingsPrize?: string; configValue?: string }
+  whiteList?: { id?: string | number; rubric?: string; title?: string }
 }
 
 export interface PayChannelPricingSearchParams {

@@ -1,0 +1,23 @@
+familyLevelList:
+  title: 家族等级榜单
+  memberTitle: 团队内排名（团队ID：{teamId}）
+  search:
+    region: 地区
+    queryTime: 日期
+  placeholders:
+    region: 请选择地区
+    queryTime: 请选择日期
+  columns:
+    region: 地区
+    teamId: 团队ID
+    memberUserId: 成员ID
+    memberNickname: 成员昵称
+    captainId: 家族长ID
+    captainUserId: 队长ID
+    captainNickname: 家族长昵称
+    contribution: 贡献值
+    rank: 排名
+    startTime: 开始时间
+    endTime: 结束时间
+    inTeam: 是否在队
+  view: 查看

@@ -45,6 +45,7 @@ const {
   headerCellStyle,
   pagination,
   tableData,
+  refreshKeepPage,
   onPageCurrentChange,
   onPageSizeChange,
   onSearch
@@ -87,7 +88,7 @@ const handleEdit = row => {
       <PureTableBar
         :title="t('menus.userFeedbackList')"
         :columns="tableColumns"
-        @refresh="onSearch"
+        @refresh="refreshKeepPage"
       >
         <template #default="{ size, dynamicColumns }">
           <PureTable
@@ -110,7 +111,7 @@ const handleEdit = row => {
                   v-for="(img, imgIndex) in row.imgUrl.split(',')"
                   :key="imgIndex"
                   :preview-src-list="row.imgUrl.split(',')"
-                  :initial-index="imgIndex"
+                  :initial-index="+imgIndex"
                   show-progress
                   :preview-teleported="true"
                   fit="cover"
@@ -147,7 +148,7 @@ const handleEdit = row => {
 
     <UserFeedbackModal
       ref="UserFeedbackModalRef"
-      :fetchData="onSearch"
+      :fetchData="refreshKeepPage"
     />
   </div>
 </template>

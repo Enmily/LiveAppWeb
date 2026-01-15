@@ -20,13 +20,13 @@ const loading = ref(false)
 // 套餐详情数据
 const approvingList = ref<PackageDetails>([])
 const activeList = ref<PackageDetails>([])
-const id = ref<string>('')
+const orderNo = ref<string>('')
 const { packageDetailsColumns } = getPageConfig()
 
 // 打开模态框
-const open = async (row: { id: string }) => {
+const open = async (row: { orderNo: string }) => {
   visible.value = true
-  id.value = row.id
+  orderNo.value = row.orderNo
   loading.value = true
 
   try {
@@ -50,7 +50,7 @@ const handleClose = () => {
 }
 const getPackageDetails = async () => {
   const res = await postPayChannelSetDetail({
-    id: id.value
+    orderNo: orderNo.value
   })
 
   if (res.resultCode === 1) {
