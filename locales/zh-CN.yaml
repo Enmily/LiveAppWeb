@@ -280,6 +280,7 @@ menus:
   fourZeroFour: '404'
   fourZeroOne: '403'
   gameActivityConfig: 游戏活动配置
+  familyLevelList: 家族等级榜单
   gameCoinRecord: 游戏币流水记录
   gameList: 游戏列表
   gameManage: 游戏管理
@@ -301,6 +302,7 @@ menus:
   goldTransactionTask: 货币发放
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
+  grafanaRankListApp: Grafana 榜单列表(app端排名)
   home: 首页
   levelConfig: 用户等级配置
   live: 直播管理

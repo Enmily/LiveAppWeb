@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import {
-  GameAddFormData,
-  GameEditFormData,
-  GameListItem,
-  GameServiceProviderEnum,
-  GameStatus
-} from '../types'
+import { GameAddFormData, GameEditFormData, GameListItem } from '../types'
 import { addGame, updateGame } from '@/api/game/list'
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
+import {
+  getGameTypeListOptions,
+  getServiceProviderOptions,
+  getStatusOptions
+} from '../columnsConfig'
+import { COUNTRY_OPTIONS } from '@/constants/common'
+import CountryCascader from '@/components/common/CountryCascader.vue'
 import type { FormRules } from 'element-plus'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -21,11 +22,13 @@ const emits = defineEmits<{
   cancel: []
 }>()
 
+const countries = ref<string[][]>([])
 const visible = ref(false)
 const loading = ref(false)
 const type = ref<'add' | 'edit'>('add')
 const formRef = ref<ElFormInstance>()
 const formData = ref<GameAddFormData | GameEditFormData>({
+  type: '',
   name: '',
   previewUrl: '',
   gameId: '',
@@ -35,7 +38,8 @@ const formData = ref<GameAddFormData | GameEditFormData>({
   isZip: 0,
   zipActive: 0,
   status: undefined,
-  sort: undefined
+  sort: undefined,
+  countryList: null
 })
 
 const rules: FormRules = {
@@ -52,52 +56,88 @@ const rules: FormRules = {
   ],
   status: [
     { required: true, message: t('validator.required'), trigger: 'blur' }
+  ],
+  type: [{ required: true, message: t('validator.required'), trigger: 'blur' }],
+  countryList: [
+    { required: true, message: t('validator.required'), trigger: 'change' }
   ]
 }
 
-const gameTypeOptions = [
-  {
-    label: t('game.list.serviceProviders.baishun'),
-    value: GameServiceProviderEnum.BAISHUN
-  },
-  {
-    label: t('game.list.serviceProviders.reyou'),
-    value: GameServiceProviderEnum.REYOU
-  }
-]
-
-const statusOptions = [
-  { label: t('game.list.online'), value: GameStatus.ON },
-  { label: t('game.list.offline'), value: GameStatus.OFF }
-]
-
 const resetForm = () => {
   formRef.value?.resetFields()
+  countries.value = []
+}
+
+// 将后端返回的最后一级值转换为完整的层级路径
+const convertCountriesToCascaderFormat = (
+  countryValues: string[]
+): string[][] => {
+  if (!countryValues || countryValues.length === 0) {
+    return []
+  }
+
+  const result: string[][] = []
+
+  countryValues.forEach(value => {
+    // 如果是顶级选项（TR、OTHER、ALL），直接返回单级数组
+    if (value === 'TR' || value === 'OTHER' || value === 'ALL') {
+      result.push([value])
+      return
+    }
+
+    // 查找该值属于哪个父级
+    for (const parentOption of [...COUNTRY_OPTIONS]) {
+      if (parentOption.children) {
+        const childOption = parentOption.children.find(
+          child => child.value === value
+        )
+
+        if (childOption) {
+          result.push([parentOption.value, childOption.value])
+          break
+        }
+      }
+    }
+  })
+
+  return result
 }
 
 const open = (modalType: 'add' | 'edit', row?: GameListItem) => {
   visible.value = true
   type.value = modalType
-  if (modalType === 'edit' && row) {
-    formData.value = {
-      id: row.id,
-      name: row.name,
-      previewUrl: row.previewUrl,
-      gameId: row.gameId,
-      gameType: row.gameType,
-      supportSeven: row.supportSeven,
-      supportFull: row.supportFull,
-      isZip: row.isZip,
-      zipActive: row.zipActive,
-      status: row.status,
-      sort: row.sort
+  nextTick(() => {
+    if (modalType === 'edit' && row) {
+      formData.value = {
+        type: row.type,
+        id: row.id,
+        name: row.name,
+        previewUrl: row.previewUrl,
+        gameId: row.gameId,
+        gameType: row.gameType,
+        supportSeven: row.supportSeven,
+        supportFull: row.supportFull,
+        isZip: row.isZip,
+        zipActive: row.zipActive,
+        status: row.status,
+        sort: row.sort,
+        countryList: row.countryList || []
+      }
+      if (row.countryList && Array.isArray(row.countryList)) {
+        countries.value = convertCountriesToCascaderFormat(
+          row?.countryList || []
+        )
+      } else {
+        countries.value = []
+      }
     }
-  }
+  })
 }
 
 const close = () => {
   resetForm()
   formData.value = {
+    type: '',
     name: '',
     previewUrl: '',
     gameId: '',
@@ -107,15 +147,22 @@ const close = () => {
     isZip: 0,
     zipActive: 0,
     status: undefined,
-    sort: 0
+    sort: 0,
+    countryList: null
   }
   visible.value = false
 }
 
 const handleConfirm = async () => {
   try {
-    loading.value = true
     await formRef.value?.validate()
+  } catch (e) {
+    console.error(e)
+    return
+  }
+
+  try {
+    loading.value = true
     if (type.value === 'add') {
       await addGame(formData.value)
     } else {
@@ -163,6 +210,23 @@ defineExpose({
       label-position="right"
       label-width="auto"
     >
+      <el-form-item
+        :label="t('game.list.gameType')"
+        prop="type"
+      >
+        <el-select
+          v-model="formData.type"
+          style="width: 100%"
+        >
+          <el-option
+            v-for="option in getGameTypeListOptions()"
+            :key="option.value"
+            :label="option.label"
+            :value="option.value"
+          />
+        </el-select>
+      </el-form-item>
+
       <el-row :gutter="24">
         <el-col :span="24">
           <el-form-item
@@ -211,7 +275,7 @@ defineExpose({
               style="width: 100%"
             >
               <el-option
-                v-for="option in gameTypeOptions"
+                v-for="option in getServiceProviderOptions()"
                 :key="option.value"
                 :label="option.label"
                 :value="option.value"
@@ -231,7 +295,7 @@ defineExpose({
               style="width: 100%"
             >
               <el-option
-                v-for="option in statusOptions"
+                v-for="option in getStatusOptions()"
                 :key="option.value"
                 :label="option.label"
                 :value="option.value"
@@ -319,6 +383,18 @@ defineExpose({
             />
           </el-form-item>
         </el-col>
+
+        <el-form-item
+          :label="t('game.list.country')"
+          prop="countryList"
+        >
+          <CountryCascader
+            v-model="countries"
+            item-style="width: 100%"
+            :label="''"
+            @change="(val: string[]) => (formData.countryList = val)"
+          />
+        </el-form-item>
       </el-row>
     </el-form>
 

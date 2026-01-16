@@ -1,0 +1,23 @@
+familyLevelList:
+  title: Family Level Rank
+  memberTitle: Team Internal Rank (Team ID:{teamId})
+  search:
+    region: Region
+    queryTime: Date
+  placeholders:
+    region: Please select region
+    queryTime: Please select date
+  columns:
+    region: Region
+    teamId: Team ID
+    memberUserId: Member ID
+    memberNickname: Member Nickname
+    captainId: Captain ID
+    captainUserId: Captain User ID
+    captainNickname: Captain Nickname
+    contribution: Contribution
+    rank: Rank
+    startTime: Start Time
+    endTime: End Time
+    inTeam: In Team
+  view: View

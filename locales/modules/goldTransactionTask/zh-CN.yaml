@@ -98,6 +98,8 @@ goldTransactionTask:
   officialIssue: 官方发放
   backgroundDeduction: 后台扣除
   userIncentive: 用户激励
+  gameActivityReward: 游戏活动奖励
+  gameActivityDeduction: 游戏活动扣除
   fixedTime: 定时
 
   #买入渠道

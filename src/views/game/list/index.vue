@@ -1,11 +1,8 @@
 <script setup lang="ts">
-import {
-  type GameListItem,
-  type GameListSearchParams,
-  GameStatus
-} from './types'
+import { type GameListItem, type GameListSearchParams } from './types'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
+import CountryCascader from '@/components/common/CountryCascader.vue'
 import GameListModal from './components/GameListModal.vue'
 import Plus from '~icons/ep/plus'
 import { getGameList } from '@/api/game/list'
@@ -17,9 +14,9 @@ defineOptions({
 })
 
 // 组件实例
-const tableRef = ref<PureTableInstance>()
 const modalRef = useTemplateRef('modal')
 const searchParams = ref<GameListSearchParams>({})
+const countries = ref<string[][]>([])
 
 const {
   fetchData,
@@ -62,7 +59,17 @@ const handleEdit = (row: GameListItem) => {
         @keydown.enter="onSearch"
         @search="onSearch"
         @reset="onReset"
-      />
+      >
+        <template #plus-field-countryCodeList>
+          <CountryCascader
+            v-model="countries"
+            :label="t('game.list.country')"
+            item-style="width: 320px"
+            :maxTags="1"
+            @change="(val: string[]) => (searchParams.countryList = val)"
+          />
+        </template>
+      </PlusSearch>
     </el-card>
 
     <el-card class="mt-2">

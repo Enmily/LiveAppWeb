@@ -151,6 +151,17 @@ const {
   classifyPreviewKey
 } = usePreview(formData)
 const hasContent = computed(() => PREVIEW_KEYS.some(key => getSrc(key)))
+// PreviewEffect组件实例refs
+const effectRefs = ref<Record<string, any>>({})
+// 清除所有PreviewEffect组件实例中的pagView
+const cleanupEffects = () => {
+  Object.values(effectRefs.value).forEach(r => {
+    try {
+      ;(r as any)?.destroyPag?.()
+    } catch {}
+  })
+  effectRefs.value = {}
+}
 
 const open = (modalType: 'add' | 'edit' | 'copy', row?: DressUpListItem) => {
   visible.value = true
@@ -188,6 +199,7 @@ const open = (modalType: 'add' | 'edit' | 'copy', row?: DressUpListItem) => {
 }
 
 const close = () => {
+  cleanupEffects()
   resetForm()
   formData.value = {
     dressType: undefined,
@@ -289,6 +301,7 @@ defineExpose({
     width="600px"
     :title="modalTitle"
     :close-on-click-modal="false"
+    destroy-on-close
     @closed="close"
   >
     <el-form
@@ -438,6 +451,7 @@ defineExpose({
 
                   <PreviewEffect
                     v-if="classifyPreviewKey(key) === 'effect'"
+                    :ref="el => (effectRefs[key] = el as any)"
                     :src="getSrc(key)"
                     :text="KEY_TEXT_MAP[key]"
                     @remove="removePreview(key)"

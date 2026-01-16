@@ -99,6 +99,8 @@ goldTransactionTask:
   officialIssue: Official Distribution
   backgroundDeduction: Backend Deduction
   userIncentive: User Incentive
+  gameActivityReward: Game Activity Reward
+  gameActivityDeduction: Game Activity Deduction
 
   # Buy Channels
   userRecharge: User Recharge

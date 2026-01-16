@@ -220,6 +220,34 @@ export function useTable<TParams = any, TData = any>(
     fetchData()
   }
 
+  /**
+   * 刷新数据（保持当前页码）
+   */
+  const refreshKeepPage = async () => {
+    await fetchData()
+    if (!isPagination) {
+      return
+    }
+
+    const total = pagination.value.total || 0
+    const pageSize = pagination.value.pageSize || 10
+    const maxPage = Math.max(1, Math.ceil(total / pageSize))
+
+    if (pagination.value.currentPage > maxPage) {
+      pagination.value.currentPage = maxPage
+      await fetchData()
+      return
+    }
+
+    if (pagination.value.currentPage > 1 && tableData.value.length === 0) {
+      pagination.value.currentPage = Math.max(
+        1,
+        pagination.value.currentPage - 1
+      )
+      await fetchData()
+    }
+  }
+
   if (immediate) {
     onMounted(() => {
       fetchData()
@@ -236,6 +264,7 @@ export function useTable<TParams = any, TData = any>(
 
     // 方法
     fetchData,
+    refreshKeepPage,
     onPageCurrentChange,
     onPageSizeChange,
     onSearch
