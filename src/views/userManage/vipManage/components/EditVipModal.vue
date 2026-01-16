@@ -1,13 +1,9 @@
 <script setup lang="ts">
 import { SVP_LEVEL_OPTIONS, getPageConfig } from '../pageConfig'
-import {
-  addInterveneVip,
-  editInterveneVip,
-  queryInterveneVip
-} from '@/api/userManage/vipManage'
 import type { VipFormData } from '../types'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
+import { saveInterveneVip } from '@/api/userManage/vipManage'
 
 import ListModal from '@/components/ListModal/src/index.vue'
 import { VipRecord } from '../types'
@@ -171,27 +167,7 @@ const buildSubmitData = () => ({
 // 提交数据
 const submitData = async (formData: any) => {
   try {
-    // 检查用户是否已存在VIP记录
-    const checkRes = await queryInterveneVip({ userId: form.value.userId })
-
-    if (!checkRes.success) {
-      message(
-        checkRes.message || t('vipManage.messages.failedToQueryUserInfo'),
-        { type: 'warning' }
-      )
-      return false
-    }
-
-    const selectData = checkRes.result
-    let res
-
-    if (!selectData) {
-      // 新增
-      res = await addInterveneVip(formData)
-    } else {
-      // 编辑
-      res = await editInterveneVip(formData)
-    }
+    const res = await saveInterveneVip(formData)
 
     if (res.success) {
       message(res.message || t('vipManage.messages.operationSuccess'), {
