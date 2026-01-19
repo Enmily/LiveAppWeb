@@ -19,10 +19,6 @@ export const getPageConfig = () => {
       value: '2'
     },
     {
-      label: t('beautyList.typeOption.hand'),
-      value: '3'
-    },
-    {
       label: t('beautyList.typeOption.makeup'),
       value: '4'
     }
