@@ -1,12 +1,12 @@
-import { hasAuth } from '@/router/utils'
-import { optionArrayToMap } from '@kiti/utils'
-import { t } from '@/plugins/i18n'
 import {
   CurrencyType,
   OperationType,
   WalletOperationChannel,
   WalletOperationReason
 } from './types'
+import { hasAuth } from '@/router/utils'
+import { optionArrayToMap } from '@kiti/utils'
+import { t } from '@/plugins/i18n'
 
 export const sendTimeTypeOptions = [
   {
@@ -458,7 +458,8 @@ export const getPayTypeOperation = operationType => {
     return [
       {
         label: t('goldTransactionTask.bankAccountRechargeDeduction'),
-        value: WalletOperationChannel.MG_DEC_CHANNEL_BANK_ACCOUNT_RECHARGE_DEDUCT
+        value:
+          WalletOperationChannel.MG_DEC_CHANNEL_BANK_ACCOUNT_RECHARGE_DEDUCT
       },
       {
         label: t('goldTransactionTask.agentCommissionRechargeDeduction'),

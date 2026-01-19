@@ -44,7 +44,8 @@ export enum DressTagTypeEnum {
 /** I18nModal type */
 export enum I18nModalTypeEnum {
   DRESS_NAME = 'dressName',
-  DRESS_DESC = 'dressDesc'
+  DRESS_DESC = 'dressDesc',
+  SYSTEM_MSG = 'systemMsg'
 }
 
 /** 上传类型 */
