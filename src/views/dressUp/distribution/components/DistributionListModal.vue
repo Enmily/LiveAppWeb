@@ -434,19 +434,9 @@ const openPackageGiftListModal = () => {
 
       <el-col :span="12">
         <el-form-item
-          label-width="120px"
           :label="$t('dressUp.distribution.modal.systemMessages.label')"
         >
           <div class="w-full flex items-center gap-4">
-            <el-input
-              v-model="systemMessageCn"
-              :placeholder="
-                $t('dressUp.distribution.modal.systemMessages.placeholder')
-              "
-              type="textarea"
-              style="width: 70%"
-            />
-
             <el-button
               type="primary"
               @click="openSystemMessageI18nModal"
