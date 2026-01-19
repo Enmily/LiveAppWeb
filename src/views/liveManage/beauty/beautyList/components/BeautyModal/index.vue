@@ -156,13 +156,13 @@ const formatFormData = values => {
 
   if (formData.resourceType === '1') {
     for (const key in formData.resourceNameMap) {
-      formData[`resource_${key}`] = formData.resourceNameMap[key]
+      formData[`resource${key.charAt(0).toUpperCase() + key.slice(1)}`] = formData.resourceNameMap[key]
     }
 
     delete formData.sort
   } else if (formData.resourceType === '0') {
     for (const key in formData.tabNameMap) {
-      formData[`tab_${key}`] = formData.tabNameMap[key]
+      formData[`tab${key.charAt(0).toUpperCase() + key.slice(1)}`] = formData.tabNameMap[key]
     }
 
     delete formData.resouceSort

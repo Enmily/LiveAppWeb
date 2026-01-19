@@ -13,9 +13,9 @@ export interface TagListFilter {
 }
 
 export interface EditTagParamsType {
-  tab_en: string
-  tab_tr: string
-  tab_ar: string
+  tabEn: string
+  tabTr: string
+  tabAr: string
   type: string
   sort: number
   remark: string

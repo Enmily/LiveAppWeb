@@ -7,9 +7,9 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
 const defaultFormModel = () => ({
-  tab_en: '',
-  tab_tr: '',
-  tab_ar: '',
+  tabEn: '',
+  tabTr: '',
+  tabAr: '',
   type: '',
   sort: 0,
   remark: '',
@@ -23,21 +23,21 @@ const confirmLoading = ref(false)
 const editFormRef = ref<ElFormInstance>()
 
 const validatorRules = {
-  tab_en: [
+  tabEn: [
     {
       required: true,
       message: t('beautyList.rules.inputEnglish'),
       trigger: 'blur'
     }
   ],
-  tab_tr: [
+  tabTr: [
     {
       required: true,
       message: t('beautyList.rules.inputTurkish'),
       trigger: 'blur'
     }
   ],
-  tab_ar: [
+  tabAr: [
     {
       required: true,
       message: t('beautyList.rules.inputArabic'),
@@ -113,9 +113,9 @@ const show = row => {
   nextTick(() => {
     formModel.value = {
       ...row,
-      tab_en: row.tagNameEn,
-      tab_tr: row.tagNameTr,
-      tab_ar: row.tagNameAr,
+      tabEn: row.tagNameEn,
+      tabTr: row.tagNameTr,
+      tabAr: row.tagNameAr,
       type: row.type.toString()
     }
   })
@@ -142,9 +142,9 @@ defineExpose({
       <el-form-item :label="t('beautyList.beautyListColumn.tabName')">
         <el-row :gutter="16">
           <el-col :span="8">
-            <el-form-item prop="tab_en">
+            <el-form-item prop="tabEn">
               <el-input
-                v-model="formModel.tab_en"
+                v-model="formModel.tabEn"
                 :placeholder="t('beautyList.rules.inputEnglish')"
               />
 
@@ -155,9 +155,9 @@ defineExpose({
           </el-col>
 
           <el-col :span="8">
-            <el-form-item prop="tab_tr">
+            <el-form-item prop="tabTr">
               <el-input
-                v-model="formModel.tab_tr"
+                v-model="formModel.tabTr"
                 :placeholder="t('beautyList.rules.inputTurkish')"
               />
 
@@ -168,9 +168,9 @@ defineExpose({
           </el-col>
 
           <el-col :span="8">
-            <el-form-item prop="tab_ar">
+            <el-form-item prop="tabAr">
               <el-input
-                v-model="formModel.tab_ar"
+                v-model="formModel.tabAr"
                 :placeholder="t('beautyList.rules.inputArabic')"
               />
 
