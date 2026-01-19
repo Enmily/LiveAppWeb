@@ -155,20 +155,21 @@ const formatFormData = values => {
   const formData = { ...values }
 
   if (formData.resourceType === '1') {
+    // 素材：将 resourceNameMap 转换为驼峰命名字段
     for (const key in formData.resourceNameMap) {
       formData[`resource${key.charAt(0).toUpperCase() + key.slice(1)}`] = formData.resourceNameMap[key]
     }
-
+    // 素材使用 resourceSort，删除 sort
     delete formData.sort
   } else if (formData.resourceType === '0') {
+    // TAG：将 tabNameMap 转换为驼峰命名字段
     for (const key in formData.tabNameMap) {
       formData[`tab${key.charAt(0).toUpperCase() + key.slice(1)}`] = formData.tabNameMap[key]
     }
-
-    delete formData.resouceSort
+    // TAG 使用 sort，删除 resourceSort
+    delete formData.resourceSort
   }
 
-  formData.resouceSort = formData.resourceSort
   formData.useFlag = formData.useFlag ? 1 : 0
 
   // 添加 resourceId
@@ -180,7 +181,7 @@ const formatFormData = values => {
   formData.fileUrl = formData.fileList[0]?.url || ''
   formData.fileIconUrl = formData.fileIconList[0]?.url || ''
 
-  delete formData.resourceSort
+  // 删除临时字段
   delete formData.fileList
   delete formData.fileIconList
   delete formData.tagOptions
