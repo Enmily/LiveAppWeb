@@ -181,6 +181,12 @@ export interface NewUserListTableRow {
   vipLevel: number
   /** 系统版本 */
   sysVersion: string
+  /** ios 账号绑定 */
+  ios: string
+  /** google 账号绑定 */
+  google: string
+  /** facebook 账号绑定 */
+  facebook: string
 }
 
 export interface NewUserListSearchParams {

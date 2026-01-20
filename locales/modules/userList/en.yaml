@@ -58,3 +58,6 @@ userList:
       ip: IP
     binding:
       phone: Phone Number
+      google: Google Account
+      ios: Apple Account
+      facebook: Facebook Account

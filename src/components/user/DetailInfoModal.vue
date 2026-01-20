@@ -192,6 +192,18 @@ defineExpose({ open })
         <el-descriptions-item :label="t('userList.detail.binding.phone')">
           {{ formatValue(record?.mobile) }}
         </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.binding.google')">
+          {{ formatValue(record?.google) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.binding.ios')">
+          {{ formatValue(record?.ios) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.binding.facebook')">
+          {{ formatValue(record?.facebook) }}
+        </el-descriptions-item>
       </el-descriptions>
     </div>
 
