@@ -76,22 +76,50 @@ export const getPageConfig = () => {
       ]
     },
     {
-      label: t('vipManage.search.registerTime'),
-      prop: 'registerTime',
+      label: t('vipManage.search.country'),
+      prop: 'country'
+    },
+    // {
+    //   label: t('vipManage.search.registerTime'),
+    //   prop: 'registerTime',
+    //   valueType: 'date-picker',
+    //   colProps: {
+    //     md: 24,
+    //     lg: 12
+    //   },
+    //   fieldProps: {
+    //     type: 'datetimerange',
+    //     valueFormat: 'YYYY-MM-DD HH:mm:ss',
+    //     placeholder: t('vipManage.placeholders.registerTime')
+    //   }
+    // },
+    {
+      label: t('vipManage.search.svipEffectiveTime'),
+      prop: 'svipStartTime',
       valueType: 'date-picker',
       colProps: {
-        md: 24,
-        lg: 16
+        md: 16,
+        lg: 12
       },
       fieldProps: {
         type: 'datetimerange',
         valueFormat: 'YYYY-MM-DD HH:mm:ss',
-        placeholder: t('vipManage.placeholders.registerTime')
+        endPlaceholder: t('common.endTime'),
+        startPlaceholder: t('common.startTime')
       }
     },
     {
-      label: t('vipManage.search.country'),
-      prop: 'country'
+      label: t('vipManage.search.svipEffectiveStatus'),
+      prop: 'svipEffectiveStatus',
+      valueType: 'select',
+      options: [
+        { value: true, label: t('common.yes') },
+        { value: false, label: t('common.no') }
+      ]
+    },
+    {
+      label: t('vipManage.search.whatsapp'),
+      prop: 'whatsapp'
     }
   ]
 
@@ -106,6 +134,12 @@ export const getPageConfig = () => {
       label: t('vipManage.table.userId'),
       prop: 'idNum',
       fixed: 'left'
+    },
+    {
+      label: t('vipManage.table.whatsapp'),
+      prop: 'latestSvipUserInfo.whatsapp',
+      formatter: row => row.latestSvipUserInfo?.whatsapp || '-',
+      width: 120
     },
     { label: t('vipManage.table.nickname'), prop: 'nickname' },
     {
@@ -130,6 +164,27 @@ export const getPageConfig = () => {
         SVP_LEVEL_OPTIONS.find(item => item.value === row.vipLevel)?.label
     },
     {
+      label: t('vipManage.table.svipPointBalance'),
+      prop: 'svipPointBalance',
+      formatter: row => row.svipPointBalance?.toFixed(2) || '0'
+    },
+    {
+      label: t('vipManage.table.svipStartTime'),
+      minWidth: 120,
+      formatter: row => {
+        const startTime = row.svipStartTime || ''
+        const endTime = row.svipEndTime || ''
+
+        return `${startTime}-${endTime}`
+      }
+    },
+    {
+      label: t('vipManage.table.svipEffectiveStatus'),
+      prop: 'status',
+      formatter: row =>
+        row.svipEffectiveStatus ? t('common.yes') : t('common.no')
+    },
+    {
       label: t('vipManage.table.promotionType'),
       prop: 'promotionType',
       formatter: row => {
@@ -143,12 +198,24 @@ export const getPageConfig = () => {
       }
     },
     {
-      label: t('vipManage.table.promotionTime'),
-      prop: 'promotionTime'
+      label: t('vipManage.table.interveneEndTime'),
+      prop: 'interveneEndTime',
+      formatter: row => {
+        const startTime = row.interveneStartTime || ''
+        const endTime = row.interveneEndTime || ''
+
+        return `${startTime}-${endTime}`
+      }
     },
     {
-      label: t('vipManage.table.interveneEndTime'),
-      prop: 'interveneEndTime'
+      label: t('vipManage.table.status'),
+      prop: 'status',
+      formatter: row => {
+        if (row.status === 1) {
+          return t('status.effective')
+        }
+        return t('status.expired')
+      }
     },
     {
       label: t('vipManage.table.updateBy'),
@@ -160,19 +227,22 @@ export const getPageConfig = () => {
     },
     { label: t('vipManage.table.remake'), prop: 'remake' },
     {
-      label: '生效状态',
-      prop: 'status',
-      formatter: row => {
-        if (row.status === 1) {
-          return '生效'
-        }
-        return '失效'
-      }
+      label: t('vipManage.table.info'),
+      prop: 'latestSvipUserInfo.externalIdentity',
+      slot: 'info',
+      minWidth: 160
+    },
+    {
+      label: t('vipManage.table.screenshots'),
+      prop: 'latestSvipUserInfo.screenshots',
+      slot: 'screenshots',
+      minWidth: 180
     },
     {
       label: t('vipManage.table.operation'),
       fixed: 'right',
-      slot: 'operation'
+      slot: 'operation',
+      minWidth: 200
     }
   ]
 

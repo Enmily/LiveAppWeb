@@ -4,6 +4,7 @@ import type {
   FamilyMemberRankListReqParams,
   FamilyMemberRankListResp
 } from '@/views/familyLevelList/type'
+import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 
 /**
@@ -18,6 +19,19 @@ export const getFamilyLevelList = (data: FamilyLevelListReqParams) =>
     }
   )
 
+export const exportFamilyLevelList = (data: FamilyLevelListReqParams) =>
+  http
+    .request(
+      'post',
+      '/api/teamManage/team-rank/export',
+      { data },
+      { responseType: 'blob' }
+    )
+    .then((res: Blob) => {
+      // 处理文件下载
+      downloadBlob(res, '家族等级榜单.xls')
+    })
+
 /**
  * 查询团队内成员排名
  */
@@ -29,3 +43,18 @@ export const getFamilyMemberRankList = (data: FamilyMemberRankListReqParams) =>
       data
     }
   )
+
+export const exportFamilyMemberRankList = (
+  data: FamilyMemberRankListReqParams
+) =>
+  http
+    .request(
+      'post',
+      '/api/teamManage/team-member-rank/export',
+      { data },
+      { responseType: 'blob' }
+    )
+    .then((res: Blob) => {
+      // 处理文件下载
+      downloadBlob(res, '团队内排名.xls')
+    })
