@@ -135,6 +135,8 @@ export interface NewUserListTableRow {
   countryCode: string
   /** 创建时间 */
   createTime: string
+  /** 设备ID */
+  deviceId: string
   /** 金币余额 */
   gold: number
   headUrl: string | null
@@ -167,7 +169,7 @@ export interface NewUserListTableRow {
   regionCode: string
   /** 注册时间 */
   registerTime: string
-  /** 设备号 */
+  /** 注册ID */
   registrationId: string
   salt: string
   /** 性别 */

@@ -166,7 +166,7 @@ defineExpose({ open })
         <el-descriptions-item
           :label="t('userList.detail.device.registrationId')"
         >
-          {{ formatValue(record?.registrationId) }}
+          {{ formatValue(record?.deviceId) }}
         </el-descriptions-item>
 
         <el-descriptions-item :label="t('userList.detail.device.platform')">
