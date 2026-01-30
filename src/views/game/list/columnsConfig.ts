@@ -23,10 +23,21 @@ export const getSearchColumns = (): SearchColumns => [
     prop: 'status',
     valueType: 'select',
     options: getStatusOptions()
+  },
+  {
+    label: t('game.list.gameType'),
+    prop: 'type',
+    valueType: 'select',
+    options: getGameTypeListOptions()
+  },
+  {
+    label: t('common.country'),
+    prop: 'countryCodeList',
+    hasLabel: false
   }
 ]
 
-const getServiceProviderOptions = () => [
+export const getServiceProviderOptions = () => [
   {
     label: t('game.list.serviceProviders.baishun'),
     value: GameServiceProviderEnum.BAISHUN
@@ -37,9 +48,20 @@ const getServiceProviderOptions = () => [
   }
 ]
 
-const getStatusOptions = () => [
+export const getStatusOptions = () => [
   { label: t('game.list.online'), value: GameStatus.ON },
   { label: t('game.list.offline'), value: GameStatus.OFF }
+]
+
+export const getGameTypeListOptions = () => [
+  {
+    label: t('game.list.multiRoomGame'),
+    value: 2
+  },
+  {
+    label: t('game.list.normalGame'),
+    value: 1
+  }
 ]
 
 export const getTableColumns = (): TableColumnList => [
@@ -68,6 +90,22 @@ export const getTableColumns = (): TableColumnList => [
 
       return gameTypeMap[row.gameType]
     }
+  },
+  {
+    label: t('game.list.gameType'),
+    prop: 'type',
+    width: 100,
+    formatter: (row: GameListItem) => {
+      const gameTypeMap = optionArrayToMap(getGameTypeListOptions())
+
+      return gameTypeMap[row.type]
+    }
+  },
+  {
+    label: t('game.list.country'),
+    prop: 'countryList',
+    width: 100,
+    formatter: row => row.countryList?.join(',')
   },
   {
     label: t('game.list.previewUrl'),

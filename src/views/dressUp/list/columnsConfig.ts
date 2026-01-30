@@ -22,6 +22,10 @@ export const getDressTagTypeOptions = () => [
     value: DressTagTypeEnum.FIRST_CHARGE
   },
   {
+    label: t('dressUp.list.tagTypes.family'),
+    value: DressTagTypeEnum.FAMILY
+  },
+  {
     label: t('dressUp.list.tagTypes.other'),
     value: DressTagTypeEnum.OTHER
   }
@@ -47,6 +51,18 @@ export const getDressTypeOptions = () => [
   {
     label: t('dressUp.list.types.entranceBanner'),
     value: DressTypeEnum.ENTRANCE_BANNER
+  },
+  {
+    label: t('dressUp.list.types.roomBackground'),
+    value: DressTypeEnum.ROOM_BACKGROUND
+  },
+  {
+    label: t('dressUp.list.types.liveRoomBorder'),
+    value: DressTypeEnum.LIVEROOM_BORDER
+  },
+  {
+    label: t('dressUp.list.types.videoBorder'),
+    value: DressTypeEnum.VIDEO_BORDER
   }
 ]
 

@@ -20,6 +20,7 @@ export interface GameListSearchParams {
   gameType?: GameServiceProviderEnum
   /** 状态 */
   status?: GameStatus
+  countryList?: string[]
 }
 
 export interface GameListParams extends GameListSearchParams {
@@ -28,6 +29,7 @@ export interface GameListParams extends GameListSearchParams {
 }
 
 export interface GameListItem {
+  type: string
   id: string
   /** 游戏名称 */
   name: string
@@ -57,9 +59,11 @@ export interface GameListItem {
   status: GameStatus
   /** 排序 */
   sort: number
+  countryList: string[]
 }
 
 export interface GameAddFormData {
+  type: string
   /** 游戏名称 */
   name: string
   /** 预览地址 */
@@ -80,6 +84,7 @@ export interface GameAddFormData {
   status: GameStatus
   /** 排序 */
   sort?: number
+  countryList?: string[]
 }
 
 export interface GameEditFormData extends GameAddFormData {

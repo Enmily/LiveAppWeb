@@ -79,7 +79,7 @@ export function useTable<TParams = any, TData = any>(
     searchParams = ref<TParams>(Object.create(null)),
     paginationConfig = {},
     immediate = true,
-    filterValidValues = [0],
+    filterValidValues = [0, false],
     loadingConfig: outerLoadingConfig = {},
     headerCellStyle: outerHeaderCellStyle = {},
     onSuccess,

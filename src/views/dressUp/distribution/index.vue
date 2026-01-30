@@ -1,8 +1,14 @@
 <script setup lang="ts">
-import { type DistributionSearchParams, TypeEnum } from './types'
+import {
+  DistributionItem,
+  type DistributionSearchParams,
+  StatusEnum,
+  TypeEnum
+} from './types'
 import {
   batchAddDistribution,
-  getDistributionList
+  getDistributionList,
+  revoke
 } from '@/api/dressUp/distribution'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
@@ -99,6 +105,21 @@ const batchAdd: UploadRequestHandler = async options => {
     uploadRef.value.clearFiles()
   }
 }
+
+const handleRevoke = async (row: DistributionItem<TypeEnum>) => {
+  try {
+    await revoke([row.id])
+    message(t('tips.operateSuccess'), {
+      type: 'success'
+    })
+    await fetchData()
+  } catch (error) {
+    console.error(error)
+    message(error.msg, {
+      type: 'error'
+    })
+  }
+}
 </script>
 
 <template>
@@ -193,6 +214,25 @@ const batchAdd: UploadRequestHandler = async options => {
 
                 <span v-else>-</span>
               </div>
+            </template>
+
+            <template #operation="{ row }">
+              <el-popconfirm
+                :title="$t('dressUp.distribution.tips.revoke')"
+                placement="top"
+                :confirm-button-text="t('buttons.confirm')"
+                :cancel-button-text="t('buttons.cancel')"
+                @confirm="handleRevoke(row)"
+              >
+                <template #reference>
+                  <el-button
+                    type="text"
+                    :disabled="row.status === StatusEnum.REVOKED"
+                  >
+                    {{ $t('dressUp.distribution.buttons.revoke') }}
+                  </el-button>
+                </template>
+              </el-popconfirm>
             </template>
           </PureTable>
         </template>

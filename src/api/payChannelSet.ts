@@ -66,9 +66,15 @@ export interface PostPayChannelSetDoRequest {
    */
   setId?: number
   /**
+   * 渠道套餐订单号
+   */
+  orderNo?: string
+  /**
    * 审批结果 1通过 2拒绝
    */
   approvalComments?: number
+  userName?: string
+  userRoleList?: string[]
 }
 
 /**
@@ -138,11 +144,11 @@ export const postPayChannelSetDo = makeRequest<
   PostPayChannelSetDoRequestConfig
 >(postPayChannelSetDoRequestConfig)
 
-const mockUrl_0_0_2_0 = 'https://yapi.test.4dim.ai/mock/52' as any
-const devUrl_0_0_2_0 = '' as any
-const prodUrl_0_0_2_0 = '' as any
-const prodPrefix_0_0_2_0 = undefined as any
-const dataKey_0_0_2_0 = undefined as any
+const mockUrl_0_0_0_0 = 'https://yapi.test.4dim.ai/mock/52' as any
+const devUrl_0_0_0_0 = '' as any
+const prodUrl_0_0_0_0 = '' as any
+const prodPrefix_0_0_0_0 = undefined as any
+const dataKey_0_0_0_0 = undefined as any
 
 /**
  * 接口 [分页查询支付渠道套餐列表↗](https://yapi.test.4dim.ai/project/52/interface/api/3565) 的 **请求类型**
@@ -254,6 +260,10 @@ export interface PostPayChannelSetPageResponse {
        */
       subPayChannelId?: number
       /**
+       * 支付渠道类型 3: 苹果，4: Google，99: 币商，5: coda，6: haipay
+       */
+      payType?: number
+      /**
        * 关联白名单id
        */
       whiteUserId?: string
@@ -289,6 +299,14 @@ export interface PostPayChannelSetPageResponse {
        * 子渠道名称
        */
       subChannelName?: string
+      /**
+       * 审核表最新version
+       */
+      version?: number
+      /**
+       * 渠道套餐展示国家
+       */
+      country?: string
       /**
        * 渠道套餐展示国家列表
        */
@@ -337,7 +355,11 @@ export interface PostPayChannelSetPageResponse {
         /**
          * 主键ID
          */
-        id?: number
+        id?: string
+        /**
+         * 主键ID 给前端展示使用
+         */
+        idStr?: string
         /**
          * 套餐ID
          */
@@ -429,15 +451,15 @@ type PostPayChannelSetPageRequestConfig = Readonly<
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/page`
  */
 const postPayChannelSetPageRequestConfig: PostPayChannelSetPageRequestConfig = {
-  mockUrl: mockUrl_0_0_2_0,
-  devUrl: devUrl_0_0_2_0,
-  prodUrl: prodUrl_0_0_2_0,
-  prodPrefix: prodPrefix_0_0_2_0,
+  mockUrl: mockUrl_0_0_0_0,
+  devUrl: devUrl_0_0_0_0,
+  prodUrl: prodUrl_0_0_0_0,
+  prodPrefix: prodPrefix_0_0_0_0,
   path: '/kiti-wallet/api/admin/payChannel/set/page',
   method: Method.POST,
   requestBodyType: RequestBodyType.json,
   responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_2_0,
+  dataKey: dataKey_0_0_0_0,
   paramNames: [],
   queryNames: [],
   requestDataOptional: false,
@@ -553,15 +575,15 @@ type PostPayChannelSetExportRequestConfig = Readonly<
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/export`
  */
 const postPayChannelSetExportRequestConfig: PostPayChannelSetExportRequestConfig = {
-  mockUrl: mockUrl_0_0_2_0,
-  devUrl: devUrl_0_0_2_0,
-  prodUrl: prodUrl_0_0_2_0,
-  prodPrefix: prodPrefix_0_0_2_0,
+  mockUrl: mockUrl_0_0_0_0,
+  devUrl: devUrl_0_0_0_0,
+  prodUrl: prodUrl_0_0_0_0,
+  prodPrefix: prodPrefix_0_0_0_0,
   path: '/kiti-wallet/api/admin/payChannel/set/export',
   method: Method.POST,
   requestBodyType: RequestBodyType.json,
   responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_2_0,
+  dataKey: dataKey_0_0_0_0,
   paramNames: [],
   queryNames: [],
   requestDataOptional: false,
@@ -587,9 +609,9 @@ export const postPayChannelSetExport = makeRequest<
  */
 export interface PostPayChannelSetDetailRequest {
   /**
-   * 单个字段的id入参可以直接用这个,免去造太多奇奇怪怪的类
+   * 套餐订单号
    */
-  id?: string
+  orderNo?: string
 }
 
 /**
@@ -634,7 +656,11 @@ export interface PostPayChannelSetDetailResponse {
       /**
        * 主键ID
        */
-      id?: number
+      id?: string
+      /**
+       * 主键ID 给前端展示使用
+       */
+      idStr?: string
       /**
        * 套餐ID
        */
@@ -703,7 +729,11 @@ export interface PostPayChannelSetDetailResponse {
       /**
        * 主键ID
        */
-      id?: number
+      id?: string
+      /**
+       * 主键ID 给前端展示使用
+       */
+      idStr?: string
       /**
        * 套餐ID
        */
@@ -794,15 +824,15 @@ type PostPayChannelSetDetailRequestConfig = Readonly<
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/detail`
  */
 const postPayChannelSetDetailRequestConfig: PostPayChannelSetDetailRequestConfig = {
-  mockUrl: mockUrl_0_0_2_0,
-  devUrl: devUrl_0_0_2_0,
-  prodUrl: prodUrl_0_0_2_0,
-  prodPrefix: prodPrefix_0_0_2_0,
+  mockUrl: mockUrl_0_0_0_0,
+  devUrl: devUrl_0_0_0_0,
+  prodUrl: prodUrl_0_0_0_0,
+  prodPrefix: prodPrefix_0_0_0_0,
   path: '/kiti-wallet/api/admin/payChannel/set/detail',
   method: Method.POST,
   requestBodyType: RequestBodyType.json,
   responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_2_0,
+  dataKey: dataKey_0_0_0_0,
   paramNames: [],
   queryNames: [],
   requestDataOptional: false,
@@ -913,15 +943,15 @@ type PostPayChannelSetGetUsdExchangeRequestConfig = Readonly<
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/getUsdExchange`
  */
 const postPayChannelSetGetUsdExchangeRequestConfig: PostPayChannelSetGetUsdExchangeRequestConfig = {
-  mockUrl: mockUrl_0_0_2_0,
-  devUrl: devUrl_0_0_2_0,
-  prodUrl: prodUrl_0_0_2_0,
-  prodPrefix: prodPrefix_0_0_2_0,
+  mockUrl: mockUrl_0_0_0_0,
+  devUrl: devUrl_0_0_0_0,
+  prodUrl: prodUrl_0_0_0_0,
+  prodPrefix: prodPrefix_0_0_0_0,
   path: '/kiti-wallet/api/admin/payChannel/set/getUsdExchange',
   method: Method.POST,
   requestBodyType: RequestBodyType.json,
   responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_2_0,
+  dataKey: dataKey_0_0_0_0,
   paramNames: [],
   queryNames: [],
   requestDataOptional: false,
@@ -962,6 +992,10 @@ export interface PostPayChannelSetAddAndUpdateRequest {
    * 子渠道ID
    */
   subPayChannelId?: number
+  /**
+   * 支付渠道类型 3: 苹果，4: Google，99: 币商，5: coda，6: haipay
+   */
+  payType?: number
   /**
    * 关联白名单id
    */
@@ -1032,7 +1066,11 @@ export interface PostPayChannelSetAddAndUpdateRequest {
     /**
      * 主键ID
      */
-    id?: number
+    id?: string
+    /**
+     * 主键ID 给前端展示使用
+     */
+    idStr?: string
     /**
      * 套餐ID
      */
@@ -1155,15 +1193,15 @@ type PostPayChannelSetAddAndUpdateRequestConfig = Readonly<
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/addAndUpdate`
  */
 const postPayChannelSetAddAndUpdateRequestConfig: PostPayChannelSetAddAndUpdateRequestConfig = {
-  mockUrl: mockUrl_0_0_2_0,
-  devUrl: devUrl_0_0_2_0,
-  prodUrl: prodUrl_0_0_2_0,
-  prodPrefix: prodPrefix_0_0_2_0,
+  mockUrl: mockUrl_0_0_0_0,
+  devUrl: devUrl_0_0_0_0,
+  prodUrl: prodUrl_0_0_0_0,
+  prodPrefix: prodPrefix_0_0_0_0,
   path: '/kiti-wallet/api/admin/payChannel/set/addAndUpdate',
   method: Method.POST,
   requestBodyType: RequestBodyType.json,
   responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_2_0,
+  dataKey: dataKey_0_0_0_0,
   paramNames: [],
   queryNames: [],
   requestDataOptional: false,
@@ -1250,15 +1288,15 @@ type PostPayChannelSetGetPayChannelConfigRequestConfig = Readonly<
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/getPayChannelConfig`
  */
 const postPayChannelSetGetPayChannelConfigRequestConfig: PostPayChannelSetGetPayChannelConfigRequestConfig = {
-  mockUrl: mockUrl_0_0_2_0,
-  devUrl: devUrl_0_0_2_0,
-  prodUrl: prodUrl_0_0_2_0,
-  prodPrefix: prodPrefix_0_0_2_0,
+  mockUrl: mockUrl_0_0_0_0,
+  devUrl: devUrl_0_0_0_0,
+  prodUrl: prodUrl_0_0_0_0,
+  prodPrefix: prodPrefix_0_0_0_0,
   path: '/kiti-wallet/api/admin/payChannel/set/getPayChannelConfig',
   method: Method.POST,
   requestBodyType: RequestBodyType.none,
   responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_2_0,
+  dataKey: dataKey_0_0_0_0,
   paramNames: [],
   queryNames: [],
   requestDataOptional: true,

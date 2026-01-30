@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { formatToken, getToken } from '@/utils/auth'
 import AxiosUpload from '@/components/common/AxiosUpload.vue'
 import { message } from '@/utils/message'
@@ -9,6 +9,7 @@ import { useUserStoreHook } from '@/store/modules/user'
 import BatchUploadPreviewModal from './BatchUploadPreviewModal.vue'
 
 import { getDefaultGoldTypeOptions, getIdTypeOptions } from '../pageConfig'
+import { CurrencyType } from '../types'
 
 const props = defineProps<{
   fetchData: () => void
@@ -25,9 +26,6 @@ const formModel = ref({
   currencyType: undefined,
   idType: 1
 })
-
-// 屏蔽批量发放的团队发放
-const idTypeOptions = computed(() => [getIdTypeOptions()[0]])
 
 const formRules: ElFormRules = {
   currencyType: [
@@ -61,16 +59,43 @@ const handleUploadSuccess = response => {
 }
 
 const selectOption = computed(() => {
-  if (userStore.user.roles?.includes('hrPerson')) {
-    return [
-      {
-        label: t('goldTransactionTask.goldType.integral'),
-        value: 2
-      }
-    ]
+  const isHr = userStore.user.roles?.includes('hrPerson')
+  const idType = formModel.value.idType
+  let options = getDefaultGoldTypeOptions()
+
+  // idType=2 屏蔽 POINT 与 MERCHANT_GOLD
+  if (idType === 2) {
+    options = options.filter(
+      o =>
+        o.value !== CurrencyType.POINT && o.value !== CurrencyType.MERCHANT_GOLD
+    )
   }
-  return getDefaultGoldTypeOptions()
+
+  // hrPerson 仅可选择积分；若 idType=2，则无可选项
+  if (isHr) {
+    return idType === 2
+      ? []
+      : [
+          {
+            label: t('goldTransactionTask.goldType.integral'),
+            value: CurrencyType.POINT
+          }
+        ]
+  }
+
+  return options
 })
+
+watch(
+  () => formModel.value.idType,
+  () => {
+    const allowed = selectOption.value.map(o => o.value)
+
+    if (!allowed.includes(formModel.value.currencyType as any)) {
+      formModel.value.currencyType = undefined
+    }
+  }
+)
 
 const handleUploadError = (error: any) => {
   uploadLoading.value = false
@@ -144,7 +169,7 @@ defineExpose({
         >
           <el-select v-model="formModel.idType">
             <el-option
-              v-for="item in idTypeOptions"
+              v-for="item in getIdTypeOptions()"
               :key="item.value"
               :label="item.label"
               :value="item.value"

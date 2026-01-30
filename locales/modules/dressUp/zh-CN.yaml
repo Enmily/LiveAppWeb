@@ -16,6 +16,9 @@ dressUp:
       medal: 勋章
       avatarFrame: 头像框
       entranceBanner: 进场横幅
+      roomBackground: 房间背景
+      liveRoomBorder: 直播间边框
+      videoBorder: 视频边框
 
     # 标签类型
     tagTypes:
@@ -23,6 +26,7 @@ dressUp:
       svip: SVIP
       rank: 榜单
       firstCharge: 首充
+      family: 家族
       other: 其他
 
     # 提示信息
@@ -127,6 +131,9 @@ dressUp:
       duration: 限时
     effectiveDays: 生效天数
     itemNum: 数量
+    status:
+      granted: 已发放
+      revoked: 已收回
     createBy: 操作人
 
     modal:
@@ -139,6 +146,9 @@ dressUp:
         label: 关联名单
         placeholder: 请选择关联名单
         tip: 发放名单用户以本次发放时名单包含的用户为准，若后续名单更新，新增的用户并不会跟随本次发放获得物品，减少的用户也不会被收回物品
+      systemMessages:
+        label: 系统消息（非必填)
+        placeholder: 填写向用户发放的系统消息文案
 
     # 大类选项
     types:
@@ -154,12 +164,16 @@ dressUp:
     buttons:
       template: 模版
       viewId: 查看ID
+      revoke: 收回
 
     errors:
       distributionFailed: 发放失败
       readFileFailed: 读取文件失败
       hasEmptyField: 请填写完整信息
       hasEmptyUserIds: 请填写用户ID或关联名单
+
+    tips:
+      revoke: 确认收回吗？
 
     packageGiftList:
       title: 礼物包裹列表
