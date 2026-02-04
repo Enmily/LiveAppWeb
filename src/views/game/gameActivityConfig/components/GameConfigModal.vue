@@ -78,35 +78,6 @@ const setGameIdToFetch = (gameId: string | string[][]) =>
     return gameId[0][0]
   }
 
-const setGameListToFetch = (gameId: string[][]) =>
-  // 游戏组子游戏列表（slot_type=2 多选 时使用
-  gameId.map(item => {
-    const firstChild = gameTreeList.value?.find(g => g.id === item[0])
-    const secondChild = firstChild?.children?.find(g => g.id === item[1])
-
-    return secondChild?.children?.find(g => g.id === item[2])?.id
-  })
-/**
- * 从接口中返回的单个gameId找到父节点和根节点，回显到表单
- */
-const getGameListFromDetail = (gameIds: string[]) => {
-  const res = []
-
-  for (let i = 0; i < gameIds.length; i++) {
-    const gameId = gameIds[i]
-    const game = gameTreeMap.get(gameId)
-    const ids = [gameId]
-    let current = game
-
-    while (current.parentId) {
-      ids.unshift(current.parentId)
-      current = gameTreeMap.get(current.parentId)
-    }
-    res.push(ids)
-  }
-  return res
-}
-
 const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
   visible.value = true
   type.value = modalType
@@ -137,7 +108,7 @@ const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
             ...gameItem,
             gameId:
               gameItem.slotType === GameSlotType.Group
-                ? getGameListFromDetail(gameItem.slotItems || [])
+                ? gameItem.slotItems
                 : gameItem.gameId,
             rushTime: [gameItem.rankingStart, gameItem.rankingEnd],
             calendarGameRewards: gameItem.calendarGameRewards || []
@@ -198,10 +169,7 @@ const handleConfirm = async () => {
         g.slotType === GameSlotType.Group
           ? undefined
           : setGameIdToFetch(g.gameId),
-      slotItems:
-        g.slotType === GameSlotType.Group
-          ? setGameListToFetch(g.gameId)
-          : undefined,
+      slotItems: g.slotType === GameSlotType.Group ? g.gameId : undefined,
       rankingStart: normalizeHourString(
         Array.isArray(g.rushTime) ? g.rushTime[0] : g.rankingStart
       ),
