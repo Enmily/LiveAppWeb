@@ -12,7 +12,11 @@ const error = ref('')
 const expiresAt = ref<number | null>(null)
 const refreshTimer = ref<number | null>(null)
 
-const METABASE_SITE_URL = 'https://kiti-web-node.4dim.ai'
+// node服接口（弃用）
+const METABASE_SITE_NODE_URL = 'https://kiti-web-node.4dim.ai'
+// Java服接口
+const METABASE_SITE_JAVA_URL =
+  'https://operation-manage.test.4dim.ai/kiti-newadmin/api/metabase'
 
 const route = useRoute()
 const dashboardId = computed(() => {
@@ -25,7 +29,7 @@ const dashboardId = computed(() => {
 const generateEmbedUrl = async () => {
   try {
     const response = await fetch(
-      `${METABASE_SITE_URL}/iframe/metabase?dashboard=${dashboardId.value}`,
+      `${METABASE_SITE_JAVA_URL}/iframe?dashboard=${dashboardId.value}`,
       {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' }
