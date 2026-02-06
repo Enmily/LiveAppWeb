@@ -12,7 +12,7 @@ import { http } from '@/utils/http'
 
 /**
  * 获取用户列表
- * @deprecated 改用fetchUserList
+ * @deprecated 改用 fetchUserList
  * */
 export const getListData = (data: UserListSearchParams) =>
   http.request<ApiBaseResponse<BaseListResponse<UserListTableRow>>>(
