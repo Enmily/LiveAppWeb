@@ -1,5 +1,7 @@
 import type {
   ModesItem,
+  NewUserListSearchParams,
+  NewUserListTableRow,
   UserLevel,
   UserListSearchParams,
   UserListTableRow,
@@ -8,13 +10,25 @@ import type {
 import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 
-/** 获取用户列表 */
+/**
+ * 获取用户列表
+ * @deprecated 改用 fetchUserList
+ * */
 export const getListData = (data: UserListSearchParams) =>
   http.request<ApiBaseResponse<BaseListResponse<UserListTableRow>>>(
     'get',
     'zhongben-admin/user/user/list',
     {
       params: data
+    }
+  )
+
+export const fetchUserList = (data: NewUserListSearchParams) =>
+  http.request<ApiBaseResponse<BaseListResponse<NewUserListTableRow>>>(
+    'post',
+    '/api/auth/kiti-user/list',
+    {
+      data
     }
   )
 

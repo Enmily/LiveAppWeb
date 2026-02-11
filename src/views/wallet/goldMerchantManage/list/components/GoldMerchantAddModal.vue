@@ -20,8 +20,8 @@ import {
 } from './paramsConfig'
 import CountrySelect from './CountrySelect.vue'
 import { MerchantTypeEnum } from '../types'
+import { fetchUserList } from '@/api/userList'
 import { getColumnsConfig } from './columnsConfig'
-import { getListData } from '@/api/userList'
 import { getSearchColumns as goldMerchantSearchColumns } from '../columnsConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -484,7 +484,7 @@ defineExpose({
         :search-columns="userSearchColumns()"
         :table-columns="userTableColumns"
         :search-params="userSearchParamsConfig.searchParams"
-        :fetch-api="getListData"
+        :fetch-api="fetchUserList as any"
         @confirm="handleSelectUser"
       >
         <template #avatar="{ row }">

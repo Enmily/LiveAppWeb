@@ -1,0 +1,63 @@
+userList:
+  title: User List
+  platform:
+    android: Android
+    ios: iOS
+  buttons:
+    setVip: Set User VIP
+    more: More...
+    detail: Details
+    handle: Handle
+    configLevel: Configure Level
+    editSex: Change Gender
+    editSuperior: Change Superior
+    editEmail: Edit Email
+    phoneExemption: Phone Exemption
+    close: Close
+  placeholders:
+    min: Min
+    max: Max
+  columns:
+    index: No.
+    memberId: Member ID
+    userId: User ID
+    nickname: Nickname
+    avatar: Avatar
+    region: Region
+    country: Country
+    lastLoginTime: Last Login Time
+  messages:
+    downloadFailed: File download failed
+  common:
+    none: None
+    unknown: Unknown
+  detail:
+    title: Details
+    sections:
+      basic: Basic Info
+      device: Device Info
+      binding: Account Binding Info
+    labels:
+      nickname: Nickname
+      avatar: Avatar
+      sex: Gender
+      age: Age
+      registerTime: Registration Time
+      region: Region
+      country: Country
+      svipLevel: SVIP Level
+      unionName: Union Nickname
+      status: Status
+      pointsBalance: Points Balance
+      goldBalance: Gold Balance
+    device:
+      appVersion: App Version
+      sysVersion: System Version
+      registrationId: Device ID
+      platform: Device Type
+      ip: IP
+    binding:
+      phone: Phone Number
+      google: Google Account
+      ios: Apple Account
+      facebook: Facebook Account

@@ -68,6 +68,7 @@ common:
   editFailed: Modification failed
   editSuccess: Modification successful
   effectivePeriod: Effective period
+  email: Email
   endTime: End Time
   female: Female
   fileDownloadFailed: File Download Failed
@@ -96,6 +97,7 @@ common:
   rechargeNum: Recharge Num
   region: Region
   regions: Regions
+  registerDevice: Device ID
   registerTime: Register Time
   remark: Remark
   select: Select

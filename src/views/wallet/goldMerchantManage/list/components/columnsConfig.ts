@@ -74,7 +74,7 @@ export const getColumnsConfig = () => {
     },
     {
       label: t('common.credits'),
-      prop: 'goldBean',
+      prop: 'points',
       width: 100
     },
     {

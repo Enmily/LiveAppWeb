@@ -122,6 +122,94 @@ export interface UserListSearchParams {
   notId?: string
 }
 
+export interface NewUserListTableRow {
+  /** APP版本 */
+  appVersion: string | null
+  /** 头像URL */
+  avatar: string
+  /** 头像状态 */
+  avatarStatus: number
+  /** 生日日期 */
+  birthday: string
+  /** 国家码 */
+  countryCode: string
+  /** 创建时间 */
+  createTime: string
+  /** 设备ID */
+  deviceId: string
+  /** 金币余额 */
+  gold: number
+  headUrl: string | null
+  /** 用户长ID */
+  id: string
+  /** 用户短ID */
+  idNum: string
+  infoStep: number
+  /** 邀请码 */
+  inviteCode: string
+  /** ip地址 */
+  ip: string | null
+  /** 最后登录时间 */
+  lastLoginTime: string
+  /** 手机号 */
+  mobile: string
+  /** 加密后的手机号 */
+  mobileEncrypt: string
+  /** 昵称 */
+  nickname: string
+  /** 在线状态 */
+  onlineFlag: number
+  /** 密码 */
+  password: string
+  /** 设备平台 1是安卓 2是苹果 */
+  platform: number | null
+  /** 积分余额 */
+  points: number
+  /** 区域码 */
+  regionCode: string
+  /** 注册时间 */
+  registerTime: string
+  /** 注册ID */
+  registrationId: string
+  salt: string
+  /** 性别 */
+  sex: number
+  /** 状态 */
+  status: number
+  /** 工会昵称 */
+  unionName: string
+  updateTime: string
+  /** VIP等级 */
+  vipLevel: number
+  /** 系统版本 */
+  sysVersion: string
+  /** ios 账号绑定 */
+  ios: string
+  /** google 账号绑定 */
+  google: string
+  /** facebook 账号绑定 */
+  facebook: string
+}
+
+export interface NewUserListSearchParams {
+  req: {
+    status?: string
+    minAge?: number | null
+    maxAge?: number | null
+    name?: string
+    age?: number | null
+    endTime?: string[]
+    idNum?: string
+    nickname?: string
+    realName?: string
+    mobile?: string
+    notId?: string
+    registerDevice?: string
+  }
+  pageNo?: number
+  pageSize?: number
+}
+
 export interface VipInfo {
   id: string
   vipTitle: string

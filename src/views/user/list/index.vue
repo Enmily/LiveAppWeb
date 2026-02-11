@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
-import type { UserListSearchParams, UserListTableRow } from './types'
-import { downloadFile, getListData } from '@/api/userList'
-import { getSearchColumns, tableColumns } from './columnsConfig'
-import { onMounted, provide, reactive, ref } from 'vue'
+import { provide, ref } from 'vue'
+
+import type { NewUserListSearchParams, NewUserListTableRow } from './types'
+import { downloadFile, fetchUserList } from '@/api/userList'
+import { getSearchColumns, getTableColumns } from './columnsConfig'
+import type { PaginationProps } from '@pureadmin/table'
+import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
+import { useTable } from '@/hooks/useTable'
+
 import DealFormModal from '@/components/user/DealFormModal.vue'
 import DetailInfoModal from '@/components/user/DetailInfoModal.vue'
 import SetPhoneExemptionModal from '@/components/user/SetPhoneExemptionModal.vue'
@@ -12,8 +17,6 @@ import SetUserDistributionModal from '@/components/user/SetUserDistributionModal
 import SetUserEmailModal from '@/components/user/SetUserEmailModal.vue'
 import SetUserLevelModal from '@/components/user/SetUserLevelModal.vue'
 import SetUserVipModal from '@/components/user/SetUserVipModal.vue'
-import { message } from '@/utils/message'
-import { t } from '@/plugins/i18n'
 
 defineOptions({
   name: 'UserManageList'
@@ -29,33 +32,8 @@ const setEmailRef = ref<typeof SetUserEmailModal>()
 const setPhoneExemptionRef = ref<typeof SetPhoneExemptionModal>()
 const detailInfoRef = ref<typeof DetailInfoModal>()
 
-const tableData = ref([])
-const loading = ref(false)
-const loadingConfig = reactive<LoadingConfig>({
-  text: 'Loading...',
-  background: 'rgba(240, 240, 240, 0.5)'
-})
-
-const multipleSelection = ref<UserListTableRow[]>([])
-
-const pagination = reactive<PaginationProps>({
-  currentPage: 1,
-  pageSize: 20,
-  pageSizes: [20, 40, 60, 100],
-  total: 0,
-  align: 'right',
-  background: true,
-  size: 'default'
-})
-const onPageChange = (page: number) => {
-  pagination.currentPage = page
-  fetchData()
-}
-const onPageSizeChange = (val: number) => {
-  pagination.pageSize = val
-  fetchData()
-}
-const onSelectionChange = (rows: UserListTableRow[]) => {
+const multipleSelection = ref<NewUserListTableRow[]>([])
+const onSelectionChange = (rows: NewUserListTableRow[]) => {
   multipleSelection.value = rows
 }
 const clearSelection = () => {
@@ -63,46 +41,56 @@ const clearSelection = () => {
   tableRef.value.getTableRef().clearSelection()
 }
 
-const searchForm = ref<UserListSearchParams>({
-  status: null,
-  minAge: null,
-  maxAge: null
+const searchForm = ref<NewUserListSearchParams>({
+  req: {}
 })
 
-const fetchData = async () => {
-  loading.value = true
-  const params = {
-    ...searchForm.value,
-    startRegisterTime: searchForm.value?.endTime?.[0],
-    endRegisterTime: searchForm.value?.endTime?.[1],
-    pageNo: pagination.currentPage,
-    pageSize: pagination.pageSize
-  }
-
-  delete params.endTime
-
-  try {
-    const res = await getListData(params)
-
-    tableData.value = res.result.records || []
-    pagination.total = res.result.total || 0
-  } catch (e) {
-    console.error(e)
-    message('查询失败', { type: 'error' })
-  } finally {
-    loading.value = false
-  }
+type UserListQueryParams = NewUserListSearchParams & {
+  startRegisterTime?: string
+  endRegisterTime?: string
 }
+
+const handleFormatParams = (
+  params: NewUserListSearchParams,
+  pagination?: PaginationProps
+): UserListQueryParams => {
+  const paramsVal: UserListQueryParams = {
+    ...params,
+    startRegisterTime: params?.req.endTime?.[0],
+    endRegisterTime: params?.req.endTime?.[1],
+    pageNo: pagination?.currentPage || 1,
+    pageSize: pagination?.pageSize || 20
+  }
+
+  delete (paramsVal as any).req.endTime
+
+  return paramsVal
+}
+
+const {
+  tableData,
+  loading,
+  loadingConfig,
+  pagination,
+  headerCellStyle,
+  onPageCurrentChange,
+  onPageSizeChange,
+  onSearch: onTableSearch
+} = useTable<NewUserListSearchParams, NewUserListTableRow>({
+  searchParams: searchForm,
+  fetchApi: fetchUserList,
+  transformParams: handleFormatParams,
+  immediate: true
+})
 
 const onSearch = () => {
-  pagination.currentPage = 1
-  fetchData()
+  pagination.value.currentPage = 1
+  onTableSearch()
 }
 const onReset = () => {
-  searchForm.value.name = ''
-  searchForm.value.age = null
-  pagination.currentPage = 1
-  fetchData()
+  searchForm.value.req = {}
+  pagination.value.currentPage = 1
+  onTableSearch()
 }
 
 const handleDownload = () => {
@@ -111,39 +99,39 @@ const handleDownload = () => {
     selections: multipleSelection.value.map(item => item.id).join(',')
   }).catch(err => {
     console.error('文件下载失败:', err)
-    message('文件下载失败', { type: 'error' })
+    message(t('userList.messages.downloadFailed'), { type: 'error' })
   })
 }
 
-const handleDetail = (row: UserListTableRow) => {
+const handleDetail = (row: NewUserListTableRow) => {
   detailInfoRef.value.open(row)
 }
 
-const handleDealUser = (row: UserListTableRow) => {
+const handleDealUser = (row: NewUserListTableRow) => {
   dealFormRef.value.edit(row)
 }
 
-const handleUseLevel = (row: UserListTableRow) => {
+const handleUseLevel = (row: NewUserListTableRow) => {
   if (setUserLevelRef.value) {
     setUserLevelRef.value.edit(row)
   }
 }
 
-const handleEditSex = (row: UserListTableRow) => {
+const handleEditSex = (row: NewUserListTableRow) => {
   setSexRef.value.open(row)
 }
 
-const handleEditLevel = (row: UserListTableRow) => {
+const handleEditLevel = (row: NewUserListTableRow) => {
   setUserDistributionRef.value.open(row)
 }
 
-const handleEditEmail = (row: UserListTableRow) => {
+const handleEditEmail = (row: NewUserListTableRow) => {
   if (setEmailRef.value) {
     setEmailRef.value.open(row)
   }
 }
 
-const handleSetPhoneExemption = (row: UserListTableRow) => {
+const handleSetPhoneExemption = (row: NewUserListTableRow) => {
   if (setPhoneExemptionRef.value) {
     setPhoneExemptionRef.value.edit(row)
   }
@@ -160,16 +148,9 @@ const handleSetUserVip = () => {
   }
 }
 
-onMounted(() => {
-  fetchData()
-})
+// 初始加载由 useTable immediate 控制
 
-const headerCellStyle = {
-  background: 'var(--el-fill-color-light)',
-  color: 'var(--el-text-color-primary)'
-}
-
-provide('fetchData', fetchData)
+provide('fetchData', onTableSearch)
 </script>
 
 <template>
@@ -189,8 +170,8 @@ provide('fetchData', fetchData)
         <template #plus-field-ageRange>
           <div class="flex items-center gap-2 w-full">
             <el-input-number
-              v-model="searchForm.minAge"
-              placeholder="最小值"
+              v-model="searchForm.req.minAge"
+              :placeholder="t('userList.placeholders.min')"
               :min="0"
               :max="100"
               controls-position="right"
@@ -200,8 +181,8 @@ provide('fetchData', fetchData)
             <span class="px-1 text-gray-500">-</span>
 
             <el-input-number
-              v-model="searchForm.maxAge"
-              placeholder="最大值"
+              v-model="searchForm.req.maxAge"
+              :placeholder="t('userList.placeholders.max')"
               :min="0"
               :max="100"
               controls-position="right"
@@ -214,9 +195,9 @@ provide('fetchData', fetchData)
 
     <el-card class="mt-2">
       <PureTableBar
-        title="用户列表"
-        :columns="tableColumns"
-        @refresh="fetchData"
+        :title="t('userList.title')"
+        :columns="getTableColumns()"
+        @refresh="onTableSearch"
       >
         <template #buttons>
           <el-button
@@ -224,7 +205,7 @@ provide('fetchData', fetchData)
             type="primary"
             @click="handleSetUserVip"
           >
-            设置用户 VIP
+            {{ t('userList.buttons.setVip') }}
           </el-button>
 
           <el-button
@@ -251,7 +232,7 @@ provide('fetchData', fetchData)
             :loading="loading"
             :loading-config="loadingConfig"
             @selection-change="onSelectionChange"
-            @page-current-change="onPageChange"
+            @page-current-change="onPageCurrentChange"
             @page-size-change="onPageSizeChange"
           >
             <template #avatar="{ row }">
@@ -268,7 +249,7 @@ provide('fetchData', fetchData)
                   type="primary"
                   @click="handleDetail(row)"
                 >
-                  详情
+                  {{ t('userList.buttons.detail') }}
                 </el-button>
 
                 <el-button
@@ -276,7 +257,7 @@ provide('fetchData', fetchData)
                   type="primary"
                   @click="handleDealUser(row)"
                 >
-                  处理
+                  {{ t('userList.buttons.handle') }}
                 </el-button>
 
                 <el-dropdown trigger="click">
@@ -284,7 +265,7 @@ provide('fetchData', fetchData)
                     type="primary"
                     link
                   >
-                    更多...
+                    {{ t('userList.buttons.more') }}
                   </el-button>
 
                   <template #dropdown>
@@ -294,7 +275,7 @@ provide('fetchData', fetchData)
                           link
                           @click="handleUseLevel(row)"
                         >
-                          配置等级
+                          {{ t('userList.buttons.configLevel') }}
                         </el-button>
                       </el-dropdown-item>
 
@@ -303,7 +284,7 @@ provide('fetchData', fetchData)
                           link
                           @click="handleEditSex(row)"
                         >
-                          修改性别
+                          {{ t('userList.buttons.editSex') }}
                         </el-button>
                       </el-dropdown-item>
 
@@ -312,7 +293,7 @@ provide('fetchData', fetchData)
                           link
                           @click="handleEditLevel(row)"
                         >
-                          修改上级
+                          {{ t('userList.buttons.editSuperior') }}
                         </el-button>
                       </el-dropdown-item>
 
@@ -321,7 +302,7 @@ provide('fetchData', fetchData)
                           link
                           @click="handleEditEmail(row)"
                         >
-                          邮箱修改
+                          {{ t('userList.buttons.editEmail') }}
                         </el-button>
                       </el-dropdown-item>
 
@@ -330,7 +311,7 @@ provide('fetchData', fetchData)
                           link
                           @click="handleSetPhoneExemption(row)"
                         >
-                          手机号豁免
+                          {{ t('userList.buttons.phoneExemption') }}
                         </el-button>
                       </el-dropdown-item>
                     </el-dropdown-menu>

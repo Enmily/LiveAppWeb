@@ -1,56 +1,66 @@
 <script setup lang="ts">
 import {
-  AUTH_STATUS_MAP,
-  REAL_NAME_AUTH_MAP,
+  PLATFORM_MAP,
   STATUS_FILTER_MAP,
-  STATUS_TYPE_MAP,
-  USER_DETAIL_COLUMNS,
-  VIDEO_STATUS_MAP,
-  VIP_LEVEL_MAP
+  STATUS_TYPE_MAP
 } from '@/constants/user'
-import type {
-  UserDetailColumn,
-  UserListTableRow
-} from '@/views/user/list/types'
+import type { NewUserListTableRow } from '@/views/user/list/types'
+import dayjs from 'dayjs'
 import { ref } from 'vue'
+import { t } from '@/plugins/i18n'
 
 const visible = ref(false)
-const record = ref<UserListTableRow>(null)
+const record = ref<NewUserListTableRow | null>(null)
 
-const open = (recordVal: UserListTableRow) => {
+const open = (recordVal: NewUserListTableRow) => {
   record.value = recordVal
   visible.value = true
 }
 
-const splitTags = (tags: string) =>
-  tags?.split(',').filter(tag => tag.trim()) || []
+const formatValue = (value: unknown) => {
+  if (value === null || value === undefined || value === '') {
+    return '-'
+  }
+  return String(value)
+}
 
-const getValueByPath = (obj: UserListTableRow, path: string) =>
-  path.split('.').reduce((acc, part) => acc?.[part], obj)
+const renderSex = (value: number | null | undefined) => {
+  if (value === 0) {
+    return t('common.female')
+  }
+  if (value === 1) {
+    return t('common.male')
+  }
+  return t('userList.common.unknown')
+}
 
-const renderValue = (
-  columnItem: UserDetailColumn,
-  recordItem: UserListTableRow
-) => {
-  const value = getValueByPath(recordItem, columnItem.field)
+const renderAge = (birthday: string | null | undefined) => {
+  if (!birthday) {
+    return '-'
+  }
+  const birth = dayjs(birthday)
 
-  switch (columnItem.type) {
-    case 'sex':
-      return value === 0 ? '女' : '男'
-    case 'status':
-      return STATUS_FILTER_MAP[value] || '未知'
-    case 'zhenren':
-      return AUTH_STATUS_MAP[value] || '未知'
-    case 'video':
-      return VIDEO_STATUS_MAP[value] || '未知'
-    case 'vipLevel':
-      return VIP_LEVEL_MAP[value] || '未知'
-    case 'isNotFilter':
-      return value === 1 ? '是' : '否'
-    case 'shiming':
-      return REAL_NAME_AUTH_MAP[value] || '未知'
-    default:
-      return value || '无'
+  if (!birth.isValid()) {
+    return '-'
+  }
+  const age = dayjs().diff(birth, 'year')
+
+  return age >= 0 ? String(age) : '-'
+}
+
+const renderStatus = (value: number | null | undefined) =>
+  STATUS_FILTER_MAP[value as keyof typeof STATUS_FILTER_MAP] ||
+  t('userList.common.unknown')
+
+const renderVipLevel = (value: number | null | undefined) =>
+  value > 0 ? value : '-'
+
+const renderDeviceType = (platform: number | null | undefined) => {
+  if (!platform) {
+    return '-'
+  }
+  if (typeof platform === 'number') {
+    return PLATFORM_MAP[platform] || '-'
   }
 }
 
@@ -60,60 +70,139 @@ defineExpose({ open })
 <template>
   <el-dialog
     v-model="visible"
-    title="详情"
+    :title="t('userList.detail.title')"
     width="80%"
   >
+    <el-divider content-position="left">
+      {{ t('userList.detail.sections.basic') }}
+    </el-divider>
+
     <div style="margin-bottom: 20px">
       <el-descriptions
+        :column="3"
         border
         label-width="125px"
       >
+        <el-descriptions-item :label="t('userList.detail.labels.nickname')">
+          {{ formatValue(record?.nickname) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.labels.avatar')">
+          <el-image
+            v-if="record?.avatar"
+            :src="record.avatar"
+            :preview-src-list="[record.avatar]"
+            fit="cover"
+            style="width: 80px; height: 80px"
+          />
+
+          <template v-else>{{ t('userList.common.none') }}</template>
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.labels.sex')">
+          {{ renderSex(record?.sex) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.labels.age')">
+          {{ renderAge(record?.birthday) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.labels.registerTime')">
+          {{ formatValue(record?.registerTime) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.labels.region')">
+          {{ formatValue(record?.regionCode) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.labels.country')">
+          {{ formatValue(record?.countryCode) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.labels.svipLevel')">
+          {{ renderVipLevel(record?.vipLevel) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.labels.unionName')">
+          {{ record?.unionName ? record.unionName : t('userList.common.none') }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.labels.status')">
+          <el-tag :type="STATUS_TYPE_MAP[record?.status]">
+            {{ renderStatus(record?.status) }}
+          </el-tag>
+        </el-descriptions-item>
+
         <el-descriptions-item
-          v-for="item in USER_DETAIL_COLUMNS"
-          :key="item.label"
-          :label="item.label"
+          :label="t('userList.detail.labels.pointsBalance')"
         >
-          <!-- avatar 特殊处理 -->
-          <template v-if="item.type === 'avatar'">
-            <el-image
-              :src="record.avatar"
-              :preview-src-list="[record.avatar]"
-              fit="cover"
-              style="width: 120px; height: 120px"
-            />
-          </template>
+          {{ formatValue(record?.points) }}
+        </el-descriptions-item>
 
-          <template v-else-if="item.type === 'boundInfo'">
-            <div>
-              <span>{{ record.boundInfo[item.field] || '-' }}</span>
-            </div>
-          </template>
+        <el-descriptions-item :label="t('userList.detail.labels.goldBalance')">
+          {{ formatValue(record?.gold) }}
+        </el-descriptions-item>
+      </el-descriptions>
+    </div>
 
-          <!-- tag 类型处理 -->
-          <template v-else-if="item.type === 'tags'">
-            <el-tag
-              v-for="tag in splitTags(getValueByPath(record, item.field))"
-              :key="tag"
-              style="margin-right: 5px"
-            >
-              {{ tag }}
-            </el-tag>
-          </template>
+    <el-divider content-position="left">
+      {{ t('userList.detail.sections.device') }}
+    </el-divider>
 
-          <!-- 统一渲染 -->
-          <template v-else>
-            <template v-if="item.type === 'status'">
-              <el-tag
-                :type="STATUS_TYPE_MAP[getValueByPath(record, item.field)]"
-              >
-                {{ renderValue(item, record) }}
-              </el-tag>
-            </template>
+    <div style="margin-bottom: 20px">
+      <el-descriptions
+        :column="3"
+        border
+        label-width="125px"
+      >
+        <el-descriptions-item :label="t('userList.detail.device.appVersion')">
+          {{ formatValue(record?.appVersion) }}
+        </el-descriptions-item>
 
-            <template v-else>
-              {{ renderValue(item, record) }}
-            </template>
-          </template>
+        <el-descriptions-item :label="t('userList.detail.device.sysVersion')">
+          {{ formatValue(record?.sysVersion) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item
+          :label="t('userList.detail.device.registrationId')"
+        >
+          {{ formatValue(record?.deviceId) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.device.platform')">
+          {{ renderDeviceType(record?.platform) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.device.ip')">
+          {{ formatValue(record?.ip) }}
+        </el-descriptions-item>
+      </el-descriptions>
+    </div>
+
+    <el-divider content-position="left">
+      {{ t('userList.detail.sections.binding') }}
+    </el-divider>
+
+    <div style="margin-bottom: 20px">
+      <el-descriptions
+        :column="3"
+        border
+        label-width="125px"
+      >
+        <el-descriptions-item :label="t('userList.detail.binding.phone')">
+          {{ formatValue(record?.mobile) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.binding.google')">
+          {{ formatValue(record?.google) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.binding.ios')">
+          {{ formatValue(record?.ios) }}
+        </el-descriptions-item>
+
+        <el-descriptions-item :label="t('userList.detail.binding.facebook')">
+          {{ formatValue(record?.facebook) }}
         </el-descriptions-item>
       </el-descriptions>
     </div>
@@ -123,7 +212,7 @@ defineExpose({ open })
         type="info"
         @click="visible = false"
       >
-        关闭
+        {{ t('userList.buttons.close') }}
       </el-button>
     </template>
   </el-dialog>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import type { CustomizeRouteMeta } from './types'
+import { http } from '@/utils/http'
 import { useRoute } from 'vue-router'
 
 defineOptions({
@@ -11,9 +13,6 @@ const loading = ref(true)
 const error = ref('')
 const expiresAt = ref<number | null>(null)
 const refreshTimer = ref<number | null>(null)
-
-const METABASE_SITE_URL = 'https://kiti-web-node.4dim.ai'
-
 const route = useRoute()
 const dashboardId = computed(() => {
   const metaAny = route.meta as any
@@ -24,14 +23,10 @@ const dashboardId = computed(() => {
 // 生成嵌入URL - 使用后端API获取JWT token
 const generateEmbedUrl = async () => {
   try {
-    const response = await fetch(
-      `${METABASE_SITE_URL}/iframe/metabase?dashboard=${dashboardId.value}`,
-      {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' }
-      }
+    const result = await http.request<ApiBaseResponse<CustomizeRouteMeta>>(
+      'get',
+      `/api/metabase/iframe?dashboard=${dashboardId.value}`
     )
-    const result = await response.json()
 
     if (result.success && result.data?.iframeUrl) {
       iframeUrl.value = result.data.iframeUrl
