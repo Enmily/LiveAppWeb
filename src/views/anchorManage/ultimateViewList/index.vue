@@ -2,6 +2,7 @@
 import { Document, Download, Upload } from '@element-plus/icons-vue'
 import {
   batchEdit,
+  batchUpload,
   downloadFile,
   downloadTemplate,
   getAnchorQualityReviewList,
@@ -179,6 +180,47 @@ const handleBatchModify = async (file: any) => {
     })
   }
 }
+const handleBatchUpload = async file => {
+  try {
+    const response = await batchUpload(file.raw)
+
+    if (response.success) {
+      batchResult.value.success = (response?.result?.success || []).map(
+        msg => ({
+          anchorId: msg.anchorId || '',
+          message: msg.message || '',
+          oldLevel: msg.oldLevel || '',
+          newCommissionStatus: msg.newCommissionStatus || msg.newLevel || '',
+          unionBossId: msg.unionBossId || '',
+          newLevel: msg.newLevel || '',
+          status: 'success'
+        })
+      )
+
+      batchResult.value.fail = (response?.result?.fail || []).map(msg => ({
+        anchorId: msg.anchorId || '',
+        message: msg.message || '',
+        oldLevel: msg.oldLevel || '',
+        newCommissionStatus: msg.newCommissionStatus || msg.newLevel || '',
+        unionBossId: msg.unionBossId || '',
+        status: 'fail'
+      }))
+
+      batchResultModalVisible.value = true
+      onSearch()
+    } else {
+      message(
+        response.message || t('anchor.ultimateViewList.batchModifyFailed'),
+        { type: 'error' }
+      )
+    }
+  } catch (error) {
+    console.error(error)
+    message(t('anchor.ultimateViewList.batchModifyFailedRetry'), {
+      type: 'error'
+    })
+  }
+}
 
 const beforeUpload = (file: File) => {
   const isExcel =
@@ -257,15 +299,32 @@ const onSelectionChange = (rows: any[]) => {
         @refresh="onSearch"
       >
         <template #buttons>
+          <!-- 仅开发使用 -->
+          <el-upload
+            v-auth="'btn:batchModify:ultimateViewList'"
+            action="#"
+            class="mr-2"
+            :auto-upload="false"
+            :show-file-list="false"
+            accept=".xls,.xlsx"
+            :before-upload="beforeUpload"
+            @change="handleBatchUpload"
+          >
+            <el-button
+              type="success"
+              :icon="Upload"
+            >
+              主播勋章登记
+            </el-button>
+          </el-upload>
+
           <el-button
             type="primary"
             class="mr-2"
             :loading="exportConfirmLoading"
+            :icon="Download"
             @click="handleExport"
           >
-            <el-icon class="mr-1">
-              <Download />
-            </el-icon>
             {{ t('buttons.export') }}
           </el-button>
 
@@ -274,17 +333,15 @@ const onSelectionChange = (rows: any[]) => {
             :auto-upload="false"
             :show-file-list="false"
             accept=".xls,.xlsx"
-            class="ml-2 mr-2"
+            class="mx-2"
             :before-upload="beforeUpload"
             @change="handleBatchModify"
           >
             <el-button
               type="primary"
               class="ml-2"
+              :icon="Upload"
             >
-              <el-icon class="mr-1">
-                <Upload />
-              </el-icon>
               {{ t('anchor.ultimateViewList.batchModify') }}
             </el-button>
           </el-upload>
@@ -292,11 +349,9 @@ const onSelectionChange = (rows: any[]) => {
           <el-button
             type="primary"
             class="mr-2"
+            :icon="Document"
             @click="handleDownloadTemplate"
           >
-            <el-icon class="mr-1">
-              <Document />
-            </el-icon>
             {{ t('anchor.ultimateViewList.downloadTemplate') }}
           </el-button>
 

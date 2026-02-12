@@ -5,6 +5,7 @@ declare interface BaseResponse<T = unknown> {
   resultCode: number
   subCode: number
   time: string
+  success?: boolean
   traceId: string
 }
 
