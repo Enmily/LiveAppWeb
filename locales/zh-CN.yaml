@@ -380,6 +380,7 @@ permissions:
 regions:
   ar: 中东
   tr: 土耳其
+  ru: 俄罗区
 search:
   collect: 收藏
   dragSort: （可拖拽排序）

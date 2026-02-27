@@ -31,6 +31,10 @@ export const getPageConfig = (
     {
       value: 'AR',
       label: t('anchorViewSimpleList.middleEast')
+    },
+    {
+      value: 'RU',
+      label: t('anchorViewSimpleList.russia')
     }
   ]
 

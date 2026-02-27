@@ -37,6 +37,10 @@ export function useBanner() {
       value: EffectiveRegionEnum.TR
     },
     {
+      label: t('banner.region.ru'),
+      value: EffectiveRegionEnum.RU
+    },
+    {
       label: t('banner.region.other'),
       value: EffectiveRegionEnum.OTHER
     }

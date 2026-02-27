@@ -179,6 +179,7 @@ export interface I18nData {
   tr?: string
   ar?: string
   en?: string
+  ru?: string
   [key: string]: string | undefined
 }
 

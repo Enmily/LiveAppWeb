@@ -378,6 +378,8 @@ permissions:
   menu: Menu Permissions
 regions:
   ar: AR
+  tr: TR
+  ru: RU
 search:
   collect: Collect
   dragSort: （Drag Sort）

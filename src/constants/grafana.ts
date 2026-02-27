@@ -35,6 +35,7 @@ export enum REGION_ENUM {
   TR = 'TR',
   AR = 'AR',
   CN = 'CN',
+  RU = 'RU',
   OTHER = 'OTHER'
 }
 
@@ -72,6 +73,7 @@ export const REGION_OPTIONS = [
   { label: 'TR', value: REGION_ENUM.TR },
   { label: 'AR', value: REGION_ENUM.AR },
   { label: 'CN', value: REGION_ENUM.CN },
+  { label: 'RU', value: REGION_ENUM.RU },
   { label: 'OTHER', value: REGION_ENUM.OTHER }
 ]
 

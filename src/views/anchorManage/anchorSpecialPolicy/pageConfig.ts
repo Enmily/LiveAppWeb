@@ -13,6 +13,10 @@ export const getAreaOptions = () => [
   {
     label: 'AR',
     value: 'AR'
+  },
+  {
+    label: 'RU',
+    value: 'RU'
   }
 ]
 

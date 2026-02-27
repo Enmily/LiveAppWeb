@@ -17,6 +17,10 @@ export const getActivityAreaOptions = () => [
     value: 'AR'
   },
   {
+    label: t('gameActivityConfig.ru'),
+    value: 'RU'
+  },
+  {
     label: 'CN',
     value: 'CN'
   }

@@ -41,6 +41,26 @@ const COUNTRY_OPTIONS: CountryOptionsItem[] = [
     disabled: false
   },
   {
+    label: '俄罗区 RU',
+    value: 'RUS',
+    disabled: false,
+    children: [
+      { label: '亚美尼亚 AM', value: 'AM' },
+      { label: '阿塞拜疆 AZ', value: 'AZ' },
+      { label: '白俄罗斯 BY', value: 'BY' },
+      { label: '车臣 CE', value: 'CE' },
+      { label: '格鲁吉亚 GE', value: 'GE' },
+      { label: '吉尔吉斯斯坦 KG', value: 'KG' },
+      { label: '哈萨克斯坦 KZ', value: 'KZ' },
+      { label: '摩尔多瓦 MD', value: 'MD' },
+      { label: '俄罗斯 RU', value: 'RU' },
+      { label: '塔吉克斯坦 TJ', value: 'TJ' },
+      { label: '土库曼斯坦 TM', value: 'TM' },
+      { label: '乌克兰 UA', value: 'UA' },
+      { label: '乌兹别克斯坦 UZ', value: 'UZ' }
+    ]
+  },
+  {
     label: '其他 OTHER',
     value: 'OTHER',
     disabled: false
@@ -60,6 +80,10 @@ const REGIONS = [
   {
     label: t('regions.tr'),
     value: 'TR'
+  },
+  {
+    label: t('regions.ru'),
+    value: 'RU'
   }
 ]
 const regionMap = optionArrayToMap(REGIONS)

@@ -78,7 +78,7 @@ const rules: ElFormRules = {
   ]
 }
 
-const langList = ['en', 'ar', 'tr'] as const
+const langList = ['en', 'ar', 'tr', 'ru'] as const
 
 const resetForm = () => {
   formRef.value?.resetFields()

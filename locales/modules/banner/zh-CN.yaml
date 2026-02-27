@@ -38,9 +38,11 @@ banner:
     ar: 中东
     other: 其它
     tr: 土耳其
+    ru: 俄罗区
   sort: 排序
   uploadImage:
     ar: 图片（阿拉伯语）
     default: 图片（默认）
     en: 图片（英语）
     tr: 图片（土耳其语）
+    ru: 图片（俄语）

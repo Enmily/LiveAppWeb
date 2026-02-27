@@ -44,6 +44,10 @@ export const getPageConfig = (
         {
           label: 'Middle East 中东',
           value: 'AR'
+        },
+        {
+          label: 'Russia 俄罗区',
+          value: 'RU'
         }
       ]
     },

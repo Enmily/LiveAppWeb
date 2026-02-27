@@ -55,7 +55,9 @@ pushList:
       ar: 请输入阿拉伯语内容
       tr: 请输入土耳其语内容
       en: 请输入英语内容
+      ru: 请输入俄语内容
     label:
       ar: 阿拉伯语 AR
       tr: 土耳其语 TR
       en: 英语 EN
+      ru: 俄语 RU
