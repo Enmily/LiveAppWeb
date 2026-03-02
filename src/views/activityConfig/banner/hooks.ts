@@ -1,9 +1,9 @@
+import { JumpTypeEnum, type ListItem, StatusEnum } from './types'
 import {
-  EffectiveRegionEnum,
-  JumpTypeEnum,
-  type ListItem,
-  StatusEnum
-} from './types'
+  REGIONS,
+  REGION_ALL_OPTION,
+  REGION_OTHER_OPTION
+} from '@/constants/common'
 import { ElTag } from 'element-plus'
 import { h } from 'vue'
 import { optionArrayToMap } from '@kiti/utils'
@@ -23,28 +23,7 @@ export function useBanner() {
   ]
 
   /** 生效区域选项 */
-  const regionOptions = [
-    {
-      label: t('banner.region.all'),
-      value: EffectiveRegionEnum.ALL
-    },
-    {
-      label: t('banner.region.ar'),
-      value: EffectiveRegionEnum.AR
-    },
-    {
-      label: t('banner.region.tr'),
-      value: EffectiveRegionEnum.TR
-    },
-    {
-      label: t('banner.region.ru'),
-      value: EffectiveRegionEnum.RU
-    },
-    {
-      label: t('banner.region.other'),
-      value: EffectiveRegionEnum.OTHER
-    }
-  ]
+  const regionOptions = [REGION_ALL_OPTION, ...REGIONS, REGION_OTHER_OPTION]
 
   /** 跳转类型选项 */
   const jumpTypeOptions = [

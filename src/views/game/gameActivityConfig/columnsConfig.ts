@@ -1,30 +1,15 @@
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
+import { REGIONS, REGION_CN_OPTION } from '@/constants/common'
+
 const getStatusOptions = () => [
   { label: t('gameActivityConfig.online'), value: 'normal' },
   { label: t('gameActivityConfig.offline'), value: 'removed' },
   { label: t('gameActivityConfig.end'), value: 'end' }
 ]
 
-export const getActivityAreaOptions = () => [
-  {
-    label: t('gameActivityConfig.tr'),
-    value: 'TR'
-  },
-  {
-    label: t('gameActivityConfig.me'),
-    value: 'AR'
-  },
-  {
-    label: t('gameActivityConfig.ru'),
-    value: 'RU'
-  },
-  {
-    label: 'CN',
-    value: 'CN'
-  }
-]
+export const getActivityAreaOptions = () => [...REGIONS, REGION_CN_OPTION]
 
 export const getTableColumns = (): TableColumnList => [
   {

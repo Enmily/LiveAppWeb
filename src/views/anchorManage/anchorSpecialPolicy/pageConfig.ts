@@ -1,24 +1,9 @@
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
-export const getAreaOptions = () => [
-  {
-    label: t('common.all'),
-    value: ''
-  },
-  {
-    label: 'TR',
-    value: 'TR'
-  },
-  {
-    label: 'AR',
-    value: 'AR'
-  },
-  {
-    label: 'RU',
-    value: 'RU'
-  }
-]
+import { REGIONS, REGION_ALL_OPTION } from '@/constants/common'
+
+export const getAreaOptions = () => [REGION_ALL_OPTION, ...REGIONS]
 
 export const getPageConfig = () => {
   const statusOptions = [

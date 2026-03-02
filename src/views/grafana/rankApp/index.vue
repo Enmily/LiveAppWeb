@@ -11,9 +11,10 @@ import {
   RANK_CATEGORY_ENUM,
   RANK_CATEGORY_MAP,
   RANK_CYCLE_TYPE_ENUM,
-  RANK_CYCLE_TYPE_MAP,
-  REGION_ENUM
+  RANK_CYCLE_TYPE_MAP
 } from '@/constants/grafana'
+import { RegionEnum } from '@/constants/common'
+
 import { exportAPPRankList, getAPPRankList } from '@/api/grafanaRank'
 import { onMounted, reactive, ref } from 'vue'
 import { AxiosError } from 'axios'
@@ -32,7 +33,7 @@ const form = reactive<GetRankInfoReq>({
   startDate: '',
   rankCategory: RANK_CATEGORY_ENUM.LIVE_GIFT, // 默认：直播收礼
   rankCycleType: RANK_CYCLE_TYPE_ENUM.WEEK, // 默认：周榜
-  region: REGION_ENUM.TR, // 默认：TR
+  region: RegionEnum.TR, // 默认：TR
   unionId: '',
   pageNo: 1,
   pageSize: 10
@@ -166,7 +167,7 @@ const onReset = () => {
     startDate: '',
     rankCategory: RANK_CATEGORY_ENUM.LIVE_GIFT, // 重置为默认值
     rankCycleType: RANK_CYCLE_TYPE_ENUM.WEEK, // 重置为默认值
-    region: REGION_ENUM.TR, // 重置为默认值
+    region: RegionEnum.TR, // 重置为默认值
     unionId: ''
   })
   onSearch()

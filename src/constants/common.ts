@@ -71,21 +71,56 @@ const COUNTRY_OPTIONS: CountryOptionsItem[] = [
   }
 ]
 
-/** 区域选项，仅 AR、TR */
+/** 地区枚举（基础：TR/AR/RU；可选：CN/OTHER） */
+export enum RegionEnum {
+  TR = 'TR',
+  AR = 'AR',
+  RU = 'RU',
+  CN = 'CN',
+  OTHER = 'OTHER'
+}
+
+/** 区域选项（基础：TR、AR、RU） */
 const REGIONS = [
   {
-    label: t('regions.ar'),
-    value: 'AR'
+    label: t('regions.tr'),
+    value: RegionEnum.TR
   },
   {
-    label: t('regions.tr'),
-    value: 'TR'
+    label: t('regions.ar'),
+    value: RegionEnum.AR
   },
   {
     label: t('regions.ru'),
-    value: 'RU'
+    value: RegionEnum.RU
   }
 ]
+
+/** 可拆分选项：CN */
+const REGION_CN_OPTION = {
+  label: 'CN',
+  value: RegionEnum.CN
+}
+
+/** 可拆分选项：OTHER */
+const REGION_OTHER_OPTION = {
+  label: 'OTHER',
+  value: RegionEnum.OTHER
+}
+
+/** 可拆分选项：ALL */
+const REGION_ALL_OPTION = {
+  label: t('common.all'),
+  value: ''
+}
+
 const regionMap = optionArrayToMap(REGIONS)
 
-export { COUNTRY_OPTIONS, REGIONS, regionMap }
+export {
+  COUNTRY_OPTIONS,
+  REGIONS,
+  REGION_CN_OPTION,
+  REGION_OTHER_OPTION,
+  REGION_ALL_OPTION,
+  regionMap
+}
