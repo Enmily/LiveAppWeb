@@ -25,6 +25,10 @@ userList:
     avatar: 头像
     region: 区域
     country: 国家
+    basicCountryCode: 基础国家码
+    basicRegionCode: 基础区域码
+    locationCountryCode: 定位国家码
+    locationRegionCode: 定位区域码
     lastLoginTime: 最后登录时间
   messages:
     downloadFailed: 文件下载失败
@@ -44,7 +48,9 @@ userList:
       age: 年龄
       registerTime: 注册时间
       region: 区域
+      operationRegion: 运营区域
       country: 国家
+      operationCountry: 运营国家
       svipLevel: SVIP等级
       unionName: 公会昵称
       status: 状态

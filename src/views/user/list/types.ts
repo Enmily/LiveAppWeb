@@ -131,6 +131,14 @@ export interface NewUserListTableRow {
   avatarStatus: number
   /** 生日日期 */
   birthday: string
+  /** 基础国家码 */
+  basicCountryCode: string
+  /** 基础区域码 */
+  basicRegionCode: string
+  /** 定位国家码 */
+  locationCountryCode: string
+  /** 定位区域码 */
+  locationRegionCode: string
   /** 国家码 */
   countryCode: string
   /** 创建时间 */

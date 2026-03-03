@@ -25,6 +25,10 @@ userList:
     avatar: Avatar
     region: Region
     country: Country
+    basicCountryCode: Basic Country Code
+    basicRegionCode: Basic Region Code
+    locationCountryCode: Location Country Code
+    locationRegionCode: Location Region Code
     lastLoginTime: Last Login Time
   messages:
     downloadFailed: File download failed
@@ -44,7 +48,9 @@ userList:
       age: Age
       registerTime: Registration Time
       region: Region
+      operationRegion: Operation Region
       country: Country
+      operationCountry: Operation Country
       svipLevel: SVIP Level
       unionName: Union Nickname
       status: Status
