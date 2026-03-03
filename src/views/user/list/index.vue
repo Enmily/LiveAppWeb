@@ -9,8 +9,10 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+import BatchSetBasicCountryCodeModal from '@/components/user/BatchSetBasicCountryCodeModal.vue'
 import DealFormModal from '@/components/user/DealFormModal.vue'
 import DetailInfoModal from '@/components/user/DetailInfoModal.vue'
+import SetBasicCountryCodeModal from '@/components/user/SetBasicCountryCodeModal.vue'
 import SetPhoneExemptionModal from '@/components/user/SetPhoneExemptionModal.vue'
 import SetSexModal from '@/components/user/SetSexModal.vue'
 import SetUserDistributionModal from '@/components/user/SetUserDistributionModal.vue'
@@ -30,6 +32,8 @@ const setUserVipRef = ref<typeof SetUserVipModal>()
 const setUserDistributionRef = ref<typeof SetUserDistributionModal>()
 const setEmailRef = ref<typeof SetUserEmailModal>()
 const setPhoneExemptionRef = ref<typeof SetPhoneExemptionModal>()
+const setBasicCountryCodeRef = ref<typeof SetBasicCountryCodeModal>()
+const batchSetBasicCountryCodeRef = ref<typeof BatchSetBasicCountryCodeModal>()
 const detailInfoRef = ref<typeof DetailInfoModal>()
 
 const multipleSelection = ref<NewUserListTableRow[]>([])
@@ -137,6 +141,10 @@ const handleSetPhoneExemption = (row: NewUserListTableRow) => {
   }
 }
 
+const handleSetBasicCountryCode = (row: NewUserListTableRow) => {
+  setBasicCountryCodeRef.value?.edit(row)
+}
+
 const handleSetUserVip = () => {
   if (setUserVipRef.value) {
     const ids = multipleSelection.value.map(item => item.id).join(',')
@@ -146,6 +154,10 @@ const handleSetUserVip = () => {
 
     setUserVipRef.value.open(ids, nicknames)
   }
+}
+
+const handleBatchSetBasicCountryCode = () => {
+  batchSetBasicCountryCodeRef.value?.open()
 }
 
 // 初始加载由 useTable immediate 控制
@@ -206,6 +218,13 @@ provide('fetchData', onTableSearch)
             @click="handleSetUserVip"
           >
             {{ t('userList.buttons.setVip') }}
+          </el-button>
+
+          <el-button
+            type="primary"
+            @click="handleBatchSetBasicCountryCode"
+          >
+            {{ t('userList.buttons.batchSetBasicCountryCode') }}
           </el-button>
 
           <el-button
@@ -314,6 +333,15 @@ provide('fetchData', onTableSearch)
                           {{ t('userList.buttons.phoneExemption') }}
                         </el-button>
                       </el-dropdown-item>
+
+                      <el-dropdown-item>
+                        <el-button
+                          link
+                          @click="handleSetBasicCountryCode(row)"
+                        >
+                          {{ t('userList.buttons.setBasicCountryCode') }}
+                        </el-button>
+                      </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
                 </el-dropdown>
@@ -342,5 +370,9 @@ provide('fetchData', onTableSearch)
     <SetUserEmailModal ref="setEmailRef" />
 
     <SetPhoneExemptionModal ref="setPhoneExemptionRef" />
+
+    <SetBasicCountryCodeModal ref="setBasicCountryCodeRef" />
+
+    <BatchSetBasicCountryCodeModal ref="batchSetBasicCountryCodeRef" />
   </div>
 </template>

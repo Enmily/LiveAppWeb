@@ -13,6 +13,8 @@ userList:
     editSuperior: 修改上级
     editEmail: 邮箱修改
     phoneExemption: 手机号豁免
+    setBasicCountryCode: 基础国家码修改
+    batchSetBasicCountryCode: 批量修改国家码
     close: 关闭
   placeholders:
     min: 最小值
@@ -32,6 +34,21 @@ userList:
     lastLoginTime: 最后登录时间
   messages:
     downloadFailed: 文件下载失败
+    updateSuccess: 修改成功
+    updateFailed: 修改失败
+  form:
+    oldBasicCountryCode: 旧基础国家码
+    newBasicCountryCode: 新基础国家码
+    basicCountryCodePlaceholder: 请选择要调整国家码
+    basicCountryCode:
+      required: 请选择基础国家码
+    batchUserIds: 需要修改用户ID
+    batchUserIdsPlaceholder: 一行一个用户ID，支持粘贴
+    failedIds: 操作失败ID列表
+  dialog:
+    updateBasicCountryCodeTitle: 基础修改国家码
+    batchUpdateBasicCountryCodeTitle: 批量修改国家码
+
   common:
     none: 无
     unknown: 未知

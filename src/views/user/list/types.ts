@@ -218,6 +218,11 @@ export interface NewUserListSearchParams {
   pageSize?: number
 }
 
+export interface UpdateBasicCountryCodeReq {
+  userIds: string[]
+  basicCountryCode: string
+}
+
 export interface VipInfo {
   id: string
   vipTitle: string

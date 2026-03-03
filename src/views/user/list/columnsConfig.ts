@@ -68,13 +68,21 @@ export const getTableColumns = (): TableColumnList => [
     slot: 'avatar',
     width: 70
   },
+  // {
+  //   label: t('userList.columns.region'),
+  //   prop: 'regionCode'
+  // },
+  // {
+  //   label: t('userList.columns.country'),
+  //   prop: 'countryCode'
+  // },
   {
-    label: t('userList.columns.region'),
-    prop: 'regionCode'
+    label: t('userList.columns.locationCountryCode'),
+    prop: 'locationCountryCode'
   },
   {
-    label: t('userList.columns.country'),
-    prop: 'countryCode'
+    label: t('userList.columns.locationRegionCode'),
+    prop: 'locationRegionCode'
   },
   {
     label: t('userList.columns.basicCountryCode'),
@@ -83,14 +91,6 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('userList.columns.basicRegionCode'),
     prop: 'basicRegionCode'
-  },
-  {
-    label: t('userList.columns.locationCountryCode'),
-    prop: 'locationCountryCode'
-  },
-  {
-    label: t('userList.columns.locationRegionCode'),
-    prop: 'locationRegionCode'
   },
   // {
   //   label: 'VIP 等级',
