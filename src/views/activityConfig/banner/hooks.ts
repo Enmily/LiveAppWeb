@@ -1,4 +1,9 @@
-import { JumpTypeEnum, type ListItem, StatusEnum } from './types'
+import {
+  EffectiveRegionEnum,
+  JumpTypeEnum,
+  type ListItem,
+  StatusEnum
+} from './types'
 import {
   REGIONS,
   REGION_ALL_OPTION,
@@ -23,7 +28,14 @@ export function useBanner() {
   ]
 
   /** 生效区域选项 */
-  const regionOptions = [REGION_ALL_OPTION, ...REGIONS, REGION_OTHER_OPTION]
+  const regionOptions = [
+    { ...REGION_ALL_OPTION, value: EffectiveRegionEnum.ALL },
+    ...REGIONS.map(item => ({ ...item, value: item.value.toLowerCase() })),
+    {
+      ...REGION_OTHER_OPTION,
+      value: REGION_OTHER_OPTION.value.toLowerCase()
+    }
+  ]
 
   /** 跳转类型选项 */
   const jumpTypeOptions = [
