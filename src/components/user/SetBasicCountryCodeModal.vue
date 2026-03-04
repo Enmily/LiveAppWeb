@@ -64,7 +64,7 @@ const handleOk = async () => {
     confirmLoading.value = true
 
     const params = {
-      userIds: [record.value?.id],
+      idNums: [record.value?.idNum],
       basicCountryCode: formModel.basicCountryCode
     }
 
@@ -106,7 +106,7 @@ defineExpose({
     >
       <el-form-item :label="t('userList.columns.userId')">
         <el-input
-          v-model="record.id"
+          v-model="record.idNum"
           disabled
         />
       </el-form-item>

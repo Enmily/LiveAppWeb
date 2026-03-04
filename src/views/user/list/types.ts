@@ -219,7 +219,7 @@ export interface NewUserListSearchParams {
 }
 
 export interface UpdateBasicCountryCodeReq {
-  userIds: string[]
+  idNums: (string | number)[]
   basicCountryCode: string
 }
 

@@ -217,6 +217,15 @@ onMounted(() => {
       @reset="onReset"
     />
 
+    <div style="margin: 8px 0">
+      <el-alert
+        title="只限 TR 和 AR 地区使用。"
+        type="warning"
+        :closable="false"
+        show-icon
+      />
+    </div>
+
     <div class="table-grafana-container">
       <el-form class="table-grafana-toolbar">
         <el-form-item>

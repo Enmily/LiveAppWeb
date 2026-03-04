@@ -74,9 +74,9 @@ const handleCountryChange = () => {
 const handleOk = async () => {
   try {
     await formRef.value?.validate()
-    const userIds = parseIds(formModel.userIdsText)
+    const idNums = parseIds(formModel.userIdsText)
 
-    if (userIds.length === 0) {
+    if (idNums.length === 0) {
       message(t('userList.form.batchUserIds'), { type: 'warning' })
       return
     }
@@ -85,7 +85,7 @@ const handleOk = async () => {
     failedIds.value = []
 
     const res = await updateBasicCountryCode({
-      userIds,
+      idNums,
       basicCountryCode: formModel.basicCountryCode
     })
 

@@ -121,7 +121,7 @@ export const getTableColumns = (): TableColumnList => [
   },
   {
     label: t('common.region'),
-    prop: 'regionCode',
+    prop: 'region',
     width: 70
   },
   {

@@ -1,4 +1,4 @@
-import { COUNTRY_OPTIONS } from '@/constants/common'
+import { COUNTRY_OPTIONS, RegionEnum } from '@/constants/common'
 
 /**
  * 根据国家码获取区域码
@@ -16,6 +16,10 @@ export const getAreaCodeByCountryCode = (countryCode: string): string => {
       for (const country of area.children) {
         if (country.value === countryCode) {
           // 子级选项，返回父级区域码
+          if (area.value === 'RUS') {
+            // 俄罗斯特殊处理，返回 RU 区域码
+            return RegionEnum.RU
+          }
           return area.value
         }
       }
