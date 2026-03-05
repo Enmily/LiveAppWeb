@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { inject, reactive, ref } from 'vue'
+import { computed, inject, reactive, ref } from 'vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { updateBasicCountryCode } from '@/api/userList'
+
+import { COUNTRY_OPTIONS } from '@/constants/common'
 
 import CountryCascader from '@/components/common/CountryCascader.vue'
 
@@ -33,6 +35,10 @@ const rules: ElFormRules = {
     }
   ]
 }
+
+const filteredOptions = computed(() =>
+  COUNTRY_OPTIONS.filter(item => item.value !== 'OTHER' && item.value !== 'ALL')
+)
 
 const open = () => {
   visible.value = true
@@ -152,6 +158,7 @@ defineExpose({ open })
         :required="true"
         :maxTags="1"
         :placeholder="t('userList.form.basicCountryCodePlaceholder')"
+        :options="filteredOptions"
         @change="handleCountryChange"
       />
 

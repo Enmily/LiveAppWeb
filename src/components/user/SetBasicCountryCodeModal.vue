@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { inject, reactive, ref } from 'vue'
+import { computed, inject, reactive, ref } from 'vue'
 import { updateBasicCountryCode } from '@/api/userList'
 
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
+import { COUNTRY_OPTIONS } from '@/constants/common'
 import { NewUserListTableRow } from '@/views/user/list/types'
 
 const record = ref<NewUserListTableRow>()
@@ -27,6 +28,10 @@ const formRules = {
     }
   ]
 }
+
+const filteredOptions = computed(() =>
+  COUNTRY_OPTIONS.filter(item => item.value !== 'OTHER' && item.value !== 'ALL')
+)
 
 const edit = (recordVal: NewUserListTableRow) => {
   record.value = recordVal
@@ -125,6 +130,7 @@ defineExpose({
         :required="true"
         :maxTags="1"
         :placeholder="t('userList.form.basicCountryCodePlaceholder')"
+        :options="filteredOptions"
         @change="handleCountryChange"
       />
     </el-form>
