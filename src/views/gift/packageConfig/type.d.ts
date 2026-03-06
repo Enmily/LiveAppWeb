@@ -5,6 +5,7 @@ export interface ILocale {
   ar: string
   cn: string
   tr: string
+  ru: string
   [key: string]: string
 }
 

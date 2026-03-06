@@ -23,9 +23,10 @@ const initForm = () => ({
   en: '',
   tr: '',
   ar: '',
-  cn: ''
+  cn: '',
+  ru: ''
 })
-const LANG_LIST = ['tr', 'ar', 'cn', 'en']
+const LANG_LIST = ['tr', 'ar', 'cn', 'ru', 'en']
 // 统一表单（固定语言）
 const form = ref<ILocale>(initForm())
 
@@ -86,7 +87,7 @@ const handleCustomKeyInput = (index: number, newKey: string) => {
   }
   const exists =
     customItems.value.some((item, i) => i !== index && item.key === trimmed) ||
-    ['tr', 'ar', 'cn'].includes(trimmed)
+    LANG_LIST.includes(trimmed)
 
   if (exists) {
     message(t('gift.packageConfig.localeEditModal.validation.fieldExists'), {
@@ -186,6 +187,19 @@ defineExpose({ show, reset })
           show-word-limit
           :placeholder="
             t('gift.packageConfig.localeEditModal.placeholders.enterChinese')
+          "
+        />
+      </el-form-item>
+
+      <el-form-item
+        :label="t('gift.packageConfig.localeEditModal.labels.russian')"
+      >
+        <el-input
+          v-model="form.ru"
+          :maxlength="maxLen"
+          show-word-limit
+          :placeholder="
+            t('gift.packageConfig.localeEditModal.placeholders.enterRussian')
           "
         />
       </el-form-item>

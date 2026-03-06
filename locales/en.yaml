@@ -182,11 +182,13 @@ gift:
       labels:
         arabic: Arabic ar
         chinese: Simplified Chinese cn
+        russian: Russian ru
         customPrefix: Custom
         turkish: Turkish tr
       placeholders:
         enterArabic: Please enter Arabic content
         enterChinese: Please enter Simplified Chinese content
+        enterRussian: Please enter Russian content
         enterLanguageCode: Please enter language code (e.g. EN)
         enterTranslation: Please enter translation content
         enterTurkish: Please enter Turkish content

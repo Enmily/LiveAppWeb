@@ -12,6 +12,7 @@ const defaults = () => ({
   tr: '',
   ar: '',
   cn: '',
+  ru: '',
   custom: [] as CustomLangItem[]
 })
 const form = ref(defaults())
@@ -34,7 +35,7 @@ const parse = (
   for (const { language, translation } of origin) {
     const lang = language.toLowerCase()
 
-    if (['en', 'tr', 'ar'].includes(lang)) {
+    if (['en', 'tr', 'ar', 'cn', 'ru'].includes(lang)) {
       form.value[lang] = translation
       continue
     }
@@ -56,6 +57,9 @@ const getValue = (): GiftNameItem[] => {
   }
   if (form.value.cn) {
     values.push({ language: 'CN', translation: form.value.cn })
+  }
+  if (form.value.ru) {
+    values.push({ language: 'RU', translation: form.value.ru })
   }
 
   for (const { name, value } of form.value.custom) {
@@ -121,6 +125,18 @@ defineExpose({
         <el-input
           v-model="form.cn"
           placeholder="请输入简体中文内容"
+          maxlength="20"
+          show-word-limit
+        />
+      </el-form-item>
+
+      <el-form-item
+        label="俄语 RU"
+        class="lang-ru"
+      >
+        <el-input
+          v-model="form.ru"
+          placeholder="请输入俄语内容"
           maxlength="20"
           show-word-limit
         />

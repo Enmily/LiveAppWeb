@@ -1,3 +1,5 @@
+import { REGIONS, RegionEnum } from '@/constants/common'
+
 const COUNTRY_VALUE_LIST = [
   // 排除中东 ME
   'SA',
@@ -31,9 +33,8 @@ const COUNTRY_VALUE_LIST = [
 
 const FILTER_LANG_OPTIONS = [
   { label: '英语 EN', value: 'EN' },
-  { label: '土耳其语 TR', value: 'TR' },
-  { label: '阿拉伯语 AR', value: 'AR' },
-  { label: '简体中文 CN', value: 'CN' }
+  ...REGIONS,
+  { label: '简体中文 CN', value: RegionEnum.CN }
 ]
 
 const GIFT_TYPE_OPTIONS = [{ label: '普通礼物', value: 0 }]
