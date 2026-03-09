@@ -77,6 +77,7 @@ export enum RegionEnum {
   AR = 'AR',
   RU = 'RU',
   CN = 'CN',
+  EN = 'EN',
   OTHER = 'OTHER'
 }
 
@@ -102,6 +103,12 @@ const REGION_CN_OPTION = {
   value: RegionEnum.CN
 }
 
+/** 可拆分选项：EN */
+const REGION_EN_OPTION = {
+  label: 'EN',
+  value: RegionEnum.EN
+}
+
 /** 可拆分选项：OTHER */
 const REGION_OTHER_OPTION = {
   label: 'OTHER',
@@ -120,6 +127,7 @@ export {
   COUNTRY_OPTIONS,
   REGIONS,
   REGION_CN_OPTION,
+  REGION_EN_OPTION,
   REGION_OTHER_OPTION,
   REGION_ALL_OPTION,
   regionMap

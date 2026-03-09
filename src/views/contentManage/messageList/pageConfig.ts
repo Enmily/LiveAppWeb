@@ -2,7 +2,7 @@ import dayjs from 'dayjs'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
-import { REGIONS, REGION_CN_OPTION } from '@/constants/common'
+import { REGIONS, REGION_CN_OPTION, REGION_EN_OPTION } from '@/constants/common'
 
 export const getPageConfig = () => {
   const messageTypeOptions = [
@@ -136,10 +136,12 @@ export const getPageConfig = () => {
 
   const langOptions = [
     { label: 'ALL', value: 'ALL' },
-    { label: 'TR', value: 'TR' },
-    { label: 'AR', value: 'AR' },
-    { label: 'EN', value: 'EN' }
-  ]
+    ...REGIONS,
+    REGION_EN_OPTION
+  ].map(item => ({
+    ...item,
+    label: item.value
+  }))
 
   const jumpTypeOptions = [
     { label: t('messageList.inner'), value: 0 },
