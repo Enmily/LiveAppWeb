@@ -4,6 +4,7 @@ export interface ListFilter {
 }
 
 export interface EditLicenseParamsType {
+  id?: string
   remark?: string
   name?: string
   platform?: string
@@ -13,6 +14,7 @@ export interface EditLicenseParamsType {
 }
 
 export interface formLicenseParamsType {
+  id?: string
   remark?: string
   name?: string
   platform?: string
