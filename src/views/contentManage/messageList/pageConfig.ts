@@ -2,6 +2,8 @@ import dayjs from 'dayjs'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
+import { REGIONS, REGION_CN_OPTION } from '@/constants/common'
+
 export const getPageConfig = () => {
   const messageTypeOptions = [
     {
@@ -48,11 +50,7 @@ export const getPageConfig = () => {
     }
   ]
 
-  const regionCodeOptions = [
-    { label: '土耳其 Turkey', value: 'TR' },
-    { label: '中东 MENA', value: 'AR' },
-    { label: '中国 CN', value: 'CN' }
-  ]
+  const regionCodeOptions = [...REGIONS, REGION_CN_OPTION]
 
   const tableColumns: TableColumnList = [
     {
