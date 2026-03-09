@@ -7,7 +7,13 @@ import {
   TargetTypeEnum,
   TypeEnum
 } from '../types'
-import { DressUpListItem, UseFlagEnum } from '../../list/types'
+import {
+  DressUpListItem,
+  I18nData,
+  I18nFormData,
+  I18nModalTypeEnum,
+  UseFlagEnum
+} from '../../list/types'
 import {
   addDistribution,
   getBusinessList,
@@ -23,6 +29,8 @@ import { message } from '@/utils/message'
 import { store } from '../store'
 import { t } from '@/plugins/i18n'
 
+import I18nModal from '../../list/components/I18nModal.vue'
+
 import PackageGiftListModal from './PackageGiftListModal.vue'
 
 defineOptions({ name: 'DistributionListModal' })
@@ -36,6 +44,7 @@ const dressUpSearchParams = ref({})
 // 组件实例
 const dressUpListModal = useTemplateRef('dressUpListModalRef')
 const uploadRef = useTemplateRef('uploadRef')
+const i18nModalRef = useTemplateRef('i18nModalRef')
 
 provide('dressUpListModalRef', dressUpListModal)
 
@@ -52,6 +61,8 @@ const defaultRow = (): DistributionAddItem => ({
 
 const rows = ref<DistributionAddItem[]>([defaultRow()])
 const businessList = ref<BusinessListItem[]>()
+const systemMessageCn = ref('')
+const systemMessageI18n = ref<I18nData>()
 
 // 文本框输入的用户ID（按行分隔）
 const userIdsText = ref('')
@@ -75,12 +86,28 @@ const open = () => {
   // 初始化
   userIdsText.value = ''
   relatedBusinessNames.value = []
+  systemMessageCn.value = ''
+  systemMessageI18n.value = undefined
 }
 
 const close = () => {
   visible.value = false
   rows.value = [defaultRow()]
   uploadRef.value.clearFiles()
+  systemMessageCn.value = ''
+  systemMessageI18n.value = undefined
+}
+
+const openSystemMessageI18nModal = () => {
+  i18nModalRef.value?.open(
+    systemMessageI18n.value,
+    I18nModalTypeEnum.SYSTEM_MSG,
+    { maxLength: 200 }
+  )
+}
+
+const handleSystemMessageI18nConfirm = (data: I18nData) => {
+  systemMessageI18n.value = data
 }
 
 const addRow = () => {
@@ -249,10 +276,20 @@ const handleConfirm = async () => {
     // 去重
     const targets = Array.from(new Set(temp))
 
+    const systemMessage = {
+      cn: systemMessageCn.value.trim(),
+      ...(systemMessageI18n.value || {})
+    } as I18nFormData
+
+    const hasSystemMessage = Object.values(systemMessage).some(
+      v => String(v || '').trim().length > 0
+    )
+
     const response = await addDistribution({
       items: rows.value,
       targetType: TargetTypeEnum.IDNUM,
-      targets
+      targets,
+      ...(hasSystemMessage ? { addSystemMessageI18n: systemMessage } : {})
     })
 
     if (response.resultCode !== 1) {
@@ -394,6 +431,21 @@ const openPackageGiftListModal = () => {
           </div>
         </el-form-item>
       </el-col>
+
+      <el-col :span="12">
+        <el-form-item
+          :label="$t('dressUp.distribution.modal.systemMessages.label')"
+        >
+          <div class="w-full flex items-center gap-4">
+            <el-button
+              type="primary"
+              @click="openSystemMessageI18nModal"
+            >
+              {{ t('dressUp.list.modal.buttons.i18n') }}
+            </el-button>
+          </div>
+        </el-form-item>
+      </el-col>
     </el-row>
 
     <template #footer>
@@ -445,6 +497,12 @@ const openPackageGiftListModal = () => {
     <PackageGiftListModal
       ref="PackageGiftListModalRef"
       @confirm="handleSelectPackageGift"
+    />
+
+    <I18nModal
+      ref="i18nModalRef"
+      :required-languages="['tr', 'ar', 'en']"
+      @confirm="handleSystemMessageI18nConfirm"
     />
   </el-dialog>
 </template>

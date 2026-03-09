@@ -31,7 +31,12 @@ const options = [
 
 function onChange() {
   useUserStoreHook()
-    .loginByUsername({ username: username.value, password: 'admin123' })
+    .loginByUsername({
+      username: username.value,
+      password: 'admin123',
+      captcha: '',
+      captchaId: ''
+    })
     .then(() => {
       storageLocal().removeItem('async-routes')
       usePermissionStoreHook().clearAllCachePage()

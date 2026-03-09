@@ -1,6 +1,6 @@
 export interface GameConfigListItem {
   id: number
-  calendarList: any[]
+  slotList: any[]
   region: string
   status: string
 }
@@ -17,7 +17,7 @@ export interface GameConfigRankRewardInfo {
   topRebateRate: string
 }
 export interface GameConfigBasePayload {
-  calendarList: any[]
+  slotList: any[]
   region: string
   status: string
 }
@@ -39,4 +39,18 @@ export interface GameConfigMemberOperation {
   operationType: string
   teamLeaderNumId: string
   memberIdNums: string
+}
+
+export interface IGameTree {
+  id: string
+  parentId?: string
+  name: string
+  level: number
+  leaf?: boolean
+  children?: IGameTree[]
+}
+
+export enum GameSlotType {
+  Single = 1,
+  Group = 2
 }

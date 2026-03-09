@@ -9,6 +9,8 @@ import { REGION_OPTIONS } from '@/constants/grafana'
 import dayjs from 'dayjs'
 
 import {
+  exportFamilyLevelList,
+  exportFamilyMemberRankList,
   getFamilyLevelList,
   getFamilyMemberRankList
 } from '@/api/familyLevelList'
@@ -189,6 +191,35 @@ const handleViewMembers = async (row: FamilyLevelItem) => {
     memberLoading.value = false
   }
 }
+
+const exportFamilyLevelListLoading = ref(false)
+const handleExportFamilyLevelList = async () => {
+  exportFamilyLevelListLoading.value = true
+  try {
+    await exportFamilyLevelList(formatParams(searchForm.value))
+  } catch (error) {
+    console.error(error)
+    message(t('tips.exportFailed'), { type: 'error' })
+  } finally {
+    exportFamilyLevelListLoading.value = false
+  }
+}
+
+const exportFamilyMemberRankListLoading = ref(false)
+const handleExportFamilyMemberRankList = async () => {
+  exportFamilyMemberRankListLoading.value = true
+  try {
+    await exportFamilyMemberRankList({
+      ...formatParams(searchForm.value),
+      teamId: currentTeamId.value
+    })
+  } catch (error) {
+    console.error(error)
+    message(t('tips.exportFailed'), { type: 'error' })
+  } finally {
+    exportFamilyMemberRankListLoading.value = false
+  }
+}
 </script>
 
 <template>
@@ -215,6 +246,16 @@ const handleViewMembers = async (row: FamilyLevelItem) => {
         :columns="tableColumns"
         @refresh="onSearch"
       >
+        <template #buttons>
+          <el-button
+            type="primary"
+            :loading="exportFamilyLevelListLoading"
+            @click="handleExportFamilyLevelList"
+          >
+            {{ t('buttons.export') }}
+          </el-button>
+        </template>
+
         <template #default="{ size, dynamicColumns }">
           <PureTable
             border
@@ -252,6 +293,17 @@ const handleViewMembers = async (row: FamilyLevelItem) => {
           handleViewMembers({ teamId: currentTeamId } as FamilyLevelItem)
         "
       >
+        <template #buttons>
+          <el-button
+            v-if="currentTeamId"
+            type="primary"
+            :loading="exportFamilyMemberRankListLoading"
+            @click="handleExportFamilyMemberRankList"
+          >
+            {{ t('buttons.export') }}
+          </el-button>
+        </template>
+
         <template #default="{ size, dynamicColumns }">
           <PureTable
             border

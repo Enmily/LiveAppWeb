@@ -131,6 +131,9 @@ dressUp:
       duration: Duration
     effectiveDays: Effective Days
     itemNum: Quantity
+    status:
+      granted: Granted
+      revoked: Revoked
     createBy: Operator
 
     modal:
@@ -143,6 +146,9 @@ dressUp:
         label: Business List
         placeholder: Please select business list
         tip: The users in the selected business list will be the recipients of the distribution
+      systemMessages:
+        label: System Message(Not required)
+        placeholder: Enter system message content
 
     # Type options
     types:
@@ -158,12 +164,16 @@ dressUp:
     buttons:
       template: Template
       viewId: View ID
+      revoke: Revoke
 
     errors:
       distributionFailed: Distribution failed
       readFileFailed: Read file failed
       hasEmptyField: Please fill in all required fields
       hasEmptyUserIds: Please fill in user IDs or business lists
+
+    tips:
+      revoke: Confirm to revoke?
 
     packageGiftList:
       title: Gift Package List

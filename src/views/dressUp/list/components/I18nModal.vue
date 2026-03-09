@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { CustomLanguageItem, I18nData, I18nModalTypeEnum } from '../types'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import type { FormRules } from 'element-plus'
+import { t } from '@/plugins/i18n'
 
 defineOptions({
   name: 'I18nModal'
@@ -14,6 +16,7 @@ const emits = defineEmits<{
 const props = defineProps<{
   title?: string
   maxLength?: number
+  requiredLanguages?: Array<'tr' | 'ar' | 'en'>
 }>()
 
 const visible = ref(false)
@@ -21,6 +24,24 @@ const loading = ref(false)
 const formRef = ref<ElFormInstance>()
 const maxLength = ref(props.maxLength || 20)
 const currentFieldType = ref<I18nModalTypeEnum>()
+
+const requiredLanguageSet = computed(
+  () => new Set(props.requiredLanguages || [])
+)
+
+const rules = computed<FormRules>(() => {
+  const requiredRule = {
+    required: true,
+    message: t('validator.required'),
+    trigger: 'blur'
+  }
+
+  return {
+    tr: requiredLanguageSet.value.has('tr') ? [requiredRule] : [],
+    ar: requiredLanguageSet.value.has('ar') ? [requiredRule] : [],
+    en: requiredLanguageSet.value.has('en') ? [requiredRule] : []
+  }
+})
 
 // 表单数据
 const formData = ref<I18nData>({
@@ -167,13 +188,15 @@ defineExpose({
     <el-form
       ref="formRef"
       :model="formData"
+      :rules="rules"
       label-position="right"
-      label-width="100px"
+      label-width="auto"
     >
       <!-- 固定语言字段 -->
       <el-form-item
         :label="$t('dressUp.list.modal.i18nModal.labels.turkish')"
         prop="tr"
+        :required="requiredLanguageSet.has('tr')"
       >
         <el-input
           v-model="formData.tr"
@@ -188,6 +211,7 @@ defineExpose({
       <el-form-item
         :label="$t('dressUp.list.modal.i18nModal.labels.arabic')"
         prop="ar"
+        :required="requiredLanguageSet.has('ar')"
       >
         <el-input
           v-model="formData.ar"
@@ -202,6 +226,7 @@ defineExpose({
       <el-form-item
         :label="$t('dressUp.list.modal.i18nModal.labels.english')"
         prop="en"
+        :required="requiredLanguageSet.has('en')"
       >
         <el-input
           v-model="formData.en"

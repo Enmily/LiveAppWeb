@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import type { GameConfigAddFormData, GameConfigEditFormData } from '../types'
 import {
-  activityDeleteInfoApi,
+  type GameConfigAddFormData,
+  type GameConfigEditFormData,
+  GameSlotType,
+  type IGameTree
+} from '../types'
+import {
   activityDetailApi,
   editActivityApi,
-  saveActivityApi,
-  specifiedGameOptionsApi
+  fetchGameTree,
+  saveActivityApi
 } from '@/api/game/gameActivityConfig'
 import { computed, onMounted, ref } from 'vue'
-import ActivityGroupSection from './ActivityGroupSection.vue'
-import { ElMessageBox } from 'element-plus'
+import GameRuleItem from './GameRuleItem.vue'
+
 import type { FormRules } from 'element-plus'
 import { getActivityAreaOptions } from '../columnsConfig'
 import { message } from '@/utils/message'
@@ -30,9 +34,8 @@ const pageLoading = ref(false)
 const type = ref<'add' | 'edit' | 'view'>('add')
 const formRef = ref<ElFormInstance>()
 const rowData = ref()
-const activityGroups = ref<any[]>([])
-const groupRefs = ref<any[]>([])
-const groupDeleteLoading = ref<boolean[]>([])
+const slotList = ref<any[]>([])
+const gameRefs = ref<any[]>([])
 
 type FormModel = {
   id?: number
@@ -52,68 +55,35 @@ const rules: FormRules = {
   ]
 }
 
-const addActivityGroup = () => {
-  activityGroups.value.push({ calendarGameList: [] })
-  groupDeleteLoading.value.push(false)
+const addGame = () => {
+  slotList.value.push({})
 }
 
-const removeActivityGroup = async (index: number) => {
-  const group = activityGroups.value[index]
-
-  if (group?.id && formData.value.id) {
-    try {
-      await ElMessageBox.confirm(
-        t('gameActivityConfig.deleteTips'),
-        t('gameActivityConfig.tips'),
-        {
-          confirmButtonText: t('buttons.confirm'),
-          cancelButtonText: t('buttons.cancel'),
-          type: 'warning'
-        }
-      )
-    } catch {
-      return
-    }
-
-    groupDeleteLoading.value[index] = true
-    try {
-      const res = await activityDeleteInfoApi({
-        activityId: formData.value.id,
-        deleteType: 'calendar',
-        calendarId: group.id
-      })
-
-      if (res.resultCode === 1) {
-        message(res.message || '删除成功', { type: 'success' })
-        activityGroups.value.splice(index, 1)
-        groupDeleteLoading.value.splice(index, 1)
-      } else {
-        message(res.message, { type: 'warning' })
-      }
-    } catch (error) {
-      message(t('tips.operateFailed'), { type: 'error' })
-    } finally {
-      groupDeleteLoading.value[index] = false
-    }
-  } else {
-    activityGroups.value.splice(index, 1)
-    groupDeleteLoading.value.splice(index, 1)
-  }
+const removeGame = (index: number) => {
+  slotList.value.splice(index, 1)
 }
 
 const resetForm = () => {
-  activityGroups.value = []
-  groupRefs.value = []
-  groupDeleteLoading.value = []
+  slotList.value = []
+  gameRefs.value = []
   formRef.value?.resetFields()
 }
+
+const setGameIdToFetch = (gameId: string | string[][]) =>
+  // 兼容el-calendar的gameId格式
+  {
+    if (typeof gameId === 'string') {
+      return gameId
+    }
+    return gameId[0][0]
+  }
 
 const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
   visible.value = true
   type.value = modalType
   if (modalType === 'add') {
-    activityGroups.value = []
-    groupRefs.value = []
+    slotList.value = []
+    gameRefs.value = []
     formData.value = {
       id: null,
       region: 'TR',
@@ -129,20 +99,22 @@ const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
       if (res.resultCode === 1) {
         const response = res.result
 
-        const serverGroups = response.calendarList || []
+        const serverGroups = response.slotList || []
 
-        activityGroups.value = serverGroups.map(item => ({
-          ...item,
-          activityDay: item.activityDay || undefined,
-          calendarGameList: (item.calendarGameList || []).map(gameItem => ({
+        const games = []
+
+        serverGroups.forEach(gameItem => {
+          games.push({
             ...gameItem,
-            gameId: gameItem.gameId,
+            gameId:
+              gameItem.slotType === GameSlotType.Group
+                ? gameItem.slotItems
+                : gameItem.gameId,
             rushTime: [gameItem.rankingStart, gameItem.rankingEnd],
             calendarGameRewards: gameItem.calendarGameRewards || []
-          }))
-        }))
-
-        groupDeleteLoading.value = serverGroups.map(() => false)
+          })
+        })
+        slotList.value = games
 
         formData.value = {
           id: response.id,
@@ -176,7 +148,7 @@ const handleConfirm = async () => {
     return
   }
 
-  for (const comp of groupRefs.value) {
+  for (const comp of gameRefs.value) {
     const ok = await comp?.validate()
 
     if (ok === false) {
@@ -187,24 +159,23 @@ const handleConfirm = async () => {
 
   try {
     loading.value = true
+
     const normalizeHourString = (v?: string) =>
       v && /^\d{4}-\d{2}-\d{2} \d{2}$/.test(v) ? `${v}:00:00` : v
 
-    const calendarList = activityGroups.value.map(group => ({
-      ...group,
-      activityDay: group.activityDay,
-      calendarGameList: (group.calendarGameList || []).map(g => ({
-        ...g,
-        gameId: g.gameId,
-        rankingStart: normalizeHourString(
-          Array.isArray(g.rushTime) ? g.rushTime[0] : g.rankingStart
-        ),
-        rankingEnd: normalizeHourString(
-          Array.isArray(g.rushTime) ? g.rushTime[1] : g.rankingEnd
-        ),
-        gameSortConfig: g.gameSortConfig,
-        calendarGameRewards: g.calendarGameRewards
-      }))
+    const list = slotList.value.map(g => ({
+      ...g,
+      gameId:
+        g.slotType === GameSlotType.Group
+          ? undefined
+          : setGameIdToFetch(g.gameId),
+      slotItems: g.slotType === GameSlotType.Group ? g.gameId : undefined,
+      rankingStart: normalizeHourString(
+        Array.isArray(g.rushTime) ? g.rushTime[0] : g.rankingStart
+      ),
+      rankingEnd: normalizeHourString(
+        Array.isArray(g.rushTime) ? g.rushTime[1] : g.rankingEnd
+      )
     }))
 
     const baseData = {
@@ -218,7 +189,7 @@ const handleConfirm = async () => {
         : await editActivityApi({
             ...(baseData as GameConfigEditFormData),
             id: formData.value.id,
-            calendarList
+            slotList: list
           } as GameConfigEditFormData)
 
     if (res.resultCode === 1) {
@@ -229,6 +200,7 @@ const handleConfirm = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
+    console.log(error, 'error')
     message(t('tips.operateFailed'), {
       type: 'error'
     })
@@ -252,18 +224,33 @@ const modalTitle = computed(() => {
   return t('gameActivityConfig.view')
 })
 
-const specifiedGameOptions = ref([])
-
-const getGameList = async () => {
-  const res = await specifiedGameOptionsApi()
+const gameTreeMap = new Map<string, IGameTree>()
+/**
+ * 递归生成游戏树Map，同时添加parentId
+ */
+const getGameTreeMap = (gameTreeList: IGameTree[], parentId?: string) => {
+  gameTreeList.forEach(game => {
+    if (parentId) {
+      game.parentId = parentId
+    }
+    gameTreeMap.set(game.id, game)
+    if (game.children?.length) {
+      getGameTreeMap(game.children, game.id)
+    }
+  })
+}
+const gameTreeList = ref<IGameTree[]>([])
+const getGameTree = async () => {
+  const res = await fetchGameTree()
 
   if (res.resultCode === 1) {
-    specifiedGameOptions.value = res.result || []
+    gameTreeList.value = res.result?.tree || []
+    getGameTreeMap(gameTreeList.value)
   }
 }
 
 onMounted(() => {
-  getGameList()
+  getGameTree()
 })
 
 defineExpose({
@@ -313,27 +300,26 @@ defineExpose({
       >
         <el-button
           type="primary"
-          @click="addActivityGroup"
+          @click="addGame"
         >
-          {{ t('buttons.add') }}
+          {{ t('gameActivityConfig.addGame') }}
         </el-button>
       </el-form-item>
 
       <template v-if="type === 'edit' || type === 'view'">
         <div
-          v-for="(group, idx) in activityGroups"
+          v-for="(game, idx) in slotList"
           :key="idx"
           class="mt-2"
         >
-          <ActivityGroupSection
-            ref="groupRefs"
-            v-model="activityGroups[idx]"
+          <GameRuleItem
+            ref="gameRefs"
+            v-model="slotList[idx]"
             :disabled="type === 'view'"
             :type="type"
             :row-data="rowData"
-            :game-options="specifiedGameOptions"
-            :delete-loading="groupDeleteLoading[idx]"
-            @remove="removeActivityGroup(idx)"
+            :game-options="gameTreeList"
+            @remove="removeGame(idx)"
           />
         </div>
       </template>

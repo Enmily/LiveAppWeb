@@ -3,7 +3,8 @@ import type {
   GameConfigEditFormData,
   GameConfigListItem,
   GameConfigMemberOperation,
-  GameConfigTeamLeaderOperation
+  GameConfigTeamLeaderOperation,
+  IGameTree
 } from '@/views/game/gameActivityConfig/types'
 import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
@@ -77,7 +78,7 @@ export const specifiedGameOptionsApi = () =>
 export const activityDeleteInfoApi = (data: {
   activityId: number
   deleteType: string
-  calendarId?: number
+  slotId?: number
   calendarGameId?: number
 }) =>
   http.request<BaseResponse>(
@@ -116,3 +117,10 @@ export const teamPageListApi = (data: { teamRegion: string }) =>
       data
     }
   )
+
+export const fetchGameTree = () =>
+  http.request<
+    BaseResponse<{
+      tree: IGameTree[]
+    }>
+  >('post', '/api/goldRushActivityInfo/categoryGameTree')

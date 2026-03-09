@@ -1,4 +1,4 @@
-import { EffectiveTypeEnum, TypeEnum } from './types'
+import { EffectiveTypeEnum, StatusEnum, TypeEnum } from './types'
 import { DressTypeEnum } from '../list/types'
 import { GiftPackageType } from '@/views/gift/packageConfig/config'
 import { optionArrayToMap } from '@kiti/utils'
@@ -66,6 +66,17 @@ export const getGiftTypeOptions = () => [
   }
 ]
 
+export const getStatusOptions = () => [
+  {
+    label: t('dressUp.distribution.status.granted'),
+    value: StatusEnum.GRANTED
+  },
+  {
+    label: t('dressUp.distribution.status.revoked'),
+    value: StatusEnum.REVOKED
+  }
+]
+
 export const getSearchColumns = (type?: TypeEnum): SearchColumns => [
   {
     label: t('dressUp.distribution.type'),
@@ -94,6 +105,12 @@ export const getSearchColumns = (type?: TypeEnum): SearchColumns => [
   {
     label: t('dressUp.distribution.target'),
     prop: 'req.target'
+  },
+  {
+    label: t('common.status'),
+    prop: 'req.status',
+    valueType: 'select',
+    options: getStatusOptions()
   },
   {
     label: t('common.createTime'),
@@ -188,6 +205,15 @@ export const getTableColumns = (): TableColumnList => [
     prop: 'itemNum'
   },
   {
+    label: t('common.status'),
+    prop: 'status',
+    formatter: row => {
+      const statusMap = optionArrayToMap(getStatusOptions())
+
+      return statusMap[row.status] || '-'
+    }
+  },
+  {
     label: t('common.createTime'),
     prop: 'createTime',
     width: 120
@@ -195,5 +221,10 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('dressUp.distribution.createBy'),
     prop: 'createBy'
+  },
+  {
+    label: t('common.operate'),
+    width: 100,
+    slot: 'operation'
   }
 ]

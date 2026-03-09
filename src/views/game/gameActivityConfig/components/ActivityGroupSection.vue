@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { FormRules } from 'element-plus'
 import GameRuleItem from './GameRuleItem.vue'
+import { IGameTree } from '../types'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
@@ -9,7 +10,7 @@ const props = withDefaults(
     disabled?: boolean
     type?: string
     rowData?: any
-    gameOptions?: Array<{ gameId: string; name: any }>
+    gameOptions?: IGameTree[]
     deleteLoading?: boolean
   }>(),
   {

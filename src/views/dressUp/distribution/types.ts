@@ -1,4 +1,4 @@
-import type { DressTypeEnum } from '../list/types'
+import type { DressTypeEnum, I18nFormData } from '../list/types'
 import type { GiftPackageType } from '@/views/gift/packageConfig/config'
 
 export enum TypeEnum {
@@ -28,6 +28,13 @@ export enum GiftTypeEnum {
   LUCKY = 1,
   /** 专属礼物 */
   EXCLUSIVE = 4
+}
+
+export enum StatusEnum {
+  /** 已发放 */
+  GRANTED = 1,
+  /** 已收回 */
+  REVOKED = 2
 }
 
 export type ItemTypeEnum<T extends TypeEnum> = T extends TypeEnum.DRESSUP
@@ -83,6 +90,8 @@ export interface DistributionItem<T extends TypeEnum> {
   target: string
   /** 发放批次 */
   distributionBatch: string
+  /** 状态 */
+  status: StatusEnum
   /** 创建人 */
   createBy: string
   /** 创建时间 */
@@ -122,6 +131,8 @@ export interface DistributionAddBody {
   items: DistributionAddItem[]
   targetType: TargetTypeEnum
   targets: string[]
+  /** 系统消息 */
+  addSystemMessageI18n?: I18nFormData
 }
 
 export enum ListCategoryEnum {

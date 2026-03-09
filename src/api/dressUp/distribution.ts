@@ -57,3 +57,7 @@ export const getBusinessListUserIds = (params: {
     '/zhongben-admin/config/whiteBlackList/list',
     { params }
   )
+
+/** 收回已发放装扮 */
+export const revoke = (data: string[]) =>
+  http.request<BaseResponse>('post', '/api/itemDistribution/revoke', { data })

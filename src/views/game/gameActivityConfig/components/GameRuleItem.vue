@@ -5,18 +5,21 @@ import {
 } from '@/api/game/gameActivityConfig'
 import { formatToken, getToken } from '@/utils/auth'
 import { ref, watch } from 'vue'
+
+import type { CascaderOption, FormRules } from 'element-plus'
+import { GameSlotType, IGameTree } from '../types'
 import { ElMessageBox } from 'element-plus'
-import type { FormRules } from 'element-plus'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
 const model = defineModel<any>({
   default: {
     gameId: undefined,
+    slotType: undefined, // gameId是否为多选，1=单游戏，2=游戏组
     rankingStart: undefined,
     rankingEnd: undefined,
     gameSortConfig: undefined,
-    calendarGameRewards: []
+    rankRewards: []
   }
 })
 
@@ -31,15 +34,13 @@ const props = withDefaults(
     disabled?: boolean
     type?: string
     rowData?: any
-    gameOptions?: Array<{ gameId: string; name: string }>
-    activityDay?: string
+    gameOptions?: IGameTree[]
   }>(),
   {
     disabled: false,
     type: '',
     rowData: {},
-    gameOptions: () => [],
-    activityDay: undefined
+    gameOptions: () => []
   }
 )
 
@@ -70,43 +71,7 @@ const emit = defineEmits<{
 }>()
 
 const handleRemove = async () => {
-  if (model.value?.id && props.rowData?.id) {
-    try {
-      await ElMessageBox.confirm(
-        t('gameActivityConfig.deleteTips'),
-        t('gameActivityConfig.tips'),
-        {
-          confirmButtonText: t('buttons.confirm'),
-          cancelButtonText: t('buttons.cancel'),
-          type: 'warning'
-        }
-      )
-    } catch {
-      return
-    }
-
-    deleteLoading.value = true
-    try {
-      const res = await activityDeleteInfoApi({
-        activityId: props.rowData.id,
-        deleteType: 'calendarGame',
-        calendarGameId: model.value.id
-      })
-
-      if (res.resultCode === 1) {
-        message(res.message || '删除成功', { type: 'success' })
-        emit('remove')
-      } else {
-        message(res.message, { type: 'warning' })
-      }
-    } catch (error) {
-      message(t('tips.operateFailed'), { type: 'error' })
-    } finally {
-      deleteLoading.value = false
-    }
-  } else {
-    emit('remove')
-  }
+  emit('remove')
 }
 
 const handleRankRewardExport = async type => {
@@ -128,7 +93,7 @@ const handleRankRewardUploadSuccess = response => {
   if (response.resultCode === 1) {
     message('文件上传成功', { type: 'success' })
     rankRewardPreviewTable.value = response.result || []
-    model.value.calendarGameRewards = rankRewardPreviewTable.value
+    model.value.rankRewards = rankRewardPreviewTable.value
     formRef.value?.validateField('gameSortConfig')
   } else {
     message(response.message, { type: 'error' })
@@ -169,66 +134,10 @@ const rankRewardTableColumns = [
   }
 ]
 
-const toHourString = v => {
-  if (!v) {
-    return undefined
-  }
-  if (typeof v === 'string') {
-    const m = v.match(/(\d{2})$/)
-
-    return m ? m[1] : v
-  }
-  const d = new Date(v)
-  const h = d.getHours()
-
-  return String(h).padStart(2, '0')
-}
-
-const pad2 = (n: number) => String(n).padStart(2, '0')
-const formatDate = (d: Date) =>
-  `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
-const toDateString = v => {
-  if (!v) {
-    return undefined
-  }
-  if (typeof v === 'string') {
-    return v.slice(0, 10)
-  }
-  return formatDate(new Date(v))
-}
-
-const calendarRange = ref<[Date | null, Date | null]>([null, null])
-const onlyOnlineDateRange = (date: Date) => {
-  const online = props.activityDay
-  const [start] = calendarRange.value
-
-  if (!online) {
-    return false
-  }
-  if (!start) {
-    return formatDate(date) !== online
-  }
-  return false
-}
-
-const handleCalendarChange = (val: any) => {
-  if (Array.isArray(val)) {
-    calendarRange.value = val as any
-  } else {
-    calendarRange.value = [null, null]
-  }
-}
-
 const handleRushTimeChange = (val: any) => {
   if (Array.isArray(val) && val.length >= 2) {
-    const startHour = toHourString(val[0])
-    const endHour = toHourString(val[1])
-    const endDay = toDateString(val[1])
-
-    model.value.rankingStart = props.activityDay
-      ? `${props.activityDay} ${startHour}`
-      : undefined
-    model.value.rankingEnd = endDay ? `${endDay} ${endHour}` : undefined
+    model.value.rankingStart = val[0]
+    model.value.rankingEnd = val[1]
   } else {
     model.value.rankingStart = undefined
     model.value.rankingEnd = undefined
@@ -236,7 +145,7 @@ const handleRushTimeChange = (val: any) => {
 }
 
 watch(
-  () => model.value.calendarGameRewards,
+  () => model.value.rankRewards,
   val => {
     rankRewardPreviewTable.value = val || []
   },
@@ -251,13 +160,23 @@ watch(
   { immediate: true }
 )
 
-watch(
-  () => props.activityDay,
-  () => {
-    // 重新拼接当前小时与新的日期
-    handleRushTimeChange(model.value.rushTime)
+/**
+ * 第一层单选，第三层多选
+ * 第三层的游戏id有可能和第一层的一样，因此不能通过emitPath为false直接取具体值，需要判断选中val的长度来判断选中第几层
+ * @param val 选中的游戏id数组
+ */
+const handleGameIdChange = (val: string[][]) => {
+  const firstId = val?.[val.length - 1]?.[0]
+
+  if (val?.length && val?.[val.length - 1]?.length === 1) {
+    // 选中第一层
+    model.value.gameId = [[firstId]]
+    model.value.slotType = GameSlotType.Single
+  } else {
+    model.value.gameId = val.filter(item => item.length > 1)
+    model.value.slotType = GameSlotType.Group
   }
-)
+}
 </script>
 
 <template>
@@ -274,18 +193,23 @@ watch(
         prop="gameId"
         :label="t('gameActivityConfig.gameName')"
       >
-        <el-select
+        <el-cascader
           v-model="model.gameId"
-          :disabled="props.disabled"
-          style="width: 220px"
-        >
-          <el-option
-            v-for="opt in props.gameOptions"
-            :key="opt.gameId"
-            :label="opt.name"
-            :value="opt.gameId"
-          />
-        </el-select>
+          :options="props.gameOptions as unknown as CascaderOption[]"
+          :show-all-levels="false"
+          :collapse-tags="true"
+          popper-class="game-cascader-popper"
+          :props="{
+            // 指定显示用的字段
+            label: 'name',
+            // 指定选项的唯一标识字段
+            value: 'id',
+            // 指定子节点数组的字段名
+            children: 'children',
+            multiple: true
+          }"
+          @change="handleGameIdChange"
+        />
       </el-form-item>
 
       <el-form-item
@@ -302,10 +226,8 @@ watch(
           unlink-panels
           arrow-control
           :show-confirm="false"
-          :disabled-date="onlyOnlineDateRange"
           :start-placeholder="t('common.startTime')"
           :end-placeholder="t('common.endTime')"
-          @calendar-change="handleCalendarChange"
           @change="handleRushTimeChange"
         />
       </el-form-item>
@@ -401,5 +323,18 @@ watch(
   .el-time-range-picker__content
   .el-time-spinner__wrapper:nth-child(3) {
   display: none;
+}
+</style>
+
+<style lang="scss">
+/* 隐藏 level 为 1 的节点的多选框 */
+.game-cascader-popper {
+  .el-cascader-panel {
+    .el-cascader-menu:first-of-type {
+      .el-checkbox {
+        display: none;
+      }
+    }
+  }
 }
 </style>

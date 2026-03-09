@@ -3,79 +3,31 @@ import { t } from '@/plugins/i18n'
 export const getSearchColumns = (): SearchColumns => [
   {
     label: t('common.mobile'),
-    prop: 'mobile'
+    prop: 'req.mobile'
   },
   {
     label: t('common.userNickname'),
-    prop: 'nickname'
+    prop: 'req.nickname'
   },
   {
     label: t('common.memberID'),
-    prop: 'idNum'
+    prop: 'req.idNum'
   },
   {
     label: t('common.userId'),
-    prop: 'id'
+    prop: 'req.id'
   },
   {
-    label: '邮箱',
-    prop: 'email'
+    label: t('common.email'),
+    prop: 'req.email'
   },
   {
-    label: t('common.sex'),
-    prop: 'sex',
-    valueType: 'select',
-    fieldProps: {
-      placeholder: '请选择性别'
-    },
-    options: [
-      {
-        label: t('common.female'),
-        value: '0',
-        color: 'red'
-      },
-      {
-        label: t('common.male'),
-        value: '1',
-        color: 'blue'
-      }
-    ]
-  },
-  {
-    label: t('common.registerTime'),
-    prop: 'endTime',
-    valueType: 'date-picker',
-    fieldProps: {
-      type: 'daterange',
-      valueFormat: 'YYYY-MM-DD'
-    }
-  },
-  {
-    label: t('common.status'),
-    prop: 'status',
-    valueType: 'select',
-    options: [
-      {
-        label: t('status.normal'),
-        value: '0'
-      },
-      {
-        label: t('status.freeze'),
-        value: '1'
-      },
-      {
-        label: t('status.logout'),
-        value: '2'
-      }
-    ]
-  },
-  {
-    label: t('common.ageRange'),
-    prop: 'ageRange'
+    label: t('common.registerDevice'),
+    prop: 'req.registerDevice'
   }
 ]
 
-export const tableColumns: TableColumnList = [
+export const getTableColumns = (): TableColumnList => [
   {
     type: 'selection',
     reserveSelection: true,
@@ -84,75 +36,83 @@ export const tableColumns: TableColumnList = [
   },
   {
     type: 'index',
-    label: '序号',
+    label: t('userList.columns.index'),
     width: 60,
     align: 'center',
     fixed: 'left'
   },
   {
-    label: '会员 ID',
+    label: t('userList.columns.memberId'),
     prop: 'idNum',
     fixed: 'left'
   },
   {
-    label: '用户 ID',
+    label: t('userList.columns.userId'),
     prop: 'id',
     minWidth: 160
   },
   {
-    label: '用户昵称',
+    label: t('userList.columns.nickname'),
     prop: 'nickname',
     width: 90
   },
+  // {
+  //   label: '性别',
+  //   prop: 'sex',
+  //   formatter: row => (row.sex === 0 ? '女' : '男'),
+  //   width: 60
+  // },
   {
-    label: '性别',
-    prop: 'sex',
-    formatter: row => (row.sex === 0 ? '女' : '男'),
-    width: 60
-  },
-  {
-    label: '头像',
+    label: t('userList.columns.avatar'),
     prop: 'avatar',
     slot: 'avatar',
     width: 70
   },
   {
-    label: 'VIP 等级',
-    prop: 'roomVipName',
-    formatter: row => row.roomVipName || '-',
-    width: 80
+    label: t('userList.columns.region'),
+    prop: 'regionCode'
   },
   {
-    label: '注册时间',
-    prop: 'registerTime',
-    width: 160
+    label: t('userList.columns.country'),
+    prop: 'countryCode'
   },
+  // {
+  //   label: 'VIP 等级',
+  //   prop: 'roomVipName',
+  //   formatter: row => row.roomVipName || '-',
+  //   width: 80
+  // },
+  // {
+  //   label: '注册时间',
+  //   prop: 'registerTime',
+  //   width: 160
+  // },
+  // {
+  //   label: '是否在线',
+  //   prop: 'onlineFlag',
+  //   formatter: row => (row.onlineFlag === 0 ? '不在线' : '在线'),
+  //   width: 90
+  // },
   {
-    label: '是否在线',
-    prop: 'onlineFlag',
-    formatter: row => (row.onlineFlag === 0 ? '不在线' : '在线'),
-    width: 90
-  },
-  {
-    label: '最后登录时间',
+    label: t('userList.columns.lastLoginTime'),
     prop: 'lastLoginTime',
     width: 160
   },
   {
-    label: '状态',
+    label: t('common.status'),
     prop: 'status',
     formatter: (row, column, cellValue) => {
       const statusMap: Record<number, string> = {
-        0: '正常',
-        1: '冻结',
-        2: '注销'
+        0: t('status.normal'),
+        1: t('status.freeze'),
+        2: t('status.logout')
       }
 
-      return statusMap[cellValue] ?? '删除'
+      return statusMap[cellValue] ?? t('buttons.delete')
     }
   },
   {
-    label: '操作',
+    label: t('common.operate'),
     width: 160,
     fixed: 'right',
     slot: 'operation'

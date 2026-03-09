@@ -80,6 +80,23 @@ export function batchEdit(file: File) {
   )
 }
 
+export function batchUpload(file: File) {
+  const formData = new FormData()
+
+  formData.append('file', file)
+
+  return http.request<BaseResponse<BatchResult>>(
+    'post',
+    '/anchorQualityReviewAdmin/batchEdit',
+    {
+      data: formData,
+      headers: {
+        'Content-Type': 'multipart/form-data'
+      }
+    }
+  )
+}
+
 // 审核提交接口
 export function approveSuper(formData: ApproveSuperParams) {
   return http.request<ApiBaseResponse>(
