@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatToken, getToken } from '@/utils/auth'
 import { nextTick, watch } from 'vue'
 import SVGA from 'svgaplayerweb'
 import UploadPlaceholder from '@/components/common/UploadPlaceholder.vue'
@@ -44,8 +45,8 @@ const beforeUpload: UploadProps['beforeUpload'] = file => {
   return isAccept
 }
 
-const onUploadSuccess = (res: { message: string }) => {
-  model.value = res.message
+const onUploadSuccess = (res: { result?: { url: string } }) => {
+  model.value = res.result?.url || ''
 }
 
 // SVGA 播放
@@ -86,8 +87,11 @@ watch(
   >
     <el-upload
       accept="image/gif,image/jpeg,image/jpg,image/png,video/mp4,.svga"
-      :action="action || '/kiti-newadmin/zhongben-admin/sys/common/uploadAli'"
-      :data="data || { biz: 'temp' }"
+      :action="action || '/kiti-newadmin/api/admin/file/upload/v2'"
+      :headers="{
+        Authorization: formatToken(getToken().token || '')
+      }"
+      :data="data || { type: 'common' }"
       :show-file-list="false"
       :before-upload="beforeUpload"
       :on-success="onUploadSuccess"

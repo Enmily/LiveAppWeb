@@ -8,10 +8,11 @@ import {
   getSelectTag
 } from '@/api/liveManage/beautyList'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
-import { getFileName, getTokenFromCookies } from './utils'
+import { formatToken, getToken } from '@/utils/auth'
 import { EditBeautyParamsType } from '../../types'
 import { filterEmptyParams } from '@kiti/utils'
 import { genFileId } from 'element-plus'
+import { getFileName } from './utils'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -503,14 +504,10 @@ const handleExceedIcon = (files, uploadType) => {
   }
 }
 
-const tokenHeader = ref({
-  TOKEN: getTokenFromCookies()
-})
-
 const handleIconUrl = (res, uploadType) => {
   const fileInfo = {
-    name: getFileName(res.message),
-    url: res.message
+    name: getFileName(res.result?.url || ''),
+    url: res.result?.url || ''
   }
 
   // 根据上传类型设置不同的表单字段
@@ -608,9 +605,9 @@ defineExpose({ addBeauty, editBeauty })
         v-if="langList.length > 0"
         class="form-section"
       >
-        <el-divider
-          ><Connection />{{ t('beautyList.multiLanguage') }}</el-divider
-        >
+        <el-divider>
+          <Connection />{{ t('beautyList.multiLanguage') }}
+        </el-divider>
 
         <template v-if="formFields.resourceType === '0'">
           <el-row :gutter="16">
@@ -733,10 +730,12 @@ defineExpose({ addBeauty, editBeauty })
               prop="fileList"
             >
               <el-upload
-                ref="iconUpload"
-                action="/kiti-newadmin/zhongben-admin/sys/common/uploadAli"
-                :data="{ biz: 'temp' }"
-                :headers="tokenHeader"
+                ref="fileUpload"
+                action="/kiti-newadmin/api/admin/file/upload/v2"
+                :data="{ type: 'common' }"
+                :headers="{
+                  Authorization: formatToken(getToken().token || '')
+                }"
                 :limit="1"
                 :file-list="formFields.fileList"
                 :on-exceed="files => handleExceedIcon(files, 'material')"
@@ -759,9 +758,11 @@ defineExpose({ addBeauty, editBeauty })
             >
               <el-upload
                 ref="iconUpload"
-                action="/kiti-newadmin/zhongben-admin/sys/common/uploadAli"
-                :data="{ biz: 'temp' }"
-                :headers="tokenHeader"
+                action="/kiti-newadmin/api/admin/file/upload/v2"
+                :data="{ type: 'common' }"
+                :headers="{
+                  Authorization: formatToken(getToken().token || '')
+                }"
                 :limit="1"
                 :file-list="formFields.fileIconList"
                 :on-exceed="files => handleExceedIcon(files, 'icon')"
