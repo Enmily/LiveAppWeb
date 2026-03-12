@@ -40,7 +40,7 @@ export const getAsyncRoutes = () =>
             ...(i18nModule ? { i18nModule } : {}),
             ...(showParent !== undefined ? { showParent } : {}),
             ...(showLink !== undefined ? { showLink } : {}),
-            ...(dashboardId !== undefined ? { dashboardId } : {}),
+            ...(typeof dashboardId === 'string' ? { dashboardId } : {}),
             auths: [],
             keepAlive: true
           },

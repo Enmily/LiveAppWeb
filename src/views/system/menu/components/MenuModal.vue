@@ -8,6 +8,7 @@ import {
 } from '../enums'
 import { addMenu, updateMenu } from '@/api/system'
 import { computed, ref, toRaw } from 'vue'
+import { ElMessageBox } from 'element-plus'
 import ReCol from '@/components/ReCol'
 import Segmented from '@/components/ReSegmented'
 import { message } from '@/utils/message'
@@ -85,6 +86,23 @@ const showEdit = (
 
 const submit = async () => {
   if (!ruleFormRef.value || !(await ruleFormRef.value.validate())) {
+    return
+  }
+
+  /** 'confirm' or 'cancel' */
+  const confirmOperation = await ElMessageBox.confirm(
+    'This is a ' +
+      (isEdit.value ? 'update' : 'add') +
+      ' operation, are you sure?',
+    'Warning',
+    {
+      confirmButtonText: t('buttons.confirm'),
+      cancelButtonText: t('buttons.cancel'),
+      type: 'warning'
+    }
+  ).catch(() => 'cancel')
+
+  if (confirmOperation !== 'confirm') {
     return
   }
 
