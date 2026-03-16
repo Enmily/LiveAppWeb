@@ -72,7 +72,7 @@ export const getPageConfig = () => {
 
   const searchColumns: SearchColumns = [
     {
-      label: t('common.memberID'),
+      label: t('common.userId'),
       prop: 'idNum'
     },
     {

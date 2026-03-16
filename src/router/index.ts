@@ -44,7 +44,7 @@ import { useUserStoreHook } from '@/store/modules/user'
 
 /** 除以下路由文件外，其他均为后端路由 */
 const modules: Record<string, any> = import.meta.glob(
-  ['./modules/**/{error,home,system}.ts'],
+  ['./modules/**/{error,home,system,liveManage}.ts'],
   { eager: true }
 )
 

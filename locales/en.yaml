@@ -78,8 +78,8 @@ common:
   google: Google
   increase: Increase
   index: Index
+  longUserId: Long User ID
   male: Male
-  memberID: Member ID
   merchantId: Merchant ID
   merchantNickname: Merchant Nickname
   merchantType: Merchant Type
@@ -239,6 +239,29 @@ gift:
         add: Add
         edit: Edit
         i18n: Multilingual
+live:
+  cover: Cover
+  duration: Live Duration
+  endTime: End Time
+  giftCount: Gifts
+  likeCount: Likes
+  liveOff: Ended
+  liveOn: Live
+  liveStatus: Live Status
+  pkDraw: Draw
+  pkFail: PK Failed
+  pkIn: In PK
+  pkNotStart: Not Started
+  pkPreparing: Preparing
+  pkStatus: PK Status
+  pkSuccess: PK Success
+  realName: Real Name
+  recordVideo: Recorded Video
+  region: Region
+  roomId: Live Room ID
+  roomName: Live Room Name
+  startTime: Start Time
+  watchTotal: Total Viewers
 login:
   confirmPassword: Confirm Password
   confirmPasswordReg: Please enter confirm password
@@ -321,6 +344,7 @@ menus:
   live: Live Management
   liveBeauty: Live Beauty
   liveManage: Live Manage
+  living: Live Streaming Manage
   log: Log Records
   login: Login
   luckyGiftList: Lucky Gift Prize Records

@@ -17,7 +17,7 @@ export const getUserColumns = () => {
       fixed: 'left'
     },
     {
-      label: t('common.memberID'),
+      label: t('common.userId'),
       prop: 'idNum',
       fixed: 'left',
       width: 120
@@ -92,12 +92,12 @@ export const getSearchColumns = (): SearchColumns => [
     valueType: 'copy'
   },
   {
-    label: t('common.memberID'),
+    label: t('common.userId'),
     prop: 'idNum',
     valueType: 'copy'
   },
   {
-    label: t('common.userId'),
+    label: t('common.longUserId'),
     prop: 'id',
     valueType: 'copy'
   },

@@ -10,7 +10,7 @@ export const getSearchColumns = (): SearchColumns => [
     prop: 'req.nickname'
   },
   {
-    label: t('common.memberID'),
+    label: t('common.userId'),
     prop: 'req.idNum'
   },
   {

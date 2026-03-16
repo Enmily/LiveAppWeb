@@ -78,8 +78,8 @@ common:
   google: 谷歌
   increase: 增加
   index: 序号
+  longUserId: 用户长 ID
   male: 男
-  memberID: 会员 ID
   merchantId: 币商 ID
   merchantNickname: 币商昵称
   merchantType: 币商类型
@@ -239,6 +239,29 @@ gift:
         i18n: 多语言内容
 goldTransactionApproval:
   issueBtn: goldTransactionApproval
+live:
+  cover: 封面
+  duration: 直播时长
+  endTime: 结束时间
+  giftCount: 礼物数量
+  likeCount: 获赞数量
+  liveOff: 已结束
+  liveOn: 直播中
+  liveStatus: 直播状态
+  pkDraw: 平局
+  pkFail: PK 失败
+  pkIn: PK 中
+  pkNotStart: 未开始
+  pkPreparing: 准备中
+  pkStatus: PK 状态
+  pkSuccess: PK 成功
+  realName: 姓名
+  recordVideo: 录制视频
+  region: 地区
+  roomId: 直播间 ID
+  roomName: 直播间名称
+  startTime: 开始时间
+  watchTotal: 观看总人数
 login:
   confirmPassword: 确认密码
   confirmPasswordReg: 请输入确认密码
@@ -322,6 +345,7 @@ menus:
   live: 直播管理
   liveBeauty: 美颜管理
   liveManage: 直播管理
+  living: 直播中管理
   log: 操作日志
   login: 登录
   luckyGiftList: 幸运礼物出奖记录
