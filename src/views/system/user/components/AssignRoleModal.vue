@@ -72,12 +72,12 @@ defineExpose({ show })
       label-position="right"
     >
       <el-form-item
-        label="角色列表"
+        :label="t('system.role.list')"
         prop="ids"
       >
         <el-select
           v-model="form.ids"
-          placeholder="请选择角色列表"
+          :placeholder="t('system.role.listPlaceholder')"
           class="w-full"
           filterable
           clearable

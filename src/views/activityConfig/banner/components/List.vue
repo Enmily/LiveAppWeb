@@ -21,8 +21,6 @@ const props = withDefaults(defineProps<{ isSplashScreen?: boolean }>(), {
 })
 
 const { searchColumns, tableColumns } = useBanner()
-
-const tableRef = ref<PureTableInstance>()
 const modalRef = ref<typeof Modal>()
 
 // 根据 isSplashScreen 使用不同的搜索参数类型

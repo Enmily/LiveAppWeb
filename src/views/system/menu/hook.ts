@@ -1,3 +1,5 @@
+import { t } from '@/plugins/i18n'
+
 export function useMenu() {
   const colProps = {
     xs: 24,
@@ -9,11 +11,11 @@ export function useMenu() {
 
   const searchColumns: SearchColumns = [
     {
-      label: '菜单名称',
+      label: t('system.menu.name'),
       prop: 'title',
       valueType: 'input',
       fieldProps: {
-        placeholder: '请输入菜单名称'
+        placeholder: t('system.menu.namePlaceholder')
       }
     }
   ]
@@ -31,7 +33,7 @@ export function useMenu() {
 
   const tableColumns: TableColumnList = [
     {
-      label: '菜单名称',
+      label: t('system.menu.name'),
       prop: 'title',
       headerAlign: 'center',
       align: 'left',
@@ -39,38 +41,38 @@ export function useMenu() {
       slot: 'title'
     },
     {
-      label: '菜单类型',
+      label: t('system.menu.type'),
       prop: 'menuType',
       width: 100,
       slot: 'menuType'
     },
     {
-      label: '路由路径',
+      label: t('system.menu.routePath'),
       prop: 'path'
     },
     {
-      label: '组件路径',
+      label: t('system.menu.componentPath'),
       prop: 'component',
       formatter: ({ path, component }) => component || path
     },
     {
-      label: '页面内权限',
+      label: t('system.menu.innerAuth'),
       prop: 'auths'
     },
     {
-      label: '排序',
+      label: t('field.sorting'),
       prop: 'menuRank',
       width: 100,
       sortable: true
     },
     {
-      label: '隐藏',
+      label: t('system.menu.hide'),
       prop: 'showLink',
       formatter: ({ showLink }) => (showLink ? '否' : '是'),
       width: 100
     },
     {
-      label: '操作',
+      label: t('common.operate'),
       fixed: 'right',
       width: 210,
       slot: 'operation'

@@ -16,12 +16,12 @@ export function useRole() {
   }
   const searchColumns: SearchColumns = [
     {
-      label: '角色标识',
+      label: t('field.roleKey'),
       prop: 'roleKey',
       valueType: 'input'
     },
     {
-      label: '角色名称',
+      label: t('field.roleName'),
       prop: 'roleName',
       valueType: 'input'
     }
@@ -39,16 +39,16 @@ export function useRole() {
       width: 80
     },
     {
-      label: '角色标识',
+      label: t('field.roleKey'),
       prop: 'roleKey',
       sortable: true
     },
     {
-      label: '角色名称',
+      label: t('field.roleName'),
       prop: 'roleName'
     },
     {
-      label: '角色排序',
+      label: t('system.role.sort'),
       prop: 'roleSort',
       sortable: true
     },
@@ -78,7 +78,7 @@ export function useRole() {
     //     dayjs(createTime).format('YYYY-MM-DD HH:mm:ss')
     // },
     {
-      label: '操作',
+      label: t('common.operate'),
       fixed: 'right',
       width: 240,
       slot: 'operation'

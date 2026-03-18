@@ -182,14 +182,14 @@ gift:
       labels:
         arabic: Arabic ar
         chinese: Simplified Chinese cn
-        russian: Russian ru
         customPrefix: Custom
+        russian: Russian ru
         turkish: Turkish tr
       placeholders:
         enterArabic: Please enter Arabic content
         enterChinese: Please enter Simplified Chinese content
-        enterRussian: Please enter Russian content
         enterLanguageCode: Please enter language code (e.g. EN)
+        enterRussian: Please enter Russian content
         enterTranslation: Please enter translation content
         enterTurkish: Please enter Turkish content
       validation:
@@ -279,11 +279,18 @@ menus:
   dressUpList: Dress-up List
   dressUpManage: Dress-up Manage
   equipmentList: Equipment Registration Record
+  familyBankAssetsQuery: Family Bank Assets Query
+  familyBankTransactionQuery: Family Bank Transaction Query
+  familyLevelList: Family Level Rank
+  familyLevelRanking: Family Level Ranking
+  familyRebateActivityFlow: Family Rebate Activity - Transaction Data
+  familyRebateActivityPersonal: Family Rebate Activity - Personal View
+  familyRebateActivitySummary: Family Rebate Activity - Summary
+  familyRelationship: Family Relationship
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
   gameActivityConfig: Game Activity Config
-  familyLevelList: Family Level Rank
   gameCoinRecord: Game Coin Record
   gameList: Game List
   gameManage: Game Manage
@@ -301,12 +308,15 @@ menus:
   goldRechargeOrderList: Recharge Record Query
   goldRecord: Coin Distribution
   goldRecordList: Gold Record List
+  goldRushRank: Gold Rush Rank
   goldTransactionApproval: Currency Grant Approval
+  goldTransactionExport: Gold Transaction Export
   goldTransactionTask: Currency Grant
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
   grafanaRankListApp: Grafana Rank List (App Ranking)
   home: Home
+  hostListExport: Host List Export
   levelConfig: User Level Config
   live: Live Management
   liveBeauty: Live Beauty
@@ -317,7 +327,8 @@ menus:
   menu: Menu Manage
   messageList: Message List
   metabaseBoard: Metabase Board
-  payChannelManage: Payment Channel Management & Pricing Backend
+  nonTraderRechargeQuery: Non-Trader Recharge Query
+  payChannelManage: Payment Channel & Pricing
   permission: Permission Manage
   permissionButton: Button Permission
   permissionButtonLogin: Login interface return button permission
@@ -330,14 +341,20 @@ menus:
   system: System Manage
   systemConfig: System Config
   systemMessage: System Message
+  teamIdQuery: Team ID Query
   union: Union Management
   unionList: Union List
   user: User Manage
   userFeedbackList: User Feedback
+  userGamePAValue: User Game PA Value
+  userInviteInfo: User Invite Info
   userList: User List
   userManage: User Management
+  userOnlineStatus: User Online Status
+  userViolationRecords: User Violation Records
   vipManage: VIP Management
   wallet: Payment & Currency
+  washTradingRatio: Wash Trading Ratio
   withdrawAndPoint: Withdrawal & Points
   withdrawalAudit: Withdrawal Audit
   withdrawalRecord: Withdrawal Records
@@ -380,8 +397,9 @@ permissions:
   menu: Menu Permissions
 regions:
   ar: AR
-  tr: TR
+  cn: CN
   ru: RU
+  tr: TR
 search:
   collect: Collect
   dragSort: （Drag Sort）
@@ -408,6 +426,60 @@ status:
 submit:
   failed: Submit Failed
   success: Submit Success
+system:
+  log:
+    actionStatus: Operation Status
+    errorMessage: Error Message
+    operationId: Operation ID
+    operatorType: Operator Type
+    operatorTypeAdmin: Admin User
+    operatorTypeMobile: Mobile User
+    operatorTypeOther: Other
+    requestInfo: Request Info
+    requestParams: Request Params
+    responseResult: Response Result
+  menu:
+    auths: Permission Identifier
+    authsPlaceholder: Please enter permission identifier
+    componentPath: Component Path
+    componentPathPlaceholder: Please enter component path
+    dashboardId: Metabase Dashboard ID
+    hide: Hide
+    hideLinkTip: Hide from menu
+    hideParentTip: Hide parent menu
+    i18nModule: I18n Module
+    i18nModulePlaceholder: Please enter i18n module
+    icon: Menu Icon
+    innerAuth: Inner Permissions
+    name: Menu Name
+    namePlaceholder: Please enter menu name
+    parent: Parent Menu
+    parentPlaceholder: Please select parent menu
+    redirect: Route Redirect
+    redirectPlaceholder: Please enter default redirect
+    routeName: Route Name
+    routeNamePlaceholder: Please enter route name
+    routePath: Route Path
+    routePathPlaceholder: Please enter route path
+    searchPlaceholder: Please enter menu to search
+    show: Show
+    showLink: Menu
+    showLinkTip: Display in menu
+    showParent: Parent Menu
+    showParentTip: Show parent menu
+    sort: Menu Order
+    type: Menu Type
+    typeInner: Inner Page
+    typeMenu: Menu
+  role:
+    linkage: Parent-Child Linkage
+    list: Role List
+    listPlaceholder: Please select role list
+    selectAll: Select All/Deselect All
+    sort: Role Order
+  user:
+    nicknamePlaceholder: Please enter user nickname
+    usernamePlaceholder: Please enter username
 table:
   collapse: Collapse
   columnDisplay: Column Display
