@@ -106,6 +106,7 @@ common:
   shortCountryCode: 售卖国家
   startTime: 开始时间
   status: 状态
+  tips: 提示
   title: 标题
   transactionFailed: 交易失败
   transactionStatus: 交易状态
@@ -229,7 +230,6 @@ gift:
         cancelMessage: 已取消设置，请重新输入积分
         confirm: 确认
         confirmContent: 您输入的主播收到积分不等于您设置的礼物金币价格数，确认这样设置吗？
-        confirmTitle: 提示
         notNumber: 金币价格与积分必须为数字
         scoreGtCoin: 主播收到积分必须小于等于金币价格
       saveSuccess: 保存成功
@@ -452,6 +452,9 @@ system:
     i18nModulePlaceholder: 请输入多语言内容
     icon: 菜单图标
     innerAuth: 页面内权限
+    modal:
+      confirmAdd: 这是新增操作！
+      confirmEdit: 这是修改操作！
     name: 菜单名称
     namePlaceholder: 请输入菜单名称
     parent: 上级菜单

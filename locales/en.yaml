@@ -106,6 +106,7 @@ common:
   shortCountryCode: Short Country Code
   startTime: Start Time
   status: Status
+  tips: Tips
   title: Title
   transactionFailed: Transaction failed
   transactionStatus: Transaction Status
@@ -231,7 +232,6 @@ gift:
         confirmContent: >-
           The points received by the host you entered do not equal the gift coin
           price you set, are you sure to set it this way?
-        confirmTitle: Notice
         notNumber: Coin price and credits must be numbers
         scoreGtCoin: Received credits must be less than or equal to coin price
       saveSuccess: Saved successfully
@@ -451,6 +451,9 @@ system:
     i18nModulePlaceholder: Please enter i18n module
     icon: Menu Icon
     innerAuth: Inner Permissions
+    modal:
+      confirmAdd: This is an add operation!
+      confirmEdit: This is an update operation!
     name: Menu Name
     namePlaceholder: Please enter menu name
     parent: Parent Menu

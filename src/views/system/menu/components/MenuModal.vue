@@ -91,10 +91,10 @@ const submit = async () => {
 
   /** 'confirm' or 'cancel' */
   const confirmOperation = await ElMessageBox.confirm(
-    'This is a ' +
-      (isEdit.value ? 'update' : 'add') +
-      ' operation, are you sure?',
-    'Warning',
+    isEdit.value
+      ? t('system.menu.modal.confirmEdit')
+      : t('system.menu.modal.confirmAdd'),
+    t('common.tips'),
     {
       confirmButtonText: t('buttons.confirm'),
       cancelButtonText: t('buttons.cancel'),

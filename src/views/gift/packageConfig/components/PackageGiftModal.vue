@@ -207,7 +207,7 @@ const checkScoreCoinRelation = async (): Promise<boolean> => {
     try {
       await ElMessageBox.confirm(
         t('gift.packageConfig.modal.relation.confirmContent'),
-        t('gift.packageConfig.modal.relation.confirmTitle'),
+        t('common.tips'),
         {
           type: 'warning',
           confirmButtonText: t('gift.packageConfig.modal.relation.confirm'),
