@@ -1,7 +1,12 @@
-import { REGIONS, RegionEnum } from '@/constants/common'
+import { COUNTRY_OPTIONS, REGIONS, RegionEnum } from '@/constants/common'
+
+const RUS_COUNTRY_VALUE_LIST =
+  COUNTRY_OPTIONS.find(item => item.value === 'RUS')?.children?.map(
+    x => x.value
+  ) || []
 
 const COUNTRY_VALUE_LIST = [
-  // 排除中东 ME
+  // 排除中东 ME
   'SA',
   'AE',
   'KW',
@@ -26,6 +31,7 @@ const COUNTRY_VALUE_LIST = [
   'PS',
   'IR',
   'IL',
+  ...RUS_COUNTRY_VALUE_LIST,
   'TR',
   'OTHER',
   'ALL'

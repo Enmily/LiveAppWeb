@@ -1,3 +1,4 @@
+import { REGIONS, REGION_OTHER_OPTION } from '@/constants/common'
 import dayjs from 'dayjs'
 import { t } from '@/plugins/i18n'
 
@@ -77,18 +78,8 @@ export const getPageConfig = () => {
         clearable: true
       },
       options: [
-        {
-          label: '中东 ME',
-          value: 'ME'
-        },
-        {
-          label: '土耳其 TR',
-          value: 'TR'
-        },
-        {
-          label: '其他 OTHER',
-          value: 'OTHER'
-        },
+        ...REGIONS,
+        REGION_OTHER_OPTION,
         {
           label: '全部 ALL',
           value: 'ALL'

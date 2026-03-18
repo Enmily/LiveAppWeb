@@ -1,5 +1,7 @@
 import { t } from '@/plugins/i18n'
 
+import { REGIONS, REGION_OTHER_OPTION } from '@/constants/common'
+
 export const getNewFeedbackType = () => [
   {
     label: t('userFeedbackList.feedbackType.downloadIssue'),
@@ -66,20 +68,7 @@ export const getPageConfig = () => {
     }
   ]
 
-  const regionOptions = [
-    {
-      label: 'AR',
-      value: 'AR'
-    },
-    {
-      label: 'TR',
-      value: 'TR'
-    },
-    {
-      label: 'OTHER',
-      value: 'OTHER'
-    }
-  ]
+  const regionOptions = [...REGIONS, REGION_OTHER_OPTION]
 
   const searchColumns: SearchColumns = [
     {
