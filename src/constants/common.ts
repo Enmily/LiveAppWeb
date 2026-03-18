@@ -2,6 +2,12 @@ import type { CountryOptionsItem } from '@/types/common'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
+/** 性别枚举, 0: 女, 1: 男 */
+export enum Sex {
+  FEMALE = 0,
+  MALE = 1
+}
+
 /** 国家选项，ME、TR、OTHER、ALL */
 const COUNTRY_OPTIONS: CountryOptionsItem[] = [
   {
@@ -119,6 +125,14 @@ const REGION_OTHER_OPTION = {
 const REGION_ALL_OPTION = {
   label: t('common.all'),
   value: ''
+}
+
+/** 配置启用状态枚举 */
+export enum ConfigStatus {
+  /** 启用 */
+  ON = '1',
+  /** 未启用 */
+  OFF = '0'
 }
 
 const regionMap = optionArrayToMap(REGIONS)

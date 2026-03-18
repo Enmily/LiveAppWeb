@@ -1,6 +1,6 @@
 // 工会相关类型定义
-
-import type { SexEnum, UnionStatusEnum } from '@/views/union/constants'
+import type { Sex } from '@/constants/common'
+import type { UnionStatusEnum } from '@/views/union/constants'
 
 // 工会对象接口
 export interface Union {
@@ -13,7 +13,7 @@ export interface Union {
   /** 工会名称 */
   name: string
   /** 性别 (0: 女, 1: 男) */
-  sex: SexEnum
+  sex: Sex
   /** 创建时间 */
   createTime: string
   /** 更新时间 */
@@ -73,7 +73,7 @@ export interface UnionFormData {
   /** 工会名称 */
   name: string
   /** 性别 */
-  sex?: SexEnum
+  sex?: Sex
   /** 国家码 */
   shortCountryCode: string
   /** 状态 */

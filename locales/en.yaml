@@ -6,6 +6,7 @@ app:
   welcome: Welcome To
 buttons:
   add: Add
+  audit: Audit
   backTop: BackTop
   batchAdd: Batch Add
   batchPass: Batch Pass
@@ -28,6 +29,7 @@ buttons:
   contentFullScreen: Content FullScreen
   copy: Copy
   delete: Delete
+  disabledBatch: Batch Disable
   downloadTemplate: Download template
   edit: Edit
   export: Export
@@ -56,10 +58,12 @@ common:
   apple: Apple
   avatar: Avatar
   birthday: Birthday
+  cancel: Cancel
   certificationTime: Certification Time
   channel: Channel
   coinSeller: Coin Seller
   completeTime: Complete Time
+  confirm: Confirm
   count: Coins
   country: Country
   createTime: Create Time
@@ -116,6 +120,7 @@ common:
   usd: USD
   userId: User ID
   userNickname: User Nickname
+  warning: Warning
   'yes': 'Yes'
 field:
   detail: Detail
@@ -358,6 +363,7 @@ menus:
   permissionButtonLogin: Login interface return button permission
   permissionButtonRouter: Route return button permission
   permissionPage: Page Permission
+  platform: Platform Management
   purchaseTransfer: Purchase & Transfer Records
   pushList: Push List
   rechargeAndCoin: Recharge & Coin
@@ -379,9 +385,14 @@ menus:
   vipManage: VIP Management
   wallet: Payment & Currency
   washTradingRatio: Wash Trading Ratio
+  whiteBlackList: White/Black List Management
   withdrawAndPoint: Withdrawal & Points
   withdrawalAudit: Withdrawal Audit
   withdrawalRecord: Withdrawal Records
+operation:
+  failed: Operation failed
+  pleaseRetry: Operation failed, please try again later
+  success: Operation successful
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page
@@ -446,6 +457,9 @@ status:
   noTodo: No Todo
   normal: Normal
   notify: Notify
+  passed: Passed
+  pending: Pending
+  rejected: Rejected
   todo: Todo
 submit:
   failed: Submit Failed
@@ -546,3 +560,68 @@ validator:
   onlyNumber: Numbers only, please.
   pleaseSelectCountry: Please select a country
   required: Required
+white:
+  table:
+    operation: Operation
+whiteBlackList:
+  addBusiness: Add Business Configuration
+  addSpecificConfig: Add Specific Configuration
+  attributeType:
+    deviceId: Device ID
+    idNumAccount: ID Num Config
+    ip: IP
+    otherId: Other ID
+    userIdAccount: User ID Config
+  businessConfigTitle: Business Config List
+  editBusiness: Edit Business Configuration
+  editSpecificConfig: Edit Specific Configuration
+  fieldsToInput: Information to be filled below
+  label:
+    attributeType: Entity Type
+    businessDescription: Description
+    businessGroup: Business Group
+    businessName: Business Name
+    configValue: Value
+    isActive: Active Status
+    listCategory: List Type
+  listCategory:
+    blackList: Blacklist
+    whiteList: Whitelist
+  messages:
+    confirmDelete: Are you sure you want to delete this configuration?
+    loadAttributeTypesFailed: Failed to load entity types
+    loadBusinessListFailed: Failed to load business list
+    pleaseInputBusinessGroup: Please enter business group name
+    pleaseInputBusinessName: Please enter business name
+    pleaseInputConfigValue: Please enter configuration value
+    pleaseSelectAttributeType: Please select entity type
+    pleaseSelectBusinessName: Please select business name
+    pleaseSelectListCategory: Please select list type
+  placeholders:
+    attributeType: Please select entity type
+    businessDescription: Please enter description
+    businessGroup: Please enter business group
+    businessName: Please select business name
+    configValue: Please enter configuration value (multiple values separated by commas)
+    listCategory: Please select list type
+  search:
+    attributeType: Type
+    businessGroup: Business Group
+    businessName: Business Name
+    configValue: Value
+    listCategory: List Type
+  specificConfigTitle: Specific Config List (Duplicates overwritten on import! Inactive will be active)
+  tab:
+    businessConfigTitle: Business Config List
+    specificConfigTitle: Specific Configuration List
+  table:
+    attributeType: Type
+    belongedBusinessGroup: Business Group
+    belongedBusinessName: Business Name (unique identifier)
+    businessDescription: Description
+    businessGroup: Business Group
+    businessName: Business Name
+    configValue: Value
+    isActive: Active Status
+    listCategory: List Type
+    updateBy: Updated By

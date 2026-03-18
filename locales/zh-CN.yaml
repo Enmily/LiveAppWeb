@@ -6,6 +6,7 @@ app:
   welcome: 欢迎使用
 buttons:
   add: 新增
+  audit: 审核
   backTop: 回到顶部
   batchAdd: 批量新增
   batchPass: 批量通过
@@ -28,6 +29,7 @@ buttons:
   contentFullScreen: 内容区全屏
   copy: 复制
   delete: 删除
+  disabledBatch: 批量失效
   downloadTemplate: 下载模板
   edit: 修改
   export: 导出
@@ -56,10 +58,12 @@ common:
   apple: 苹果
   avatar: 头像
   birthday: 生日
+  cancel: 取消
   certificationTime: 认证时间
   channel: 渠道
   coinSeller: 币商
   completeTime: 完成时间
+  confirm: 确认
   count: 个
   country: 国家
   createTime: 创建时间
@@ -116,6 +120,7 @@ common:
   usd: 美元
   userId: 用户 ID
   userNickname: 用户昵称
+  warning: 警告
   'yes': 是
 field:
   detail: 详情
@@ -359,6 +364,7 @@ menus:
   permissionButtonLogin: 登录接口返回按钮权限
   permissionButtonRouter: 路由返回按钮权限
   permissionPage: 页面权限
+  platform: 平台管理
   purchaseTransfer: 收购 & 转赠记录
   pushList: push 列表
   rechargeAndCoin: 充值 & 金币管理
@@ -380,9 +386,14 @@ menus:
   vipManage: VIP 管理
   wallet: 支付 & 货币相关
   washTradingRatio: 互刷比例
+  whiteBlackList: 黑白名单管理
   withdrawAndPoint: 提现 & 积分管理
   withdrawalAudit: 提现审核
   withdrawalRecord: 主播工会渠道提现记录
+operation:
+  failed: 操作失败
+  pleaseRetry: 操作失败，请稍后重试
+  success: 操作成功
 panel:
   clearCache: 清空缓存
   clearCacheAndToLogin: 清空缓存并返回登录页
@@ -447,6 +458,9 @@ status:
   noTodo: 暂无待办
   normal: 正常
   notify: 通知
+  passed: 通过
+  pending: 未审核
+  rejected: 拒绝
   todo: 待办
 submit:
   failed: 提交失败
@@ -547,3 +561,68 @@ validator:
   onlyNumber: 只允许输入数字
   pleaseSelectCountry: 请选择国家
   required: 必填
+white:
+  table:
+    operation: 操作
+whiteBlackList:
+  addBusiness: 新增业务
+  addSpecificConfig: 新增具体配置项
+  attributeType:
+    deviceId: 设备id
+    idNumAccount: id_num配置
+    ip: IP
+    otherId: 其它id
+    userIdAccount: user_id配置
+  businessConfigTitle: 业务配置列表
+  editBusiness: 编辑业务
+  editSpecificConfig: 编辑具体配置项
+  fieldsToInput: 以下为填写的信息
+  label:
+    attributeType: 类型
+    businessDescription: 描述
+    businessGroup: 大业务名称
+    businessName: 业务名称
+    configValue: 数值
+    isActive: 是否启用
+    listCategory: 名单类型
+  listCategory:
+    blackList: 黑名单
+    whiteList: 白名单
+  messages:
+    confirmDelete: 确认要删除这条配置吗？
+    loadAttributeTypesFailed: 加载实体类型失败
+    loadBusinessListFailed: 加载业务列表失败
+    pleaseInputBusinessGroup: 请输入大业务组名称
+    pleaseInputBusinessName: 请输入业务名称
+    pleaseInputConfigValue: 请输入数值
+    pleaseSelectAttributeType: 请选择实体类型
+    pleaseSelectBusinessName: 请选择业务名称
+    pleaseSelectListCategory: 请选择名单类型
+  placeholders:
+    attributeType: 请选择属性类型
+    businessDescription: 请输入描述
+    businessGroup: 大业务组名称
+    businessName: 请输入业务名称（业务唯一标识）
+    configValue: 请输入数值
+    listCategory: 请输入名单类型
+  search:
+    attributeType: 类型
+    businessGroup: 业务大组
+    businessName: 业务名称
+    configValue: 数值
+    listCategory: 名单类型
+  specificConfigTitle: 具体配置项列表 (导入的时候重复的会覆盖!!!失效的会变成生效)
+  tab:
+    businessConfigTitle: 业务配置列表
+    specificConfigTitle: 具体配置项列表
+  table:
+    attributeType: 类型
+    belongedBusinessGroup: 业务所属大组
+    belongedBusinessName: 业务名称(业务唯一标识)
+    businessDescription: 描述
+    businessGroup: 业务大组
+    businessName: 业务名称
+    configValue: 数值
+    isActive: 是否启用
+    listCategory: 名单类型
+    updateBy: 更新人
