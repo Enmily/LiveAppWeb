@@ -52,6 +52,11 @@ export const buildCountrySelectionPaths = (
         return [areaCode, countryCode]
       }
 
+      // 如果是俄区，返回 [RU, countryCode]
+      if ([RegionEnum.RU, 'RUS'].includes(areaCode)) {
+        return ['RUS', countryCode]
+      }
+
       // 土耳其、其他等顶级选项直接返回国家代码
       return [countryCode]
     })
