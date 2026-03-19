@@ -28,7 +28,7 @@ export function useActivity() {
     },
     {
       prop: 'operatorType',
-      label: '操作类别',
+      label: t('system.log.operatorType'),
       formatter: ({ operatorType }: LogItem) => operatorTypeMap[operatorType]
     },
     {
@@ -37,13 +37,13 @@ export function useActivity() {
     },
     {
       prop: 'requestStr',
-      label: '请求信息',
+      label: t('system.log.requestInfo'),
       formatter: ({ operUrl, requestMethod }: LogItem) =>
         `${requestMethod} ${operUrl}`
     },
     {
       prop: 'status',
-      label: '操作状态',
+      label: t('system.log.actionStatus'),
       formatter: ({ status }: LogItem) =>
         ({
           0: '正常',
@@ -52,7 +52,7 @@ export function useActivity() {
     },
     {
       prop: 'createTime',
-      label: '操作时间',
+      label: t('common.operationTime'),
       formatter: ({ createTime }: LogItem) =>
         dayjs(createTime).format('YYYY-MM-DD HH:mm:ss')
     },

@@ -1,4 +1,5 @@
 import type { OptionsType } from '@/components/ReSegmented'
+import { t } from '@/plugins/i18n'
 
 enum MenuTypeEnum {
   MENU = 0,
@@ -7,37 +8,37 @@ enum MenuTypeEnum {
 
 const menuTypeOptions: OptionsType[] = [
   {
-    label: '菜单',
+    label: t('system.menu.typeMenu'),
     value: MenuTypeEnum.MENU
   },
   {
-    label: '页面内',
+    label: t('system.menu.typeInner'),
     value: MenuTypeEnum.INNER
   }
 ]
 
 const showLinkOptions: OptionsType[] = [
   {
-    label: '显示',
-    tip: '会在菜单中显示',
+    label: t('system.menu.show'),
+    tip: t('system.menu.showLinkTip'),
     value: true
   },
   {
-    label: '隐藏',
-    tip: '不会在菜单中显示',
+    label: t('system.menu.hide'),
+    tip: t('system.menu.hideLinkTip'),
     value: false
   }
 ]
 
 const showParentOptions: OptionsType[] = [
   {
-    label: '显示',
-    tip: '会显示父级菜单',
+    label: t('system.menu.show'),
+    tip: t('system.menu.showParentTip'),
     value: true
   },
   {
-    label: '隐藏',
-    tip: '不会显示父级菜单',
+    label: t('system.menu.hide'),
+    tip: t('system.menu.hideParentTip'),
     value: false
   }
 ]

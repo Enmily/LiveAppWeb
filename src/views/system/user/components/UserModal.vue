@@ -163,7 +163,7 @@ defineExpose({ showAdd, showEdit })
               :disabled="isEdit"
               clearable
               autocomplete="off"
-              placeholder="请输入用户名"
+              :placeholder="t('system.user.usernamePlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -181,7 +181,7 @@ defineExpose({ showAdd, showEdit })
               v-model="form.nickname"
               clearable
               autocomplete="off"
-              placeholder="请输入用户昵称"
+              :placeholder="t('system.user.nicknamePlaceholder')"
             />
           </el-form-item>
         </ReCol>

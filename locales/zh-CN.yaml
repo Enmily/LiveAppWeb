@@ -106,6 +106,7 @@ common:
   shortCountryCode: 售卖国家
   startTime: 开始时间
   status: 状态
+  tips: 提示
   title: 标题
   transactionFailed: 交易失败
   transactionStatus: 交易状态
@@ -182,14 +183,14 @@ gift:
       labels:
         arabic: 阿拉伯语 ar
         chinese: 简体中文 cn
-        russian: 俄语 ru
         customPrefix: 自定义
+        russian: 俄语 ru
         turkish: 土耳其语 tr
       placeholders:
         enterArabic: 请输入阿拉伯语内容
         enterChinese: 请输入简体中文内容
-        enterRussian: 请输入俄语内容
         enterLanguageCode: 请输入字段(如 EN)
+        enterRussian: 请输入俄语内容
         enterTranslation: 请输入翻译内容
         enterTurkish: 请输入土耳其语内容
       validation:
@@ -229,7 +230,6 @@ gift:
         cancelMessage: 已取消设置，请重新输入积分
         confirm: 确认
         confirmContent: 您输入的主播收到积分不等于您设置的礼物金币价格数，确认这样设置吗？
-        confirmTitle: 提示
         notNumber: 金币价格与积分必须为数字
         scoreGtCoin: 主播收到积分必须小于等于金币价格
       saveSuccess: 保存成功
@@ -280,11 +280,18 @@ menus:
   dressUpList: 装扮列表
   dressUpManage: 装扮管理
   equipmentList: 设备登记记录
+  familyBankAssetsQuery: 家族银行资产查询
+  familyBankTransactionQuery: 家族银行流水查询
+  familyLevelList: 家族等级榜单
+  familyLevelRanking: 家族-等级-榜单
+  familyRebateActivityFlow: 家族房返奖活动-流水数据
+  familyRebateActivityPersonal: 家族房返奖活动-个人查看
+  familyRebateActivitySummary: 家族房返奖活动-汇总
+  familyRelationship: 家族关系
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
   gameActivityConfig: 游戏活动配置
-  familyLevelList: 家族等级榜单
   gameCoinRecord: 游戏币流水记录
   gameList: 游戏列表
   gameManage: 游戏管理
@@ -302,12 +309,15 @@ menus:
   goldRechargeOrderList: 充值记录查询
   goldRecord: 金币发放
   goldRecordList: 金币流水记录
+  goldRushRank: Gold Rush Rank
   goldTransactionApproval: 发放审批
+  goldTransactionExport: 金币流水导出
   goldTransactionTask: 货币发放
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
   grafanaRankListApp: Grafana 榜单列表(app端排名)
   home: 首页
+  hostListExport: 主播列表-导出
   levelConfig: 用户等级配置
   live: 直播管理
   liveBeauty: 美颜管理
@@ -318,7 +328,8 @@ menus:
   menu: 菜单管理
   messageList: 系统消息
   metabaseBoard: Metabase 看板
-  payChannelManage: 支付渠道管理&定价后台
+  nonTraderRechargeQuery: 指定时间非币商充值信息
+  payChannelManage: 支付渠道与定价
   permission: 权限管理
   permissionButton: 按钮权限
   permissionButtonLogin: 登录接口返回按钮权限
@@ -331,14 +342,20 @@ menus:
   system: 系统管理
   systemConfig: 系统配置
   systemMessage: 系统消息
+  teamIdQuery: 团队ID查询
   union: 工会管理
   unionList: 工会列表
   user: 用户管理
   userFeedbackList: 意见反馈
+  userGamePAValue: 用户金币游戏PA值
+  userInviteInfo: 用户邀请信息
   userList: 用户列表
   userManage: 用户管理
+  userOnlineStatus: 用户在线状态
+  userViolationRecords: 用户违禁记录
   vipManage: VIP 管理
   wallet: 支付 & 货币相关
+  washTradingRatio: 互刷比例
   withdrawAndPoint: 提现 & 积分管理
   withdrawalAudit: 提现审核
   withdrawalRecord: 主播工会渠道提现记录
@@ -381,8 +398,9 @@ permissions:
   menu: 菜单权限
 regions:
   ar: 中东
-  tr: 土耳其
+  cn: 中国
   ru: 俄罗区
+  tr: 土耳其
 search:
   collect: 收藏
   dragSort: （可拖拽排序）
@@ -409,6 +427,63 @@ status:
 submit:
   failed: 提交失败
   success: 提交成功
+system:
+  log:
+    actionStatus: 操作状态
+    errorMessage: 错误消息
+    operationId: 操作主键
+    operatorType: 操作类别
+    operatorTypeAdmin: 后台用户
+    operatorTypeMobile: 手机端用户
+    operatorTypeOther: 其它
+    requestInfo: 请求信息
+    requestParams: 请求参数
+    responseResult: 响应结果
+  menu:
+    auths: 权限标识
+    authsPlaceholder: 请输入权限标识
+    componentPath: 组件路径
+    componentPathPlaceholder: 请输入组件路径
+    dashboardId: Metabase 看板ID
+    hide: 隐藏
+    hideLinkTip: 不会在菜单中显示
+    hideParentTip: 不会显示父级菜单
+    i18nModule: 多语言内容
+    i18nModulePlaceholder: 请输入多语言内容
+    icon: 菜单图标
+    innerAuth: 页面内权限
+    modal:
+      confirmAdd: 这是新增操作！
+      confirmEdit: 这是修改操作！
+    name: 菜单名称
+    namePlaceholder: 请输入菜单名称
+    parent: 上级菜单
+    parentPlaceholder: 请选择上级菜单
+    redirect: 路由重定向
+    redirectPlaceholder: 请输入默认跳转地址
+    routeName: 路由名称
+    routeNamePlaceholder: 请输入路由名称
+    routePath: 路由路径
+    routePathPlaceholder: 请输入路由路径
+    searchPlaceholder: 请输入菜单进行搜索
+    show: 显示
+    showLink: 菜单
+    showLinkTip: 会在菜单中显示
+    showParent: 父级菜单
+    showParentTip: 会显示父级菜单
+    sort: 菜单排序
+    type: 菜单类型
+    typeInner: 页面内
+    typeMenu: 菜单
+  role:
+    linkage: 父子联动
+    list: 角色列表
+    listPlaceholder: 请选择角色列表
+    selectAll: 全选/全不选
+    sort: 角色排序
+  user:
+    nicknamePlaceholder: 请输入用户昵称
+    usernamePlaceholder: 请输入用户名
 table:
   collapse: 折叠
   columnDisplay: 列展示

@@ -7,15 +7,15 @@ import { t } from '@/plugins/i18n'
 export function useConstants() {
   const REGION_OPTIONS = [
     {
-      label: '中国',
+      label: t('regions.cn'),
       value: 'CN'
     },
     {
-      label: '中东',
+      label: t('regions.ar'),
       value: 'AR'
     },
     {
-      label: '土耳其',
+      label: t('regions.tr'),
       value: 'TR'
     }
   ]
@@ -34,24 +34,24 @@ export function useConstants() {
   const GENDER_OPTIONS = [
     {
       value: 0,
-      label: '女'
+      label: t('common.female')
     },
     {
       value: 1,
-      label: '男'
+      label: t('common.male')
     }
   ]
   const OPERATOR_TYPE_OPTIONS = [
     {
-      label: '其它',
+      label: t('system.log.operatorTypeOther'),
       value: 0
     },
     {
-      label: '后台用户',
+      label: t('system.log.operatorTypeAdmin'),
       value: 1
     },
     {
-      label: '手机端用户',
+      label: t('system.log.operatorTypeMobile'),
       value: 2
     }
   ]
