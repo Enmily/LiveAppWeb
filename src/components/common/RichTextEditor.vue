@@ -141,16 +141,16 @@ const unwrapStrongWrappedLinks = (html: string) => {
   })
 
   // 移除超链接的 target/rel 属性，避免默认 _blank会导致ios跳转异常
-  doc.querySelectorAll('a').forEach(a => {
-    if (a.hasAttribute('target')) {
-      a.removeAttribute('target')
-      modified = true
-    }
-    if (a.hasAttribute('rel')) {
-      a.removeAttribute('rel')
-      modified = true
-    }
-  })
+  // doc.querySelectorAll('a').forEach(a => {
+  //   if (a.hasAttribute('target')) {
+  //     a.removeAttribute('target')
+  //     modified = true
+  //   }
+  //   if (a.hasAttribute('rel')) {
+  //     a.removeAttribute('rel')
+  //     modified = true
+  //   }
+  // })
 
   return modified ? doc.body.innerHTML : null
 }
