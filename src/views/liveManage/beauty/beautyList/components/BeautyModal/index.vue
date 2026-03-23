@@ -24,6 +24,24 @@ const {
   resourceTypeOptions
 } = getPageConfig()
 
+const requiredLangList = [
+  { value: 'en', text: t('beautyList.beautyListColumn.en') },
+  { value: 'tr', text: t('beautyList.beautyListColumn.tr') },
+  { value: 'ar', text: t('beautyList.beautyListColumn.ar') },
+  { value: 'ru', text: t('beautyList.beautyListColumn.ru') }
+]
+
+const normalizeLangList = (langOptions = []) => {
+  const langMap = new Map(
+    (langOptions || []).map(item => [item.value, item])
+  )
+
+  return requiredLangList.map(item => ({
+    ...item,
+    ...(langMap.get(item.value) || {})
+  }))
+}
+
 const visible = ref(false)
 const confirmLoading = ref(false)
 const formRef = ref()
@@ -301,17 +319,27 @@ const initDictData = async () => {
     const res = await ajaxGetDictItems()
 
     if (res.success) {
-      langList.value = res.result || []
+      langList.value = normalizeLangList(res.result || [])
       langList.value.forEach(item => {
         formFields.tabNameMap[item.value] = ''
         formFields.resourceNameMap[item.value] = ''
       })
     } else {
+      langList.value = normalizeLangList()
+      langList.value.forEach(item => {
+        formFields.tabNameMap[item.value] = ''
+        formFields.resourceNameMap[item.value] = ''
+      })
       message(t('beautyList.tips.getDictDataFailed') + ': ' + res.message, {
         type: 'error'
       })
     }
   } catch (err) {
+    langList.value = normalizeLangList()
+    langList.value.forEach(item => {
+      formFields.tabNameMap[item.value] = ''
+      formFields.resourceNameMap[item.value] = ''
+    })
     message(t('beautyList.tips.getDictDataFailed') + ': ' + err.message, {
       type: 'error'
     })
