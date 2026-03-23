@@ -249,7 +249,7 @@ const editBeauty = record => {
     const tabNameMap = {}
     const resourceNameMap = {}
 
-    ;['en', 'tr', 'ar'].forEach(lang => {
+    ;['en', 'tr', 'ar', 'ru'].forEach(lang => {
       tabNameMap[lang] =
         record[`tab${lang.charAt(0).toUpperCase() + lang.slice(1)}`] || ''
       resourceNameMap[lang] =

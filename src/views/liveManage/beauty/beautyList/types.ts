@@ -16,6 +16,7 @@ export interface EditTagParamsType {
   tabEn: string
   tabTr: string
   tabAr: string
+  tabRu: string
   type: string
   sort: number
   remark: string
