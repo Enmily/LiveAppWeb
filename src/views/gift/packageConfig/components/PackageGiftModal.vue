@@ -63,11 +63,7 @@ const form = ref<GiftPackageConfig>(defaultForm())
 const isShow = ref(false)
 const isEdit = computed(() => form.value.id !== undefined)
 
-const title = computed(() =>
-  isEdit.value
-    ? t('gift.packageConfig.modal.title.edit')
-    : t('gift.packageConfig.modal.title.add')
-)
+const title = computed(() => (isEdit.value ? t('title.edit') : t('title.add')))
 
 // 选项依赖当前语言，语言切换时重建
 const { locale } = useI18n()
@@ -85,35 +81,35 @@ const rules: FormRules = {
   type: [
     {
       required: true,
-      message: t('gift.packageConfig.modal.placeholders.selectType'),
+      message: t('placeholder.selectGiftPckType'),
       trigger: 'change'
     }
   ],
   'name.en': [
     {
       required: true,
-      message: t('gift.packageConfig.modal.placeholders.enterName'),
+      message: t('placeholder.enterGiftPckName'),
       trigger: 'blur'
     }
   ],
   coinValue: [
     {
       required: true,
-      message: t('gift.packageConfig.modal.placeholders.enterCoin'),
+      message: t('placeholder.enterCoinPrice'),
       trigger: 'change'
     }
   ],
   scoreValue: [
     {
       required: true,
-      message: t('gift.packageConfig.modal.placeholders.enterScore'),
+      message: t('placeholder.enterScoreObtained'),
       trigger: 'change'
     }
   ],
   icon: [
     {
       required: true,
-      message: t('gift.packageConfig.modal.placeholders.uploadIcon'),
+      message: t('placeholder.uploadGiftIcon'),
       trigger: 'change'
     }
   ]
@@ -331,7 +327,7 @@ const handleTypeChange = () => {
       >
         <el-select
           v-model="form.type"
-          :placeholder="t('gift.packageConfig.modal.placeholders.selectType')"
+          :placeholder="t('placeholder.selectGiftPckType')"
           :disabled="isEdit"
           @change="handleTypeChange"
         >
@@ -351,7 +347,7 @@ const handleTypeChange = () => {
         <div class="flex w-full">
           <el-input
             v-model="form.name.en"
-            :placeholder="t('gift.packageConfig.modal.placeholders.enterName')"
+            :placeholder="t('placeholder.enterGiftPckName')"
             maxlength="20"
             show-word-limit
           />
@@ -373,7 +369,7 @@ const handleTypeChange = () => {
         <div class="flex w-full">
           <el-input
             v-model="form.description.en"
-            :placeholder="t('gift.packageConfig.modal.placeholders.enterDesc')"
+            :placeholder="t('placeholder.enterGiftPckDesc')"
             maxlength="40"
             show-word-limit
           />
@@ -404,7 +400,7 @@ const handleTypeChange = () => {
           type="number"
           :min="1"
           :max="5000000"
-          :placeholder="t('gift.packageConfig.modal.placeholders.enterCoin')"
+          :placeholder="t('placeholder.enterCoinPrice')"
           :disabled="isEdit || form?.type === GiftPackageType.FREE"
         />
       </el-form-item>
@@ -418,7 +414,7 @@ const handleTypeChange = () => {
           type="number"
           :min="1"
           :max="5000000"
-          :placeholder="t('gift.packageConfig.modal.placeholders.enterScore')"
+          :placeholder="t('placeholder.enterScoreObtained')"
           :disabled="isEdit || form?.type === GiftPackageType.FREE"
         />
       </el-form-item>
@@ -489,7 +485,7 @@ const handleTypeChange = () => {
       >
         <el-input
           v-model="form.remark"
-          :placeholder="t('gift.packageConfig.modal.placeholders.enterRemark')"
+          :placeholder="t('placeholder.enterRemark')"
         />
       </el-form-item>
     </el-form>

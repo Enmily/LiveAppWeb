@@ -266,7 +266,7 @@ defineExpose({ open, close })
       >
         <el-select
           v-model="form.businessName"
-          :placeholder="t('whiteBlackList.placeholders.businessName')"
+          :placeholder="t('placeholder.enterBusinessName')"
           :disabled="editDisable"
           style="width: 100%"
           @change="handleBusinessSelect"
@@ -286,7 +286,7 @@ defineExpose({ open, close })
       >
         <el-input
           v-model="form.businessGroup"
-          :placeholder="t('whiteBlackList.placeholders.businessGroup')"
+          :placeholder="t('placeholder.enterBusinessGroup')"
           :disabled="true"
         />
       </el-form-item>
@@ -297,7 +297,7 @@ defineExpose({ open, close })
       >
         <el-select
           v-model="form.listCategory"
-          :placeholder="t('whiteBlackList.placeholders.listCategory')"
+          :placeholder="t('placeholder.selectListCategory')"
           :disabled="true"
           style="width: 100%"
         >
@@ -318,7 +318,7 @@ defineExpose({ open, close })
           v-model="form.businessDescription"
           type="textarea"
           :rows="3"
-          :placeholder="t('whiteBlackList.placeholders.businessDescription')"
+          :placeholder="t('placeholder.description')"
           :disabled="true"
         />
       </el-form-item>
@@ -331,7 +331,7 @@ defineExpose({ open, close })
       >
         <el-select
           v-model="form.attributeType"
-          :placeholder="t('whiteBlackList.placeholders.attributeType')"
+          :placeholder="t('placeholder.selectAttributeType')"
           :disabled="editDisable"
           style="width: 100%"
         >
@@ -350,7 +350,7 @@ defineExpose({ open, close })
       >
         <el-input
           v-model="form.configValue"
-          :placeholder="t('whiteBlackList.placeholders.configValue')"
+          :placeholder="t('placeholder.enterConfigValue')"
           :disabled="editDisable"
         />
       </el-form-item>

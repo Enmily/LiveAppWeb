@@ -49,6 +49,16 @@ export default {
         title: $t('menus.log'),
         roles: ['sysadmin', 'admin', 'developer']
       }
+    },
+    {
+      path: '/system/dict-manage',
+      name: 'SystemDictManage',
+      component: () => import('@/views/system/dictManage/index.vue'),
+      meta: {
+        icon: 'ri:book-2-line',
+        title: $t('menus.dictManage'),
+        roles: ['sysadmin', 'admin', 'developer']
+      }
     }
   ]
 } satisfies RouteConfigsTable

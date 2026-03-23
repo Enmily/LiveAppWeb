@@ -184,7 +184,7 @@ defineExpose({ open, close })
       >
         <el-input
           v-model="form.businessGroup"
-          :placeholder="t('whiteBlackList.placeholders.businessGroup')"
+          :placeholder="t('placeholder.enterBusinessGroup')"
           :disabled="isEdit"
         />
       </el-form-item>
@@ -195,7 +195,7 @@ defineExpose({ open, close })
       >
         <el-input
           v-model="form.businessName"
-          :placeholder="t('whiteBlackList.placeholders.businessName')"
+          :placeholder="t('placeholder.enterBusinessName')"
           :disabled="isEdit"
         />
       </el-form-item>
@@ -206,7 +206,7 @@ defineExpose({ open, close })
       >
         <el-select
           v-model="form.listCategory"
-          :placeholder="t('whiteBlackList.placeholders.listCategory')"
+          :placeholder="t('placeholder.selectListCategory')"
           :disabled="isEdit"
           style="width: 100%"
         >
@@ -227,7 +227,7 @@ defineExpose({ open, close })
           v-model="form.businessDescription"
           type="textarea"
           :rows="3"
-          :placeholder="t('whiteBlackList.placeholders.businessDescription')"
+          :placeholder="t('placeholder.description')"
           :disabled="isEdit"
         />
       </el-form-item>

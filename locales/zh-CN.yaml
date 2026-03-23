@@ -39,6 +39,9 @@ buttons:
   openSystemSet: 打开系统配置
   openText: 开
   recovery: 恢复
+  recycle: 回收站
+  refresh: 刷新
+  refreshCache: 刷新缓存
   reload: 重新加载
   search: 搜索
   submit: 提交
@@ -122,6 +125,38 @@ common:
   userNickname: 用户昵称
   warning: 警告
   'yes': 是
+dictManage:
+  dictConfig:
+    deleteConfirm: 确认要删除这个字典项吗？
+    title: 字典配置
+  messages:
+    deleteConfirm: 确认删除该字典吗？
+    refreshCacheFailed: 刷新缓存失败
+    refreshCacheSuccess: 刷新缓存成功
+  recycleBin:
+    back: 字典取回
+    deletePhysic: 彻底删除
+    title: 字典回收站
+  table:
+    description: 描述
+    descriptionEn: 描述（英文）
+    descriptionTr: 描述（土耳其语）
+    dictCode: 字典编号
+    dictName: 字典名称
+    id: ID
+    itemText: 名称
+    itemTextEn: 名称（英文）
+    itemTextTr: 名称（土耳其语）
+    itemValue: 数据值
+    order: 排序值
+    status: 是否启用
+  title: 数据字典管理
+  userSearch:
+    dictCode: 字典编号
+    dictName: 字典名称
+    itemText: 名称
+    itemTextEn: 名称（英文）
+    itemTextTr: 名称（土耳其语）
 field:
   detail: 详情
   role: 角色
@@ -129,6 +164,8 @@ field:
   roleName: 角色名称
   sorting: 排序
   username: 用户名
+filename:
+  dictList: 数据字典列表
 gift:
   luckyGiftConfig:
     addRow: 添加一行数据
@@ -191,13 +228,6 @@ gift:
         customPrefix: 自定义
         russian: 俄语 ru
         turkish: 土耳其语 tr
-      placeholders:
-        enterArabic: 请输入阿拉伯语内容
-        enterChinese: 请输入简体中文内容
-        enterLanguageCode: 请输入字段(如 EN)
-        enterRussian: 请输入俄语内容
-        enterTranslation: 请输入翻译内容
-        enterTurkish: 请输入土耳其语内容
       validation:
         fieldEmpty: 字段不能为空
         fieldExists: 该字段已存在或与固定语言冲突
@@ -222,14 +252,6 @@ gift:
         resource: 礼物资源
         scoreValue: 主播收到积分
         type: 包裹礼物类型
-      placeholders:
-        enterCoin: 请输入礼物金币价格
-        enterDesc: 请输入包裹礼物描述
-        enterName: 请输入包裹礼物名称
-        enterRemark: 请输入备注
-        enterScore: 请输入主播收到积分
-        selectType: 请选择包裹礼物类型
-        uploadIcon: 请上传礼物ICON
       relation:
         cancel: 取消
         cancelMessage: 已取消设置，请重新输入积分
@@ -239,8 +261,6 @@ gift:
         scoreGtCoin: 主播收到积分必须小于等于金币价格
       saveSuccess: 保存成功
       title:
-        add: 新增
-        edit: 编辑
         i18n: 多语言内容
 goldTransactionApproval:
   issueBtn: goldTransactionApproval
@@ -304,6 +324,7 @@ menus:
   configList: 系统配置管理
   contentManage: 内容管理
   currencyManage: 货币管理
+  dictManage: 数据字典
   dressDistributionList: 装扮发放列表
   dressUpList: 装扮列表
   dressUpManage: 装扮管理
@@ -431,6 +452,37 @@ panel:
   weakModel: 色弱模式
 permissions:
   menu: 菜单权限
+placeholder:
+  description: 请输入描述
+  descriptionEn: 请输入描述（英文）
+  descriptionTr: 请输入描述（土耳其语）
+  dictCode: 请输入字典编号
+  dictName: 请输入字典名称
+  enterArabic: 请输入阿拉伯语内容
+  enterBusinessGroup: 请输入大业务组名称
+  enterBusinessName: 请输入业务名称（业务唯一标识）
+  enterChinese: 请输入简体中文内容
+  enterCoinPrice: 请输入礼物金币价格
+  enterConfigValue: 请输入数值
+  enterGiftPckDesc: 请输入包裹礼物描述
+  enterGiftPckName: 请输入包裹礼物名称
+  enterLanguageCode: 请输入字段 (如 EN)
+  enterRemark: 请输入备注
+  enterRussian: 请输入俄语内容
+  enterScoreObtained: 请输入主播收到积分
+  enterTranslation: 请输入翻译内容
+  enterTurkish: 请输入土耳其语内容
+  name: 请输入名称
+  nameEn: 请输入名称（英文）
+  nameTr: 请输入名称（土耳其语）
+  searchMenu: 搜索菜单（支持拼音搜索）
+  selectAttributeType: 请选择属性类型
+  selectGiftPckType: 请选择包裹礼物类型
+  selectListCategory: 请选择名单类型
+  sortOrderTip: 值越小越靠前，支持小数
+  status: 选择状态
+  uploadGiftIcon: 请上传礼物 ICON
+  value: 请输入数据值
 regions:
   ar: 中东
   cn: 中国
@@ -441,7 +493,6 @@ search:
   dragSort: （可拖拽排序）
   empty: 暂无搜索结果
   history: 搜索历史
-  placeholder: 搜索菜单（支持拼音搜索）
   total: 共
 status:
   activate: 激活
@@ -556,11 +607,17 @@ tips:
   uploadImageOnly: 只允许上传图片！
   withdrawFailed: 撤回失败
   withdrawSuccess: 撤回成功
+title:
+  add: 新增
+  edit: 编辑
 validator:
+  dictCodeIsRequired: 字典编号不能为空
+  dictNameIsRequired: 字典名称不能为空
   failed: 验证失败！
+  itemValueIsRequired: 数据值不能为空
   onlyNumber: 只允许输入数字
   pleaseSelectCountry: 请选择国家
-  required: 必填
+  required: 此项为必填项
 white:
   table:
     operation: 操作
@@ -598,13 +655,6 @@ whiteBlackList:
     pleaseSelectAttributeType: 请选择实体类型
     pleaseSelectBusinessName: 请选择业务名称
     pleaseSelectListCategory: 请选择名单类型
-  placeholders:
-    attributeType: 请选择属性类型
-    businessDescription: 请输入描述
-    businessGroup: 大业务组名称
-    businessName: 请输入业务名称（业务唯一标识）
-    configValue: 请输入数值
-    listCategory: 请输入名单类型
   search:
     attributeType: 类型
     businessGroup: 业务大组
