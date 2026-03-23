@@ -186,7 +186,7 @@ const submitData = async (formData: any) => {
   try {
     let res: ApiBaseResponse<unknown>
 
-    if (!batchDisable.value) {
+    if (batchDisable.value) {
       // 批量失效白名单/黑名单
       res = await disabledBatchWhiteBlackList(formData)
     } else if (isEdit.value) {
