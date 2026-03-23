@@ -15,8 +15,6 @@ import { useTable } from '@/hooks/useTable'
 
 const { searchColumns } = getPageConfig()
 
-const plusSearchRef = ref<InstanceType<typeof PlusSearch>>()
-
 // 搜索表单初始值
 const initialSearchForm: BusinessConfigSearchParams = {
   businessGroup: '',
@@ -99,6 +97,7 @@ defineExpose({
         label-position="right"
         @keydown.enter="onSearch"
         @search="onSearch"
+        @reset="onSearch"
       />
     </el-card>
 
