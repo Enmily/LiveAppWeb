@@ -8,6 +8,16 @@ export enum Sex {
   MALE = 1
 }
 
+/** 账号绑定类型枚举 */
+export enum AccountBindTypeEnum {
+  PHONE = -1,
+  EMAIL = -2,
+  APPLE = 4,
+  GOOGLE = 5,
+  FACEBOOK = 6,
+  VK = 12
+}
+
 /** 国家选项，ME、TR、OTHER、ALL */
 const COUNTRY_OPTIONS: CountryOptionsItem[] = [
   {

@@ -1,3 +1,5 @@
+import type { AccountBindTypeEnum } from '@/constants/common'
+import type { NewUserListTableRow } from '@/views/user/list/types'
 import type { UserInfo } from '@/store/types'
 import { checkResponse } from './utils'
 import { http } from '@/utils/http'
@@ -57,3 +59,53 @@ export const updatePassword = (data: { password: string }) =>
   http.request<BaseResponse<void>>('post', '/api/auth/user/password/reset', {
     data
   })
+
+/** 更新用户手机号绑定 */
+export const updateUserPhone = (data: {
+  targetIdNum: string
+  curIdNum: string
+}) =>
+  http.request<BaseResponse<void>>(
+    'post',
+    '/api/auth/kiti-user/bind/updateUserPhone',
+    { data }
+  )
+
+/** 更新用户第三方账号绑定 */
+export const updateUserSingleBindType = (data: {
+  type: AccountBindTypeEnum
+  targetIdNum: string
+  curIdNum: string
+}) =>
+  http.request<BaseResponse<void>>(
+    'post',
+    '/api/auth/kiti-user/bind/updateUserSingleBindType',
+    { data }
+  )
+
+/** 移除用户手机号绑定 */
+export const removeUserPhone = (params: { userId: string }) =>
+  http.request<BaseResponse<void>>(
+    'post',
+    '/api/auth/kiti-user/bind/removeUserPhone',
+    { params }
+  )
+
+/** 移除用户绑定 */
+export const removeUserSingleBindType = (data: {
+  type: AccountBindTypeEnum
+  idNum: string
+}) =>
+  http.request<BaseResponse<void>>(
+    'post',
+    '/api/auth/kiti-user/bind/removeUserBindType',
+    { data }
+  )
+
+/** 获取用户详情 */
+export const queryUserByIdNum = (params: { idNum: string }) =>
+  http.request<BaseResponse<NewUserListTableRow>>(
+    'get',
+    '/api/auth/kiti-user/queryByIdNum',
+    { params }
+  )

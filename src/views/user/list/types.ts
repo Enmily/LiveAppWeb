@@ -197,6 +197,8 @@ export interface NewUserListTableRow {
   google: string
   /** facebook 账号绑定 */
   facebook: string
+  /** vk 账号绑定 */
+  vk: string
 }
 
 export interface NewUserListSearchParams {

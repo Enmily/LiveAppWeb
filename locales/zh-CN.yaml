@@ -12,6 +12,7 @@ buttons:
   batchPass: 批量通过
   batchReject: 批量不通过
   cancel: 取消
+  changeBind: 换绑
   changePassword: 修改密码
   clear: 清空
   clickCollapse: 点击折叠
@@ -43,6 +44,7 @@ buttons:
   search: 搜索
   submit: 提交
   switch: 切换
+  unbind: 解绑
   uploadImage: 上传图片
   withdraw: 撤回
 captcha:
@@ -431,6 +433,8 @@ panel:
   weakModel: 色弱模式
 permissions:
   menu: 菜单权限
+placeholder:
+  newIdNum: 请输入新账号ID
 regions:
   ar: 中东
   cn: 中国
@@ -556,6 +560,19 @@ tips:
   uploadImageOnly: 只允许上传图片！
   withdrawFailed: 撤回失败
   withdrawSuccess: 撤回成功
+userList:
+  confirmRemoveBind: 确定要解除绑定吗？
+  detail:
+    binding:
+      vk: VK账号
+  enterOldId: 请输入旧账号ID
+  newIdNum: 新账号ID
+  oldId: 旧账号ID
+  setEmail: 换绑邮箱
+  setFacebook: 换绑Facebook账号
+  setGoogle: 换绑Google账号
+  setIos: 换绑Apple账号
+  setPhone: 换绑手机号
 validator:
   failed: 验证失败！
   onlyNumber: 只允许输入数字

@@ -1,27 +1,71 @@
 <script setup lang="ts">
+import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   PLATFORM_MAP,
   STATUS_FILTER_MAP,
   STATUS_TYPE_MAP
 } from '@/constants/user'
+import {
+  queryUserByIdNum,
+  removeUserPhone,
+  removeUserSingleBindType
+} from '@/api/user'
+import { AccountBindTypeEnum } from '@/constants/common'
 import type { NewUserListTableRow } from '@/views/user/list/types'
+import SetUserBindModal from './SetUserBindModal.vue'
 import dayjs from 'dayjs'
+import { hasAuth } from '@/router/utils'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
 const visible = ref(false)
 const record = ref<NewUserListTableRow | null>(null)
 
+const setUserBindModalRef = ref<InstanceType<typeof SetUserBindModal>>()
+
 const open = (recordVal: NewUserListTableRow) => {
   record.value = recordVal
   visible.value = true
 }
 
+const emit = defineEmits<{
+  success: []
+}>()
+
 const formatValue = (value: unknown) => {
-  if (value === null || value === undefined || value === '') {
+  if (value === null || value === undefined || value === '' || value === '0') {
     return '-'
   }
   return String(value)
+}
+
+const loading = ref(false)
+const loadInfo = () => {
+  loading.value = true
+
+  /**
+   * 数据提交后，后端主从库数据同步有延迟
+   * 经确定后，前端阻塞3秒后再刷新数据
+   */
+  setTimeout(() => {
+    queryUserByIdNum({ idNum: record.value?.idNum || '' })
+      .then(res => {
+        if (res.success) {
+          record.value = res.result
+        } else {
+          ElMessage.error(res.message)
+          throw new Error(res.message)
+        }
+      })
+      .catch(err => {
+        visible.value = false
+        console.error(err)
+      })
+      .finally(() => {
+        loading.value = false
+        emit('success')
+      })
+  }, 3000)
 }
 
 const renderSex = (value: number | null | undefined) => {
@@ -64,6 +108,35 @@ const renderDeviceType = (platform: number | null | undefined) => {
   }
 }
 
+const handleRemoveBind = (type: AccountBindTypeEnum) => {
+  ElMessageBox.confirm(t('userList.confirmRemoveBind'), t('common.warning'), {
+    confirmButtonText: t('buttons.confirm'),
+    cancelButtonText: t('buttons.cancel'),
+    type: 'warning',
+    confirmButtonType: 'danger'
+  })
+    .then(() => {
+      if (type === AccountBindTypeEnum.PHONE) {
+        return removeUserPhone({
+          userId: record.value?.id || ''
+        })
+      }
+      return removeUserSingleBindType({
+        type,
+        idNum: record.value?.idNum || ''
+      })
+    })
+    .then(res => {
+      if (!res.success) {
+        ElMessage.error(res.message)
+        return
+      }
+      ElMessage.success(t('operation.success'))
+      emit('success')
+      loadInfo()
+    })
+}
+
 defineExpose({ open })
 </script>
 
@@ -73,151 +146,308 @@ defineExpose({ open })
     :title="t('userList.detail.title')"
     width="80%"
   >
-    <el-divider content-position="left">
-      {{ t('userList.detail.sections.basic') }}
-    </el-divider>
+    <div v-loading="loading">
+      <el-divider content-position="left">
+        {{ t('userList.detail.sections.basic') }}
+      </el-divider>
 
-    <div style="margin-bottom: 20px">
-      <el-descriptions
-        :column="3"
-        border
-        label-width="125px"
-      >
-        <el-descriptions-item :label="t('userList.detail.labels.nickname')">
-          {{ formatValue(record?.nickname) }}
-        </el-descriptions-item>
-
-        <el-descriptions-item :label="t('userList.detail.labels.avatar')">
-          <el-image
-            v-if="record?.avatar"
-            :src="record.avatar"
-            :preview-src-list="[record.avatar]"
-            fit="cover"
-            style="width: 80px; height: 80px"
-          />
-
-          <template v-else>{{ t('userList.common.none') }}</template>
-        </el-descriptions-item>
-
-        <el-descriptions-item :label="t('userList.detail.labels.sex')">
-          {{ renderSex(record?.sex) }}
-        </el-descriptions-item>
-
-        <el-descriptions-item :label="t('userList.detail.labels.age')">
-          {{ renderAge(record?.birthday) }}
-        </el-descriptions-item>
-
-        <el-descriptions-item :label="t('userList.detail.labels.registerTime')">
-          {{ formatValue(record?.registerTime) }}
-        </el-descriptions-item>
-
-        <el-descriptions-item
-          :label="t('userList.detail.labels.operationRegion')"
+      <div style="margin-bottom: 20px">
+        <el-descriptions
+          :column="3"
+          border
+          label-width="125px"
         >
-          {{ formatValue(record?.regionCode) }}
-        </el-descriptions-item>
+          <el-descriptions-item :label="t('userList.detail.labels.nickname')">
+            {{ formatValue(record?.nickname) }}
+          </el-descriptions-item>
 
-        <el-descriptions-item
-          :label="t('userList.detail.labels.operationCountry')"
+          <el-descriptions-item :label="t('userList.detail.labels.avatar')">
+            <el-image
+              v-if="record?.avatar"
+              :src="record.avatar"
+              :preview-src-list="[record.avatar]"
+              fit="cover"
+              style="width: 80px; height: 80px"
+            />
+
+            <template v-else>{{ t('userList.common.none') }}</template>
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('userList.detail.labels.sex')">
+            {{ renderSex(record?.sex) }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('userList.detail.labels.age')">
+            {{ renderAge(record?.birthday) }}
+          </el-descriptions-item>
+
+          <el-descriptions-item
+            :label="t('userList.detail.labels.registerTime')"
+          >
+            {{ formatValue(record?.registerTime) }}
+          </el-descriptions-item>
+
+          <el-descriptions-item
+            :label="t('userList.detail.labels.operationRegion')"
+          >
+            {{ formatValue(record?.regionCode) }}
+          </el-descriptions-item>
+
+          <el-descriptions-item
+            :label="t('userList.detail.labels.operationCountry')"
+          >
+            {{ formatValue(record?.countryCode) }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('userList.detail.labels.svipLevel')">
+            {{ renderVipLevel(record?.vipLevel) }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('userList.detail.labels.unionName')">
+            {{
+              record?.unionName ? record.unionName : t('userList.common.none')
+            }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('userList.detail.labels.status')">
+            <el-tag :type="STATUS_TYPE_MAP[record?.status]">
+              {{ renderStatus(record?.status) }}
+            </el-tag>
+          </el-descriptions-item>
+
+          <el-descriptions-item
+            :label="t('userList.detail.labels.pointsBalance')"
+          >
+            {{ formatValue(record?.points) }}
+          </el-descriptions-item>
+
+          <el-descriptions-item
+            :label="t('userList.detail.labels.goldBalance')"
+          >
+            {{ formatValue(record?.gold) }}
+          </el-descriptions-item>
+        </el-descriptions>
+      </div>
+
+      <el-divider content-position="left">
+        {{ t('userList.detail.sections.device') }}
+      </el-divider>
+
+      <div style="margin-bottom: 20px">
+        <el-descriptions
+          :column="3"
+          border
+          label-width="125px"
         >
-          {{ formatValue(record?.countryCode) }}
-        </el-descriptions-item>
+          <el-descriptions-item :label="t('userList.detail.device.appVersion')">
+            {{ formatValue(record?.appVersion) }}
+          </el-descriptions-item>
 
-        <el-descriptions-item :label="t('userList.detail.labels.svipLevel')">
-          {{ renderVipLevel(record?.vipLevel) }}
-        </el-descriptions-item>
+          <el-descriptions-item :label="t('userList.detail.device.sysVersion')">
+            {{ formatValue(record?.sysVersion) }}
+          </el-descriptions-item>
 
-        <el-descriptions-item :label="t('userList.detail.labels.unionName')">
-          {{ record?.unionName ? record.unionName : t('userList.common.none') }}
-        </el-descriptions-item>
+          <el-descriptions-item
+            :label="t('userList.detail.device.registrationId')"
+          >
+            {{ formatValue(record?.deviceId) }}
+          </el-descriptions-item>
 
-        <el-descriptions-item :label="t('userList.detail.labels.status')">
-          <el-tag :type="STATUS_TYPE_MAP[record?.status]">
-            {{ renderStatus(record?.status) }}
-          </el-tag>
-        </el-descriptions-item>
+          <el-descriptions-item :label="t('userList.detail.device.platform')">
+            {{ renderDeviceType(record?.platform) }}
+          </el-descriptions-item>
 
-        <el-descriptions-item
-          :label="t('userList.detail.labels.pointsBalance')"
+          <el-descriptions-item :label="t('userList.detail.device.ip')">
+            {{ formatValue(record?.ip) }}
+          </el-descriptions-item>
+        </el-descriptions>
+      </div>
+
+      <el-divider content-position="left">
+        {{ t('userList.detail.sections.binding') }}
+      </el-divider>
+
+      <div style="margin-bottom: 20px">
+        <el-descriptions
+          :column="3"
+          border
+          label-width="125px"
         >
-          {{ formatValue(record?.points) }}
-        </el-descriptions-item>
+          <el-descriptions-item :label="t('userList.detail.binding.phone')">
+            <div class="flex items-center flex-wrap">
+              <span class="mr-10"> {{ formatValue(record?.mobile) }}</span>
 
-        <el-descriptions-item :label="t('userList.detail.labels.goldBalance')">
-          {{ formatValue(record?.gold) }}
-        </el-descriptions-item>
-      </el-descriptions>
-    </div>
+              <template
+                v-if="
+                  record?.mobile &&
+                  record?.mobile !== '0' &&
+                  hasAuth('btn:userList:updateBinding')
+                "
+              >
+                <el-button
+                  type="primary"
+                  text
+                  size="small"
+                  @click="
+                    setUserBindModalRef?.open(AccountBindTypeEnum.PHONE, record)
+                  "
+                >
+                  {{ t('buttons.changeBind') }}
+                </el-button>
 
-    <el-divider content-position="left">
-      {{ t('userList.detail.sections.device') }}
-    </el-divider>
+                <el-button
+                  type="danger"
+                  text
+                  size="small"
+                  @click="handleRemoveBind(AccountBindTypeEnum.PHONE)"
+                >
+                  {{ t('buttons.unbind') }}
+                </el-button>
+              </template>
+            </div>
+          </el-descriptions-item>
 
-    <div style="margin-bottom: 20px">
-      <el-descriptions
-        :column="3"
-        border
-        label-width="125px"
-      >
-        <el-descriptions-item :label="t('userList.detail.device.appVersion')">
-          {{ formatValue(record?.appVersion) }}
-        </el-descriptions-item>
+          <el-descriptions-item :label="t('userList.detail.binding.google')">
+            <div class="flex items-center">
+              <span class="mr-10"> {{ formatValue(record?.google) }}</span>
 
-        <el-descriptions-item :label="t('userList.detail.device.sysVersion')">
-          {{ formatValue(record?.sysVersion) }}
-        </el-descriptions-item>
+              <template
+                v-if="record?.google && hasAuth('btn:userList:updateBinding')"
+              >
+                <el-button
+                  type="primary"
+                  text
+                  size="small"
+                  @click="
+                    setUserBindModalRef?.open(
+                      AccountBindTypeEnum.GOOGLE,
+                      record
+                    )
+                  "
+                >
+                  {{ t('buttons.changeBind') }}
+                </el-button>
 
-        <el-descriptions-item
-          :label="t('userList.detail.device.registrationId')"
-        >
-          {{ formatValue(record?.deviceId) }}
-        </el-descriptions-item>
+                <el-button
+                  type="danger"
+                  text
+                  size="small"
+                  @click="handleRemoveBind(AccountBindTypeEnum.GOOGLE)"
+                >
+                  {{ t('buttons.unbind') }}
+                </el-button>
+              </template>
+            </div>
+          </el-descriptions-item>
 
-        <el-descriptions-item :label="t('userList.detail.device.platform')">
-          {{ renderDeviceType(record?.platform) }}
-        </el-descriptions-item>
+          <el-descriptions-item :label="t('userList.detail.binding.ios')">
+            <div class="flex items-center">
+              <span class="mr-10"> {{ formatValue(record?.ios) }}</span>
 
-        <el-descriptions-item :label="t('userList.detail.device.ip')">
-          {{ formatValue(record?.ip) }}
-        </el-descriptions-item>
-      </el-descriptions>
-    </div>
+              <template
+                v-if="record?.ios && hasAuth('btn:userList:updateBinding')"
+              >
+                <el-button
+                  type="primary"
+                  text
+                  size="small"
+                  @click="
+                    setUserBindModalRef?.open(AccountBindTypeEnum.APPLE, record)
+                  "
+                >
+                  {{ t('buttons.changeBind') }}
+                </el-button>
 
-    <el-divider content-position="left">
-      {{ t('userList.detail.sections.binding') }}
-    </el-divider>
+                <el-button
+                  type="danger"
+                  text
+                  size="small"
+                  @click="handleRemoveBind(AccountBindTypeEnum.APPLE)"
+                >
+                  {{ t('buttons.unbind') }}
+                </el-button>
+              </template>
+            </div>
+          </el-descriptions-item>
 
-    <div style="margin-bottom: 20px">
-      <el-descriptions
-        :column="3"
-        border
-        label-width="125px"
-      >
-        <el-descriptions-item :label="t('userList.detail.binding.phone')">
-          {{ formatValue(record?.mobile) }}
-        </el-descriptions-item>
+          <el-descriptions-item :label="t('userList.detail.binding.facebook')">
+            <div class="flex items-center">
+              <span class="mr-10"> {{ formatValue(record?.facebook) }}</span>
 
-        <el-descriptions-item :label="t('userList.detail.binding.google')">
-          {{ formatValue(record?.google) }}
-        </el-descriptions-item>
+              <template
+                v-if="record?.facebook && hasAuth('btn:userList:updateBinding')"
+              >
+                <el-button
+                  type="primary"
+                  text
+                  size="small"
+                  @click="
+                    setUserBindModalRef?.open(
+                      AccountBindTypeEnum.FACEBOOK,
+                      record
+                    )
+                  "
+                >
+                  {{ t('buttons.changeBind') }}
+                </el-button>
 
-        <el-descriptions-item :label="t('userList.detail.binding.ios')">
-          {{ formatValue(record?.ios) }}
-        </el-descriptions-item>
+                <el-button
+                  type="danger"
+                  text
+                  size="small"
+                  @click="handleRemoveBind(AccountBindTypeEnum.FACEBOOK)"
+                >
+                  {{ t('buttons.unbind') }}
+                </el-button>
+              </template>
+            </div>
+          </el-descriptions-item>
 
-        <el-descriptions-item :label="t('userList.detail.binding.facebook')">
-          {{ formatValue(record?.facebook) }}
-        </el-descriptions-item>
-      </el-descriptions>
+          <el-descriptions-item :label="t('userList.detail.binding.vk')">
+            <div class="flex items-center">
+              <span class="mr-10"> {{ formatValue(record?.vk) }}</span>
+
+              <template
+                v-if="record?.vk && hasAuth('btn:userList:updateBinding')"
+              >
+                <el-button
+                  type="primary"
+                  text
+                  size="small"
+                  @click="
+                    setUserBindModalRef?.open(AccountBindTypeEnum.VK, record)
+                  "
+                >
+                  {{ t('buttons.changeBind') }}
+                </el-button>
+
+                <el-button
+                  type="danger"
+                  text
+                  size="small"
+                  @click="handleRemoveBind(AccountBindTypeEnum.VK)"
+                >
+                  {{ t('buttons.unbind') }}
+                </el-button>
+              </template>
+            </div>
+          </el-descriptions-item>
+        </el-descriptions>
+      </div>
     </div>
 
     <template #footer>
       <el-button
-        type="info"
+        type="default"
         @click="visible = false"
       >
         {{ t('userList.buttons.close') }}
       </el-button>
     </template>
   </el-dialog>
+
+  <set-user-bind-modal
+    ref="setUserBindModalRef"
+    @success="loadInfo"
+  />
 </template>

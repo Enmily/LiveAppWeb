@@ -101,12 +101,7 @@ defineExpose({ open })
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button
-          type="info"
-          @click="handleCancel"
-        >
-          关闭
-        </el-button>
+        <el-button @click="handleCancel"> 关闭 </el-button>
 
         <el-button
           type="primary"

@@ -11,7 +11,9 @@ buttons:
   batchAdd: Batch Add
   batchPass: Batch Pass
   batchReject: Batch Reject
+  bind: Bind
   cancel: Cancel
+  changeBind: Change
   changePassword: Change Password
   clear: Clear
   clickCollapse: Collapse
@@ -43,6 +45,7 @@ buttons:
   search: Search
   submit: Submit
   switch: Switch
+  unbind: Unbind
   uploadImage: Upload Image
   withdraw: Withdraw
 captcha:
@@ -430,6 +433,8 @@ panel:
   weakModel: Weak Model
 permissions:
   menu: Menu Permissions
+placeholder:
+  newIdNum: Please enter New ID
 regions:
   ar: AR
   cn: CN
@@ -555,6 +560,16 @@ tips:
   uploadImageOnly: Upload Image Only!
   withdrawFailed: withdrawFailed
   withdrawSuccess: Withdraw successful
+userList:
+  confirmRemoveBind: Are you sure to remove this binding?
+  enterOldId: Please enter old account ID
+  newIdNum: New Account ID
+  oldId: Old Account ID
+  setEmail: Set Email
+  setFacebook: Set Facebook Account
+  setGoogle: Set Google Account
+  setIos: Set Apple Account
+  setPhone: Set Phone Number
 validator:
   failed: Validate Failed!
   onlyNumber: Numbers only, please.
@@ -610,7 +625,9 @@ whiteBlackList:
     businessName: Business Name
     configValue: Value
     listCategory: List Type
-  specificConfigTitle: Specific Config List (Duplicates overwritten on import! Inactive will be active)
+  specificConfigTitle: >-
+    Specific Config List (Duplicates overwritten on import! Inactive will be
+    active)
   tab:
     businessConfigTitle: Business Config List
     specificConfigTitle: Specific Configuration List

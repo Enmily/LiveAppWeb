@@ -14,15 +14,15 @@ wallet:
     fromNickName: From Nick Name
     getAccountBillListFailed: Failed to get account bill list
     getUserListFailed: Failed to get user list
+    giftUserId: Gift User ID
     inAppPurchaseID: In App Purchase ID
     income: Income
     modifyUserCredits: Modify User Credits
     normalCredits: Normal Credits
+    operationTitle: Operation Title
     outcome: Outcome
     pleaseSelectUser: Please select a user
+    sourceUserId: Source User ID
     transactionType: Transaction Type
     userList: User List
     withdrawCredits: Withdraw Credits
-    giftUserId: Gift User ID
-    sourceUserId: Source User ID
-    operationTitle: Operation Title
