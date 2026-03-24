@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DictForm, DictRecord } from '../types'
+import { addDict, editDict } from '@/api/system'
 import { computed, nextTick, ref } from 'vue'
-import { addDict } from '@/api/system'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
@@ -74,7 +74,7 @@ const handleOk = async () => {
     await formRef.value?.validate()
     confirmLoading.value = true
 
-    await addDict(form.value)
+    await (isEdit.value ? editDict(form.value) : addDict(form.value))
 
     message(t('operation.success'), {
       type: 'success'

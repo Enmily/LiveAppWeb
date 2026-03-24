@@ -144,6 +144,12 @@ export const addDict = (data: DictRecord) =>
     data
   })
 
+/** 系统管理 - 数据字典 - 更新字典 */
+export const editDict = (data: DictRecord) =>
+  http.request<BaseResponse<void>>('put', '/zhongben-admin/sys/dict/edit', {
+    data
+  })
+
 /** 系统管理 - 数据字典 - 新增字典项 */
 export const addDictItem = (data: DictItemRecord) =>
   http.request<BaseResponse<void>>('post', '/zhongben-admin/sys/dictItem/add', {
