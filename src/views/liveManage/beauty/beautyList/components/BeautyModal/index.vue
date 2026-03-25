@@ -173,19 +173,25 @@ const formatFormData = values => {
   const formData = { ...values }
 
   if (formData.resourceType === '1') {
-    // 素材：将 resourceNameMap 转换为驼峰命名字段
+    // 老接口仍使用 resource_en/resource_tr/resource_ar，RU 单独走 resourceRu
     for (const key in formData.resourceNameMap) {
-      formData[`resource${key.charAt(0).toUpperCase() + key.slice(1)}`] = formData.resourceNameMap[key]
+      if (key === 'ru') {
+        formData.resourceRu = formData.resourceNameMap[key]
+      } else {
+        formData[`resource_${key}`] = formData.resourceNameMap[key]
+      }
     }
-    // 素材使用 resourceSort，删除 sort
+    formData.resouceSort = formData.resourceSort
     delete formData.sort
   } else if (formData.resourceType === '0') {
-    // TAG：将 tabNameMap 转换为驼峰命名字段
+    // 老接口仍使用 tab_en/tab_tr/tab_ar，RU 单独走 tabRu
     for (const key in formData.tabNameMap) {
-      formData[`tab${key.charAt(0).toUpperCase() + key.slice(1)}`] = formData.tabNameMap[key]
+      if (key === 'ru') {
+        formData.tabRu = formData.tabNameMap[key]
+      } else {
+        formData[`tab_${key}`] = formData.tabNameMap[key]
+      }
     }
-    // TAG 使用 sort，删除 resourceSort
-    delete formData.resourceSort
   }
 
   formData.useFlag = formData.useFlag ? 1 : 0
@@ -200,6 +206,7 @@ const formatFormData = values => {
   formData.fileIconUrl = formData.fileIconList[0]?.url || ''
 
   // 删除临时字段
+  delete formData.resourceSort
   delete formData.fileList
   delete formData.fileIconList
   delete formData.tagOptions
@@ -295,9 +302,9 @@ const editBeauty = record => {
       fileIconList,
       resourceType: '1',
       useFlag: record.useFlag === 1,
-      rValue: record.rvalue,
-      gValue: record.gvalue,
-      bValue: record.bvalue,
+      rValue: record.rValue,
+      gValue: record.gValue,
+      bValue: record.bValue,
       keyValue: record.keyValue,
       path: record.path,
       platform: record.platform,

@@ -8,7 +8,7 @@ import { http } from '@/utils/http'
 export const getList = (data: ListFilter) =>
   http.request<ApiBaseResponse<BaseListResponse>>(
     'get',
-    '/api/auth/beauty/list',
+    '/zhongben-admin/sys/beauty/list',
     {
       params: data
     }
@@ -17,7 +17,7 @@ export const getList = (data: ListFilter) =>
 export const getTagList = (data: TagListFilter) =>
   http.request<ApiBaseResponse<BaseListResponse>>(
     'get',
-    '/api/auth/beauty/beautyTag/list',
+    '/zhongben-admin/sys/beauty/beautyTag/list',
     {
       params: data
     }
@@ -32,18 +32,18 @@ export const ajaxGetDictItems = () =>
 export const getSelectTag = (data: { type: number }) =>
   http.request<ApiBaseResponse<Record<string, string>[]>>(
     'get',
-    '/api/auth/beauty/selectTag',
+    '/zhongben-admin/sys/beauty/selectTag',
     {
       params: data
     }
   )
 
 export const addBeautyApi = (data: EditBeautyParamsType) =>
-  http.request<ApiBaseResponse>('post', `/api/auth/beauty/add`, {
+  http.request<ApiBaseResponse>('post', `/zhongben-admin/sys/beauty/add`, {
     data
   })
 
 export const editBeautyApi = (data: EditBeautyParamsType) =>
-  http.request<ApiBaseResponse>('put', `/api/auth/beauty/edit`, {
+  http.request<ApiBaseResponse>('put', `/zhongben-admin/sys/beauty/edit`, {
     data
   })

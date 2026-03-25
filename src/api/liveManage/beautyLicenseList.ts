@@ -7,7 +7,7 @@ import { http } from '@/utils/http'
 export const getList = (data: ListFilter) =>
   http.request<ApiBaseResponse<BaseListResponse>>(
     'get',
-    '/api/auth/beauty/licence/list',
+    '/zhongben-admin/sys/beauty/licence/list',
     {
       params: data
     }
@@ -16,7 +16,7 @@ export const getList = (data: ListFilter) =>
 export const addLicenseApi = (data: EditLicenseParamsType) =>
   http.request<ApiBaseResponse>(
     'post',
-    `/api/auth/beauty/licence/add`,
+    `/zhongben-admin/sys/beauty/licence/add`,
     {
       data
     }
@@ -25,7 +25,7 @@ export const addLicenseApi = (data: EditLicenseParamsType) =>
 export const editLicenseApi = (data: EditLicenseParamsType) =>
   http.request<ApiBaseResponse>(
     'post',
-    `/api/auth/beauty/licence/edit`,
+    `/zhongben-admin/sys/beauty/licence/edit`,
     {
       data
     }
