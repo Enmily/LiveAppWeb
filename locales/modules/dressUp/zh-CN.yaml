@@ -79,12 +79,14 @@ dressUp:
           turkish: 土耳其语 TR
           arabic: 阿拉伯语 AR
           english: 英语 EN
+          russian: 俄语 RU
           custom: 自定义
 
         placeholders:
           enterTurkish: 请输入土耳其语内容
           enterArabic: 请输入阿拉伯语内容
           enterEnglish: 请输入英语内容
+          enterRussian: 请输入俄语内容
           enterLanguageCode: 请输入字段(如 EN)
           enterTranslation: 请输入翻译内容
 
@@ -98,7 +100,7 @@ dressUp:
         content:
           line1: （1）气泡类：big（预览大图）、thumbnail（缩略图）、left（左图）、right（右图）
           line2: （2）非气泡类：big（预览大图）、thumbnail（缩略图）、motion（动效文件）
-          line3: （3）勋章类：big_tr  big_ar  big_en（预览大图）、thumbnail_tr  thumbnail_ar  thumbnail_en（缩略图）、motion_tr  motion_ar  motion_en（动效文件）
+          line3: （3）勋章类：big_tr  big_ar  big_en  big_ru（预览大图）、thumbnail_tr  thumbnail_ar  thumbnail_en  thumbnail_ru（缩略图）、motion_tr  motion_ar  motion_en  motion_ru（动效文件）
 
       preview:
         dressImg: 装扮图片
@@ -109,12 +111,15 @@ dressUp:
         dressImgI18nTR: 装扮图片（土耳其语）
         dressImgI18nAR: 装扮图片（阿拉伯语）
         dressImgI18nEN: 装扮图片（英语）
+        dressImgI18nRU: 装扮图片（俄语）
         dressImgBigI18nTR: 装扮大图（土耳其语）
         dressImgBigI18nAR: 装扮大图（阿拉伯语）
         dressImgBigI18nEN: 装扮大图（英语）
+        dressImgBigI18nRU: 装扮大图（俄语）
         dressEffectsMp4I18nTR: 动效（土耳其语）
         dressEffectsMp4I18nAR: 动效（阿拉伯语）
         dressEffectsMp4I18nEN: 动效（英语）
+        dressEffectsMp4I18nRU: 动效（俄语）
 
   distribution:
     # 基础字段

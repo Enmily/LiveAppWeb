@@ -7,6 +7,7 @@ gameActivityConfig:
   activityOnlineTime: Activity Online Time
   tr: TR
   me: ME
+  ru: RU
   online: Online
   offline: Offline
   end: End

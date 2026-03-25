@@ -13,3 +13,5 @@ anchorList:
   isPublic: 是否公号
   hasUnion: 有工会
   noUnion: 无工会
+  joinUnionDate: 加入工会时间
+  createTime: 主播创建时间

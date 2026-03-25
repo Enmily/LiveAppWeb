@@ -182,7 +182,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="vip-manage">
+  <div class="vip-manage-page">
     <el-card>
       <PlusSearch
         v-model="searchForm"
@@ -329,13 +329,3 @@ onMounted(() => {
     <HistoryFormDrawer ref="historyDrawerRef" />
   </div>
 </template>
-
-<style lang="scss" scoped>
-.vip-manage {
-  padding: 20px;
-}
-
-.mt-4 {
-  margin-top: 16px;
-}
-</style>

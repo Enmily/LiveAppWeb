@@ -38,7 +38,7 @@ export const getPageConfig = unionList => {
       }))
     },
     {
-      label: t('anchorList.joinDate'),
+      label: t('anchorList.createTime'),
       prop: 'time',
       valueType: 'date-picker',
       colProps: {
@@ -108,8 +108,12 @@ export const getPageConfig = unionList => {
       slot: 'avatar'
     },
     {
-      label: t('anchorList.joinDate'),
+      label: t('anchorList.createTime'),
       prop: 'createTime'
+    },
+    {
+      label: t('anchorList.joinUnionDate'),
+      prop: 'joinUnionDate'
     },
     {
       label: t('common.status'),

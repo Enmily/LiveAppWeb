@@ -1,3 +1,4 @@
+import { Sex } from '@/constants/common'
 import { t } from '@/plugins/i18n'
 
 // SVIP等级枚举
@@ -25,12 +26,6 @@ export enum PromotionType {
   ALL = -1,
   AUTO = 0,
   MANUAL = 1
-}
-
-// 性别枚举
-export enum Sex {
-  FEMALE = 0,
-  MALE = 1
 }
 
 export const getPageConfig = () => {

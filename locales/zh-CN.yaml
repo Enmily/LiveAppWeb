@@ -6,6 +6,7 @@ app:
   welcome: 欢迎使用
 buttons:
   add: 新增
+  audit: 审核
   backTop: 回到顶部
   batchAdd: 批量新增
   batchPass: 批量通过
@@ -28,6 +29,7 @@ buttons:
   contentFullScreen: 内容区全屏
   copy: 复制
   delete: 删除
+  disabledBatch: 批量失效
   downloadTemplate: 下载模板
   edit: 修改
   export: 导出
@@ -56,10 +58,12 @@ common:
   apple: 苹果
   avatar: 头像
   birthday: 生日
+  cancel: 取消
   certificationTime: 认证时间
   channel: 渠道
   coinSeller: 币商
   completeTime: 完成时间
+  confirm: 确认
   count: 个
   country: 国家
   createTime: 创建时间
@@ -78,8 +82,8 @@ common:
   google: 谷歌
   increase: 增加
   index: 序号
+  longUserId: 用户长 ID
   male: 男
-  memberID: 会员 ID
   merchantId: 币商 ID
   merchantNickname: 币商昵称
   merchantType: 币商类型
@@ -106,6 +110,7 @@ common:
   shortCountryCode: 售卖国家
   startTime: 开始时间
   status: 状态
+  tips: 提示
   title: 标题
   transactionFailed: 交易失败
   transactionStatus: 交易状态
@@ -115,6 +120,7 @@ common:
   usd: 美元
   userId: 用户 ID
   userNickname: 用户昵称
+  warning: 警告
   'yes': 是
 field:
   detail: 详情
@@ -183,11 +189,13 @@ gift:
         arabic: 阿拉伯语 ar
         chinese: 简体中文 cn
         customPrefix: 自定义
+        russian: 俄语 ru
         turkish: 土耳其语 tr
       placeholders:
         enterArabic: 请输入阿拉伯语内容
         enterChinese: 请输入简体中文内容
         enterLanguageCode: 请输入字段(如 EN)
+        enterRussian: 请输入俄语内容
         enterTranslation: 请输入翻译内容
         enterTurkish: 请输入土耳其语内容
       validation:
@@ -227,7 +235,6 @@ gift:
         cancelMessage: 已取消设置，请重新输入积分
         confirm: 确认
         confirmContent: 您输入的主播收到积分不等于您设置的礼物金币价格数，确认这样设置吗？
-        confirmTitle: 提示
         notNumber: 金币价格与积分必须为数字
         scoreGtCoin: 主播收到积分必须小于等于金币价格
       saveSuccess: 保存成功
@@ -237,6 +244,29 @@ gift:
         i18n: 多语言内容
 goldTransactionApproval:
   issueBtn: goldTransactionApproval
+live:
+  cover: 封面
+  duration: 直播时长
+  endTime: 结束时间
+  giftCount: 礼物数量
+  likeCount: 获赞数量
+  liveOff: 已结束
+  liveOn: 直播中
+  liveStatus: 直播状态
+  pkDraw: 平局
+  pkFail: PK 失败
+  pkIn: PK 中
+  pkNotStart: 未开始
+  pkPreparing: 准备中
+  pkStatus: PK 状态
+  pkSuccess: PK 成功
+  realName: 姓名
+  recordVideo: 录制视频
+  region: 地区
+  roomId: 直播间 ID
+  roomName: 直播间名称
+  startTime: 开始时间
+  watchTotal: 观看总人数
 login:
   confirmPassword: 确认密码
   confirmPasswordReg: 请输入确认密码
@@ -278,11 +308,18 @@ menus:
   dressUpList: 装扮列表
   dressUpManage: 装扮管理
   equipmentList: 设备登记记录
+  familyBankAssetsQuery: 家族银行资产查询
+  familyBankTransactionQuery: 家族银行流水查询
+  familyLevelList: 家族等级榜单
+  familyLevelRanking: 家族-等级-榜单
+  familyRebateActivityFlow: 家族房返奖活动-流水数据
+  familyRebateActivityPersonal: 家族房返奖活动-个人查看
+  familyRebateActivitySummary: 家族房返奖活动-汇总
+  familyRelationship: 家族关系
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
   gameActivityConfig: 游戏活动配置
-  familyLevelList: 家族等级榜单
   gameCoinRecord: 游戏币流水记录
   gameList: 游戏列表
   gameManage: 游戏管理
@@ -300,28 +337,34 @@ menus:
   goldRechargeOrderList: 充值记录查询
   goldRecord: 金币发放
   goldRecordList: 金币流水记录
+  goldRushRank: Gold Rush Rank
   goldTransactionApproval: 发放审批
+  goldTransactionExport: 金币流水导出
   goldTransactionTask: 货币发放
   grafanaRank: Grafana 榜单
   grafanaRankList: Grafana 榜单列表
   grafanaRankListApp: Grafana 榜单列表(app端排名)
   home: 首页
+  hostListExport: 主播列表-导出
   levelConfig: 用户等级配置
   live: 直播管理
   liveBeauty: 美颜管理
   liveManage: 直播管理
+  living: 直播中管理
   log: 操作日志
   login: 登录
   luckyGiftList: 幸运礼物出奖记录
   menu: 菜单管理
   messageList: 系统消息
   metabaseBoard: Metabase 看板
-  payChannelManage: 支付渠道管理&定价后台
+  nonTraderRechargeQuery: 指定时间非币商充值信息
+  payChannelManage: 支付渠道与定价
   permission: 权限管理
   permissionButton: 按钮权限
   permissionButtonLogin: 登录接口返回按钮权限
   permissionButtonRouter: 路由返回按钮权限
   permissionPage: 页面权限
+  platform: 平台管理
   purchaseTransfer: 收购 & 转赠记录
   pushList: push 列表
   rechargeAndCoin: 充值 & 金币管理
@@ -329,17 +372,28 @@ menus:
   system: 系统管理
   systemConfig: 系统配置
   systemMessage: 系统消息
+  teamIdQuery: 团队ID查询
   union: 工会管理
   unionList: 工会列表
   user: 用户管理
   userFeedbackList: 意见反馈
+  userGamePAValue: 用户金币游戏PA值
+  userInviteInfo: 用户邀请信息
   userList: 用户列表
   userManage: 用户管理
+  userOnlineStatus: 用户在线状态
+  userViolationRecords: 用户违禁记录
   vipManage: VIP 管理
   wallet: 支付 & 货币相关
+  washTradingRatio: 互刷比例
+  whiteBlackList: 黑白名单管理
   withdrawAndPoint: 提现 & 积分管理
   withdrawalAudit: 提现审核
   withdrawalRecord: 主播工会渠道提现记录
+operation:
+  failed: 操作失败
+  pleaseRetry: 操作失败，请稍后重试
+  success: 操作成功
 panel:
   clearCache: 清空缓存
   clearCacheAndToLogin: 清空缓存并返回登录页
@@ -379,6 +433,8 @@ permissions:
   menu: 菜单权限
 regions:
   ar: 中东
+  cn: 中国
+  ru: 俄罗区
   tr: 土耳其
 search:
   collect: 收藏
@@ -402,10 +458,70 @@ status:
   noTodo: 暂无待办
   normal: 正常
   notify: 通知
+  passed: 通过
+  pending: 未审核
+  rejected: 拒绝
   todo: 待办
 submit:
   failed: 提交失败
   success: 提交成功
+system:
+  log:
+    actionStatus: 操作状态
+    errorMessage: 错误消息
+    operationId: 操作主键
+    operatorType: 操作类别
+    operatorTypeAdmin: 后台用户
+    operatorTypeMobile: 手机端用户
+    operatorTypeOther: 其它
+    requestInfo: 请求信息
+    requestParams: 请求参数
+    responseResult: 响应结果
+  menu:
+    auths: 权限标识
+    authsPlaceholder: 请输入权限标识
+    componentPath: 组件路径
+    componentPathPlaceholder: 请输入组件路径
+    dashboardId: Metabase 看板ID
+    hide: 隐藏
+    hideLinkTip: 不会在菜单中显示
+    hideParentTip: 不会显示父级菜单
+    i18nModule: 多语言内容
+    i18nModulePlaceholder: 请输入多语言内容
+    icon: 菜单图标
+    innerAuth: 页面内权限
+    modal:
+      confirmAdd: 这是新增操作！
+      confirmEdit: 这是修改操作！
+    name: 菜单名称
+    namePlaceholder: 请输入菜单名称
+    parent: 上级菜单
+    parentPlaceholder: 请选择上级菜单
+    redirect: 路由重定向
+    redirectPlaceholder: 请输入默认跳转地址
+    routeName: 路由名称
+    routeNamePlaceholder: 请输入路由名称
+    routePath: 路由路径
+    routePathPlaceholder: 请输入路由路径
+    searchPlaceholder: 请输入菜单进行搜索
+    show: 显示
+    showLink: 菜单
+    showLinkTip: 会在菜单中显示
+    showParent: 父级菜单
+    showParentTip: 会显示父级菜单
+    sort: 菜单排序
+    type: 菜单类型
+    typeInner: 页面内
+    typeMenu: 菜单
+  role:
+    linkage: 父子联动
+    list: 角色列表
+    listPlaceholder: 请选择角色列表
+    selectAll: 全选/全不选
+    sort: 角色排序
+  user:
+    nicknamePlaceholder: 请输入用户昵称
+    usernamePlaceholder: 请输入用户名
 table:
   collapse: 折叠
   columnDisplay: 列展示
@@ -445,3 +561,68 @@ validator:
   onlyNumber: 只允许输入数字
   pleaseSelectCountry: 请选择国家
   required: 必填
+white:
+  table:
+    operation: 操作
+whiteBlackList:
+  addBusiness: 新增业务
+  addSpecificConfig: 新增具体配置项
+  attributeType:
+    deviceId: 设备id
+    idNumAccount: id_num配置
+    ip: IP
+    otherId: 其它id
+    userIdAccount: user_id配置
+  businessConfigTitle: 业务配置列表
+  editBusiness: 编辑业务
+  editSpecificConfig: 编辑具体配置项
+  fieldsToInput: 以下为填写的信息
+  label:
+    attributeType: 类型
+    businessDescription: 描述
+    businessGroup: 大业务名称
+    businessName: 业务名称
+    configValue: 数值
+    isActive: 是否启用
+    listCategory: 名单类型
+  listCategory:
+    blackList: 黑名单
+    whiteList: 白名单
+  messages:
+    confirmDelete: 确认要删除这条配置吗？
+    loadAttributeTypesFailed: 加载实体类型失败
+    loadBusinessListFailed: 加载业务列表失败
+    pleaseInputBusinessGroup: 请输入大业务组名称
+    pleaseInputBusinessName: 请输入业务名称
+    pleaseInputConfigValue: 请输入数值
+    pleaseSelectAttributeType: 请选择实体类型
+    pleaseSelectBusinessName: 请选择业务名称
+    pleaseSelectListCategory: 请选择名单类型
+  placeholders:
+    attributeType: 请选择属性类型
+    businessDescription: 请输入描述
+    businessGroup: 大业务组名称
+    businessName: 请输入业务名称（业务唯一标识）
+    configValue: 请输入数值
+    listCategory: 请输入名单类型
+  search:
+    attributeType: 类型
+    businessGroup: 业务大组
+    businessName: 业务名称
+    configValue: 数值
+    listCategory: 名单类型
+  specificConfigTitle: 具体配置项列表 (导入的时候重复的会覆盖!!!失效的会变成生效)
+  tab:
+    businessConfigTitle: 业务配置列表
+    specificConfigTitle: 具体配置项列表
+  table:
+    attributeType: 类型
+    belongedBusinessGroup: 业务所属大组
+    belongedBusinessName: 业务名称(业务唯一标识)
+    businessDescription: 描述
+    businessGroup: 业务大组
+    businessName: 业务名称
+    configValue: 数值
+    isActive: 是否启用
+    listCategory: 名单类型
+    updateBy: 更新人

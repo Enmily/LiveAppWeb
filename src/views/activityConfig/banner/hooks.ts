@@ -4,6 +4,11 @@ import {
   type ListItem,
   StatusEnum
 } from './types'
+import {
+  REGIONS,
+  REGION_ALL_OPTION,
+  REGION_OTHER_OPTION
+} from '@/constants/common'
 import { ElTag } from 'element-plus'
 import { h } from 'vue'
 import { optionArrayToMap } from '@kiti/utils'
@@ -24,21 +29,11 @@ export function useBanner() {
 
   /** 生效区域选项 */
   const regionOptions = [
+    { ...REGION_ALL_OPTION, value: EffectiveRegionEnum.ALL },
+    ...REGIONS.map(item => ({ ...item, value: item.value.toLowerCase() })),
     {
-      label: t('banner.region.all'),
-      value: EffectiveRegionEnum.ALL
-    },
-    {
-      label: t('banner.region.ar'),
-      value: EffectiveRegionEnum.AR
-    },
-    {
-      label: t('banner.region.tr'),
-      value: EffectiveRegionEnum.TR
-    },
-    {
-      label: t('banner.region.other'),
-      value: EffectiveRegionEnum.OTHER
+      ...REGION_OTHER_OPTION,
+      value: REGION_OTHER_OPTION.value.toLowerCase()
     }
   ]
 

@@ -13,3 +13,5 @@ anchorList:
   isPublic: Is Public
   hasUnion: Has Union
   noUnion: No Union
+  joinUnionDate: Join Union Time
+  createTime: Anchor Creation Time

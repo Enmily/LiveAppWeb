@@ -25,7 +25,7 @@ export const getPageConfig = () => {
       }
     },
     {
-      label: t('common.memberID'),
+      label: t('common.userId'),
       prop: 'idNum'
     },
     {

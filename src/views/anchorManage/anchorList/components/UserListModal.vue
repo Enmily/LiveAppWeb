@@ -61,7 +61,7 @@ const searchColumns: SearchColumns = [
     prop: 'nickname'
   },
   {
-    label: t('common.memberID'),
+    label: t('common.userId'),
     prop: 'idNum'
   },
   {
@@ -80,7 +80,7 @@ const columns = [
     fixed: 'left'
   },
   {
-    label: t('common.memberID'),
+    label: t('common.userId'),
     prop: 'idNum'
   },
   {

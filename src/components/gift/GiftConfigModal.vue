@@ -6,6 +6,8 @@ import {
   GIFT_TYPE_OPTIONS,
   ROOM_TYPE_OPTIONS
 } from '@/constants/gift'
+import { COUNTRY_OPTIONS } from '@/constants/common'
+
 import { add, edit } from '@/api/gift'
 import { computed, nextTick, ref } from 'vue'
 import CountryCascader from '@/components/common/CountryCascader.vue'
@@ -148,6 +150,22 @@ const exclusiveLevelMax = computed(() =>
   form.value.giftExclusiveType === 1 ? 120 : 5
 )
 
+const COUNTRY_TO_GROUP_MAP = new Map<string, string>(
+  COUNTRY_OPTIONS.flatMap(group =>
+    (group.children || []).map(child => [child.value, group.value] as const)
+  )
+)
+
+const getCountryCascaderPath = (country: string): string[] => {
+  const group = COUNTRY_TO_GROUP_MAP.get(country)
+
+  if (group) {
+    return [group, country]
+  }
+
+  return ['ME', country]
+}
+
 let countryResult: string[] = []
 const reset = () => {
   form.value = defaultForm()
@@ -216,7 +234,7 @@ const showEdit = (row: any) => {
       countryResult.push(country)
       continue
     }
-    form.value.countries.push(['ME', country])
+    form.value.countries.push(getCountryCascaderPath(country))
     countryResult.push(country)
   }
 

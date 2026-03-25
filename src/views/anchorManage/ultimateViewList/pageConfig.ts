@@ -1,6 +1,8 @@
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
+import { REGIONS, REGION_ALL_OPTION } from '@/constants/common'
+
 // 获取状态标签
 const getStatusLabel = (status: string | null | undefined) => {
   if (!status) {
@@ -32,20 +34,7 @@ export const getPageConfig = (
       label: t('anchor.ultimateViewList.region'),
       prop: 'regionCode',
       valueType: 'select',
-      options: [
-        {
-          label: 'ALL 全部',
-          value: ''
-        },
-        {
-          label: 'Turkey 土耳其',
-          value: 'TR'
-        },
-        {
-          label: 'Middle East 中东',
-          value: 'AR'
-        }
-      ]
+      options: [REGION_ALL_OPTION, ...REGIONS]
     },
     {
       label: t('anchor.ultimateViewList.guildName'),

@@ -10,7 +10,7 @@ export const getSearchColumns = (): SearchColumns => [
     prop: 'req.nickname'
   },
   {
-    label: t('common.memberID'),
+    label: t('common.userId'),
     prop: 'req.idNum'
   },
   {
@@ -68,13 +68,29 @@ export const getTableColumns = (): TableColumnList => [
     slot: 'avatar',
     width: 70
   },
+  // {
+  //   label: t('userList.columns.region'),
+  //   prop: 'regionCode'
+  // },
+  // {
+  //   label: t('userList.columns.country'),
+  //   prop: 'countryCode'
+  // },
   {
-    label: t('userList.columns.region'),
-    prop: 'regionCode'
+    label: t('userList.columns.locationCountryCode'),
+    prop: 'locationCountryCode'
   },
   {
-    label: t('userList.columns.country'),
-    prop: 'countryCode'
+    label: t('userList.columns.locationRegionCode'),
+    prop: 'locationRegionCode'
+  },
+  {
+    label: t('userList.columns.basicCountryCode'),
+    prop: 'basicCountryCode'
+  },
+  {
+    label: t('userList.columns.basicRegionCode'),
+    prop: 'basicRegionCode'
   },
   // {
   //   label: 'VIP 等级',

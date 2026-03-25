@@ -79,12 +79,14 @@ dressUp:
           turkish: Turkish TR
           arabic: Arabic AR
           english: English EN
+          russian: Russian RU
           custom: Custom
 
         placeholders:
           enterTurkish: Please enter Turkish content
           enterArabic: Please enter Arabic content
           enterEnglish: Please enter English content
+          enterRussian: Please enter Russian content
           enterLanguageCode: Please enter language code (e.g. EN)
           enterTranslation: Please enter translation content
 
@@ -98,7 +100,7 @@ dressUp:
         content:
           line1: "(1) Bubble classes: big (preview big image), thumbnail (thumbnail image), left (left image), right (right image)"
           line2: "(2) Non-bubble classes: big (preview big image), thumbnail (thumbnail image), motion (motion file)"
-          line3: "(3) Medal classes: big_tr  big_ar  big_en (preview big image), thumbnail_tr  thumbnail_ar  thumbnail_en (thumbnail image), motion_tr  motion_ar  motion_en (motion file)"
+          line3: "(3) Medal classes: big_tr  big_ar  big_en  big_ru (preview big image), thumbnail_tr  thumbnail_ar  thumbnail_en  thumbnail_ru (thumbnail image), motion_tr  motion_ar  motion_en  motion_ru (motion file)"
 
       preview:
         dressImg: Dress Image
@@ -109,12 +111,15 @@ dressUp:
         dressImgI18nTR: Dress Image (Turkish)
         dressImgI18nAR: Dress Image (Arabic)
         dressImgI18nEN: Dress Image (English)
+        dressImgI18nRU: Dress Image (Russian)
         dressImgBigI18nTR: Dress Big Image (Turkish)
         dressImgBigI18nAR: Dress Big Image (Arabic)
         dressImgBigI18nEN: Dress Big Image (English)
+        dressImgBigI18nRU: Dress Big Image (Russian)
         dressEffectsMp4I18nTR: Motion Effect (Turkish)
         dressEffectsMp4I18nAR: Motion Effect (Arabic)
         dressEffectsMp4I18nEN: Motion Effect (English)
+        dressEffectsMp4I18nRU: Motion Effect (Russian)
 
   distribution:
     # Basic fields

@@ -84,14 +84,15 @@ export const assignMenus = (data: { roleId: string; menuIds: string[] }) =>
     .then(checkResponse)
 
 /** 系统管理-角色管理-菜单列表 */
-export const getMenuList = () =>
-  http
-    .request<BaseResponse<MenuItem[]>>('get', '/api/menu/list')
-    .then(checkResponse)
-
 export const getAllMenuList = () =>
   http
     .request<BaseResponse<MenuItem[]>>('get', '/api/menu/getAllMenuList')
+    .then(checkResponse)
+
+/** 路由列表 */
+export const getMenuList = () =>
+  http
+    .request<BaseResponse<MenuItem[]>>('get', '/api/menu/list')
     .then(checkResponse)
 
 /** 系统管理-角色管理-新增菜单 */

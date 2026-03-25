@@ -6,6 +6,7 @@ app:
   welcome: Welcome To
 buttons:
   add: Add
+  audit: Audit
   backTop: BackTop
   batchAdd: Batch Add
   batchPass: Batch Pass
@@ -28,6 +29,7 @@ buttons:
   contentFullScreen: Content FullScreen
   copy: Copy
   delete: Delete
+  disabledBatch: Batch Disable
   downloadTemplate: Download template
   edit: Edit
   export: Export
@@ -56,10 +58,12 @@ common:
   apple: Apple
   avatar: Avatar
   birthday: Birthday
+  cancel: Cancel
   certificationTime: Certification Time
   channel: Channel
   coinSeller: Coin Seller
   completeTime: Complete Time
+  confirm: Confirm
   count: Coins
   country: Country
   createTime: Create Time
@@ -78,8 +82,8 @@ common:
   google: Google
   increase: Increase
   index: Index
+  longUserId: Long User ID
   male: Male
-  memberID: Member ID
   merchantId: Merchant ID
   merchantNickname: Merchant Nickname
   merchantType: Merchant Type
@@ -106,6 +110,7 @@ common:
   shortCountryCode: Short Country Code
   startTime: Start Time
   status: Status
+  tips: Tips
   title: Title
   transactionFailed: Transaction failed
   transactionStatus: Transaction Status
@@ -115,6 +120,7 @@ common:
   usd: USD
   userId: User ID
   userNickname: User Nickname
+  warning: Warning
   'yes': 'Yes'
 field:
   detail: Detail
@@ -183,11 +189,13 @@ gift:
         arabic: Arabic ar
         chinese: Simplified Chinese cn
         customPrefix: Custom
+        russian: Russian ru
         turkish: Turkish tr
       placeholders:
         enterArabic: Please enter Arabic content
         enterChinese: Please enter Simplified Chinese content
         enterLanguageCode: Please enter language code (e.g. EN)
+        enterRussian: Please enter Russian content
         enterTranslation: Please enter translation content
         enterTurkish: Please enter Turkish content
       validation:
@@ -229,7 +237,6 @@ gift:
         confirmContent: >-
           The points received by the host you entered do not equal the gift coin
           price you set, are you sure to set it this way?
-        confirmTitle: Notice
         notNumber: Coin price and credits must be numbers
         scoreGtCoin: Received credits must be less than or equal to coin price
       saveSuccess: Saved successfully
@@ -237,6 +244,29 @@ gift:
         add: Add
         edit: Edit
         i18n: Multilingual
+live:
+  cover: Cover
+  duration: Live Duration
+  endTime: End Time
+  giftCount: Gifts
+  likeCount: Likes
+  liveOff: Ended
+  liveOn: Live
+  liveStatus: Live Status
+  pkDraw: Draw
+  pkFail: PK Failed
+  pkIn: In PK
+  pkNotStart: Not Started
+  pkPreparing: Preparing
+  pkStatus: PK Status
+  pkSuccess: PK Success
+  realName: Real Name
+  recordVideo: Recorded Video
+  region: Region
+  roomId: Live Room ID
+  roomName: Live Room Name
+  startTime: Start Time
+  watchTotal: Total Viewers
 login:
   confirmPassword: Confirm Password
   confirmPasswordReg: Please enter confirm password
@@ -277,11 +307,18 @@ menus:
   dressUpList: Dress-up List
   dressUpManage: Dress-up Manage
   equipmentList: Equipment Registration Record
+  familyBankAssetsQuery: Family Bank Assets Query
+  familyBankTransactionQuery: Family Bank Transaction Query
+  familyLevelList: Family Level Rank
+  familyLevelRanking: Family Level Ranking
+  familyRebateActivityFlow: Family Rebate Activity - Transaction Data
+  familyRebateActivityPersonal: Family Rebate Activity - Personal View
+  familyRebateActivitySummary: Family Rebate Activity - Summary
+  familyRelationship: Family Relationship
   five: '500'
   fourZeroFour: '404'
   fourZeroOne: '403'
   gameActivityConfig: Game Activity Config
-  familyLevelList: Family Level Rank
   gameCoinRecord: Game Coin Record
   gameList: Game List
   gameManage: Game Manage
@@ -299,28 +336,34 @@ menus:
   goldRechargeOrderList: Recharge Record Query
   goldRecord: Coin Distribution
   goldRecordList: Gold Record List
+  goldRushRank: Gold Rush Rank
   goldTransactionApproval: Currency Grant Approval
+  goldTransactionExport: Gold Transaction Export
   goldTransactionTask: Currency Grant
   grafanaRank: Grafana Rank
   grafanaRankList: Grafana Rank List
   grafanaRankListApp: Grafana Rank List (App Ranking)
   home: Home
+  hostListExport: Host List Export
   levelConfig: User Level Config
   live: Live Management
   liveBeauty: Live Beauty
   liveManage: Live Manage
+  living: Live Streaming Manage
   log: Log Records
   login: Login
   luckyGiftList: Lucky Gift Prize Records
   menu: Menu Manage
   messageList: Message List
   metabaseBoard: Metabase Board
-  payChannelManage: Payment Channel Management & Pricing Backend
+  nonTraderRechargeQuery: Non-Trader Recharge Query
+  payChannelManage: Payment Channel & Pricing
   permission: Permission Manage
   permissionButton: Button Permission
   permissionButtonLogin: Login interface return button permission
   permissionButtonRouter: Route return button permission
   permissionPage: Page Permission
+  platform: Platform Management
   purchaseTransfer: Purchase & Transfer Records
   pushList: Push List
   rechargeAndCoin: Recharge & Coin
@@ -328,17 +371,28 @@ menus:
   system: System Manage
   systemConfig: System Config
   systemMessage: System Message
+  teamIdQuery: Team ID Query
   union: Union Management
   unionList: Union List
   user: User Manage
   userFeedbackList: User Feedback
+  userGamePAValue: User Game PA Value
+  userInviteInfo: User Invite Info
   userList: User List
   userManage: User Management
+  userOnlineStatus: User Online Status
+  userViolationRecords: User Violation Records
   vipManage: VIP Management
   wallet: Payment & Currency
+  washTradingRatio: Wash Trading Ratio
+  whiteBlackList: White/Black List Management
   withdrawAndPoint: Withdrawal & Points
   withdrawalAudit: Withdrawal Audit
   withdrawalRecord: Withdrawal Records
+operation:
+  failed: Operation failed
+  pleaseRetry: Operation failed, please try again later
+  success: Operation successful
 panel:
   clearCache: Clear Cache
   clearCacheAndToLogin: Clear cache and return to login page
@@ -378,6 +432,9 @@ permissions:
   menu: Menu Permissions
 regions:
   ar: AR
+  cn: CN
+  ru: RU
+  tr: TR
 search:
   collect: Collect
   dragSort: （Drag Sort）
@@ -400,10 +457,70 @@ status:
   noTodo: No Todo
   normal: Normal
   notify: Notify
+  passed: Passed
+  pending: Pending
+  rejected: Rejected
   todo: Todo
 submit:
   failed: Submit Failed
   success: Submit Success
+system:
+  log:
+    actionStatus: Operation Status
+    errorMessage: Error Message
+    operationId: Operation ID
+    operatorType: Operator Type
+    operatorTypeAdmin: Admin User
+    operatorTypeMobile: Mobile User
+    operatorTypeOther: Other
+    requestInfo: Request Info
+    requestParams: Request Params
+    responseResult: Response Result
+  menu:
+    auths: Permission Identifier
+    authsPlaceholder: Please enter permission identifier
+    componentPath: Component Path
+    componentPathPlaceholder: Please enter component path
+    dashboardId: Metabase Dashboard ID
+    hide: Hide
+    hideLinkTip: Hide from menu
+    hideParentTip: Hide parent menu
+    i18nModule: I18n Module
+    i18nModulePlaceholder: Please enter i18n module
+    icon: Menu Icon
+    innerAuth: Inner Permissions
+    modal:
+      confirmAdd: This is an add operation!
+      confirmEdit: This is an update operation!
+    name: Menu Name
+    namePlaceholder: Please enter menu name
+    parent: Parent Menu
+    parentPlaceholder: Please select parent menu
+    redirect: Route Redirect
+    redirectPlaceholder: Please enter default redirect
+    routeName: Route Name
+    routeNamePlaceholder: Please enter route name
+    routePath: Route Path
+    routePathPlaceholder: Please enter route path
+    searchPlaceholder: Please enter menu to search
+    show: Show
+    showLink: Menu
+    showLinkTip: Display in menu
+    showParent: Parent Menu
+    showParentTip: Show parent menu
+    sort: Menu Order
+    type: Menu Type
+    typeInner: Inner Page
+    typeMenu: Menu
+  role:
+    linkage: Parent-Child Linkage
+    list: Role List
+    listPlaceholder: Please select role list
+    selectAll: Select All/Deselect All
+    sort: Role Order
+  user:
+    nicknamePlaceholder: Please enter user nickname
+    usernamePlaceholder: Please enter username
 table:
   collapse: Collapse
   columnDisplay: Column Display
@@ -443,3 +560,68 @@ validator:
   onlyNumber: Numbers only, please.
   pleaseSelectCountry: Please select a country
   required: Required
+white:
+  table:
+    operation: Operation
+whiteBlackList:
+  addBusiness: Add Business Configuration
+  addSpecificConfig: Add Specific Configuration
+  attributeType:
+    deviceId: Device ID
+    idNumAccount: ID Num Config
+    ip: IP
+    otherId: Other ID
+    userIdAccount: User ID Config
+  businessConfigTitle: Business Config List
+  editBusiness: Edit Business Configuration
+  editSpecificConfig: Edit Specific Configuration
+  fieldsToInput: Information to be filled below
+  label:
+    attributeType: Entity Type
+    businessDescription: Description
+    businessGroup: Business Group
+    businessName: Business Name
+    configValue: Value
+    isActive: Active Status
+    listCategory: List Type
+  listCategory:
+    blackList: Blacklist
+    whiteList: Whitelist
+  messages:
+    confirmDelete: Are you sure you want to delete this configuration?
+    loadAttributeTypesFailed: Failed to load entity types
+    loadBusinessListFailed: Failed to load business list
+    pleaseInputBusinessGroup: Please enter business group name
+    pleaseInputBusinessName: Please enter business name
+    pleaseInputConfigValue: Please enter configuration value
+    pleaseSelectAttributeType: Please select entity type
+    pleaseSelectBusinessName: Please select business name
+    pleaseSelectListCategory: Please select list type
+  placeholders:
+    attributeType: Please select entity type
+    businessDescription: Please enter description
+    businessGroup: Please enter business group
+    businessName: Please select business name
+    configValue: Please enter configuration value (multiple values separated by commas)
+    listCategory: Please select list type
+  search:
+    attributeType: Type
+    businessGroup: Business Group
+    businessName: Business Name
+    configValue: Value
+    listCategory: List Type
+  specificConfigTitle: Specific Config List (Duplicates overwritten on import! Inactive will be active)
+  tab:
+    businessConfigTitle: Business Config List
+    specificConfigTitle: Specific Configuration List
+  table:
+    attributeType: Type
+    belongedBusinessGroup: Business Group
+    belongedBusinessName: Business Name (unique identifier)
+    businessDescription: Description
+    businessGroup: Business Group
+    businessName: Business Name
+    configValue: Value
+    isActive: Active Status
+    listCategory: List Type
+    updateBy: Updated By

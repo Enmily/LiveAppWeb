@@ -54,12 +54,14 @@ export enum EffectiveRegionEnum {
   AR = 'ar',
   /** 土耳其 */
   TR = 'tr',
+  /** 俄语 */
+  RU = 'ru',
   /** 其它 */
   OTHER = 'other'
 }
 
 /** 不同语言的开屏页图片 */
-export type ImageLanguage = 'en' | 'ar' | 'tr'
+export type ImageLanguage = 'en' | 'ar' | 'tr' | 'ru'
 
 /** 搜索参数 */
 export interface SearchParams {

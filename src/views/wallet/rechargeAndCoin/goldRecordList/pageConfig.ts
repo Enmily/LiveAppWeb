@@ -69,7 +69,7 @@ export const getSearchColumns = (): SearchColumns => [
     prop: 'mobile'
   },
   {
-    label: t('common.memberID'),
+    label: t('common.userId'),
     prop: 'idNum'
   },
   {
@@ -110,7 +110,7 @@ export const getTableColumns = (): TableColumnList => [
     fixed: 'left'
   },
   {
-    label: t('common.memberID'),
+    label: t('common.userId'),
     prop: 'idNum',
     minWidth: 100
   },
