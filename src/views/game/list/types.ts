@@ -35,6 +35,10 @@ export interface GameListItem {
   name: string
   /** 预览地址 */
   previewUrl: string
+  /** 背景图 */
+  bgUrl: string
+  /** 是否支持沉浸式 */
+  canImmersive: boolean
   /** 游戏ID */
   gameId: string
   /** 游戏类型 */
@@ -68,6 +72,10 @@ export interface GameAddFormData {
   name: string
   /** 预览地址 */
   previewUrl: string
+  /** 背景图 */
+  bgUrl: string
+  /** 是否支持沉浸式 */
+  canImmersive: boolean
   /** 游戏ID */
   gameId: string
   /** 游戏类型 */

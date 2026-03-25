@@ -9,6 +9,7 @@ import {
 } from '../columnsConfig'
 import { COUNTRY_OPTIONS } from '@/constants/common'
 import CountryCascader from '@/components/common/CountryCascader.vue'
+import ImageUpload from '@/components/common/ImageUpload.vue'
 import type { FormRules } from 'element-plus'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -31,6 +32,8 @@ const formData = ref<GameAddFormData | GameEditFormData>({
   type: '',
   name: '',
   previewUrl: '',
+  bgUrl: '',
+  canImmersive: false,
   gameId: '',
   gameType: undefined,
   supportSeven: 0,
@@ -113,6 +116,8 @@ const open = (modalType: 'add' | 'edit', row?: GameListItem) => {
         id: row.id,
         name: row.name,
         previewUrl: row.previewUrl,
+        bgUrl: row.bgUrl || '',
+        canImmersive: row.canImmersive || false,
         gameId: row.gameId,
         gameType: row.gameType,
         supportSeven: row.supportSeven,
@@ -140,6 +145,8 @@ const close = () => {
     type: '',
     name: '',
     previewUrl: '',
+    bgUrl: '',
+    canImmersive: false,
     gameId: '',
     gameType: undefined,
     supportSeven: 0,
@@ -260,6 +267,28 @@ defineExpose({
             <el-input
               v-model="formData.previewUrl"
               :placeholder="t('game.list.placeholder.previewUrl')"
+            />
+          </el-form-item>
+        </el-col>
+
+        <el-col :span="24">
+          <ImageUpload
+            v-model="formData.bgUrl"
+            :label="t('game.list.bgUrl')"
+            prop="bgUrl"
+          />
+        </el-col>
+
+        <el-col :span="24">
+          <el-form-item
+            :label="t('game.list.canImmersive')"
+            prop="canImmersive"
+          >
+            <el-switch
+              v-model="formData.canImmersive"
+              :active-text="t('common.yes')"
+              :inactive-text="t('common.no')"
+              inline-prompt
             />
           </el-form-item>
         </el-col>
