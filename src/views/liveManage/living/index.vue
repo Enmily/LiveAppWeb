@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { DirectSeedingItem, DirectSeedingListFilter } from './types'
 import {
-  addDirectSeeding,
   auditDirectSeedingImage,
   dissolveDirectSeeding,
   editDirectSeeding,
@@ -22,9 +21,9 @@ defineOptions({
 })
 
 const filterDefaults = (): DirectSeedingListFilter => ({
-  name: '',
+  liveName: '',
   idNum: '',
-  realName: '',
+  name: '',
   mobile: '',
   pkStatus: '',
   regionCode: '',
@@ -77,8 +76,8 @@ const handleAudit = async (type: number) => {
       type
     })
 
-    if (res.success) {
-      message(res.message || t('tips.operateSuccess'), { type: 'success' })
+    if (res.resultCode === 1) {
+      message(t('tips.operateSuccess'), { type: 'success' })
       auditVisible.value = false
       onSearch()
       return
@@ -124,12 +123,12 @@ const handleDissolveSubmit = async () => {
   dissolveLoading.value = true
   try {
     const res = await dissolveDirectSeeding({
-      id: dissolveForm.value.id,
+      roomId: dissolveForm.value.id,
       dissolve: dissolveForm.value.dissolve
     })
 
-    if (res.success) {
-      message(res.message || t('tips.operateSuccess'), { type: 'success' })
+    if (res.resultCode === 1) {
+      message(t('tips.operateSuccess'), { type: 'success' })
       dissolveVisible.value = false
       onSearch()
       return
@@ -181,20 +180,6 @@ const openUserList = () => {
   userListModalRef.value?.open()
 }
 
-const openAdd = () => {
-  isEdit.value = false
-  selectedUser.value = { userId: '', nickname: '' }
-  editForm.value = {
-    id: '',
-    userId: '',
-    image: '',
-    recordVideo: '',
-    recordVideoCover: '',
-    recordVideoTime: 0
-  }
-  editVisible.value = true
-}
-
 const openEdit = async (row: DirectSeedingItem) => {
   isEdit.value = true
   editForm.value = {
@@ -244,12 +229,10 @@ const handleEditSubmit = async () => {
       ...editForm.value,
       userId: editForm.value.userId
     }
-    const res = isEdit.value
-      ? await editDirectSeeding(payload)
-      : await addDirectSeeding(payload)
+    const res = await editDirectSeeding(payload)
 
     if (res.success) {
-      message(res.message || t('tips.operateSuccess'), { type: 'success' })
+      message(t('tips.operateSuccess'), { type: 'success' })
       editVisible.value = false
       onSearch()
       return
@@ -284,16 +267,6 @@ const handleEditSubmit = async () => {
         :columns="tableColumns"
         @refresh="onSearch"
       >
-        <template #buttons>
-          <el-button
-            type="primary"
-            :icon="Plus"
-            @click="openAdd"
-          >
-            新增
-          </el-button>
-        </template>
-
         <template #default="{ size, dynamicColumns }">
           <PureTable
             border
