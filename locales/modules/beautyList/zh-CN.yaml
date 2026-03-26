@@ -27,6 +27,7 @@ beautyList:
     en: 英文
     tr: 土耳其语
     ar: 阿拉伯语
+    ru: 俄语
     type: 资源类别
     useFlag: 是否使用
     showOrder: 显示顺序
@@ -64,13 +65,14 @@ beautyList:
     use: 使用中
     notUse: 未使用
   rules:
-    inputEnglish: 请输入英文名称 
-    inputTurkish: 请输入土耳其语名称 
-    inputArabic: 请输入阿拉伯语名称 
-    inputType: 请选择资源类别 
-    inputTabOrder: 请输入 Tab 顺序 
-    inputRemark: 请输入备注 
-    inputTabName: 请输入tab名称 
+    inputEnglish: 请输入英文名称
+    inputTurkish: 请输入土耳其语名称
+    inputArabic: 请输入阿拉伯语名称
+    inputRussian: 请输入俄语名称
+    inputType: 请选择资源类别
+    inputTabOrder: 请输入 Tab 顺序
+    inputRemark: 请输入备注
+    inputTabName: 请输入tab名称
     inputTabNameLength: tab不能超过50个字
     inputResourceName: 请输入素材名称
     inputResourceNameLength: 素材名称不能超过50个字

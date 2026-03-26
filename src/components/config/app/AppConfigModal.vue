@@ -171,7 +171,7 @@ defineExpose({
         <el-input
           v-model="form.configName"
           class="app-config-modal-form-config-name"
-          maxlength="30"
+          maxlength="40"
           placeholder="请输入配置名"
           show-word-limit
           :disabled="disabled"

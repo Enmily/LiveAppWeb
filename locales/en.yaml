@@ -253,6 +253,7 @@ live:
   liveOff: Ended
   liveOn: Live
   liveStatus: Live Status
+  nickname: Nickname
   pkDraw: Draw
   pkFail: PK Failed
   pkIn: In PK

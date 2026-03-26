@@ -19,10 +19,6 @@ export const getPageConfig = () => {
       value: '2'
     },
     {
-      label: t('beautyList.typeOption.hand'),
-      value: '3'
-    },
-    {
       label: t('beautyList.typeOption.makeup'),
       value: '4'
     }
@@ -90,6 +86,11 @@ export const getPageConfig = () => {
           label: t('beautyList.beautyListColumn.ar'),
           prop: 'tabAr',
           minWidth: 100
+        },
+        {
+          label: t('beautyList.beautyListColumn.ru'),
+          prop: 'tabRu',
+          minWidth: 100
         }
       ]
     },
@@ -109,6 +110,11 @@ export const getPageConfig = () => {
         {
           label: t('beautyList.beautyListColumn.ar'),
           prop: 'resourceAr',
+          minWidth: 100
+        },
+        {
+          label: t('beautyList.beautyListColumn.ru'),
+          prop: 'resourceRu',
           minWidth: 100
         }
       ]

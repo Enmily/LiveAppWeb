@@ -23,7 +23,7 @@ export const getPageConfig = () => {
     },
     {
       label: t('beautyLicenseList.isEnabled'),
-      prop: 'enabled',
+      prop: 'useFlag',
       valueType: 'select',
       options: statusOptions
     }

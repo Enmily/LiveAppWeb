@@ -10,6 +10,7 @@ const defaultFormModel = () => ({
   tab_en: '',
   tab_tr: '',
   tab_ar: '',
+  tabRu: '',
   type: '',
   sort: 0,
   remark: '',
@@ -41,6 +42,13 @@ const validatorRules = {
     {
       required: true,
       message: t('beautyList.rules.inputArabic'),
+      trigger: 'blur'
+    }
+  ],
+  tabRu: [
+    {
+      required: true,
+      message: t('beautyList.rules.inputRussian'),
       trigger: 'blur'
     }
   ],
@@ -116,6 +124,7 @@ const show = row => {
       tab_en: row.tagNameEn,
       tab_tr: row.tagNameTr,
       tab_ar: row.tagNameAr,
+      tabRu: row.tagNameRu,
       type: row.type.toString()
     }
   })
@@ -141,7 +150,7 @@ defineExpose({
     >
       <el-form-item :label="t('beautyList.beautyListColumn.tabName')">
         <el-row :gutter="16">
-          <el-col :span="8">
+          <el-col :span="6">
             <el-form-item prop="tab_en">
               <el-input
                 v-model="formModel.tab_en"
@@ -154,7 +163,7 @@ defineExpose({
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
+          <el-col :span="6">
             <el-form-item prop="tab_tr">
               <el-input
                 v-model="formModel.tab_tr"
@@ -167,7 +176,7 @@ defineExpose({
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
+          <el-col :span="6">
             <el-form-item prop="tab_ar">
               <el-input
                 v-model="formModel.tab_ar"
@@ -176,6 +185,19 @@ defineExpose({
 
               <div class="input-help">
                 {{ t('beautyList.beautyListColumn.ar') }}
+              </div>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6">
+            <el-form-item prop="tabRu">
+              <el-input
+                v-model="formModel.tabRu"
+                :placeholder="t('beautyList.rules.inputRussian')"
+              />
+
+              <div class="input-help">
+                {{ t('beautyList.beautyListColumn.ru') }}
               </div>
             </el-form-item>
           </el-col>
