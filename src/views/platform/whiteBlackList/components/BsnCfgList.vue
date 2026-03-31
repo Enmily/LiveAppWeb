@@ -92,7 +92,7 @@ defineExpose({
     <!-- 编辑弹窗 -->
     <BsnCfgEditModal
       ref="editModalRef"
-      @success="onSearch"
+      @ok="onSearch"
     />
   </div>
 </template>

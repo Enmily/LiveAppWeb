@@ -119,6 +119,7 @@ const submitData = async (formData: any) => {
       message(t('operation.success'), {
         type: 'success'
       })
+      emit('ok')
       return true
     }
     message(t('operation.failed'), {
