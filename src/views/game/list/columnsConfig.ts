@@ -1,5 +1,5 @@
 import { type GameListItem, GameServiceProviderEnum, GameStatus } from './types'
-import { ElLink, ElTag } from 'element-plus'
+import { ElImage, ElLink, ElTag } from 'element-plus'
 import { h } from 'vue'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
@@ -132,7 +132,7 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('game.list.bgUrl'),
     prop: 'bgUrl',
-    minWidth: 200,
+    minWidth: 100,
     cellRenderer: data => {
       const row = data.row as GameListItem
       if (!row?.bgUrl) {
@@ -140,14 +140,15 @@ export const getTableColumns = (): TableColumnList => [
       }
 
       return h(
-        ElLink,
-        {
-          href: row.bgUrl,
-          target: '_blank',
-          type: 'primary',
-          underline: 'always'
-        },
-        () => t('common.preview')
+        'div',
+        { style: { display: 'flex', justifyContent: 'center' } },
+        h(ElImage, {
+          src: row.bgUrl,
+          style: { width: '60px', height: '45px' },
+          previewSrcList: [row.bgUrl],
+          previewTeleported: true,
+          fit: 'cover'
+        })
       )
     }
   },

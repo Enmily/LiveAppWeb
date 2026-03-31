@@ -3,6 +3,7 @@ import type { AppConfigData, AppConfigRow } from '@/types/appConfig'
 import { computed, ref } from 'vue'
 import { addOrUpdate } from '@/api/appConfig'
 import { message } from '@/utils/message'
+import ImageUpload from '@/components/common/ImageUpload.vue'
 
 defineOptions({
   name: 'AppConfigModal'
@@ -27,6 +28,34 @@ const formRef = ref<ElFormInstance>()
 const form = ref(defaultForm())
 const isShow = ref(false)
 const isEdit = ref(false)
+
+const isImage = computed(() => {
+  const name = form.value.configName.toUpperCase()
+  return (
+    name.includes('IMAGE') ||
+    name.includes('URL') ||
+    name.includes('BG') ||
+    name.includes('ICON')
+  )
+})
+
+const isSwitch = computed(() => {
+  const name = form.value.configName.toUpperCase()
+  return (
+    name.includes('SUPPORT') ||
+    name.includes('ENABLE') ||
+    name.includes('IMMERSIVE') ||
+    name.includes('OPEN') ||
+    name.includes('SWITCH')
+  )
+})
+
+const switchValue = computed({
+  get: () => form.value.configValue === '1' || form.value.configValue === 'true',
+  set: val => {
+    form.value.configValue = val ? '1' : '0'
+  }
+})
 
 const rules: ElFormRules = {
   configName: [
@@ -196,7 +225,20 @@ defineExpose({
         label="值"
         prop="configValue"
       >
+        <ImageUpload
+          v-if="isImage"
+          v-model="form.configValue"
+          label=""
+        />
+        <el-switch
+          v-else-if="isSwitch"
+          v-model="switchValue"
+          active-text="开启"
+          inactive-text="关闭"
+          inline-prompt
+        />
         <el-input
+          v-else
           v-model="form.configValue"
           class="app-config-modal-form-config-value"
           style="width: 100%"
