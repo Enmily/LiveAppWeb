@@ -1,5 +1,6 @@
 import type {
   DictItemRecord,
+  DictItemSearchParams,
   DictRecord,
   DictSearchParams
 } from '@/views/system/dictManage/types'
@@ -132,7 +133,7 @@ export const getLogList = (params: any) =>
 export const getDictList = (params: DictSearchParams & PageRequestParams) =>
   http.request<BaseResponse<BaseListResult<DictRecord>>>(
     'get',
-    '/zhongben-admin/sys/dict/list',
+    '/kiti-app2/sys/dict/list',
     {
       params
     }
@@ -140,33 +141,35 @@ export const getDictList = (params: DictSearchParams & PageRequestParams) =>
 
 /** 系统管理 - 数据字典 - 新增字典 */
 export const addDict = (data: DictRecord) =>
-  http.request<BaseResponse<void>>('post', '/zhongben-admin/sys/dict/add', {
+  http.request<BaseResponse<void>>('post', '/kiti-app2/sys/dict/add', {
     data
   })
 
 /** 系统管理 - 数据字典 - 更新字典 */
 export const editDict = (data: DictRecord) =>
-  http.request<BaseResponse<void>>('put', '/zhongben-admin/sys/dict/edit', {
+  http.request<BaseResponse<void>>('put', '/kiti-app2/sys/dict/edit', {
     data
   })
 
 /** 系统管理 - 数据字典 - 新增字典项 */
 export const addDictItem = (data: DictItemRecord) =>
-  http.request<BaseResponse<void>>('post', '/zhongben-admin/sys/dictItem/add', {
+  http.request<BaseResponse<void>>('post', '/kiti-app2/sys/dictItem/add', {
     data
   })
 
 /** 系统管理 - 数据字典 - 更新字典项 */
 export const editDictItem = (data: DictItemRecord) =>
-  http.request<BaseResponse<void>>('put', '/zhongben-admin/sys/dictItem/edit', {
+  http.request<BaseResponse<void>>('put', '/kiti-app2/sys/dictItem/edit', {
     data
   })
 
 /** 系统管理 - 数据字典 - 获取字典项列表 */
-export const getDictItemList = (params: DictSearchParams & PageRequestParams) =>
+export const getDictItemList = (
+  params: DictItemSearchParams & PageRequestParams
+) =>
   http.request<BaseResponse<BaseListResult<DictItemRecord>>>(
     'get',
-    '/zhongben-admin/sys/dictItem/list',
+    '/kiti-app2/sys/dictItem/list',
     {
       params
     }
@@ -174,35 +177,26 @@ export const getDictItemList = (params: DictSearchParams & PageRequestParams) =>
 
 /** 系统管理 - 数据字典 - 删除字典项 */
 export const deleteDictItem = (params: { id: string }) =>
-  http.request<BaseResponse<void>>(
-    'delete',
-    '/zhongben-admin/sys/dictItem/delete',
-    {
-      params
-    }
-  )
+  http.request<BaseResponse<void>>('delete', '/kiti-app2/sys/dictItem/delete', {
+    params
+  })
 
 /** 系统管理 - 数据字典 - 刷新字典缓存 */
 export const refreshDictCache = () =>
-  http.request<BaseResponse<void>>(
-    'get',
-    '/zhongben-admin/sys/dict/refleshCache'
-  )
+  http.request<BaseResponse<void>>('get', '/kiti-app2/sys/dict/refleshCache')
 
 /** 系统管理 - 数据字典 - 删除字典 */
 export const deleteDict = (params: { id: string }) =>
-  http.request<BaseResponse<void>>(
-    'delete',
-    '/zhongben-admin/sys/dict/delete',
-    { params }
-  )
+  http.request<BaseResponse<void>>('delete', '/kiti-app2/sys/dict/delete', {
+    params
+  })
 
 /** 系统管理 - 数据字典 - 导出字典 */
 export const downloadFile = (data: DictSearchParams) =>
   http
     .request(
       'post',
-      '/zhongben-admin/sys/dict/exportXls',
+      '/kiti-app2/sys/dict/exportXls',
       { data },
       { responseType: 'blob' }
     )
@@ -215,19 +209,19 @@ export const downloadFile = (data: DictSearchParams) =>
 export const getDictDeleteList = () =>
   http.request<BaseResponse<DictRecord[]>>(
     'get',
-    '/zhongben-admin/sys/dict/deleteList'
+    '/kiti-app2/sys/dict/deleteList'
   )
 
 /** 系统管理 - 数据字典 - 恢复字典 */
 export const backDict = (params: { id: string }) =>
   http.request<BaseResponse<void>>(
     'put',
-    `/zhongben-admin/sys/dict/back/${params.id}`
+    `/kiti-app2/sys/dict/back/${params.id}`
   )
 
 /** 系统管理 - 数据字典 - 彻底删除字典 */
 export const deleteDictPhysic = (params: { id: string }) =>
   http.request<BaseResponse<void>>(
     'delete',
-    `/zhongben-admin/sys/dict/deletePhysic/${params.id}`
+    `/kiti-app2/sys/dict/deletePhysic/${params.id}`
   )

@@ -10,8 +10,6 @@ export interface DictSearchParams {
   pageNo?: number
   /** 每页数量 */
   pageSize?: number
-  /** 字典ID */
-  dictId?: string
 }
 
 export interface DictItemSearchParams {

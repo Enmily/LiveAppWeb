@@ -4,17 +4,6 @@ app:
   production: Production
   title: Kiti Operation Management
   welcome: Welcome To
-title:
-  add: Add
-  edit: Edit
-validator:
-  failed: Validate Failed!
-  onlyNumber: Numbers only, please.
-  pleaseSelectCountry: Please select a country
-  required: Required
-  dictNameIsRequired: Dictionary name is required
-  itemValueIsRequired: Value is required
-  dictCodeIsRequired: Dictionary code is required
 buttons:
   add: Add
   audit: Audit
@@ -146,7 +135,9 @@ dictManage:
     refreshCacheSuccess: Cache refreshed successfully
   recycleBin:
     back: Restore
+    backConfirm: Are you sure you want to restore this dictionary?
     deletePhysic: Permanently Delete
+    deletePhysicConfirm: Are you sure you want to permanently delete this dictionary?
     title: Dictionary Recycle Bin
   table:
     description: Description
@@ -467,12 +458,7 @@ placeholder:
   descriptionEn: Please enter description(EN)
   descriptionTr: Please enter description(TR)
   dictCode: Please enter dictionary code
-  name: Please input name
-  nameEn: Please input name(TR)
-  nameTr: Please input name(TR)
-  value: Please input value
   dictName: Please enter dictionary name
-  sortOrderTip: Value smaller the closer the front, support decimal
   enterArabic: Please enter Arabic content
   enterBusinessGroup: Please enter business group
   enterBusinessName: Please enter business name
@@ -487,12 +473,17 @@ placeholder:
   enterScoreObtained: Please enter score obtained by broadcaster
   enterTranslation: Please enter translation content
   enterTurkish: Please enter Turkish content
+  name: Please input name
+  nameEn: Please input name(TR)
+  nameTr: Please input name(TR)
   searchMenu: Search Menu (Support Phonetic Search)
   selectAttributeType: Please select attribute type
   selectGiftPckType: Please select gift package type
   selectListCategory: Please select list type
+  sortOrderTip: Value smaller the closer the front, support decimal
   status: Status
   uploadGiftIcon: Please upload gift icon
+  value: Please input value
 regions:
   ar: AR
   cn: CN
@@ -617,6 +608,17 @@ tips:
   uploadImageOnly: Upload Image Only!
   withdrawFailed: withdrawFailed
   withdrawSuccess: Withdraw successful
+title:
+  add: Add
+  edit: Edit
+validator:
+  dictCodeIsRequired: Dictionary code is required
+  dictNameIsRequired: Dictionary name is required
+  failed: Validate Failed!
+  itemValueIsRequired: Value is required
+  onlyNumber: Numbers only, please.
+  pleaseSelectCountry: Please select a country
+  required: Required
 white:
   table:
     operation: Operation
@@ -660,7 +662,9 @@ whiteBlackList:
     businessName: Business Name
     configValue: Value
     listCategory: List Type
-  specificConfigTitle: Specific Config List (Duplicates overwritten on import! Inactive will be active)
+  specificConfigTitle: >-
+    Specific Config List (Duplicates overwritten on import! Inactive will be
+    active)
   tab:
     businessConfigTitle: Business Config List
     specificConfigTitle: Specific Configuration List

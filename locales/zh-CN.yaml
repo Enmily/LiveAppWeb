@@ -135,7 +135,9 @@ dictManage:
     refreshCacheSuccess: 刷新缓存成功
   recycleBin:
     back: 字典取回
+    backConfirm: 确定要取回这个字典吗？
     deletePhysic: 彻底删除
+    deletePhysicConfirm: 确定要彻底删除这个字典吗？
     title: 字典回收站
   table:
     description: 描述

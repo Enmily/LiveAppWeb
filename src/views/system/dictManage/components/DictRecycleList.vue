@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { backDict, deleteDictPhysic, getDictDeleteList } from '@/api/system'
 import type { DictRecord } from '../types'
+import { ElMessageBox } from 'element-plus'
 import { getDictRecycleBinPageConfig } from '../pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -44,43 +45,68 @@ const close = () => {
 }
 
 const handleBack = async (id: string) => {
-  try {
-    const res = await backDict({ id })
-
-    if (res.success) {
-      message(t('operation.success'), { type: 'success' })
-      onSearch()
-      emit('success')
-    } else {
-      message(t('operation.failed'), {
-        type: 'warning'
-      })
-      console.error(res)
+  ElMessageBox.confirm(
+    t('dictManage.recycleBin.backConfirm'),
+    t('common.warning'),
+    {
+      confirmButtonText: t('buttons.confirm'),
+      cancelButtonText: t('buttons.cancel'),
+      type: 'warning'
     }
-  } catch (error) {
-    message(t('operation.pleaseRetry'), { type: 'error' })
-    console.error(error)
-  }
+  )
+    .then(async () => {
+      try {
+        const res = await backDict({ id })
+
+        if (res.success) {
+          message(t('operation.success'), { type: 'success' })
+          onSearch()
+          emit('success')
+        } else {
+          message(t('operation.failed'), {
+            type: 'warning'
+          })
+          console.error(res)
+        }
+      } catch (error) {
+        message(t('operation.pleaseRetry'), { type: 'error' })
+        console.error(error)
+      }
+    })
+    .catch(() => {})
 }
 
 const handleDelete = async (id: string) => {
-  try {
-    const res = await deleteDictPhysic({ id })
-
-    if (res.success) {
-      message(t('operation.success'), { type: 'success' })
-      onSearch()
-      emit('success')
-    } else {
-      message(t('operation.failed'), {
-        type: 'warning'
-      })
-      console.error(res)
+  ElMessageBox.confirm(
+    t('dictManage.recycleBin.deletePhysicConfirm'),
+    t('common.warning'),
+    {
+      confirmButtonText: t('buttons.confirm'),
+      cancelButtonText: t('buttons.cancel'),
+      type: 'warning',
+      confirmButtonType: 'danger'
     }
-  } catch (error) {
-    message(t('operation.pleaseRetry'), { type: 'error' })
-    console.error(error)
-  }
+  )
+    .then(async () => {
+      try {
+        const res = await deleteDictPhysic({ id })
+
+        if (res.success) {
+          message(t('operation.success'), { type: 'success' })
+          onSearch()
+          emit('success')
+        } else {
+          message(t('operation.failed'), {
+            type: 'warning'
+          })
+          console.error(res)
+        }
+      } catch (error) {
+        message(t('operation.pleaseRetry'), { type: 'error' })
+        console.error(error)
+      }
+    })
+    .catch(() => {})
 }
 
 defineExpose({
