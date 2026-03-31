@@ -111,30 +111,12 @@ const deleteConfig = (row: AppConfigRow) => {
             @page-current-change="onPageCurrentChange"
           >
             <template #value="{ row }">
-              <div
-                class="flex items-center justify-center"
+              <el-button
+                link
                 @click="tableEdit(row)"
               >
-                <el-image
-                  v-if="
-                    row.configName.toUpperCase().includes('IMAGE') ||
-                    row.configName.toUpperCase().includes('URL') ||
-                    row.configName.toUpperCase().includes('BG') ||
-                    row.configName.toUpperCase().includes('ICON')
-                  "
-                  :src="row.value"
-                  style="width: 60px; height: 45px"
-                  preview-teleported
-                  :preview-src-list="[row.value]"
-                  fit="cover"
-                />
-                <el-button
-                  v-else
-                  link
-                >
-                  {{ row.value }}
-                </el-button>
-              </div>
+                {{ row.value }}
+              </el-button>
             </template>
 
             <template #operation="{ row }">
