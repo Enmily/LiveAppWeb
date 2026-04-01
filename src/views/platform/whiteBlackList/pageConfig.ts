@@ -143,11 +143,6 @@ export const getPageConfig = () => {
   // 具体配置表格列配置
   const specificConfigTableColumns: TableColumnList = [
     {
-      type: 'selection',
-      width: 55,
-      fixed: 'left'
-    },
-    {
       label: '#',
       type: 'index',
       fixed: 'left',
