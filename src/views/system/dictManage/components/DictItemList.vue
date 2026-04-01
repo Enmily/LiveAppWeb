@@ -2,6 +2,7 @@
 import { DictItemRecord, DictItemSearchParams, DictRecord } from '../types'
 import { deleteDictItem, getDictItemList } from '@/api/system'
 import { dictItemSearchParams, getDictItemPageConfig } from '../pageConfig'
+import { ConfigStatus } from '@/constants/common'
 import DictItemEditModal from './DictItemEditModal.vue'
 import { ElMessageBox } from 'element-plus'
 import { ref } from 'vue'
@@ -39,7 +40,17 @@ const {
     getDictItemList({
       ...params,
       dictId: dictId.value
-    }),
+    }).then(res => ({
+      ...res,
+      result: {
+        ...res.result,
+        records: res.result.records.map(item => ({
+          ...item,
+          // 接口状态类型不统一，前端统一用String，这里转换一下
+          status: (item.status + '') as ConfigStatus
+        }))
+      }
+    })),
   immediate: false
 })
 
