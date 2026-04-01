@@ -1,4 +1,5 @@
 import type { DictItemSearchParams, DictSearchParams } from './types'
+import { ConfigStatus } from '@/constants/common'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
@@ -101,11 +102,11 @@ export const getDictItemPageConfig = () => {
       options: [
         {
           label: t('status.enabled'),
-          value: 0
+          value: ConfigStatus.ON
         },
         {
           label: t('status.disabled'),
-          value: 1
+          value: ConfigStatus.OFF
         }
       ]
     }

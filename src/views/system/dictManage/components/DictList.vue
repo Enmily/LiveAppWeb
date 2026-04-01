@@ -60,8 +60,8 @@ const handleUploadBefore = () => {
 const handleDownload = async () => {
   exportConfirmLoading.value = true
   downloadFile({
-    ...dictSearchParams.value,
-    ...pagination.value
+    dictName: dictSearchParams.value.dictName || '',
+    dictCode: dictSearchParams.value.dictCode || ''
   })
     .catch(error => {
       console.error(error)
@@ -173,7 +173,7 @@ defineExpose({
 
         <AxiosUpload
           ref="uploadRef"
-          action="/zhongben-admin/sys/dict/importExcel"
+          action="/kiti-app2/sys/dict/importDictExcel"
           accept=".xlsx, .xls"
           :headers="tokenHeader"
           :limit="1"

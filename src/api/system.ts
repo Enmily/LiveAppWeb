@@ -192,17 +192,17 @@ export const deleteDict = (params: { id: string }) =>
   })
 
 /** 系统管理 - 数据字典 - 导出字典 */
-export const downloadFile = (data: DictSearchParams) =>
+export const downloadFile = (params: { dictName: string; dictCode: string }) =>
   http
     .request(
-      'post',
+      'get',
       '/kiti-app2/sys/dict/exportXls',
-      { data },
+      { params },
       { responseType: 'blob' }
     )
     .then((res: Blob) => {
       // 处理文件下载
-      downloadBlob(res, `${t('filename.dictList')}.xls`)
+      downloadBlob(res, `${t('filename.dictList')}.xlsx`)
     })
 
 /** 系统管理 - 数据字典 - 获取已删除字典列表（回收站） */
