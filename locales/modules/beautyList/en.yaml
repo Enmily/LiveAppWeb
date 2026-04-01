@@ -27,6 +27,7 @@ beautyList:
     en: English
     tr: Turkish
     ar: Arabic
+    ru: Russian
     type: Resource Type
     useFlag: Use Status
     showOrder: Display Order
@@ -67,6 +68,7 @@ beautyList:
     inputEnglish: Please enter English name
     inputTurkish: Please enter Turkish name
     inputArabic: Please enter Arabic name
+    inputRussian: Please enter Russian name
     inputType: Please select resource type
     inputTabOrder: Please enter Tab order
     inputRemark: Please enter remarks

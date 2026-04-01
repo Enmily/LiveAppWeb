@@ -15,7 +15,7 @@ defineOptions({
 
 const filterDefaults = () => ({
   name: null,
-  enabled: null
+  useFlag: null
 })
 
 const searchForm = ref<ListFilter>(filterDefaults())

@@ -275,6 +275,7 @@ live:
   liveOff: 已结束
   liveOn: 直播中
   liveStatus: 直播状态
+  nickname: 用户昵称
   pkDraw: 平局
   pkFail: PK 失败
   pkIn: PK 中

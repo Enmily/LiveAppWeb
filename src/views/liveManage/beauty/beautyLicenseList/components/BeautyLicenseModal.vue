@@ -73,9 +73,13 @@ const editLicense = row => {
   visible.value = true
   isEdit.value = true
   nextTick(() => {
-    // 使用深拷贝避免直接修改原始数据
+    // 仅保留编辑需要的字段，避免把冗余字段（如 enabled）带入提交参数
     formModel.value = {
-      ...row,
+      id: row.id,
+      name: row.name,
+      platform: row.platform,
+      type: row.type,
+      remark: row.remark,
       useFlag: row.useFlag === 1,
       fileUrl:
         row.fileUrl && Array.isArray(row.fileUrl)
@@ -123,7 +127,11 @@ const handleOk = async () => {
   confirmLoading.value = true
   try {
     const params = {
-      ...formModel.value,
+      id: formModel.value.id,
+      name: formModel.value.name,
+      platform: formModel.value.platform,
+      type: formModel.value.type,
+      remark: formModel.value.remark,
       useFlag: formModel.value.useFlag ? 1 : 0,
       fileUrl: formModel.value.fileUrl.length
         ? formModel.value.fileUrl[0].url

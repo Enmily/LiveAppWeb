@@ -25,6 +25,24 @@ const {
   resourceTypeOptions
 } = getPageConfig()
 
+const requiredLangList = [
+  { value: 'en', text: t('beautyList.beautyListColumn.en') },
+  { value: 'tr', text: t('beautyList.beautyListColumn.tr') },
+  { value: 'ar', text: t('beautyList.beautyListColumn.ar') },
+  { value: 'ru', text: t('beautyList.beautyListColumn.ru') }
+]
+
+const normalizeLangList = (langOptions = []) => {
+  const langMap = new Map(
+    (langOptions || []).map(item => [item.value, item])
+  )
+
+  return requiredLangList.map(item => ({
+    ...item,
+    ...(langMap.get(item.value) || {})
+  }))
+}
+
 const visible = ref(false)
 const confirmLoading = ref(false)
 const formRef = ref()
@@ -156,20 +174,27 @@ const formatFormData = values => {
   const formData = { ...values }
 
   if (formData.resourceType === '1') {
+    // 老接口仍使用 resource_en/resource_tr/resource_ar，RU 单独走 resourceRu
     for (const key in formData.resourceNameMap) {
-      formData[`resource_${key}`] = formData.resourceNameMap[key]
+      if (key === 'ru') {
+        formData.resourceRu = formData.resourceNameMap[key]
+      } else {
+        formData[`resource_${key}`] = formData.resourceNameMap[key]
+      }
     }
-
+    formData.resouceSort = formData.resourceSort
     delete formData.sort
   } else if (formData.resourceType === '0') {
+    // 老接口仍使用 tab_en/tab_tr/tab_ar，RU 单独走 tabRu
     for (const key in formData.tabNameMap) {
-      formData[`tab_${key}`] = formData.tabNameMap[key]
+      if (key === 'ru') {
+        formData.tabRu = formData.tabNameMap[key]
+      } else {
+        formData[`tab_${key}`] = formData.tabNameMap[key]
+      }
     }
-
-    delete formData.resouceSort
   }
 
-  formData.resouceSort = formData.resourceSort
   formData.useFlag = formData.useFlag ? 1 : 0
 
   // 添加 resourceId
@@ -181,6 +206,7 @@ const formatFormData = values => {
   formData.fileUrl = formData.fileList[0]?.url || ''
   formData.fileIconUrl = formData.fileIconList[0]?.url || ''
 
+  // 删除临时字段
   delete formData.resourceSort
   delete formData.fileList
   delete formData.fileIconList
@@ -249,7 +275,7 @@ const editBeauty = record => {
     const tabNameMap = {}
     const resourceNameMap = {}
 
-    ;['en', 'tr', 'ar'].forEach(lang => {
+    ;['en', 'tr', 'ar', 'ru'].forEach(lang => {
       tabNameMap[lang] =
         record[`tab${lang.charAt(0).toUpperCase() + lang.slice(1)}`] || ''
       resourceNameMap[lang] =
@@ -277,9 +303,9 @@ const editBeauty = record => {
       fileIconList,
       resourceType: '1',
       useFlag: record.useFlag === 1,
-      rValue: record.rvalue,
-      gValue: record.gvalue,
-      bValue: record.bvalue,
+      rValue: record.rValue,
+      gValue: record.gValue,
+      bValue: record.bValue,
       keyValue: record.keyValue,
       path: record.path,
       platform: record.platform,
@@ -301,17 +327,27 @@ const initDictData = async () => {
     const res = await ajaxGetDictItems()
 
     if (res.success) {
-      langList.value = res.result || []
+      langList.value = normalizeLangList(res.result || [])
       langList.value.forEach(item => {
         formFields.tabNameMap[item.value] = ''
         formFields.resourceNameMap[item.value] = ''
       })
     } else {
+      langList.value = normalizeLangList()
+      langList.value.forEach(item => {
+        formFields.tabNameMap[item.value] = ''
+        formFields.resourceNameMap[item.value] = ''
+      })
       message(t('beautyList.tips.getDictDataFailed') + ': ' + res.message, {
         type: 'error'
       })
     }
   } catch (err) {
+    langList.value = normalizeLangList()
+    langList.value.forEach(item => {
+      formFields.tabNameMap[item.value] = ''
+      formFields.resourceNameMap[item.value] = ''
+    })
     message(t('beautyList.tips.getDictDataFailed') + ': ' + err.message, {
       type: 'error'
     })

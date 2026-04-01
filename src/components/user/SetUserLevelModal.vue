@@ -16,16 +16,12 @@ const formModel = reactive({
 })
 
 const formRules: ElFormRules = {
-  levelId: [{ required: true, message: '请选择魅力等级', trigger: 'change' }],
   wealthLevelId: [
     { required: true, message: '请选择财富等级', trigger: 'change' }
   ]
 }
 
 const levelConfigList = ref([])
-const beautyConfigList = computed(() =>
-  levelConfigList.value.filter(item => item.levelType === 2)
-)
 
 const wealthConfigList = computed(() =>
   levelConfigList.value.filter(item => item.levelType === 1)
@@ -117,25 +113,6 @@ defineExpose({ edit })
       label-width="120px"
       :rules="formRules"
     >
-      <el-form-item
-        label="魅力等级"
-        prop="levelId"
-      >
-        <el-select
-          v-model="formModel.levelId"
-          placeholder="请选择魅力等级"
-          clearable
-          class="form-select"
-        >
-          <el-option
-            v-for="item in beautyConfigList"
-            :key="item.id"
-            :label="item.levelNum"
-            :value="item.id"
-          />
-        </el-select>
-      </el-form-item>
-
       <el-form-item
         label="财富等级"
         prop="wealthLevelId"

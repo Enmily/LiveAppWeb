@@ -5,9 +5,9 @@ import type {
 import { http } from '@/utils/http'
 
 export const getDirectSeedingList = (params: DirectSeedingListFilter) =>
-  http.request<ApiBaseResponse<BaseListResponse<DirectSeedingItem>>>(
+  http.request<BaseResponse<BaseListResponse<DirectSeedingItem>>>(
     'get',
-    '/zhongben-admin/directSeeding/directSeeding/list',
+    '/kiti-live/api/admin/direct-seeding/list',
     { params }
   )
 
@@ -15,29 +15,19 @@ export const auditDirectSeedingImage = (params: {
   directSeedingId: string
   type: number
 }) =>
-  http.request<ApiBaseResponse>(
+  http.request<BaseResponse>(
     'get',
-    '/zhongben-admin/directSeeding/directSeeding/imageAudit',
+    '/kiti-live/api/admin/direct-seeding/imageAudit',
     { params }
   )
 
-export const dissolveDirectSeeding = (data: { id: string; dissolve: string }) =>
-  http.request<ApiBaseResponse>(
-    'post',
-    '/zhongben-admin/directSeeding/directSeeding/dissolveAudit',
-    { data }
-  )
-
-export const addDirectSeeding = (data: {
-  userId: string
-  image: string
-  recordVideo: string
-  recordVideoCover?: string
-  recordVideoTime?: number
+export const dissolveDirectSeeding = (data: {
+  roomId: string
+  dissolve: string
 }) =>
-  http.request<ApiBaseResponse>(
+  http.request<BaseResponse>(
     'post',
-    '/zhongben-admin/directSeeding/directSeeding/add',
+    '/kiti-live/api/admin/direct-seeding/dissolve',
     { data }
   )
 
@@ -49,17 +39,17 @@ export const editDirectSeeding = (data: {
   recordVideoCover?: string
   recordVideoTime?: number
 }) =>
-  http.request<ApiBaseResponse>(
+  http.request<BaseResponse>(
     'put',
-    '/zhongben-admin/directSeeding/directSeeding/edit',
+    '/kiti-live/api/admin/direct-seeding/edit',
     { data }
   )
 
 export const queryUserNameByDirectSeedingId = (params: {
   directSeedingId: string
 }) =>
-  http.request<ApiBaseResponse>(
+  http.request<BaseResponse>(
     'get',
-    '/zhongben-admin/directSeeding/directSeeding/queryNameByDirectSeedingId',
+    '/kiti-live/api/admin/direct-seeding/queryNameByDirectSeedingId',
     { params }
   )
