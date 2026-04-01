@@ -8,7 +8,7 @@ import { http } from '@/utils/http'
 export const getBusinessConfigList = (params: BusinessConfigSearchParams) =>
   http.request<ApiBaseResponse<BusinessConfigRecord[]>>(
     'get',
-    '/zhongben-admin/config/whiteBlackList/businessList',
+    '/kiti-app2/config/whiteBlackList/businessList',
     { params }
   )
 
@@ -16,7 +16,7 @@ export const getBusinessConfigList = (params: BusinessConfigSearchParams) =>
 export const getSpecificConfigList = (params: BusinessConfigSearchParams) =>
   http.request<ApiBaseResponse<BaseListResponse<BusinessConfigRecord>>>(
     'get',
-    '/zhongben-admin/config/whiteBlackList/list',
+    '/kiti-app2/config/whiteBlackList/list',
     { params }
   )
 
@@ -24,7 +24,7 @@ export const getSpecificConfigList = (params: BusinessConfigSearchParams) =>
 export const addBusiness = (data: BusinessConfigRecord) =>
   http.request<ApiBaseResponse>(
     'post',
-    '/zhongben-admin/config/whiteBlackList/businessAdd',
+    '/kiti-app2/config/whiteBlackList/businessAdd',
     {
       data
     }
@@ -34,7 +34,7 @@ export const addBusiness = (data: BusinessConfigRecord) =>
 export const deleteWhiteBlackList = (params: { id: string }) =>
   http.request<ApiBaseResponse>(
     'delete',
-    '/zhongben-admin/config/whiteBlackList/delete',
+    '/kiti-app2/config/whiteBlackList/delete',
     {
       params
     }
@@ -44,7 +44,7 @@ export const deleteWhiteBlackList = (params: { id: string }) =>
 export const getWhiteBlackList = (params: BusinessConfigSearchParams) =>
   http.request<ApiBaseResponse<BaseListResponse<BusinessConfigRecord>>>(
     'get',
-    '/zhongben-admin/config/whiteBlackList/list',
+    '/kiti-app2/config/whiteBlackList/list',
     { params }
   )
 
@@ -52,14 +52,14 @@ export const getWhiteBlackList = (params: BusinessConfigSearchParams) =>
 export const getAllAttributeTypes = () =>
   http.request<ApiBaseResponse<Array<{ name: string; description: string }>>>(
     'get',
-    '/zhongben-admin/config/whiteBlackList/getAllAttributeTypes'
+    '/kiti-app2/config/whiteBlackList/getAllAttributeTypes'
   )
 
 // 新增特定配置
 export const addSpecificConfig = (data: BusinessConfigRecord) =>
   http.request<ApiBaseResponse>(
     'post',
-    '/zhongben-admin/config/whiteBlackList/add',
+    '/kiti-app2/config/whiteBlackList/add',
     {
       data
     }
@@ -69,7 +69,7 @@ export const addSpecificConfig = (data: BusinessConfigRecord) =>
 export const editSpecificConfig = (data: BusinessConfigRecord) =>
   http.request<ApiBaseResponse>(
     'put',
-    '/zhongben-admin/config/whiteBlackList/edit',
+    '/kiti-app2/config/whiteBlackList/edit',
     {
       data
     }
@@ -79,7 +79,7 @@ export const editSpecificConfig = (data: BusinessConfigRecord) =>
 export const disabledBatchWhiteBlackList = (data: BusinessConfigRecord) =>
   http.request<ApiBaseResponse>(
     'post',
-    '/zhongben-admin/config/whiteBlackList/batchInvalidateWhitelist',
+    '/kiti-app2/config/whiteBlackList/batchInvalidateWhitelist',
     {
       data
     }
