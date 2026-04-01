@@ -14,6 +14,9 @@ import {
 import { AttributeTypeEnum, ListCategoryEnum } from '../types'
 import { BusinessConfigRecord, SpecificConfigRecord } from '../types'
 import { ConfigStatus } from '@/constants/common'
+import { useUserStore } from '@/store/modules/user'
+
+const userStore = useUserStore()
 
 // v-model for visibility
 const visible = defineModel<boolean>({ default: false })
@@ -31,6 +34,7 @@ const form = ref<SpecificConfigRecord>({
   configValue: '',
   businessGroup: '',
   businessName: '',
+  updateBy: userStore.user?.username || '',
   listCategory: ListCategoryEnum.WHITELIST,
   isActive: ConfigStatus.ON,
   businessDescription: '',
@@ -38,9 +42,11 @@ const form = ref<SpecificConfigRecord>({
 })
 
 const title = computed(() =>
-  isEdit.value
-    ? t('whiteBlackList.editSpecificConfig')
-    : t('whiteBlackList.addSpecificConfig')
+  batchDisable.value
+    ? t('buttons.disabledBatch')
+    : isEdit.value
+      ? t('whiteBlackList.editSpecificConfig')
+      : t('whiteBlackList.addSpecificConfig')
 )
 
 const rules = ref({
@@ -143,6 +149,7 @@ const open = (record?: BusinessConfigRecord, isBatchDisable = false) => {
   nextTick(() => {
     if (record) {
       Object.assign(form.value, record)
+      form.value.updateBy = userStore.user?.username || ''
     } else {
       resetForm()
     }
