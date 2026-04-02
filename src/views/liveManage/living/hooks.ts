@@ -20,15 +20,15 @@ export const useLiving = () => {
   const searchColumns: SearchColumns = [
     {
       label: t('live.roomName'),
-      prop: 'name'
+      prop: 'liveName'
     },
     {
       label: t('common.userId'),
       prop: 'idNum'
     },
     {
-      label: t('live.realName'),
-      prop: 'realName'
+      label: t('live.nickname'),
+      prop: 'name'
     },
     {
       label: t('common.mobile'),
@@ -75,11 +75,6 @@ export const useLiving = () => {
       label: t('common.longUserId'),
       prop: 'userId',
       minWidth: 140
-    },
-    {
-      label: t('live.realName'),
-      prop: 'realName',
-      minWidth: 120
     },
     {
       label: t('common.mobile'),

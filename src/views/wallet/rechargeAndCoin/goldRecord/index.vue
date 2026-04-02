@@ -132,13 +132,14 @@ const jumpToGoldMerchant = () => {
         :title="t('wallet.goldRecord.operateTips')"
       />
 
-      <el-button
+      <CustomButton
         style="margin-top: 10px"
+        scene="toolbar"
         type="primary"
         @click="jumpToGoldMerchant"
       >
         {{ t('wallet.goldRecord.jumpToGoldMerchant') }}
-      </el-button>
+      </CustomButton>
     </el-card>
 
     <!-- <div>
@@ -177,12 +178,10 @@ const jumpToGoldMerchant = () => {
               :show-file-list="false"
             >
               <template #trigger>
-                <el-button
-                  type="primary"
+                <CustomButton
+                  preset="import"
                   :loading="uploadLoading"
-                >
-                  {{ t('buttons.import') }}
-                </el-button>
+                />
               </template>
             </el-upload>
           </template>
@@ -213,12 +212,12 @@ const jumpToGoldMerchant = () => {
                   @confirm="handleActivate(row)"
                 >
                   <template #reference>
-                    <el-button
+                    <CustomButton
                       link
                       type="primary"
                     >
                       {{ t('goldRecord.stop') }}
-                    </el-button>
+                    </CustomButton>
                   </template>
                 </el-popconfirm>
               </template>

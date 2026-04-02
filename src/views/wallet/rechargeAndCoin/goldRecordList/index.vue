@@ -100,13 +100,11 @@ const handleDownload = async () => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             :loading="exportConfirmLoading"
             @click="handleDownload"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">

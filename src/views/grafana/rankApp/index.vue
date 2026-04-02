@@ -229,13 +229,11 @@ onMounted(() => {
     <div class="table-grafana-container">
       <el-form class="table-grafana-toolbar">
         <el-form-item>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             :loading="exportLoading"
             @click="onExport"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </el-form-item>
       </el-form>
 

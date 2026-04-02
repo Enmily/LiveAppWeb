@@ -83,12 +83,10 @@ defineExpose({ open })
     />
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="handleClose"
-      >
-        {{ t('buttons.close') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

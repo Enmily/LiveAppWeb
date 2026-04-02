@@ -437,12 +437,10 @@ defineExpose({ open })
     </div>
 
     <template #footer>
-      <el-button
-        type="default"
+      <CustomButton
+        preset="close"
         @click="visible = false"
-      >
-        {{ t('userList.buttons.close') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 

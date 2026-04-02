@@ -247,13 +247,11 @@ const handleExportFamilyMemberRankList = async () => {
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             :loading="exportFamilyLevelListLoading"
             @click="handleExportFamilyLevelList"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -269,13 +267,13 @@ const handleExportFamilyMemberRankList = async () => {
             :loading-config="loadingConfig"
           >
             <template #operation="{ row }">
-              <el-button
-                link
+              <CustomButton
+                scene="operation"
                 type="primary"
                 @click="handleViewMembers(row)"
               >
                 {{ t('familyLevelList.view') }}
-              </el-button>
+              </CustomButton>
             </template>
           </PureTable>
         </template>
@@ -294,14 +292,12 @@ const handleExportFamilyMemberRankList = async () => {
         "
       >
         <template #buttons>
-          <el-button
+          <CustomButton
             v-if="currentTeamId"
-            type="primary"
+            preset="export"
             :loading="exportFamilyMemberRankListLoading"
             @click="handleExportFamilyMemberRankList"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">

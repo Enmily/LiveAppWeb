@@ -105,13 +105,14 @@ defineExpose({ validate })
           v-if="!props.disabled"
           label=" "
         >
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             :disabled="props.disabled"
             @click="addGame"
           >
             {{ t('gameActivityConfig.addGame') }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
       </el-form>
     </div>
@@ -139,14 +140,15 @@ defineExpose({ validate })
       v-if="!props.disabled"
       class="mt-3 group-footer"
     >
-      <el-button
+      <CustomButton
+        scene="operation"
         type="danger"
         :disabled="props.disabled"
         :loading="props.deleteLoading"
         @click="emit('remove')"
       >
         {{ t('gameActivityConfig.removeGroup') }}
-      </el-button>
+      </CustomButton>
     </div>
   </div>
 </template>

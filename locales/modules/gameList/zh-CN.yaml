@@ -9,8 +9,10 @@ game:
     gameType: 游戏类型
     serviceProvider: 服务商
     previewUrl: 预览链接
+    bgUrl: 背景图
     supportSeven: 支持七分屏
     supportFull: 支持全屏
+    canImmersive: 支持沉浸式
     isZip: 支持离线压缩包
     zipActive: 启用离线压缩包
     sort: 排序

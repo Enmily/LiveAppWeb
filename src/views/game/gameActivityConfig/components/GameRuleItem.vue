@@ -253,25 +253,25 @@ const handleGameIdChange = (val: string[][]) => {
             :show-file-list="false"
           >
             <template #trigger>
-              <el-button
+              <CustomButton
                 type="primary"
                 :loading="rankRewardLoading"
               >
                 {{ t('gameActivityConfig.assignMenu') }}
-              </el-button>
+              </CustomButton>
             </template>
           </el-upload>
 
-          <el-button
+          <CustomButton
             v-if="props.type === 'detail' || props.type === 'edit'"
             @click="handleRankRewardExport('detail')"
           >
             {{ t('gameActivityConfig.exportMenu') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button @click="handleRankRewardExport('tpl')">
+          <CustomButton @click="handleRankRewardExport('tpl')">
             {{ t('gameActivityConfig.downloadTemplate') }}
-          </el-button>
+          </CustomButton>
         </el-space>
 
         <PureTable
@@ -288,14 +288,12 @@ const handleGameIdChange = (val: string[][]) => {
       </el-form-item>
 
       <div class="ops">
-        <el-button
+        <CustomButton
           v-if="!props.disabled"
-          type="danger"
+          preset="delete"
           :loading="deleteLoading"
           @click="handleRemove"
-        >
-          {{ t('gameActivityConfig.deleteGame') }}
-        </el-button>
+        />
       </div>
     </el-form>
   </div>

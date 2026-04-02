@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { DirectSeedingItem, DirectSeedingListFilter } from './types'
 import {
-  addDirectSeeding,
   auditDirectSeedingImage,
   dissolveDirectSeeding,
   editDirectSeeding,
@@ -22,9 +21,9 @@ defineOptions({
 })
 
 const filterDefaults = (): DirectSeedingListFilter => ({
-  name: '',
+  liveName: '',
   idNum: '',
-  realName: '',
+  name: '',
   mobile: '',
   pkStatus: '',
   regionCode: '',
@@ -77,8 +76,8 @@ const handleAudit = async (type: number) => {
       type
     })
 
-    if (res.success) {
-      message(res.message || t('tips.operateSuccess'), { type: 'success' })
+    if (res.resultCode === 1) {
+      message(t('tips.operateSuccess'), { type: 'success' })
       auditVisible.value = false
       onSearch()
       return
@@ -124,12 +123,12 @@ const handleDissolveSubmit = async () => {
   dissolveLoading.value = true
   try {
     const res = await dissolveDirectSeeding({
-      id: dissolveForm.value.id,
+      roomId: dissolveForm.value.id,
       dissolve: dissolveForm.value.dissolve
     })
 
-    if (res.success) {
-      message(res.message || t('tips.operateSuccess'), { type: 'success' })
+    if (res.resultCode === 1) {
+      message(t('tips.operateSuccess'), { type: 'success' })
       dissolveVisible.value = false
       onSearch()
       return
@@ -181,20 +180,6 @@ const openUserList = () => {
   userListModalRef.value?.open()
 }
 
-const openAdd = () => {
-  isEdit.value = false
-  selectedUser.value = { userId: '', nickname: '' }
-  editForm.value = {
-    id: '',
-    userId: '',
-    image: '',
-    recordVideo: '',
-    recordVideoCover: '',
-    recordVideoTime: 0
-  }
-  editVisible.value = true
-}
-
 const openEdit = async (row: DirectSeedingItem) => {
   isEdit.value = true
   editForm.value = {
@@ -244,12 +229,10 @@ const handleEditSubmit = async () => {
       ...editForm.value,
       userId: editForm.value.userId
     }
-    const res = isEdit.value
-      ? await editDirectSeeding(payload)
-      : await addDirectSeeding(payload)
+    const res = await editDirectSeeding(payload)
 
     if (res.success) {
-      message(res.message || t('tips.operateSuccess'), { type: 'success' })
+      message(t('tips.operateSuccess'), { type: 'success' })
       editVisible.value = false
       onSearch()
       return
@@ -284,16 +267,6 @@ const handleEditSubmit = async () => {
         :columns="tableColumns"
         @refresh="onSearch"
       >
-        <template #buttons>
-          <el-button
-            type="primary"
-            :icon="Plus"
-            @click="openAdd"
-          >
-            新增
-          </el-button>
-        </template>
-
         <template #default="{ size, dynamicColumns }">
           <PureTable
             border
@@ -335,32 +308,29 @@ const handleEditSubmit = async () => {
 
             <template #operation="{ row }">
               <el-space>
-                <el-button
+                <CustomButton
                   v-if="row.recordVideo"
-                  link
-                  type="primary"
+                  preset="edit"
                   @click="openEdit(row)"
-                >
-                  编辑
-                </el-button>
+                />
 
-                <el-button
+                <CustomButton
                   v-if="row.isAudit === 1"
-                  link
+                  scene="operation"
                   type="primary"
                   @click="openAudit(row)"
                 >
                   直播间封面审核
-                </el-button>
+                </CustomButton>
 
-                <el-button
+                <CustomButton
                   v-if="row.directStatus === 0"
-                  link
+                  scene="operation"
                   type="danger"
                   @click="openDissolve(row)"
                 >
                   解散直播间
-                </el-button>
+                </CustomButton>
               </el-space>
             </template>
           </PureTable>
@@ -388,20 +358,20 @@ const handleEditSubmit = async () => {
       </div>
 
       <template #footer>
-        <el-button
+        <CustomButton
           :loading="auditLoading"
           @click="handleAudit(1)"
         >
           审核通过
-        </el-button>
+        </CustomButton>
 
-        <el-button
+        <CustomButton
           type="danger"
           :loading="auditLoading"
           @click="handleAudit(0)"
         >
           审核失败
-        </el-button>
+        </CustomButton>
       </template>
     </el-dialog>
 
@@ -431,15 +401,16 @@ const handleEditSubmit = async () => {
       </el-form>
 
       <template #footer>
-        <el-button @click="dissolveVisible = false">关闭</el-button>
+        <CustomButton
+          preset="close"
+          @click="dissolveVisible = false"
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="dissolveLoading"
           @click="handleDissolveSubmit"
-        >
-          确定
-        </el-button>
+        />
       </template>
     </el-dialog>
 
@@ -456,12 +427,13 @@ const handleEditSubmit = async () => {
         label-width="120"
       >
         <el-form-item label="选择用户">
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             @click="openUserList"
           >
             {{ selectedUser.nickname || '请选择' }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
 
         <ImageUpload
@@ -499,15 +471,16 @@ const handleEditSubmit = async () => {
       </el-form>
 
       <template #footer>
-        <el-button @click="editVisible = false">关闭</el-button>
+        <CustomButton
+          preset="close"
+          @click="editVisible = false"
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="editLoading"
           @click="handleEditSubmit"
-        >
-          确定
-        </el-button>
+        />
       </template>
     </el-dialog>
 

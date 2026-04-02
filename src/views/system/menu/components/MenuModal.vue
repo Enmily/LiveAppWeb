@@ -493,15 +493,16 @@ defineExpose({ showAdd, showEdit })
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="closeDialog">{{ t('buttons.close') }}</el-button>
+        <CustomButton
+          preset="close"
+          @click="closeDialog"
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="loading"
           @click="submit"
-        >
-          {{ t('buttons.submit') }}
-        </el-button>
+        />
       </div>
     </template>
   </el-dialog>

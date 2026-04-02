@@ -346,24 +346,21 @@ const openPackageGiftListModal = () => {
         @openGiftModal="openPackageGiftListModal"
       />
 
-      <el-button
+      <CustomButton
         v-if="rows.length > 1"
-        text
-        type="danger"
+        preset="delete"
         @click="deleteRow(index - 1)"
-      >
-        {{ $t('buttons.delete') }}
-      </el-button>
+      />
     </div>
 
     <div class="flex justify-end">
-      <el-button
+      <CustomButton
         text
         type="primary"
         @click="addRow"
       >
         {{ $t('buttons.add') }}
-      </el-button>
+      </CustomButton>
     </div>
 
     <el-divider />
@@ -387,7 +384,11 @@ const openPackageGiftListModal = () => {
               :on-change="handleChangeFile"
               :on-remove="handleRemoveFile"
             >
-              <el-button type="primary">{{ $t('buttons.batchAdd') }}</el-button>
+              <CustomButton
+                scene="toolbar"
+                type="primary"
+                >{{ $t('buttons.batchAdd') }}</CustomButton
+              >
 
               <template #tip>
                 <div class="el-upload__tip">
@@ -437,32 +438,29 @@ const openPackageGiftListModal = () => {
           :label="$t('dressUp.distribution.modal.systemMessages.label')"
         >
           <div class="w-full flex items-center gap-4">
-            <el-button
+            <CustomButton
+              scene="toolbar"
               type="primary"
               @click="openSystemMessageI18nModal"
             >
               {{ t('dressUp.list.modal.buttons.i18n') }}
-            </el-button>
+            </CustomButton>
           </div>
         </el-form-item>
       </el-col>
     </el-row>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="close"
-      >
-        {{ t('buttons.close') }}
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="loading"
         @click="handleConfirm"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
 
     <ListModal

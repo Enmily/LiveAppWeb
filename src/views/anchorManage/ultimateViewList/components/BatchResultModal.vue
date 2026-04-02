@@ -220,17 +220,18 @@ const handleExport = () => {
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="handleClose">
-          {{ t('buttons.cancel') }}
-        </el-button>
+        <CustomButton
+          preset="close"
+          @click="handleClose"
+        />
 
-        <el-button
+        <CustomButton
           type="primary"
           :icon="Download"
           @click="handleExport"
         >
           {{ t('anchor.ultimateViewList.exportResult') }}
-        </el-button>
+        </CustomButton>
       </div>
     </template>
   </el-dialog>

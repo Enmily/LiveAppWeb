@@ -13,8 +13,6 @@ import { useRenderIcon } from '@/components/ReIcon/src/hooks'
 import { useTable } from '@/hooks/useTable'
 
 import AddFill from '~icons/ri/add-circle-line'
-import Delete from '~icons/ep/delete'
-import EditPen from '~icons/ep/edit-pen'
 
 defineOptions({
   name: 'SystemMenu'
@@ -151,13 +149,10 @@ const onFullscreen = () => {
         @fullscreen="onFullscreen"
       >
         <template #buttons>
-          <el-button
-            type="success"
-            :icon="useRenderIcon(AddFill)"
+          <CustomButton
+            preset="add"
             @click="openMenuModal()"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -198,43 +193,35 @@ const onFullscreen = () => {
             </template>
 
             <template #operation="{ row }">
-              <el-button
+              <CustomButton
+                preset="edit"
                 class="reset-margin"
-                link
-                type="primary"
                 :size="size"
-                :icon="useRenderIcon(EditPen)"
                 @click="openMenuModal(row, true)"
-              >
-                {{ t('buttons.edit') }}
-              </el-button>
+              />
 
-              <el-button
+              <CustomButton
                 v-show="row.menuType !== 3"
                 class="reset-margin"
-                link
                 type="primary"
+                scene="operation"
                 :size="size"
                 :icon="useRenderIcon(AddFill)"
                 @click="openMenuModal(row)"
               >
                 {{ t('buttons.add') }}
-              </el-button>
+              </CustomButton>
 
               <el-popconfirm
                 :title="t('tips.confirmDelete')"
                 @confirm="handleDelete(row)"
               >
                 <template #reference>
-                  <el-button
+                  <CustomButton
+                    preset="delete"
                     class="reset-margin"
-                    link
-                    type="primary"
                     :size="size"
-                    :icon="useRenderIcon(Delete)"
-                  >
-                    {{ t('buttons.delete') }}
-                  </el-button>
+                  />
                 </template>
               </el-popconfirm>
             </template>

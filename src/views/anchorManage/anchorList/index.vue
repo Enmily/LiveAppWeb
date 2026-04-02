@@ -240,14 +240,11 @@ onMounted(async () => {
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
             v-if="hasAuth('btn:addAnchor:anchorList')"
-            type="primary"
-            :icon="Plus"
+            preset="add"
             @click="handleAddAnchor"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
 
           <el-upload
             accept=".xlsx, .xls"
@@ -261,25 +258,19 @@ onMounted(async () => {
             :show-file-list="false"
           >
             <template #trigger>
-              <el-button
+              <CustomButton
                 v-if="hasAuth('btn:importAnchor:anchorList')"
-                type="primary"
-                :icon="Upload"
+                preset="import"
                 :loading="importConfirmLoading"
-              >
-                {{ t('buttons.import') }}
-              </el-button>
+              />
             </template>
           </el-upload>
 
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             :loading="exportConfirmLoading"
-            :icon="Download"
             @click="handleDownload"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -312,13 +303,10 @@ onMounted(async () => {
               <el-space
                 v-if="hasAuth('content:tableOperateContent:anchorList')"
               >
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="handleEditAnchor(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
                 <el-popconfirm
                   v-if="row.status === 0"
@@ -327,12 +315,7 @@ onMounted(async () => {
                   @confirm="handleDelete(row)"
                 >
                   <template #reference>
-                    <el-button
-                      link
-                      type="danger"
-                    >
-                      {{ t('buttons.delete') }}
-                    </el-button>
+                    <CustomButton preset="delete" />
                   </template>
                 </el-popconfirm>
 
@@ -343,12 +326,12 @@ onMounted(async () => {
                   @confirm="handleActivate(row)"
                 >
                   <template #reference>
-                    <el-button
-                      link
+                    <CustomButton
+                      scene="operation"
                       type="info"
                     >
                       {{ t('buttons.recovery') }}
-                    </el-button>
+                    </CustomButton>
                   </template>
                 </el-popconfirm>
               </el-space>

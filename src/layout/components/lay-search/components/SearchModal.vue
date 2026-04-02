@@ -321,7 +321,7 @@ onKeyStroke('ArrowDown', handleDown)
       v-model="keyword"
       size="large"
       clearable
-      :placeholder="t('search.placeholder')"
+      :placeholder="t('placeholder.searchMenu')"
       @input="handleSearch"
     >
       <template #prefix>

@@ -56,7 +56,7 @@ export const getPageConfig = () => {
       prop: 'businessGroup',
       valueType: 'input',
       fieldProps: {
-        placeholder: t('whiteBlackList.placeholders.businessGroup'),
+        placeholder: t('placeholder.enterBusinessGroup'),
         clearable: true
       }
     },
@@ -65,7 +65,7 @@ export const getPageConfig = () => {
       prop: 'businessName',
       valueType: 'input',
       fieldProps: {
-        placeholder: t('whiteBlackList.placeholders.businessName'),
+        placeholder: t('placeholder.enterBusinessName'),
         clearable: true
       }
     },
@@ -74,7 +74,7 @@ export const getPageConfig = () => {
       prop: 'listCategory',
       valueType: 'select',
       fieldProps: {
-        placeholder: t('whiteBlackList.placeholders.listCategory'),
+        placeholder: t('placeholder.selectListCategory'),
         clearable: true
       },
       options: [
@@ -94,7 +94,7 @@ export const getPageConfig = () => {
       valueType: 'select',
       options: getAttributeTypeOptions(),
       fieldProps: {
-        placeholder: t('whiteBlackList.placeholders.attributeType'),
+        placeholder: t('placeholder.selectAttributeType'),
         clearable: true
       }
     },
@@ -103,7 +103,7 @@ export const getPageConfig = () => {
       prop: 'configValue',
       valueType: 'input',
       fieldProps: {
-        placeholder: t('whiteBlackList.placeholders.configValue'),
+        placeholder: t('placeholder.enterConfigValue'),
         clearable: true
       }
     }
@@ -142,11 +142,6 @@ export const getPageConfig = () => {
 
   // 具体配置表格列配置
   const specificConfigTableColumns: TableColumnList = [
-    {
-      type: 'selection',
-      width: 55,
-      fixed: 'left'
-    },
     {
       label: '#',
       type: 'index',

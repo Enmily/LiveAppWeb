@@ -67,8 +67,7 @@ const colors = {
   0: 'primary',
   1: 'success',
   2: 'info',
-  3: 'warning',
-  4: 'danger'
+  4: 'warning'
 }
 
 const handlePreviewFile = url => {
@@ -132,21 +131,23 @@ const handlePreviewIcon = url => {
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             :icon="Plus"
             @click="handleAddBeauty"
           >
             {{ t('beautyList.btns.addBeauty') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             :icon="CollectionTag"
             @click="handleAddTag"
           >
             {{ t('beautyList.btns.manageTag') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -185,13 +186,13 @@ const handlePreviewIcon = url => {
                 placement="top"
                 :content="t('beautyList.tips.clickSource')"
               >
-                <el-button
-                  type="text"
+                <CustomButton
+                  scene="toolbar"
                   :icon="Document"
                   @click="handlePreviewFile(row.fileUrl)"
                 >
                   {{ t('beautyList.btns.viewMaterial') }}
-                </el-button>
+                </CustomButton>
               </el-tooltip>
             </template>
 
@@ -200,25 +201,22 @@ const handlePreviewIcon = url => {
                 placement="top"
                 :content="t('beautyList.tips.clickViewIcon')"
               >
-                <el-button
-                  type="text"
+                <CustomButton
+                  scene="toolbar"
                   :icon="Picture"
                   @click="handlePreviewIcon(row.fileIconUrl)"
                 >
                   {{ t('beautyList.btns.viewIcon') }}
-                </el-button>
+                </CustomButton>
               </el-tooltip>
             </template>
 
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="handleEditBeauty(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
               </el-space>
             </template>
           </PureTable>

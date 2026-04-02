@@ -125,20 +125,19 @@ const rules = {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             :loading="exportConfirmLoading"
             @click="handleDownload"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
 
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             @click="handleAddGold"
           >
             {{ t('wallet.goldMerchantTransRecord.addGold') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #default="{ size, dynamicColumns }">

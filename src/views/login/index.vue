@@ -220,7 +220,8 @@ useEventListener(document, 'keydown', ({ code }) => {
             </Motion>
 
             <Motion :delay="250">
-              <el-button
+              <CustomButton
+                scene="toolbar"
                 class="w-full mt-4!"
                 size="default"
                 type="primary"
@@ -229,7 +230,7 @@ useEventListener(document, 'keydown', ({ code }) => {
                 @click="onLogin(ruleFormRef)"
               >
                 {{ t('login.login') }}
-              </el-button>
+              </CustomButton>
             </Motion>
           </el-form>
         </div>

@@ -330,59 +330,65 @@ const searchColumns = computed(() =>
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
             v-if="hasAuth('btn:withdrawAll:goldTransactionTask')"
+            scene="toolbar"
             type="warning"
             :loading="withdrawAllLoading"
             @click="handleWithdrawAll"
           >
             {{ t('goldTransactionTask.withdrawAllBtn') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
+          <CustomButton
             v-if="hasAuth('btn:cancelAll:goldTransactionTask')"
+            scene="toolbar"
             type="danger"
             :loading="cancelAllLoading"
             @click="handleCancel('multi')"
           >
             {{ t('goldTransactionTask.cancelAll') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             :loading="exportLoading"
             @click="handleExport"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
 
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="warning"
             :loading="mineLoading"
             @click="handleMine"
           >
             {{ t('goldTransactionTask.mine') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
+          <CustomButton
             v-if="hasAuth('btn:singleIssue:goldTransactionTask')"
+            scene="toolbar"
             type="primary"
             @click="handleOpenModal"
           >
             {{ t('goldTransactionTask.singleIssue') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
+          <CustomButton
             v-if="hasAuth('btn:import:goldTransactionTask')"
+            scene="toolbar"
             type="primary"
             @click="handleUploadModal"
           >
             {{ t('goldTransactionTask.batchAdd') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button @click="handleTemplateDownload">
+          <CustomButton
+            scene="toolbar"
+            @click="handleTemplateDownload"
+          >
             {{ t('goldTransactionTask.templateDownload') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #customContent>
@@ -517,18 +523,17 @@ const searchColumns = computed(() =>
             </template>
 
             <template #operation="{ row }">
-              <el-button
+              <CustomButton
                 v-if="
                   hasAuth('btn:columnIssue:goldTransactionTask') &&
                   [row.operatorName, row.submitterName]?.includes(username) &&
                   row.status === 3
                 "
-                link
-                type="primary"
+                scene="operation"
                 @click="handleIssue(row)"
               >
                 {{ t('goldTransactionTask.issueBtn') }}
-              </el-button>
+              </CustomButton>
 
               <el-popconfirm
                 v-else-if="
@@ -541,17 +546,17 @@ const searchColumns = computed(() =>
                 @confirm="handleCancel('single', row)"
               >
                 <template #reference>
-                  <el-button
-                    link
+                  <CustomButton
+                    scene="operation"
                     type="danger"
                   >
                     {{ t('buttons.cancel') }}
-                  </el-button>
+                  </CustomButton>
                 </template>
               </el-popconfirm>
 
               <!-- 只有初级的人展示按钮&待审批的状态 -->
-              <el-button
+              <CustomButton
                 v-else-if="
                   row.status === 0 &&
                   hasAuth('btn:withdraw:goldTransactionTask') &&
@@ -562,7 +567,7 @@ const searchColumns = computed(() =>
                 @click="handleWithdraw(row)"
               >
                 {{ t('goldTransactionTask.withdrawBtn') }}
-              </el-button>
+              </CustomButton>
 
               <span v-else>-</span>
             </template>

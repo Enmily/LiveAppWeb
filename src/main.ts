@@ -53,6 +53,10 @@ import { Perms } from '@/components/RePerms'
 app.component('Auth', Auth)
 app.component('Perms', Perms)
 
+// 全局注册 CustomButton
+import CustomButton from '@/components/CustomButton/index'
+app.component('CustomButton', CustomButton)
+
 // 全局注册 PureTableBar
 import { PureTableBar } from '@/components/RePureTableBar'
 app.component('PureTableBar', PureTableBar)

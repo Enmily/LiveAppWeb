@@ -608,20 +608,16 @@ defineExpose({
       #footer
     >
       <div class="text-right">
-        <el-button
-          type="info"
+        <CustomButton
+          preset="close"
           @click="onCancel"
-        >
-          {{ cancelText }}
-        </el-button>
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :disabled="disabledConfirm"
           @click="onConfirm"
-        >
-          {{ confirmText }}
-        </el-button>
+        />
       </div>
     </template>
 

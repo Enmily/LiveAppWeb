@@ -9,7 +9,6 @@ import {
 import PureTable from '@pureadmin/table'
 import UnionModal from './components/UnionModal.vue'
 import { UnionStatusEnum } from '@/views/union/constants'
-import { Upload } from '@element-plus/icons-vue'
 import { getColumnsConfig } from './columnsConfig'
 import { message } from '@/utils/message'
 import { ref } from 'vue'
@@ -210,15 +209,10 @@ const handleUploadError = error => {
       >
         <template #buttons>
           <el-space>
-            <el-button
-              type="primary"
+            <CustomButton
+              preset="add"
               @click="handleAdd"
-            >
-              <template #icon>
-                <IconifyIconOnline icon="ep:plus" />
-              </template>
-              {{ t('buttons.add') }}
-            </el-button>
+            />
 
             <el-upload
               accept=".xlsx, .xls"
@@ -232,25 +226,17 @@ const handleUploadError = error => {
               :show-file-list="false"
             >
               <template #trigger>
-                <el-button
-                  type="primary"
-                  :icon="Upload"
+                <CustomButton
+                  preset="import"
                   :loading="importConfirmLoading"
-                >
-                  {{ t('buttons.import') }}
-                </el-button>
+                />
               </template>
             </el-upload>
 
-            <el-button
-              type="primary"
+            <CustomButton
+              preset="export"
               @click="handleExportXls()"
-            >
-              <template #icon>
-                <IconifyIconOnline icon="ep:download" />
-              </template>
-              {{ t('buttons.export') }}
-            </el-button>
+            />
           </el-space>
         </template>
 
@@ -279,33 +265,27 @@ const handleUploadError = error => {
 
             <!-- 操作插槽 -->
             <template #action="{ row }">
-              <el-button
+              <CustomButton
                 v-if="row.status !== UnionStatusEnum.DELETED"
-                type="primary"
-                size="small"
-                link
+                preset="edit"
                 @click="handleEdit(row)"
-              >
-                {{ t('union.edit') }}
-              </el-button>
+              />
 
               <template v-if="row.status === UnionStatusEnum.DELETED">
-                <el-button
+                <CustomButton
+                  scene="operation"
                   type="danger"
-                  size="small"
-                  link
                 >
                   {{ t('union.deleted') }}
-                </el-button>
+                </CustomButton>
 
-                <el-button
+                <CustomButton
+                  scene="operation"
                   type="success"
-                  size="small"
-                  link
                   @click="handleActive(row.id)"
                 >
                   {{ t('union.restore') }}
-                </el-button>
+                </CustomButton>
               </template>
 
               <template v-else>
@@ -317,13 +297,7 @@ const handleUploadError = error => {
                   @confirm="handleDelete(row.id)"
                 >
                   <template #reference>
-                    <el-button
-                      type="danger"
-                      size="small"
-                      link
-                    >
-                      {{ t('union.delete') }}
-                    </el-button>
+                    <CustomButton preset="delete" />
                   </template>
                 </el-popconfirm>
               </template>

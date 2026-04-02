@@ -166,40 +166,37 @@ defineExpose({
             placeholder="请输入翻译内容"
           />
 
-          <el-button
+          <CustomButton
             type="danger"
             size="small"
             @click="removeCustom(idx)"
           >
             删除
-          </el-button>
+          </CustomButton>
         </el-form-item>
       </template>
 
       <el-form-item>
-        <el-button
+        <CustomButton
+          scene="suffix"
           type="primary"
           @click="addCustom"
         >
           新增自定义项
-        </el-button>
+        </CustomButton>
       </el-form-item>
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="isShow = false"
-      >
-        关闭
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="isShow = false"
-      >
-        确定
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

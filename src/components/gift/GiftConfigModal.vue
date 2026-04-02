@@ -430,13 +430,14 @@ defineExpose({
           show-word-limit
         />
 
-        <el-button
+        <CustomButton
           style="width: 25%; margin-left: 5%"
+          scene="suffix"
           type="primary"
           @click="showLanguageModal"
         >
           多语言配置
-        </el-button>
+        </CustomButton>
       </el-form-item>
 
       <el-form-item
@@ -496,13 +497,14 @@ defineExpose({
         v-if="form.giftBusType === 1"
         label="出奖配置"
       >
-        <el-button
+        <CustomButton
           style="width: 25%"
+          scene="suffix"
           type="primary"
           @click="showLuckyGiftConfigModal"
         >
           查看
-        </el-button>
+        </CustomButton>
       </el-form-item>
 
       <el-form-item
@@ -641,19 +643,15 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click.stop="handleClose"
-      >
-        关闭
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click.stop="handleSubmit"
-      >
-        提交
-      </el-button>
+      />
     </template>
 
     <LanguageModal ref="languageModalRef" />

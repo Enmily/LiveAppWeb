@@ -1,11 +1,11 @@
 /** 直播列表查询参数 */
 export interface DirectSeedingListFilter {
   /** 直播名称 */
-  name?: string
+  liveName?: string
   /** 身份证号 */
   idNum?: string
-  /** 真实姓名 */
-  realName?: string
+  /** 用户昵称 */
+  name?: string
   /** 手机号 */
   mobile?: string
   /** PK 状态 */

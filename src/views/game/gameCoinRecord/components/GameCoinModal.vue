@@ -167,12 +167,12 @@ defineExpose({
               required
             >
               <template v-if="!user.id">
-                <el-button
+                <CustomButton
                   type="primary"
                   @click="openUserListModal()"
                 >
                   {{ t('common.selectUser') }}
-                </el-button>
+                </CustomButton>
               </template>
 
               <template v-else>
@@ -327,15 +327,17 @@ defineExpose({
 
     <template #footer>
       <div class="text-right">
-        <el-button @click="handleClose">{{ t('buttons.cancel') }}</el-button>
+        <CustomButton @click="handleClose">{{
+          t('buttons.cancel')
+        }}</CustomButton>
 
-        <el-button
+        <CustomButton
           type="primary"
           :loading="loading"
           @click="handleSubmit"
         >
           {{ t('buttons.confirm') }}
-        </el-button>
+        </CustomButton>
       </div>
     </template>
   </el-dialog>

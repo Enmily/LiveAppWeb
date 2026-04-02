@@ -14,6 +14,9 @@ import {
 import { AttributeTypeEnum, ListCategoryEnum } from '../types'
 import { BusinessConfigRecord, SpecificConfigRecord } from '../types'
 import { ConfigStatus } from '@/constants/common'
+import { useUserStore } from '@/store/modules/user'
+
+const userStore = useUserStore()
 
 // v-model for visibility
 const visible = defineModel<boolean>({ default: false })
@@ -31,6 +34,7 @@ const form = ref<SpecificConfigRecord>({
   configValue: '',
   businessGroup: '',
   businessName: '',
+  updateBy: userStore.user?.username || '',
   listCategory: ListCategoryEnum.WHITELIST,
   isActive: ConfigStatus.ON,
   businessDescription: '',
@@ -38,9 +42,11 @@ const form = ref<SpecificConfigRecord>({
 })
 
 const title = computed(() =>
-  isEdit.value
-    ? t('whiteBlackList.editSpecificConfig')
-    : t('whiteBlackList.addSpecificConfig')
+  batchDisable.value
+    ? t('buttons.disabledBatch')
+    : isEdit.value
+      ? t('whiteBlackList.editSpecificConfig')
+      : t('whiteBlackList.addSpecificConfig')
 )
 
 const rules = ref({
@@ -140,20 +146,17 @@ const open = (record?: BusinessConfigRecord, isBatchDisable = false) => {
   editDisable.value = !!record?.id
   batchDisable.value = isBatchDisable
 
+  loadBusinessList()
+  loadAttributeTypes()
   nextTick(() => {
     if (record) {
       Object.assign(form.value, record)
+      form.value.updateBy = userStore.user?.username || ''
     } else {
       resetForm()
     }
   })
 }
-
-// 组件挂载时加载数据
-onMounted(() => {
-  loadBusinessList()
-  loadAttributeTypes()
-})
 
 const resetForm = () => {
   Object.assign(form.value, {
@@ -266,7 +269,7 @@ defineExpose({ open, close })
       >
         <el-select
           v-model="form.businessName"
-          :placeholder="t('whiteBlackList.placeholders.businessName')"
+          :placeholder="t('placeholder.enterBusinessName')"
           :disabled="editDisable"
           style="width: 100%"
           @change="handleBusinessSelect"
@@ -286,7 +289,7 @@ defineExpose({ open, close })
       >
         <el-input
           v-model="form.businessGroup"
-          :placeholder="t('whiteBlackList.placeholders.businessGroup')"
+          :placeholder="t('placeholder.enterBusinessGroup')"
           :disabled="true"
         />
       </el-form-item>
@@ -297,7 +300,7 @@ defineExpose({ open, close })
       >
         <el-select
           v-model="form.listCategory"
-          :placeholder="t('whiteBlackList.placeholders.listCategory')"
+          :placeholder="t('placeholder.selectListCategory')"
           :disabled="true"
           style="width: 100%"
         >
@@ -318,7 +321,7 @@ defineExpose({ open, close })
           v-model="form.businessDescription"
           type="textarea"
           :rows="3"
-          :placeholder="t('whiteBlackList.placeholders.businessDescription')"
+          :placeholder="t('placeholder.description')"
           :disabled="true"
         />
       </el-form-item>
@@ -331,7 +334,7 @@ defineExpose({ open, close })
       >
         <el-select
           v-model="form.attributeType"
-          :placeholder="t('whiteBlackList.placeholders.attributeType')"
+          :placeholder="t('placeholder.selectAttributeType')"
           :disabled="editDisable"
           style="width: 100%"
         >
@@ -350,7 +353,7 @@ defineExpose({ open, close })
       >
         <el-input
           v-model="form.configValue"
-          :placeholder="t('whiteBlackList.placeholders.configValue')"
+          :placeholder="t('placeholder.enterConfigValue')"
           :disabled="editDisable"
         />
       </el-form-item>
@@ -369,15 +372,17 @@ defineExpose({ open, close })
     </el-form>
 
     <template #footer>
-      <el-button @click="handleCancel">{{ t('buttons.close') }}</el-button>
+      <CustomButton @click="handleCancel">
+        {{ t('buttons.close') }}
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :loading="confirmLoading"
         @click="handleOk"
       >
         {{ t('buttons.confirm') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

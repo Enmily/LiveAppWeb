@@ -175,17 +175,16 @@ defineExpose({
 
     <template #footer>
       <div class="flex justify-end gap-2">
-        <el-button @click="handleCancel">
-          {{ t('game.operationManage.buttons.close') }}
-        </el-button>
+        <CustomButton
+          preset="close"
+          @click="handleCancel"
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="loading"
           @click="handleConfirm"
-        >
-          {{ t('game.operationManage.buttons.confirm') }}
-        </el-button>
+        />
       </div>
     </template>
   </el-dialog>

@@ -115,13 +115,10 @@ defineExpose({ addTag })
 
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="handleEdit(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
               </el-space>
             </template>
           </PureTable>

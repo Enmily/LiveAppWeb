@@ -69,21 +69,23 @@ const emit = defineEmits<{
 
     <el-form-item>
       <el-button-group>
-        <el-button
+        <CustomButton
           type="primary"
+          scene="search"
           class="filter-button-search"
           @click="emit('search')"
         >
           查询
-        </el-button>
+        </CustomButton>
 
-        <el-button
+        <CustomButton
           type="info"
+          scene="search"
           class="filter-button-reset"
           @click="emit('reset')"
         >
           重置
-        </el-button>
+        </CustomButton>
       </el-button-group>
     </el-form-item>
   </el-form>

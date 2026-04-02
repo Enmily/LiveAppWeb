@@ -212,21 +212,15 @@ onMounted(() => {
         @refresh="onTableSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            <template #icon><IconifyIconOnline icon="ep:plus" /></template>
-            {{ t('buttons.add') }}
-          </el-button>
+          />
 
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             @click="handleExport"
-          >
-            <template #icon><IconifyIconOnline icon="ep:download" /></template>
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -299,21 +293,18 @@ onMounted(() => {
 
             <template #operation="{ row }">
               <el-space direction="vertical">
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="() => handleEdit(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
-                <el-button
-                  link
+                <CustomButton
+                  scene="operation"
                   type="primary"
                   @click="() => handleViewHistory(row)"
                 >
                   {{ t('vipManage.viewHistoryForm') }}
-                </el-button>
+                </CustomButton>
               </el-space>
             </template>
           </PureTable>

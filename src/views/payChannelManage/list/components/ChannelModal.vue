@@ -330,23 +330,20 @@ defineExpose({
                     />
                   </div>
 
-                  <el-button
+                  <CustomButton
                     v-if="formData.versionList.length >= 1"
+                    preset="delete"
                     type="danger"
                     size="small"
                     @click="removeVersionRestriction(index)"
-                  >
-                    {{ t('buttons.delete') }}
-                  </el-button>
+                  />
                 </div>
               </div>
 
-              <el-button
-                type="primary"
+              <CustomButton
+                preset="add"
                 @click="addVersionRestriction"
-              >
-                {{ t('buttons.add') }}
-              </el-button>
+              />
             </div>
           </el-form-item>
 
@@ -355,13 +352,13 @@ defineExpose({
             required
           >
             <el-radio-group v-model="formData.status">
-              <el-radio :value="0">{{
-                t('payChannelManage.channelModal.status.offline')
-              }}</el-radio>
+              <el-radio :value="0">
+                {{ t('payChannelManage.channelModal.status.offline') }}
+              </el-radio>
 
-              <el-radio :value="1">{{
-                t('payChannelManage.channelModal.status.online')
-              }}</el-radio>
+              <el-radio :value="1">
+                {{ t('payChannelManage.channelModal.status.online') }}
+              </el-radio>
             </el-radio-group>
           </el-form-item>
 
@@ -370,17 +367,17 @@ defineExpose({
             required
           >
             <el-radio-group v-model="formData.platform">
-              <el-radio :value="3">{{
-                t('payChannelManage.channelModal.platform.all')
-              }}</el-radio>
+              <el-radio :value="3">
+                {{ t('payChannelManage.channelModal.platform.all') }}
+              </el-radio>
 
-              <el-radio :value="2">{{
-                t('payChannelManage.channelModal.platform.ios')
-              }}</el-radio>
+              <el-radio :value="2">
+                {{ t('payChannelManage.channelModal.platform.ios') }}
+              </el-radio>
 
-              <el-radio :value="1">{{
-                t('payChannelManage.channelModal.platform.android')
-              }}</el-radio>
+              <el-radio :value="1">
+                {{ t('payChannelManage.channelModal.platform.android') }}
+              </el-radio>
             </el-radio-group>
           </el-form-item>
 
@@ -399,13 +396,15 @@ defineExpose({
     </div>
 
     <template #footer>
-      <el-button @click="handleClose">{{ t('buttons.cancel') }}</el-button>
+      <CustomButton
+        preset="close"
+        @click="handleClose"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="handleSave"
-        >{{ t('buttons.submit') }}</el-button
-      >
+      />
     </template>
   </el-dialog>
 </template>

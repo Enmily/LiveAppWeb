@@ -101,19 +101,15 @@ const handleExport = () => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="success"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
 
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             @click="handleExport"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -142,9 +138,7 @@ const handleExport = () => {
                 @confirm="handleDelete(row.id)"
               >
                 <template #reference>
-                  <el-button type="danger">
-                    {{ t('buttons.delete') }}
-                  </el-button>
+                  <CustomButton preset="delete" />
                 </template>
               </el-popconfirm>
             </template>

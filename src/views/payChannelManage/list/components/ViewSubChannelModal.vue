@@ -180,13 +180,10 @@ defineExpose({
           </template>
 
           <template #operation="{ row }">
-            <el-button
-              type="primary"
-              link
+            <CustomButton
+              preset="edit"
               @click="onEdit(row)"
-            >
-              {{ t('buttons.edit') }}
-            </el-button>
+            />
           </template>
         </PureTable>
       </div>

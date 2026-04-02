@@ -51,13 +51,10 @@ defineExpose({
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            <template #icon><IconifyIconOnline icon="ep:plus" /></template>
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -75,13 +72,10 @@ defineExpose({
           >
             <template #operation="{ row }">
               <el-space direction="vertical">
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="editModalRef?.open(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
               </el-space>
             </template>
           </PureTable>
@@ -92,7 +86,7 @@ defineExpose({
     <!-- 编辑弹窗 -->
     <BsnCfgEditModal
       ref="editModalRef"
-      @success="onSearch"
+      @ok="onSearch"
     />
   </div>
 </template>

@@ -158,21 +158,23 @@ const handleRoomTypeChange = (newValues: number[]) => {
 
     <el-form-item>
       <el-button-group>
-        <el-button
+        <CustomButton
+          scene="search"
           type="primary"
           class="filter-button-search"
           @click="emit('search')"
         >
           查询
-        </el-button>
+        </CustomButton>
 
-        <el-button
+        <CustomButton
+          scene="search"
           type="info"
           class="filter-button-reset"
           @click="emit('reset')"
         >
           重置
-        </el-button>
+        </CustomButton>
       </el-button-group>
     </el-form-item>
   </el-form>

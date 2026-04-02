@@ -108,21 +108,18 @@ defineExpose({
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="editModalRef?.open()"
-          >
-            <template #icon><IconifyIconOnline icon="ep:plus" /></template>
-            {{ t('buttons.add') }}
-          </el-button>
+          />
 
-          <el-button
+          <CustomButton
             type="default"
             @click="editModalRef?.open(undefined, true)"
           >
             <template #icon><IconifyIconOnline icon="ep:close" /></template>
             {{ t('buttons.disabledBatch') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -145,21 +142,15 @@ defineExpose({
           >
             <template #operation="{ row }">
               <el-space direction="vertical">
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="() => handleEdit(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
-                <el-button
-                  link
-                  type="danger"
+                <CustomButton
+                  preset="delete"
                   @click="() => handleDelete(row)"
-                >
-                  {{ t('buttons.delete') }}
-                </el-button>
+                />
               </el-space>
             </template>
           </PureTable>

@@ -73,9 +73,13 @@ const editLicense = row => {
   visible.value = true
   isEdit.value = true
   nextTick(() => {
-    // 使用深拷贝避免直接修改原始数据
+    // 仅保留编辑需要的字段，避免把冗余字段（如 enabled）带入提交参数
     formModel.value = {
-      ...row,
+      id: row.id,
+      name: row.name,
+      platform: row.platform,
+      type: row.type,
+      remark: row.remark,
       useFlag: row.useFlag === 1,
       fileUrl:
         row.fileUrl && Array.isArray(row.fileUrl)
@@ -123,7 +127,11 @@ const handleOk = async () => {
   confirmLoading.value = true
   try {
     const params = {
-      ...formModel.value,
+      id: formModel.value.id,
+      name: formModel.value.name,
+      platform: formModel.value.platform,
+      type: formModel.value.type,
+      remark: formModel.value.remark,
       useFlag: formModel.value.useFlag ? 1 : 0,
       fileUrl: formModel.value.fileUrl.length
         ? formModel.value.fileUrl[0].url
@@ -280,9 +288,12 @@ defineExpose({ addLicense, editLicense })
           :on-remove="handleRemove"
         >
           <template #trigger>
-            <el-button type="primary">
+            <CustomButton
+              scene="toolbar"
+              type="primary"
+            >
               {{ t('beautyLicenseList.clickUpload') }}
-            </el-button>
+            </CustomButton>
           </template>
         </el-upload>
       </el-form-item>
@@ -300,20 +311,16 @@ defineExpose({ addLicense, editLicense })
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="close"
-      >
-        {{ t('buttons.close') }}
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="confirmLoading"
         @click="handleOk"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

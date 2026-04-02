@@ -24,7 +24,7 @@ export const getTagList = (data: TagListFilter) =>
   )
 
 export const ajaxGetDictItems = () =>
-  http.request<ApiBaseResponse<BaseListResponse>>(
+  http.request<ApiBaseResponse<any[]>>(
     'get',
     '/zhongben-admin/sys/dict/getDictItems/lang'
   )

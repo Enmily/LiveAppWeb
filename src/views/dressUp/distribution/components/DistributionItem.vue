@@ -144,13 +144,14 @@ watch(
             @change="onItemIdChange"
           />
 
-          <el-button
+          <CustomButton
+            scene="suffix"
             :disabled="isItemIdDisabled"
             type="primary"
             @click="handleViewItemId"
           >
             {{ $t('dressUp.distribution.buttons.viewId') }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
       </el-col>
 

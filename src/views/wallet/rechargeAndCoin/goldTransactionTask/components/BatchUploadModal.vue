@@ -23,7 +23,7 @@ const batchUploadPreviewModalRef = ref<typeof BatchUploadPreviewModal>()
 const uploadRef = ref()
 const formRef = ref<ElFormInstance>()
 const formModel = ref({
-  currencyType: undefined,
+  currencyType: null,
   idType: 1
 })
 
@@ -110,7 +110,7 @@ const open = () => {
 const handleReset = () => {
   uploadRef.value?.clearFiles()
   formModel.value = {
-    currencyType: undefined,
+    currencyType: null,
     idType: 1
   }
   formRef.value?.resetFields()
@@ -194,30 +194,29 @@ defineExpose({
         @error="handleUploadError"
       >
         <template #default>
-          <el-button
+          <CustomButton
+            preset="import"
             :disabled="!formModel.currencyType"
             style="margin: 0 10px"
-            type="primary"
             :loading="uploadLoading"
-          >
-            {{ t('buttons.import') }}
-          </el-button>
+          />
         </template>
       </AxiosUpload>
     </div>
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button
+        <CustomButton
           type="info"
           @click="handleReset"
         >
           {{ t('goldTransactionTask.reset') }}
-        </el-button>
+        </CustomButton>
 
-        <el-button @click="handleClose">
-          {{ t('buttons.close') }}
-        </el-button>
+        <CustomButton
+          preset="close"
+          @click="handleClose"
+        />
       </div>
     </template>
 
