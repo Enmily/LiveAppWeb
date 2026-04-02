@@ -298,12 +298,12 @@ defineExpose({
         v-if="type === 'edit'"
         label=" "
       >
-        <el-button
+        <CustomButton
           type="primary"
           @click="addGame"
         >
           {{ t('gameActivityConfig.addGame') }}
-        </el-button>
+        </CustomButton>
       </el-form-item>
 
       <template v-if="type === 'edit' || type === 'view'">
@@ -341,21 +341,17 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="handleCancel"
-      >
-        {{ t('buttons.cancel') }}
-      </el-button>
+      />
 
-      <el-button
+      <CustomButton
         v-if="type === 'edit' || type === 'add'"
-        type="primary"
+        preset="confirm"
         :loading="loading"
         @click="handleConfirm"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

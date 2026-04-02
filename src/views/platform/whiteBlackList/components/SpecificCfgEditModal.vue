@@ -372,15 +372,17 @@ defineExpose({ open, close })
     </el-form>
 
     <template #footer>
-      <el-button @click="handleCancel">{{ t('buttons.close') }}</el-button>
+      <CustomButton @click="handleCancel">
+        {{ t('buttons.close') }}
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :loading="confirmLoading"
         @click="handleOk"
       >
         {{ t('buttons.confirm') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

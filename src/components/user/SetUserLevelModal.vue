@@ -22,7 +22,6 @@ const formRules: ElFormRules = {
 }
 
 const levelConfigList = ref([])
-
 const wealthConfigList = computed(() =>
   levelConfigList.value.filter(item => item.levelType === 1)
 )
@@ -46,7 +45,7 @@ const edit = recordVal => {
   record.value = recordVal
   Object.assign(formModel, {
     userId: recordVal.id,
-    levelId: recordVal.userLevelId,
+    levelId: recordVal.levelId,
     wealthLevelId: recordVal.wealthLevelId
   })
   visible.value = true
@@ -134,20 +133,16 @@ defineExpose({ edit })
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="handleCancel"
-      >
-        关闭
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="confirmLoading"
         @click="handleOk(formRef)"
-      >
-        确定
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

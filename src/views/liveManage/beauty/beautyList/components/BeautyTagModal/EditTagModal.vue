@@ -252,17 +252,16 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button @click="handleEditModalCancel">
-        {{ t('buttons.cancel') }}
-      </el-button>
+      <CustomButton
+        preset="close"
+        @click="handleEditModalCancel"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="confirmLoading"
         @click="handleOk"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

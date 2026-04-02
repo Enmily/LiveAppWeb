@@ -213,13 +213,11 @@ const handleOfficialWithdraw = async (row: WithdrawalRecordTableRow) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             :loading="exportLoading"
             @click="handleExport"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -239,13 +237,14 @@ const handleOfficialWithdraw = async (row: WithdrawalRecordTableRow) => {
             @page-size-change="onPageSizeChange"
           >
             <template #operation="{ row }">
-              <el-button
+              <CustomButton
                 v-if="row.status === 1"
+                scene="operation"
                 type="danger"
                 @click="handleOfficialWithdraw(row)"
               >
                 {{ t('wallet.withdrawalRecord.officialWithdraw') }}
-              </el-button>
+              </CustomButton>
             </template>
           </PureTable>
         </template>

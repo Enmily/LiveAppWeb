@@ -135,23 +135,23 @@ const handleUser = async (record, type) => {
             </template>
 
             <template #operation="{ row }">
-              <el-button
+              <CustomButton
                 v-if="row.clientStatus === 0"
-                link
+                scene="operation"
                 type="primary"
                 @click="handleUser(row, 1)"
               >
                 {{ t('equipmentList.ban') }}
-              </el-button>
+              </CustomButton>
 
-              <el-button
+              <CustomButton
                 v-if="row.clientStatus === 1"
-                link
+                scene="operation"
                 type="primary"
                 @click="handleUser(row, 0)"
               >
                 {{ t('equipmentList.unban') }}
-              </el-button>
+              </CustomButton>
             </template>
           </PureTable>
         </template>

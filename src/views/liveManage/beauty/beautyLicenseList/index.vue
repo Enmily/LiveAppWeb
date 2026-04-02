@@ -80,13 +80,14 @@ const handleDownloadLicense = row => {
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             :icon="Plus"
             @click="handleAddLicense"
           >
             {{ t('beautyLicenseList.addLicense') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -105,7 +106,7 @@ const handleDownloadLicense = row => {
             @page-size-change="onPageSizeChange"
           >
             <template #fileUrl="{ row }">
-              <el-button
+              <CustomButton
                 v-if="row.fileUrl"
                 type="primary"
                 link
@@ -113,20 +114,17 @@ const handleDownloadLicense = row => {
                 @click="handleDownloadLicense(row)"
               >
                 {{ t('beautyLicenseList.downloadLicense') }}
-              </el-button>
+              </CustomButton>
 
               <span v-else>-</span>
             </template>
 
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="handleEditLicense(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
               </el-space>
             </template>
           </PureTable>

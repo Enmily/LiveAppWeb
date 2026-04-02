@@ -236,19 +236,15 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="isShow = false"
-      >
-        关闭
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="handleSubmit"
-      >
-        提交
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

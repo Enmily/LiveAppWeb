@@ -288,9 +288,12 @@ defineExpose({ addLicense, editLicense })
           :on-remove="handleRemove"
         >
           <template #trigger>
-            <el-button type="primary">
+            <CustomButton
+              scene="toolbar"
+              type="primary"
+            >
               {{ t('beautyLicenseList.clickUpload') }}
-            </el-button>
+            </CustomButton>
           </template>
         </el-upload>
       </el-form-item>
@@ -308,20 +311,16 @@ defineExpose({ addLicense, editLicense })
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="close"
-      >
-        {{ t('buttons.close') }}
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="confirmLoading"
         @click="handleOk"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

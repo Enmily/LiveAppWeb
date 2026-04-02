@@ -232,20 +232,16 @@ defineExpose({ open })
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button
-          type="info"
+        <CustomButton
+          preset="close"
           @click="handleCancel"
-        >
-          {{ t('buttons.close') }}
-        </el-button>
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="confirmLoading"
           @click="handleOk"
-        >
-          {{ t('buttons.confirm') }}
-        </el-button>
+        />
       </div>
     </template>
   </el-dialog>

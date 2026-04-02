@@ -196,12 +196,13 @@ defineExpose({ open })
       <el-form-item
         :label="t('wallet.goldMerchantTransRecord.selectGoldMerchant')"
       >
-        <el-button
+        <CustomButton
+          scene="suffix"
           type="primary"
           @click="handleOpenSelectUser"
         >
           {{ userDisplayText }}
-        </el-button>
+        </CustomButton>
       </el-form-item>
 
       <el-form-item
@@ -276,20 +277,16 @@ defineExpose({ open })
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="close"
-      >
-        {{ t('buttons.close') }}
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="confirmLoading"
         @click="handleOk"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
 
     <MerchantListModal

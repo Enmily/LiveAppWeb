@@ -153,23 +153,18 @@ defineExpose({
       @refresh="onSearch"
     >
       <template #buttons>
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="add"
           @click="editModalRef?.open()"
-        >
-          {{ t('buttons.add') }}
-        </el-button>
+        />
 
-        <el-button
-          type="default"
-          @click="handleRefreshCache"
-        >
+        <CustomButton @click="handleRefreshCache">
           <IconifyIconOnline
             class="mr-2"
             icon="ri:refresh-line"
           />
           {{ t('buttons.refreshCache') }}
-        </el-button>
+        </CustomButton>
 
         <AxiosUpload
           ref="uploadRef"
@@ -183,41 +178,26 @@ defineExpose({
           @error="handleUploadError"
         >
           <template #default>
-            <el-button
+            <CustomButton
+              preset="import"
               style="margin: 0 10px"
-              type="default"
               :loading="uploadLoading"
-            >
-              <IconifyIconOnline
-                class="mr-2"
-                icon="ri:upload-line"
-              />
-              {{ t('buttons.import') }}
-            </el-button>
+            />
           </template>
         </AxiosUpload>
 
-        <el-button
-          type="default"
+        <CustomButton
+          preset="export"
           @click="handleDownload"
-        >
-          <IconifyIconOnline
-            class="mr-2"
-            icon="ri:download-line"
-          />
-          {{ t('buttons.export') }}
-        </el-button>
+        />
 
-        <el-button
-          type="default"
-          @click="dictRecycleListRef?.open()"
-        >
+        <CustomButton @click="dictRecycleListRef?.open()">
           <IconifyIconOnline
             class="mr-2"
             icon="ri:recycle-line"
           />
           {{ t('buttons.recycle') }}
-        </el-button>
+        </CustomButton>
       </template>
 
       <template v-slot="{ size, dynamicColumns }">
@@ -238,29 +218,23 @@ defineExpose({
         >
           <template #operation="{ row }">
             <el-space>
-              <el-button
-                link
-                type="primary"
+              <CustomButton
+                preset="edit"
                 @click="handleEdit(row)"
-              >
-                {{ t('buttons.edit') }}
-              </el-button>
+              />
 
-              <el-button
-                link
+              <CustomButton
+                scene="operation"
                 type="primary"
                 @click="handleConfig(row)"
               >
                 {{ t('dictManage.dictConfig.title') }}
-              </el-button>
+              </CustomButton>
 
-              <el-button
-                link
-                type="danger"
+              <CustomButton
+                preset="delete"
                 @click="handleDelete(row)"
-              >
-                {{ t('buttons.delete') }}
-              </el-button>
+              />
             </el-space>
           </template>
         </PureTable>

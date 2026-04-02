@@ -133,12 +133,10 @@ const handleLog = row => {
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -169,21 +167,18 @@ const handleLog = row => {
             </template>
 
             <template #operation="{ row }">
-              <el-button
-                link
-                type="primary"
+              <CustomButton
+                preset="edit"
                 @click="handleEdit(row)"
-              >
-                {{ t('buttons.edit') }}
-              </el-button>
+              />
 
-              <el-button
-                link
+              <CustomButton
+                scene="operation"
                 type="primary"
                 @click="handleLog(row)"
               >
                 {{ t('pushList.operationRecord') }}
-              </el-button>
+              </CustomButton>
 
               <el-popconfirm
                 v-if="row.status === 2 || row.status === 3"
@@ -194,12 +189,12 @@ const handleLog = row => {
                 @confirm="handleStop(row)"
               >
                 <template #reference>
-                  <el-button
+                  <CustomButton
+                    scene="operation"
                     type="danger"
-                    link
                   >
                     {{ t('pushList.break') }}
-                  </el-button>
+                  </CustomButton>
                 </template>
               </el-popconfirm>
             </template>

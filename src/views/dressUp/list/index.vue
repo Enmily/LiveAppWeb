@@ -3,7 +3,6 @@ import { type DressUpListItem, type DressUpListSearchParams } from './types'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
 import DressUpListModal from './components/DressUpListModal.vue'
-import Plus from '~icons/ep/plus'
 import { getDressUpList } from '@/api/dressUp/list'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
@@ -72,13 +71,10 @@ const handleCopy = (row: DressUpListItem) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            :icon="Plus"
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleCreate"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -119,21 +115,18 @@ const handleCopy = (row: DressUpListItem) => {
             <!-- 操作列 -->
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="handleEdit(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
-                <el-button
-                  link
+                <CustomButton
+                  scene="operation"
                   type="primary"
                   @click="handleCopy(row)"
                 >
                   {{ t('buttons.copy') }}
-                </el-button>
+                </CustomButton>
               </el-space>
             </template>
           </PureTable>

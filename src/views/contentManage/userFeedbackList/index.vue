@@ -133,13 +133,13 @@ const handleEdit = row => {
             </template>
 
             <template #operation="{ row }">
-              <el-button
-                link
+              <CustomButton
+                scene="operation"
                 type="primary"
                 @click="handleEdit(row)"
               >
                 {{ t('userFeedbackList.handle') }}
-              </el-button>
+              </CustomButton>
             </template>
           </PureTable>
         </template>

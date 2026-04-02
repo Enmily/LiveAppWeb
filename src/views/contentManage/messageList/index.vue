@@ -98,12 +98,10 @@ const handleAdd = () => {
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -124,13 +122,10 @@ const handleAdd = () => {
             <template #operation="{ row }">
               <template v-if="row.status === 0">
                 <el-button-group>
-                  <el-button
-                    link
-                    type="primary"
+                  <CustomButton
+                    preset="edit"
                     @click="handleEdit(row)"
-                  >
-                    {{ t('buttons.edit') }}
-                  </el-button>
+                  />
 
                   <el-popconfirm
                     :title="t('messageList.tips.confirmAbort')"
@@ -138,12 +133,12 @@ const handleAdd = () => {
                     @confirm="handleDelete(row.id)"
                   >
                     <template #reference>
-                      <el-button
+                      <CustomButton
+                        scene="operation"
                         type="danger"
-                        link
                       >
                         {{ t('messageList.buttons.abort') }}
-                      </el-button>
+                      </CustomButton>
                     </template>
                   </el-popconfirm>
                 </el-button-group>

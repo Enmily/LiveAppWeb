@@ -83,12 +83,10 @@ const handleAdd = () => {
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -108,13 +106,10 @@ const handleAdd = () => {
             @page-size-change="onPageSizeChange"
           >
             <template #operation="{ row }">
-              <el-button
-                link
-                type="primary"
+              <CustomButton
+                preset="edit"
                 @click="handleEdit(row)"
-              >
-                {{ t('buttons.edit') }}
-              </el-button>
+              />
             </template>
           </PureTable>
         </template>

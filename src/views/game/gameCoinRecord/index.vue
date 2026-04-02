@@ -3,11 +3,8 @@ import type { GameCoinListParams, GameCoinSearchParams } from './types'
 import { downloadFile, getGameCoinList } from '@/api/game/gameCoinManage'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
-import Export from '~icons/ep/upload'
 import GameCoinImportModal from './components/GameCoinImportModal.vue'
 import GameCoinModal from './components/GameCoinModal.vue'
-import Import from '~icons/ep/download'
-import Plus from '~icons/ep/plus'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
@@ -105,29 +102,20 @@ const handleImport = () => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="primary"
-            :icon="Plus"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
 
-          <el-button
-            type="primary"
-            :icon="Export"
+          <CustomButton
+            preset="export"
             @click="handleExport"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
 
-          <el-button
-            type="primary"
-            :icon="Import"
+          <CustomButton
+            preset="import"
             @click="handleImport"
-          >
-            {{ t('buttons.import') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">

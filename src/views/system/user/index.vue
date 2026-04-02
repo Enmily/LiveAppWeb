@@ -13,8 +13,6 @@ import { useTable } from '@/hooks/useTable'
 import { useUser } from './hook'
 
 import AddFill from '~icons/ri/add-circle-line'
-import Delete from '~icons/ep/delete'
-import EditPen from '~icons/ep/edit-pen'
 import Role from '~icons/ri/admin-line'
 
 defineOptions({
@@ -137,13 +135,14 @@ const handleRole = async (row: UserInfo) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="success"
             :icon="useRenderIcon(AddFill)"
             @click="openUserModal()"
           >
             新增用户
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -160,13 +159,14 @@ const handleRole = async (row: UserInfo) => {
                 已选 {{ selectedNum }} 项
               </span>
 
-              <el-button
+              <CustomButton
+                scene="toolbar"
                 type="primary"
                 text
                 @click="onSelectionCancel"
               >
                 取消选择
-              </el-button>
+              </CustomButton>
             </div>
 
             <el-popconfirm
@@ -174,13 +174,14 @@ const handleRole = async (row: UserInfo) => {
               @confirm="onBatchDel()"
             >
               <template #reference>
-                <el-button
+                <CustomButton
+                  scene="toolbar"
                   type="danger"
                   text
                   class="mr-1!"
                 >
                   批量删除
-                </el-button>
+                </CustomButton>
               </template>
             </el-popconfirm>
           </div>
@@ -256,42 +257,34 @@ const handleRole = async (row: UserInfo) => {
 
             <template #operation="{ row }">
               <div class="table-operation">
-                <el-button
+                <CustomButton
+                  preset="edit"
                   class="reset-margin"
-                  link
-                  type="primary"
                   :size="size"
-                  :icon="useRenderIcon(EditPen)"
                   @click="openUserModal(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
-                <el-button
+                <CustomButton
                   class="reset-margin"
-                  link
                   type="primary"
                   :size="size"
+                  scene="operation"
                   :icon="useRenderIcon(Role)"
                   @click="handleRole(row)"
                 >
                   {{ t('field.role') }}
-                </el-button>
+                </CustomButton>
 
                 <el-popconfirm
                   :title="`是否确认删除 ${row.username} 用户`"
                   @confirm="onBatchDel(row.userId)"
                 >
                   <template #reference>
-                    <el-button
+                    <CustomButton
+                      preset="delete"
                       class="reset-margin"
-                      link
-                      type="primary"
                       :size="size"
-                      :icon="useRenderIcon(Delete)"
-                    >
-                      {{ t('buttons.delete') }}
-                    </el-button>
+                    />
                   </template>
                 </el-popconfirm>
               </div>

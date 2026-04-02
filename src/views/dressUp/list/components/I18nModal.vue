@@ -293,43 +293,43 @@ defineExpose({
               show-word-limit
             />
 
-            <el-button
+            <CustomButton
               type="danger"
               text
               @click="removeCustomLanguage(index)"
             >
               {{ $t('buttons.delete') }}
-            </el-button>
+            </CustomButton>
           </div>
         </el-form-item>
       </template>
 
       <!-- 添加自定义项按钮 -->
       <el-form-item>
-        <el-button
+        <CustomButton
           type="primary"
           @click="addCustomLanguage"
         >
           {{ $t('dressUp.list.modal.buttons.addCustomLanguage') }}
-        </el-button>
+        </CustomButton>
       </el-form-item>
     </el-form>
 
     <template #footer>
-      <el-button
+      <CustomButton
         type="info"
         @click="handleCancel"
       >
         {{ $t('buttons.close') }}
-      </el-button>
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :loading="loading"
         @click="handleConfirm"
       >
         {{ $t('buttons.confirm') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

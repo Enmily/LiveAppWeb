@@ -345,14 +345,15 @@ defineExpose({
               style="flex: 1"
             />
 
-            <el-button
+            <CustomButton
+              scene="suffix"
               type="primary"
               @click="
                 openI18nModal(I18nModalTypeEnum.DRESS_NAME, { maxLength: 20 })
               "
             >
               {{ t('dressUp.list.modal.buttons.i18n') }}
-            </el-button>
+            </CustomButton>
           </el-form-item>
         </el-col>
 
@@ -369,14 +370,15 @@ defineExpose({
               style="flex: 1"
             />
 
-            <el-button
+            <CustomButton
+              scene="suffix"
               type="primary"
               @click="
                 openI18nModal(I18nModalTypeEnum.DRESS_DESC, { maxLength: 40 })
               "
             >
               {{ t('dressUp.list.modal.buttons.i18n') }}
-            </el-button>
+            </CustomButton>
           </el-form-item>
         </el-col>
 
@@ -491,13 +493,13 @@ defineExpose({
               :http-request="uploadTag"
             >
               <template #trigger>
-                <el-button
+                <CustomButton
                   type="primary"
                   :loading="uploadTagLoading"
                   :disabled="!canUploadTag"
                 >
                   {{ t('dressUp.list.modal.buttons.uploadFile') }}
-                </el-button>
+                </CustomButton>
               </template>
             </el-upload>
 
@@ -574,20 +576,16 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="handleCancel"
-      >
-        {{ t('buttons.cancel') }}
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="loading"
         @click="handleConfirm"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
 
     <I18nModal

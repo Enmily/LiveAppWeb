@@ -347,12 +347,12 @@ defineExpose({
     @close="isShow = false"
   >
     <el-space style="margin-bottom: 20px; margin-left: 288px">
-      <el-button
+      <CustomButton
         type="primary"
         @click="downloadTemplate"
       >
         {{ t('pushList.templateDownload') }}
-      </el-button>
+      </CustomButton>
 
       <el-upload
         :key="uploadKey"
@@ -364,7 +364,7 @@ defineExpose({
         :show-file-list="false"
         :before-upload="() => false"
       >
-        <el-button> {{ t('pushList.uploadFile') }} </el-button>
+        <CustomButton> {{ t('pushList.uploadFile') }} </CustomButton>
       </el-upload>
     </el-space>
 
@@ -464,19 +464,16 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
-        @click="handleClose"
-      >
+      <CustomButton @click="handleClose">
         {{ t('buttons.close') }}
-      </el-button>
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         @click="handleSave"
       >
         {{ t('buttons.confirm') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

@@ -496,16 +496,15 @@ defineExpose({
     </div>
 
     <template #footer>
-      <el-button @click="handleClose">
-        {{ t('buttons.cancel') }}
-      </el-button>
+      <CustomButton
+        preset="close"
+        @click="handleClose"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="handleSave"
-      >
-        {{ t('buttons.submit') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

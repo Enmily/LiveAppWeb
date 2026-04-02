@@ -40,13 +40,15 @@ const defaultForm = (): GiftPackageConfig => ({
     en: '',
     cn: '',
     ar: '',
-    tr: ''
+    tr: '',
+    ru: ''
   },
   description: {
     en: '',
     cn: '',
     ar: '',
-    tr: ''
+    tr: '',
+    ru: ''
   },
   currencyType: GOLD_CURRENCY_TYPE, // 固定金币
   coinValue: undefined,
@@ -352,13 +354,13 @@ const handleTypeChange = () => {
             show-word-limit
           />
 
-          <el-button
+          <CustomButton
             type="primary"
             class="ml-8px"
             @click="openNameLanguages"
           >
             {{ t('gift.packageConfig.modal.buttons.i18n') }}
-          </el-button>
+          </CustomButton>
         </div>
       </el-form-item>
 
@@ -374,13 +376,13 @@ const handleTypeChange = () => {
             show-word-limit
           />
 
-          <el-button
+          <CustomButton
             type="primary"
             class="ml-8px"
             @click="openDescLanguages"
           >
             {{ t('gift.packageConfig.modal.buttons.i18n') }}
-          </el-button>
+          </CustomButton>
         </div>
       </el-form-item>
 
@@ -427,12 +429,12 @@ const handleTypeChange = () => {
           :on-success="onUploadSuccess"
           :headers="tokenHeader"
         >
-          <el-button
+          <CustomButton
             type="primary"
             plain
           >
             {{ t('gift.packageConfig.modal.buttons.oneClickUpload') }}
-          </el-button>
+          </CustomButton>
         </el-upload>
       </el-form-item>
 
@@ -491,19 +493,16 @@ const handleTypeChange = () => {
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
-        @click.stop="isShow = false"
-      >
+      <CustomButton @click.stop="isShow = false">
         {{ t('gift.packageConfig.modal.buttons.cancel') }}
-      </el-button>
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         @click.stop="handleSubmit"
       >
         {{ t('gift.packageConfig.modal.buttons.save') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 

@@ -80,16 +80,11 @@ const deleteConfig = (row: AppConfigRow) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
             class="toolbar-button-add"
-            type="success"
+            preset="add"
             @click="addConfig"
-          >
-            <el-icon class="el-icon--left">
-              <IconifyIconOnline icon="ri:add-line" />
-            </el-icon>
-            新增
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -111,29 +106,25 @@ const deleteConfig = (row: AppConfigRow) => {
             @page-current-change="onPageCurrentChange"
           >
             <template #value="{ row }">
-              <el-button
-                link
+              <CustomButton
+                scene="inline"
                 @click="tableEdit(row)"
               >
                 {{ row.value }}
-              </el-button>
+              </CustomButton>
             </template>
 
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="tableEdit(row)"
-                >
-                  编辑
-                </el-button>
+                />
 
-                <el-button
-                  type="danger"
+                <CustomButton
+                  preset="delete"
                   @click="deleteConfig(row)"
-                >
-                  删除
-                </el-button>
+                />
               </el-space>
             </template>
           </PureTable>

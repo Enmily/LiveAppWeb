@@ -285,27 +285,28 @@ defineExpose({
           required
         >
           <el-radio-group v-model="formData.status">
-            <el-radio :value="0">{{
-              t('payChannelManage.channelModal.status.offline')
-            }}</el-radio>
+            <el-radio :value="0">
+              {{ t('payChannelManage.channelModal.status.offline') }}
+            </el-radio>
 
-            <el-radio :value="1">{{
-              t('payChannelManage.channelModal.status.online')
-            }}</el-radio>
+            <el-radio :value="1">
+              {{ t('payChannelManage.channelModal.status.online') }}
+            </el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
     </div>
 
     <template #footer>
-      <el-button @click="handleClose">{{ t('buttons.cancel') }}</el-button>
+      <CustomButton
+        preset="close"
+        @click="handleClose"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="handleSave"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

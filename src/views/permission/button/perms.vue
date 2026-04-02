@@ -30,21 +30,21 @@ defineOptions({
 
       <el-space wrap>
         <Perms value="permission:btn:add">
-          <el-button
-            plain
+          <CustomButton
+            scene="toolbar"
             type="warning"
           >
             拥有code：'permission:btn:add' 权限可见
-          </el-button>
+          </CustomButton>
         </Perms>
 
         <Perms :value="['permission:btn:edit']">
-          <el-button
-            plain
+          <CustomButton
+            scene="toolbar"
             type="primary"
           >
             拥有code：['permission:btn:edit'] 权限可见
-          </el-button>
+          </CustomButton>
         </Perms>
 
         <Perms
@@ -54,13 +54,13 @@ defineOptions({
             'permission:btn:delete'
           ]"
         >
-          <el-button
-            plain
+          <CustomButton
+            scene="toolbar"
             type="danger"
           >
             拥有code：['permission:btn:add', 'permission:btn:edit',
             'permission:btn:delete'] 权限可见
-          </el-button>
+          </CustomButton>
         </Perms>
       </el-space>
     </el-card>
@@ -74,23 +74,23 @@ defineOptions({
       </template>
 
       <el-space wrap>
-        <el-button
+        <CustomButton
           v-if="hasPerms('permission:btn:add')"
-          plain
+          scene="toolbar"
           type="warning"
         >
           拥有code：'permission:btn:add' 权限可见
-        </el-button>
+        </CustomButton>
 
-        <el-button
+        <CustomButton
           v-if="hasPerms(['permission:btn:edit'])"
-          plain
+          scene="toolbar"
           type="primary"
         >
           拥有code：['permission:btn:edit'] 权限可见
-        </el-button>
+        </CustomButton>
 
-        <el-button
+        <CustomButton
           v-if="
             hasPerms([
               'permission:btn:add',
@@ -98,12 +98,12 @@ defineOptions({
               'permission:btn:delete'
             ])
           "
-          plain
+          scene="toolbar"
           type="danger"
         >
           拥有code：['permission:btn:add', 'permission:btn:edit',
           'permission:btn:delete'] 权限可见
-        </el-button>
+        </CustomButton>
       </el-space>
     </el-card>
 
@@ -115,34 +115,34 @@ defineOptions({
       </template>
 
       <el-space wrap>
-        <el-button
+        <CustomButton
           v-perms="'permission:btn:add'"
-          plain
+          scene="toolbar"
           type="warning"
         >
           拥有code：'permission:btn:add' 权限可见
-        </el-button>
+        </CustomButton>
 
-        <el-button
+        <CustomButton
           v-perms="['permission:btn:edit']"
-          plain
+          scene="toolbar"
           type="primary"
         >
           拥有code：['permission:btn:edit'] 权限可见
-        </el-button>
+        </CustomButton>
 
-        <el-button
+        <CustomButton
           v-perms="[
             'permission:btn:add',
             'permission:btn:edit',
             'permission:btn:delete'
           ]"
-          plain
+          scene="toolbar"
           type="danger"
         >
           拥有code：['permission:btn:add', 'permission:btn:edit',
           'permission:btn:delete'] 权限可见
-        </el-button>
+        </CustomButton>
       </el-space>
     </el-card>
   </div>

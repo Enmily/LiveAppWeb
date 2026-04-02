@@ -160,24 +160,23 @@ defineExpose({
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="handleClose">
-          {{ t('anchorSpecialPolicy.notOperate') }}
-        </el-button>
+        <CustomButton
+          preset="close"
+          @click="handleClose"
+        />
 
-        <el-button
+        <CustomButton
           :icon="Download"
           @click="handleExport"
         >
           {{ t('anchorSpecialPolicy.exportResult') }}
-        </el-button>
+        </CustomButton>
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="importConfirmLoading"
           @click="handleConfirm"
-        >
-          {{ t('anchorSpecialPolicy.confirm') }}
-        </el-button>
+        />
       </div>
     </template>
   </el-dialog>

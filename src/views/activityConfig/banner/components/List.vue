@@ -99,13 +99,10 @@ const pageTitle = computed(() =>
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="success"
-            :icon="Plus"
+          <CustomButton
+            preset="add"
             @click="handleCreate"
-          >
-            {{ $t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -141,13 +138,10 @@ const pageTitle = computed(() =>
 
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="handleEdit(row)"
-                >
-                  {{ $t('buttons.edit') }}
-                </el-button>
+                />
               </el-space>
             </template>
           </PureTable>

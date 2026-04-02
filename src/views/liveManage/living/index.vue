@@ -308,32 +308,29 @@ const handleEditSubmit = async () => {
 
             <template #operation="{ row }">
               <el-space>
-                <el-button
+                <CustomButton
                   v-if="row.recordVideo"
-                  link
-                  type="primary"
+                  preset="edit"
                   @click="openEdit(row)"
-                >
-                  编辑
-                </el-button>
+                />
 
-                <el-button
+                <CustomButton
                   v-if="row.isAudit === 1"
-                  link
+                  scene="operation"
                   type="primary"
                   @click="openAudit(row)"
                 >
                   直播间封面审核
-                </el-button>
+                </CustomButton>
 
-                <el-button
+                <CustomButton
                   v-if="row.directStatus === 0"
-                  link
+                  scene="operation"
                   type="danger"
                   @click="openDissolve(row)"
                 >
                   解散直播间
-                </el-button>
+                </CustomButton>
               </el-space>
             </template>
           </PureTable>
@@ -361,20 +358,20 @@ const handleEditSubmit = async () => {
       </div>
 
       <template #footer>
-        <el-button
+        <CustomButton
           :loading="auditLoading"
           @click="handleAudit(1)"
         >
           审核通过
-        </el-button>
+        </CustomButton>
 
-        <el-button
+        <CustomButton
           type="danger"
           :loading="auditLoading"
           @click="handleAudit(0)"
         >
           审核失败
-        </el-button>
+        </CustomButton>
       </template>
     </el-dialog>
 
@@ -404,15 +401,16 @@ const handleEditSubmit = async () => {
       </el-form>
 
       <template #footer>
-        <el-button @click="dissolveVisible = false">关闭</el-button>
+        <CustomButton
+          preset="close"
+          @click="dissolveVisible = false"
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="dissolveLoading"
           @click="handleDissolveSubmit"
-        >
-          确定
-        </el-button>
+        />
       </template>
     </el-dialog>
 
@@ -429,12 +427,13 @@ const handleEditSubmit = async () => {
         label-width="120"
       >
         <el-form-item label="选择用户">
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             @click="openUserList"
           >
             {{ selectedUser.nickname || '请选择' }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
 
         <ImageUpload
@@ -472,15 +471,16 @@ const handleEditSubmit = async () => {
       </el-form>
 
       <template #footer>
-        <el-button @click="editVisible = false">关闭</el-button>
+        <CustomButton
+          preset="close"
+          @click="editVisible = false"
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="editLoading"
           @click="handleEditSubmit"
-        >
-          确定
-        </el-button>
+        />
       </template>
     </el-dialog>
 

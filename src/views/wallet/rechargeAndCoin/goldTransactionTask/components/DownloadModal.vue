@@ -53,21 +53,33 @@ defineExpose({
   >
     <div class="batch-upload-container">
       <el-space direction="vertical">
-        <el-button @click="handleTemplateDownload(1)">
+        <CustomButton
+          scene="toolbar"
+          @click="handleTemplateDownload(1)"
+        >
           {{ t('goldTransactionTask.goldTemplate') }}
-        </el-button>
+        </CustomButton>
 
-        <el-button @click="handleTemplateDownload(2)">
+        <CustomButton
+          scene="toolbar"
+          @click="handleTemplateDownload(2)"
+        >
           {{ t('goldTransactionTask.integralTemplate') }}
-        </el-button>
+        </CustomButton>
 
-        <el-button @click="handleTemplateDownload(3)">
+        <CustomButton
+          scene="toolbar"
+          @click="handleTemplateDownload(3)"
+        >
           {{ t('goldTransactionTask.coinTemplate') }}
-        </el-button>
+        </CustomButton>
 
-        <el-button @click="handleTemplateDownload(4)">
+        <CustomButton
+          scene="toolbar"
+          @click="handleTemplateDownload(4)"
+        >
           {{ t('goldTransactionTask.gameCoinTemplate') }}
-        </el-button>
+        </CustomButton>
       </el-space>
     </div>
   </el-dialog>

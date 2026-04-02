@@ -218,36 +218,36 @@ defineExpose({ show, reset })
             :placeholder="t('placeholder.enterTranslation')"
           />
 
-          <el-button
+          <CustomButton
             type="danger"
             plain
             @click="removeCustom(idx)"
           >
             {{ t('gift.packageConfig.localeEditModal.buttons.delete') }}
-          </el-button>
+          </CustomButton>
         </div>
       </el-form-item>
 
-      <el-button
+      <CustomButton
         type="primary"
         plain
         @click="addCustom"
       >
         {{ t('gift.packageConfig.localeEditModal.buttons.addCustom') }}
-      </el-button>
+      </CustomButton>
     </el-form>
 
     <template #footer>
-      <el-button @click="handleClose">
+      <CustomButton @click="handleClose">
         {{ t('gift.packageConfig.localeEditModal.buttons.close') }}
-      </el-button>
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         @click="handleSave"
       >
         {{ t('gift.packageConfig.localeEditModal.buttons.confirm') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

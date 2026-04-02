@@ -461,23 +461,21 @@ onMounted(() => {
         @refresh="onTableSearch"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
+            preset="export"
             :loading="exportConfirmLoading"
-            type="primary"
             @click="handleExport"
-          >
-            <template #icon><IconifyIconOnline icon="ep:plus" /></template>
-            {{ t('buttons.export') }}
-          </el-button>
+          />
 
-          <el-button
+          <CustomButton
             v-if="hasAuth('btn:add:payChannelManagePricing')"
+            scene="toolbar"
             type="primary"
             @click="handleAdd"
           >
             <template #icon><IconifyIconOnline icon="ep:plus" /></template>
             {{ t('payChannelManage.pricing.buttons.addChannelPackage') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -499,39 +497,36 @@ onMounted(() => {
             @page-size-change="onPageSizeChange"
           >
             <template #packageDetails="{ row }">
-              <el-button
+              <CustomButton
                 v-if="row?.setDetailList?.length > 0"
-                link
+                scene="toolbar"
                 type="primary"
                 @click="() => handleViewDetails(row)"
               >
                 {{
                   t('payChannelManage.pricing.buttons.packageDetailsPreview')
                 }}
-              </el-button>
+              </CustomButton>
             </template>
 
             <template #operation="{ row }">
-              <el-button
+              <CustomButton
                 v-if="hasAuth('btn:edit:payChannelManagePricing')"
-                link
-                type="primary"
+                preset="edit"
                 @click="() => handleEdit(row)"
-              >
-                {{ t('payChannelManage.actions.edit') }}
-              </el-button>
+              />
 
-              <el-button
+              <CustomButton
                 v-if="
                   row.approvalStatus !== 'active' &&
                   checkApprovalPermission(row.approvalStatus)
                 "
-                link
+                scene="operation"
                 type="primary"
                 @click="() => handleApproval(row)"
               >
                 {{ getApprovalButtonText(row.approvalStatus) }}
-              </el-button>
+              </CustomButton>
             </template>
 
             <!-- 显示大渠道名称：优先后端名称，否则通过 payChannelId 映射 mainChannelList -->

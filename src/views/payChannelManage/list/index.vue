@@ -239,14 +239,11 @@ onMounted(() => {
         @refresh="onTableSearch"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
             v-if="hasAuth('btn:add:payChannelManageList')"
-            type="primary"
+            preset="add"
             @click="handleAdd"
-          >
-            <template #icon><IconifyIconOnline icon="ep:plus" /></template>
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -277,31 +274,28 @@ onMounted(() => {
             </template>
 
             <template #operation="{ row }">
-              <el-button
+              <CustomButton
                 v-if="hasAuth('btn:addSubChannel:payChannelManageList')"
-                link
+                scene="operation"
                 type="primary"
                 @click="() => handleAddSubChannel(row)"
               >
                 {{ t('payChannelManage.list.buttons.addSubChannel') }}
-              </el-button>
+              </CustomButton>
 
-              <el-button
-                link
+              <CustomButton
+                scene="operation"
                 type="primary"
                 @click="() => handleViewSubChannel(row)"
               >
                 {{ t('payChannelManage.list.buttons.viewSubChannel') }}
-              </el-button>
+              </CustomButton>
 
-              <el-button
+              <CustomButton
                 v-if="hasAuth('btn:edit:payChannelManageList')"
-                link
-                type="primary"
+                preset="edit"
                 @click="() => handleEdit(row)"
-              >
-                {{ t('payChannelManage.actions.edit') }}
-              </el-button>
+              />
             </template>
           </PureTable>
         </template>

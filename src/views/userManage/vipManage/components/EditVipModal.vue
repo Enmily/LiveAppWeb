@@ -249,13 +249,14 @@ defineExpose({ open, close })
             style="width: 240px"
           />
 
-          <el-button
+          <CustomButton
+            scene="suffix"
             type="primary"
             :disabled="isEdit"
             @click="openUserList"
           >
             {{ t('vipManage.select') }}
-          </el-button>
+          </CustomButton>
         </el-space>
       </el-form-item>
 
@@ -304,13 +305,15 @@ defineExpose({ open, close })
     </el-form>
 
     <template #footer>
-      <el-button @click="handleCancel">{{ t('buttons.close') }}</el-button>
+      <CustomButton
+        preset="close"
+        @click="handleCancel"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="handleOk"
-        >{{ t('buttons.confirm') }}</el-button
-      >
+      />
     </template>
 
     <!-- 用户选择弹窗（基于通用 ListModal） -->

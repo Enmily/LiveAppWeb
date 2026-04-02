@@ -653,13 +653,13 @@ defineExpose({ handleEdit, handleAdd })
             </div>
           </div>
 
-          <el-button
+          <CustomButton
             style="width: 25%; margin-left: 5%"
             type="primary"
             @click="showLanguageModal('pushTitle')"
           >
             {{ t('pushList.multiLanguage') }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
 
         <el-form-item
@@ -683,13 +683,13 @@ defineExpose({ handleEdit, handleAdd })
             </div>
           </div>
 
-          <el-button
+          <CustomButton
             style="width: 25%; margin-left: 5%"
             type="primary"
             @click="showLanguageModal('pushContent')"
           >
             {{ t('pushList.multiLanguage') }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
 
         <ImageUpload
@@ -773,37 +773,34 @@ defineExpose({ handleEdit, handleAdd })
               v-if="!formModel.packageUrl.length"
               #trigger
             >
-              <el-button type="primary">
+              <CustomButton type="primary">
                 {{ t('pushList.uploadFile') }}
-              </el-button>
+              </CustomButton>
             </template>
           </el-upload>
 
-          <el-button
+          <CustomButton
             class="download-tpl-btn"
             @click="handleDownloadTpl"
           >
             {{ t('pushList.templateDownload') }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
       </el-form>
 
       <template #footer>
         <div class="dialog-footer">
-          <el-button
-            type="info"
-            @click="handleCancel"
-          >
+          <CustomButton @click="handleCancel">
             {{ t('buttons.close') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
+          <CustomButton
             type="primary"
             :loading="confirmLoading"
             @click="handleOk"
           >
             {{ t('buttons.confirm') }}
-          </el-button>
+          </CustomButton>
         </div>
       </template>
     </el-dialog>

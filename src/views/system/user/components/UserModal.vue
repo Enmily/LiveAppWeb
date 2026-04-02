@@ -279,15 +279,17 @@ defineExpose({ showAdd, showEdit })
     </el-form>
 
     <template #footer>
-      <el-button @click="visible = false">{{ t('buttons.close') }}</el-button>
+      <CustomButton @click="visible = false">{{
+        t('buttons.close')
+      }}</CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :loading="loading"
         @click="submit"
       >
         {{ t('buttons.submit') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

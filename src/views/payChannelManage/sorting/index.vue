@@ -14,7 +14,6 @@ import { postPayChannelList } from '@/api/payChannel'
 
 import { getPageConfig } from './pageConfig'
 import { hasAuth } from '@/router/utils'
-import { message } from '@/utils/message'
 
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
@@ -242,14 +241,15 @@ onMounted(async () => {
         @refresh="onTableSearch"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
             v-if="hasAuth('btn:add:payChannelManageSorting')"
+            scene="toolbar"
             type="primary"
             @click="handleAdd"
           >
             <template #icon><IconifyIconOnline icon="ep:plus" /></template>
             {{ t('payChannelManage.sorting.buttons.addSorting') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -282,14 +282,11 @@ onMounted(async () => {
             </template>
 
             <template #operation="{ row }">
-              <el-button
+              <CustomButton
                 v-if="hasAuth('btn:edit:payChannelManageSorting')"
-                link
-                type="primary"
+                preset="edit"
                 @click="() => handleEdit(row)"
-              >
-                {{ t('payChannelManage.actions.edit') }}
-              </el-button>
+              />
             </template>
           </PureTable>
         </template>

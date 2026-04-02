@@ -9,8 +9,8 @@ import {
 } from '../columnsConfig'
 import { COUNTRY_OPTIONS } from '@/constants/common'
 import CountryCascader from '@/components/common/CountryCascader.vue'
-import ImageUpload from '@/components/common/ImageUpload.vue'
 import type { FormRules } from 'element-plus'
+import ImageUpload from '@/components/common/ImageUpload.vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
@@ -428,20 +428,17 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
-        @click="handleCancel"
-      >
+      <CustomButton @click="handleCancel">
         {{ t('buttons.cancel') }}
-      </el-button>
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :loading="loading"
         @click="handleConfirm"
       >
         {{ t('buttons.confirm') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

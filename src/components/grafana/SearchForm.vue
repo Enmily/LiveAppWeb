@@ -153,20 +153,22 @@ const handleReset = () => {
 
     <el-form-item>
       <el-button-group>
-        <el-button
+        <CustomButton
+          scene="search"
           type="primary"
           :loading="loading"
           @click="handleSearch"
         >
           查询
-        </el-button>
+        </CustomButton>
 
-        <el-button
+        <CustomButton
+          scene="search"
           type="info"
           @click="handleReset"
         >
           重置
-        </el-button>
+        </CustomButton>
       </el-button-group>
     </el-form-item>
   </el-form>

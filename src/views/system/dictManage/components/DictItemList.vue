@@ -116,12 +116,10 @@ defineExpose({
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="dictItemEditModalRef?.open()"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -142,21 +140,15 @@ defineExpose({
           >
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="dictItemEditModalRef?.open(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
-                <el-button
-                  link
-                  type="danger"
+                <CustomButton
+                  preset="delete"
                   @click="handleDelete(row)"
-                >
-                  {{ t('buttons.delete') }}
-                </el-button>
+                />
               </el-space>
             </template>
           </PureTable>

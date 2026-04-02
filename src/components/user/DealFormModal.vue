@@ -135,20 +135,16 @@ defineExpose({ edit })
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="handleCancel"
-      >
-        关闭
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="confirmLoading"
         @click="handleSubmit(formRef)"
-      >
-        确定
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

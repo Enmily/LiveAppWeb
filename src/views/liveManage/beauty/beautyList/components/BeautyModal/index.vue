@@ -33,9 +33,7 @@ const requiredLangList = [
 ]
 
 const normalizeLangList = (langOptions = []) => {
-  const langMap = new Map(
-    (langOptions || []).map(item => [item.value, item])
-  )
+  const langMap = new Map((langOptions || []).map(item => [item.value, item]))
 
   return requiredLangList.map(item => ({
     ...item,
@@ -567,6 +565,24 @@ const title = computed(
   () => `${isEdit.value ? t('buttons.edit') : t('buttons.add')}`
 )
 
+const cpuSort = computed({
+  get() {
+    return Number(formFields.sort)
+  },
+  set(value) {
+    formFields.sort = value?.toString() || '0'
+  }
+})
+
+const cpuResourceSort = computed({
+  get() {
+    return Number(formFields.resourceSort)
+  },
+  set(value) {
+    formFields.resourceSort = value?.toString() || '0'
+  }
+})
+
 onMounted(async () => {
   await initDictData()
 })
@@ -723,7 +739,7 @@ defineExpose({ addBeauty, editBeauty })
               prop="sort"
             >
               <el-input-number
-                v-model="formFields.sort"
+                v-model="cpuSort"
                 :min="0"
                 size="large"
                 controls-position="right"
@@ -741,7 +757,7 @@ defineExpose({ addBeauty, editBeauty })
               prop="resourceSort"
             >
               <el-input-number
-                v-model="formFields.resourceSort"
+                v-model="cpuResourceSort"
                 :min="0"
                 size="large"
                 style="width: 100%"
@@ -779,9 +795,9 @@ defineExpose({ addBeauty, editBeauty })
                 :on-remove="file => handleRemoveIcon(file, 'material')"
               >
                 <template #trigger>
-                  <el-button>
+                  <CustomButton scene="toolbar">
                     {{ t('beautyList.btns.uploadMaterial') }}
-                  </el-button>
+                  </CustomButton>
                 </template>
               </el-upload>
             </el-form-item>
@@ -806,9 +822,9 @@ defineExpose({ addBeauty, editBeauty })
                 :on-remove="file => handleRemoveIcon(file, 'icon')"
               >
                 <template #trigger>
-                  <el-button>
+                  <CustomButton scene="toolbar">
                     {{ t('beautyList.btns.uploadIcon') }}
-                  </el-button>
+                  </CustomButton>
                 </template>
               </el-upload>
             </el-form-item>
@@ -1024,15 +1040,16 @@ defineExpose({ addBeauty, editBeauty })
     </el-form>
 
     <template #footer>
-      <el-button @click="handleCancel">{{ t('buttons.close') }}</el-button>
+      <CustomButton
+        preset="close"
+        @click="handleCancel"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="confirmLoading"
         @click="handleOk"
-      >
-        {{ t('beautyList.btns.save') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

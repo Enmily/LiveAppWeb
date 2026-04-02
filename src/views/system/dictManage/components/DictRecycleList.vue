@@ -145,23 +145,23 @@ defineExpose({
         >
           <template #operation="{ row }">
             <el-space>
-              <el-button
-                link
+              <CustomButton
+                scene="operation"
                 type="primary"
                 @click="handleBack(row.id)"
               >
                 <IconifyIconOnline icon="ri:refresh-line" />
                 {{ t('dictManage.recycleBin.back') }}
-              </el-button>
+              </CustomButton>
 
-              <el-button
-                link
+              <CustomButton
+                scene="operation"
                 type="danger"
                 @click="handleDelete(row.id)"
               >
                 <IconifyIconOnline icon="ri:delete-bin-line" />
                 {{ t('dictManage.recycleBin.deletePhysic') }}
-              </el-button>
+              </CustomButton>
             </el-space>
           </template>
         </PureTable>
@@ -169,9 +169,10 @@ defineExpose({
     </PureTableBar>
 
     <template #footer>
-      <el-button @click="close">
-        {{ t('buttons.close') }}
-      </el-button>
+      <CustomButton
+        preset="close"
+        @click="close"
+      />
     </template>
   </el-dialog>
 </template>

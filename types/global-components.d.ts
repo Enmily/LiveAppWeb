@@ -10,6 +10,7 @@ declare module 'vue' {
     Perms: (typeof import('../src/components/RePerms'))['Perms']
     PureTableBar: (typeof import('../src/components/RePureTableBar'))['PureTableBar']
     ListModal: (typeof import('../src/components/ListModal'))['ListModal']
+    CustomButton: (typeof import('../src/components/CustomButton'))['CustomButton']
   }
 }
 

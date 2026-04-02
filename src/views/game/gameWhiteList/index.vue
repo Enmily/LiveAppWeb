@@ -3,7 +3,6 @@ import { deleteWhiteList, getList } from '@/api/game/gameWhiteList'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
 import GameConfigModal from './components/GameConfigModal.vue'
-import Plus from '~icons/ep/plus'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
@@ -110,13 +109,10 @@ const handleReset = () => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            :icon="Plus"
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleCreate"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -138,12 +134,10 @@ const handleReset = () => {
             @page-size-change="onPageSizeChange"
           >
             <template #operation="{ row }">
-              <el-button
-                type="danger"
+              <CustomButton
+                preset="delete"
                 @click="handleDelete(row)"
-              >
-                {{ t('gameWhiteList.delete') }}
-              </el-button>
+              />
             </template>
           </PureTable>
         </template>

@@ -4,7 +4,6 @@ import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import GameListModal from './components/GameListModal.vue'
-import Plus from '~icons/ep/plus'
 import { getGameList } from '@/api/game/list'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
@@ -79,13 +78,10 @@ const handleEdit = (row: GameListItem) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            :icon="Plus"
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleCreate"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -122,15 +118,10 @@ const handleEdit = (row: GameListItem) => {
 
             <!-- 操作列 -->
             <template #operation="{ row }">
-              <el-space>
-                <el-button
-                  link
-                  type="primary"
-                  @click="handleEdit(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
-              </el-space>
+              <CustomButton
+                preset="edit"
+                @click="handleEdit(row)"
+              />
             </template>
           </PureTable>
         </template>

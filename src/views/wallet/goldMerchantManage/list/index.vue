@@ -13,10 +13,8 @@ import {
 import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { onMounted, ref, useTemplateRef } from 'vue'
 import CountrySelect from './components/CountrySelect.vue'
-import Download from '~icons/ep/download'
 import GoldMerchantAddModal from './components/GoldMerchantAddModal.vue'
 import GoldMerchantEditModal from './components/GoldMerchantEditModal.vue'
-import Plus from '~icons/ep/plus'
 import { filterEmptyParams } from '@kiti/utils'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -172,23 +170,15 @@ onMounted(() => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleCreate"
-          >
-            <template #icon><Plus /></template>
+          />
 
-            <template #default>{{ t('buttons.add') }}</template>
-          </el-button>
-
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             @click="handleExport"
-          >
-            <template #icon><Download /></template>
-
-            <template #default>{{ t('buttons.export') }}</template>
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -218,13 +208,10 @@ onMounted(() => {
 
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="handleEdit(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
                 <el-popconfirm
                   :title="warningText"
@@ -237,23 +224,23 @@ onMounted(() => {
                     <template
                       v-if="row.status === GoldMerchantStatusEnum.FREEZE"
                     >
-                      <el-button
-                        link
+                      <CustomButton
+                        scene="operation"
                         type="primary"
                         @click="handleActivate(row)"
                       >
                         {{ t('status.activate') }}
-                      </el-button>
+                      </CustomButton>
                     </template>
 
                     <template v-else>
-                      <el-button
-                        link
+                      <CustomButton
+                        scene="operation"
                         type="danger"
                         @click="handleFreeze(row)"
                       >
                         {{ t('status.freeze') }}
-                      </el-button>
+                      </CustomButton>
                     </template>
                   </template>
                 </el-popconfirm>

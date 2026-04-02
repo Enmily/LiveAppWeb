@@ -158,14 +158,14 @@ const handleEdit = row => {
             </template>
 
             <template #operation="{ row }">
-              <el-button
-                link
+              <CustomButton
+                scene="operation"
                 type="primary"
                 :disabled="row.status === 'approved'"
                 @click="handleEdit(row)"
               >
                 {{ t('anchorViewSimpleList.audit') }}
-              </el-button>
+              </CustomButton>
             </template>
           </PureTable>
         </template>

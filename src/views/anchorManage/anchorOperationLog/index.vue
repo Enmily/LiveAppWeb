@@ -6,7 +6,6 @@ import {
 } from '@/api/anchorManage/anchorOperationLog'
 import { onMounted, ref } from 'vue'
 import { AnchorOperationLogFilter } from './types'
-import { Download } from '@element-plus/icons-vue'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -144,14 +143,11 @@ onMounted(async () => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             :loading="exportConfirmLoading"
-            :icon="Download"
             @click="handleDownload"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">

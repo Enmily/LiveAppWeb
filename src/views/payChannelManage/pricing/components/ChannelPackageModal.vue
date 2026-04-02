@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { Delete, Plus } from '@element-plus/icons-vue'
 import type {
   PackageFormData,
   PayChannelConfigResult,
   PayChannelPricingRecord,
   RechargePackage
 } from '../types'
+
 import {
   buildCountrySelectionPaths,
   getAreaCodeByCountryCode
 } from '@/utils/country'
+
 import type { FormInstance } from 'element-plus'
+import { Plus } from '@element-plus/icons-vue'
 
 import { computed, ref } from 'vue'
 import { debounce } from 'lodash-es'
@@ -749,23 +751,19 @@ defineExpose({
             </template>
 
             <template #operation="{ index }">
-              <el-button
+              <CustomButton
+                scene="operation"
                 type="primary"
-                size="small"
                 @click="addRechargePackage"
               >
                 <el-icon><Plus /></el-icon>
                 {{ t('buttons.add') }}
-              </el-button>
+              </CustomButton>
 
-              <el-button
-                type="danger"
-                size="small"
+              <CustomButton
+                preset="delete"
                 @click="removeRechargePackage(index)"
-              >
-                <el-icon><Delete /></el-icon>
-                {{ t('buttons.delete') }}
-              </el-button>
+              />
             </template>
           </PureTable>
         </div>
@@ -773,15 +771,16 @@ defineExpose({
     </div>
 
     <template #footer>
-      <el-button @click="handleClose">{{ t('buttons.cancel') }}</el-button>
+      <CustomButton
+        preset="close"
+        @click="handleClose"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :disabled="!isUsdReady"
         @click="handleSave"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

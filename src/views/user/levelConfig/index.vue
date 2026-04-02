@@ -3,7 +3,6 @@ import type { LevelConfigFormData, LevelConfigSearchParams } from './types'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
 import LevelConfigModal from './components/LevelConfigModal.vue'
-import Plus from '~icons/ep/plus'
 import { getLevelConfigList } from '@/api/user/levelConfig'
 import { useTable } from '@/hooks/useTable'
 
@@ -69,13 +68,10 @@ const handleEdit = (row: LevelConfigFormData) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="primary"
-            :icon="Plus"
+          <CustomButton
+            preset="add"
             @click="handleCreate"
-          >
-            {{ $t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -96,12 +92,10 @@ const handleEdit = (row: LevelConfigFormData) => {
             @page-size-change="onPageSizeChange"
           >
             <template #operation="{ row }">
-              <el-button
-                type="text"
+              <CustomButton
+                preset="edit"
                 @click="handleEdit(row)"
-              >
-                {{ $t('buttons.edit') }}
-              </el-button>
+              />
             </template>
           </PureTable>
         </template>

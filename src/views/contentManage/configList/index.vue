@@ -108,20 +108,18 @@ const handleBatchDelete = async () => {
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
 
-          <el-button
+          <CustomButton
             v-if="multipleSelection.length"
             :loading="batchLoading"
             @click="handleBatchDelete"
           >
             {{ t('configList.batchDelete') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -141,13 +139,10 @@ const handleBatchDelete = async () => {
             @selection-change="handleSelectionChange"
           >
             <template #operation="{ row }">
-              <el-button
-                link
-                type="primary"
+              <CustomButton
+                preset="edit"
                 @click="handleEdit(row)"
-              >
-                {{ t('buttons.edit') }}
-              </el-button>
+              />
             </template>
           </PureTable>
         </template>

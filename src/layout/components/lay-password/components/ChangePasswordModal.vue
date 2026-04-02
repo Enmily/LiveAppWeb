@@ -138,17 +138,16 @@ defineExpose({
 
     <template #footer>
       <div class="flex justify-end gap-3">
-        <el-button @click="onClose">
-          {{ t('buttons.cancel') }}
-        </el-button>
+        <CustomButton
+          preset="close"
+          @click="onClose"
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="loading"
           @click="submit"
-        >
-          {{ t('buttons.confirm') }}
-        </el-button>
+        />
       </div>
     </template>
   </el-dialog>
