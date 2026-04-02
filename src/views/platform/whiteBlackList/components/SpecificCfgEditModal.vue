@@ -146,6 +146,8 @@ const open = (record?: BusinessConfigRecord, isBatchDisable = false) => {
   editDisable.value = !!record?.id
   batchDisable.value = isBatchDisable
 
+  loadBusinessList()
+  loadAttributeTypes()
   nextTick(() => {
     if (record) {
       Object.assign(form.value, record)
@@ -155,12 +157,6 @@ const open = (record?: BusinessConfigRecord, isBatchDisable = false) => {
     }
   })
 }
-
-// 组件挂载时加载数据
-onMounted(() => {
-  loadBusinessList()
-  loadAttributeTypes()
-})
 
 const resetForm = () => {
   Object.assign(form.value, {
