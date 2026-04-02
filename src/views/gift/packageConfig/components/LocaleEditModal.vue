@@ -159,9 +159,7 @@ defineExpose({ show, reset })
           v-model="form.tr"
           :maxlength="maxLen"
           show-word-limit
-          :placeholder="
-            t('gift.packageConfig.localeEditModal.placeholders.enterTurkish')
-          "
+          :placeholder="t('placeholder.enterTurkish')"
         />
       </el-form-item>
 
@@ -172,9 +170,7 @@ defineExpose({ show, reset })
           v-model="form.ar"
           :maxlength="maxLen"
           show-word-limit
-          :placeholder="
-            t('gift.packageConfig.localeEditModal.placeholders.enterArabic')
-          "
+          :placeholder="t('placeholder.enterArabic')"
         />
       </el-form-item>
 
@@ -185,9 +181,7 @@ defineExpose({ show, reset })
           v-model="form.cn"
           :maxlength="maxLen"
           show-word-limit
-          :placeholder="
-            t('gift.packageConfig.localeEditModal.placeholders.enterChinese')
-          "
+          :placeholder="t('placeholder.enterChinese')"
         />
       </el-form-item>
 
@@ -198,9 +192,7 @@ defineExpose({ show, reset })
           v-model="form.ru"
           :maxlength="maxLen"
           show-word-limit
-          :placeholder="
-            t('gift.packageConfig.localeEditModal.placeholders.enterRussian')
-          "
+          :placeholder="t('placeholder.enterRussian')"
         />
       </el-form-item>
 
@@ -214,11 +206,7 @@ defineExpose({ show, reset })
             :model-value="item.key"
             :maxlength="20"
             class="w-[200px]"
-            :placeholder="
-              t(
-                'gift.packageConfig.localeEditModal.placeholders.enterLanguageCode'
-              )
-            "
+            :placeholder="t('placeholder.enterLanguageCode')"
             @update:model-value="val => handleCustomKeyInput(idx, val)"
           />
 
@@ -227,11 +215,7 @@ defineExpose({ show, reset })
             :maxlength="maxLen"
             show-word-limit
             class="flex-1"
-            :placeholder="
-              t(
-                'gift.packageConfig.localeEditModal.placeholders.enterTranslation'
-              )
-            "
+            :placeholder="t('placeholder.enterTranslation')"
           />
 
           <el-button

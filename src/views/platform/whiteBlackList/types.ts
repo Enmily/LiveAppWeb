@@ -86,4 +86,6 @@ export interface SpecificConfigRecord extends BusinessConfigRecord {
   configValue: string
   /* 是否启用 */
   isActive: ConfigStatus
+  /* 更新人 */
+  updateBy?: string
 }
