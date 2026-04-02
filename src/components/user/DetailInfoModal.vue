@@ -284,25 +284,25 @@ defineExpose({ open })
                   hasAuth('btn:userList:updateBinding')
                 "
               >
-                <el-button
+                <CustomButton
+                  scene="operation"
                   type="primary"
-                  text
                   size="small"
                   @click="
                     setUserBindModalRef?.open(AccountBindTypeEnum.PHONE, record)
                   "
                 >
                   {{ t('buttons.changeBind') }}
-                </el-button>
+                </CustomButton>
 
-                <el-button
+                <CustomButton
+                  scene="operation"
                   type="danger"
-                  text
                   size="small"
                   @click="handleRemoveBind(AccountBindTypeEnum.PHONE)"
                 >
                   {{ t('buttons.unbind') }}
-                </el-button>
+                </CustomButton>
               </template>
             </div>
           </el-descriptions-item>
@@ -314,9 +314,9 @@ defineExpose({ open })
               <template
                 v-if="record?.google && hasAuth('btn:userList:updateBinding')"
               >
-                <el-button
+                <CustomButton
                   type="primary"
-                  text
+                  scene="operation"
                   size="small"
                   @click="
                     setUserBindModalRef?.open(
@@ -326,16 +326,16 @@ defineExpose({ open })
                   "
                 >
                   {{ t('buttons.changeBind') }}
-                </el-button>
+                </CustomButton>
 
-                <el-button
+                <CustomButton
                   type="danger"
-                  text
+                  scene="operation"
                   size="small"
                   @click="handleRemoveBind(AccountBindTypeEnum.GOOGLE)"
                 >
                   {{ t('buttons.unbind') }}
-                </el-button>
+                </CustomButton>
               </template>
             </div>
           </el-descriptions-item>
@@ -347,25 +347,24 @@ defineExpose({ open })
               <template
                 v-if="record?.ios && hasAuth('btn:userList:updateBinding')"
               >
-                <el-button
+                <CustomButton
+                  scene="operation"
                   type="primary"
-                  text
                   size="small"
                   @click="
                     setUserBindModalRef?.open(AccountBindTypeEnum.APPLE, record)
                   "
                 >
                   {{ t('buttons.changeBind') }}
-                </el-button>
+                </CustomButton>
 
-                <el-button
+                <CustomButton
+                  scene="operation"
                   type="danger"
-                  text
-                  size="small"
                   @click="handleRemoveBind(AccountBindTypeEnum.APPLE)"
                 >
                   {{ t('buttons.unbind') }}
-                </el-button>
+                </CustomButton>
               </template>
             </div>
           </el-descriptions-item>
@@ -377,9 +376,9 @@ defineExpose({ open })
               <template
                 v-if="record?.facebook && hasAuth('btn:userList:updateBinding')"
               >
-                <el-button
+                <CustomButton
+                  scene="operation"
                   type="primary"
-                  text
                   size="small"
                   @click="
                     setUserBindModalRef?.open(
@@ -389,16 +388,16 @@ defineExpose({ open })
                   "
                 >
                   {{ t('buttons.changeBind') }}
-                </el-button>
+                </CustomButton>
 
-                <el-button
+                <CustomButton
                   type="danger"
-                  text
                   size="small"
+                  scene="operation"
                   @click="handleRemoveBind(AccountBindTypeEnum.FACEBOOK)"
                 >
                   {{ t('buttons.unbind') }}
-                </el-button>
+                </CustomButton>
               </template>
             </div>
           </el-descriptions-item>
@@ -410,25 +409,22 @@ defineExpose({ open })
               <template
                 v-if="record?.vk && hasAuth('btn:userList:updateBinding')"
               >
-                <el-button
+                <CustomButton
                   type="primary"
-                  text
                   size="small"
                   @click="
                     setUserBindModalRef?.open(AccountBindTypeEnum.VK, record)
                   "
                 >
                   {{ t('buttons.changeBind') }}
-                </el-button>
+                </CustomButton>
 
-                <el-button
-                  type="danger"
-                  text
-                  size="small"
+                <CustomButton
+                  scene="operation"
                   @click="handleRemoveBind(AccountBindTypeEnum.VK)"
                 >
                   {{ t('buttons.unbind') }}
-                </el-button>
+                </CustomButton>
               </template>
             </div>
           </el-descriptions-item>
