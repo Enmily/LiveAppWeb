@@ -1,13 +1,8 @@
 <script setup lang="ts">
 import { Connection, SetUp, Setting, Upload } from '@element-plus/icons-vue'
 import type { UploadInstance, UploadRawFile } from 'element-plus'
-import {
-  addBeautyApi,
-  ajaxGetDictItems,
-  editBeautyApi,
-  getSelectTag
-} from '@/api/liveManage/beautyList'
-import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
+import { addBeautyApi, editBeautyApi, getSelectTag } from '@/api/liveManage/beautyList'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { getFileName, getTokenFromCookies } from './utils'
 import { EditBeautyParamsType } from '../../types'
 import { filterEmptyParams } from '@kiti/utils'
@@ -24,28 +19,21 @@ const {
   resourceTypeOptions
 } = getPageConfig()
 
-const requiredLangList = [
+/** 与后端多语言字段一致，固定 en/tr/ar/ru（不再请求字典接口） */
+const langList = computed(() => [
   { value: 'en', text: t('beautyList.beautyListColumn.en') },
   { value: 'tr', text: t('beautyList.beautyListColumn.tr') },
   { value: 'ar', text: t('beautyList.beautyListColumn.ar') },
   { value: 'ru', text: t('beautyList.beautyListColumn.ru') }
-]
+])
 
-const normalizeLangList = (langOptions = []) => {
-  const langMap = new Map(
-    (langOptions || []).map(item => [item.value, item])
-  )
-
-  return requiredLangList.map(item => ({
-    ...item,
-    ...(langMap.get(item.value) || {})
-  }))
-}
+/** 与后端 BeautyDto 一致：tabEn、resourceTr 等 */
+const langField = (prefix: 'tab' | 'resource', lang: string) =>
+  `${prefix}${lang.charAt(0).toUpperCase() + lang.slice(1)}`
 
 const visible = ref(false)
 const confirmLoading = ref(false)
 const formRef = ref()
-const langList = ref<Record<string, any>>([])
 const isEdit = ref(false)
 const iconUpload = ref<UploadInstance>()
 const fileUpload = ref<UploadInstance>()
@@ -58,8 +46,14 @@ const defaultValues = () => ({
   remark: null,
   fileList: [],
   useFlag: false,
-  tabNameMap: {},
-  resourceNameMap: {},
+  tabEn: '',
+  tabTr: '',
+  tabAr: '',
+  tabRu: '',
+  resourceEn: '',
+  resourceTr: '',
+  resourceAr: '',
+  resourceRu: '',
   fileIconList: [],
   resourceType: null,
   tagId: null,
@@ -148,13 +142,11 @@ const resetForm = () => {
     // 特别处理 resourceId
     formFields.resourceId = null
 
-    // 重置多语言映射
-    if (langList.value && langList.value.length > 0) {
-      langList.value.forEach(item => {
-        formFields.tabNameMap[item.value] = ''
-        formFields.resourceNameMap[item.value] = ''
-      })
-    }
+    ;(['en', 'tr', 'ar', 'ru'] as const).forEach(lang => {
+      const fs = formFields as Record<string, string>
+      fs[langField('tab', lang)] = ''
+      fs[langField('resource', lang)] = ''
+    })
   } catch (error) {
     message(t('beautyList.tips.resetFormFailed') + ': ' + error.message, {
       type: 'error'
@@ -168,43 +160,28 @@ const close = () => {
   visible.value = false
 }
 
-// 格式化表单数据
+// 格式化表单数据（字段已与后端 BeautyDto 驼峰一致，无需下划线映射）
 const formatFormData = values => {
   const formData = { ...values }
 
   if (formData.resourceType === '1') {
-    // 素材：将 resourceNameMap 转换为驼峰命名字段
-    for (const key in formData.resourceNameMap) {
-      formData[`resource${key.charAt(0).toUpperCase() + key.slice(1)}`] = formData.resourceNameMap[key]
-    }
-    // 素材使用 resourceSort，删除 sort
     delete formData.sort
   } else if (formData.resourceType === '0') {
-    // TAG：将 tabNameMap 转换为驼峰命名字段
-    for (const key in formData.tabNameMap) {
-      formData[`tab${key.charAt(0).toUpperCase() + key.slice(1)}`] = formData.tabNameMap[key]
-    }
-    // TAG 使用 sort，删除 resourceSort
     delete formData.resourceSort
   }
 
   formData.useFlag = formData.useFlag ? 1 : 0
 
-  // 添加 resourceId
   if (formData.resourceId) {
     formData.resourceId = formFields.resourceId
   }
 
-  // 处理文件数据
   formData.fileUrl = formData.fileList[0]?.url || ''
   formData.fileIconUrl = formData.fileIconList[0]?.url || ''
 
-  // 删除临时字段
   delete formData.fileList
   delete formData.fileIconList
   delete formData.tagOptions
-  delete formData.resourceNameMap
-  delete formData.tabNameMap
   return filterEmptyParams(formData)
 }
 
@@ -263,17 +240,6 @@ const editBeauty = record => {
 
   // 使用 nextTick 确保所有表单字段的更新都在 DOM 更新后进行
   nextTick(() => {
-    // 准备多语言字段数据
-    const tabNameMap = {}
-    const resourceNameMap = {}
-
-    ;['en', 'tr', 'ar', 'ru'].forEach(lang => {
-      tabNameMap[lang] =
-        record[`tab${lang.charAt(0).toUpperCase() + lang.slice(1)}`] || ''
-      resourceNameMap[lang] =
-        record[`resource${lang.charAt(0).toUpperCase() + lang.slice(1)}`] || ''
-    })
-
     // 准备文件列表数据
     const fileList = record.fileUrl
       ? [{ url: record.fileUrl, name: getFileName(record.fileUrl) }]
@@ -289,8 +255,14 @@ const editBeauty = record => {
       type: record.type.toString(),
       resourceSort: record.resourceSort,
       remark: record.remark,
-      tabNameMap,
-      resourceNameMap,
+      tabEn: record.tabEn ?? '',
+      tabTr: record.tabTr ?? '',
+      tabAr: record.tabAr ?? '',
+      tabRu: record.tabRu ?? '',
+      resourceEn: record.resourceEn ?? '',
+      resourceTr: record.resourceTr ?? '',
+      resourceAr: record.resourceAr ?? '',
+      resourceRu: record.resourceRu ?? '',
       fileList,
       fileIconList,
       resourceType: '1',
@@ -305,45 +277,13 @@ const editBeauty = record => {
       tagOptions: [
         {
           id: record.tagId,
-          tag_name_en: record.tabEn
+          tagNameEn: record.tabEn
         }
       ],
       intensityType: record.intensityType?.toString(),
       kind: record.kind.toString()
     })
   })
-}
-
-const initDictData = async () => {
-  try {
-    const res = await ajaxGetDictItems()
-
-    if (res.success) {
-      langList.value = normalizeLangList(res.result || [])
-      langList.value.forEach(item => {
-        formFields.tabNameMap[item.value] = ''
-        formFields.resourceNameMap[item.value] = ''
-      })
-    } else {
-      langList.value = normalizeLangList()
-      langList.value.forEach(item => {
-        formFields.tabNameMap[item.value] = ''
-        formFields.resourceNameMap[item.value] = ''
-      })
-      message(t('beautyList.tips.getDictDataFailed') + ': ' + res.message, {
-        type: 'error'
-      })
-    }
-  } catch (err) {
-    langList.value = normalizeLangList()
-    langList.value.forEach(item => {
-      formFields.tabNameMap[item.value] = ''
-      formFields.resourceNameMap[item.value] = ''
-    })
-    message(t('beautyList.tips.getDictDataFailed') + ': ' + err.message, {
-      type: 'error'
-    })
-  }
 }
 
 // 监听 resourceType 变化，当为 0 时重置相关字段
@@ -376,13 +316,15 @@ watch(
 const formRules = computed(() => {
   const rules: any = {}
 
-  // 为每种语言生成对应的验证规则
+  const fs = formFields as Record<string, string | undefined>
   langList.value.forEach(item => {
-    rules[`tab_${item.value}`] = [
+    const tabKey = langField('tab', item.value)
+    const resourceKey = langField('resource', item.value)
+    rules[tabKey] = [
       {
         required: true,
         validator: (rule, value, callback) => {
-          if (!formFields.tabNameMap[item.value]) {
+          if (!fs[tabKey]) {
             callback(new Error(t('beautyList.rules.inputTabName')))
           } else {
             callback()
@@ -393,13 +335,11 @@ const formRules = computed(() => {
       { max: 50, message: t('beautyList.rules.inputTabNameLength') }
     ]
 
-    // 修改验证规则，使用自定义验证器检查 resourceNameMap 中的值
-    rules[`resource_${item.value}`] = [
+    rules[resourceKey] = [
       {
         required: true,
         validator: (rule, value, callback) => {
-          // 检查 resourceNameMap 中对应语言的值是否存在
-          if (!formFields.resourceNameMap[item.value]) {
+          if (!fs[resourceKey]) {
             callback(new Error(t('beautyList.rules.inputResourceName')))
           } else {
             callback()
@@ -563,9 +503,6 @@ const title = computed(
   () => `${isEdit.value ? t('buttons.edit') : t('buttons.add')}`
 )
 
-onMounted(async () => {
-  await initDictData()
-})
 defineExpose({ addBeauty, editBeauty })
 </script>
 
@@ -633,10 +570,7 @@ defineExpose({ addBeauty, editBeauty })
         </el-row>
       </div>
       <!-- 多语言表单区域 -->
-      <div
-        v-if="langList.length > 0"
-        class="form-section"
-      >
+      <div class="form-section">
         <el-divider
           ><Connection />{{ t('beautyList.multiLanguage') }}</el-divider
         >
@@ -645,15 +579,15 @@ defineExpose({ addBeauty, editBeauty })
           <el-row :gutter="16">
             <el-col
               v-for="item in langList"
-              :key="`tab_${item.value}`"
+              :key="`tab-${item.value}`"
               :span="24"
             >
               <el-form-item
                 :label="`Tab名称 (${item.text})`"
-                :prop="`tab_${item.value}`"
+                :prop="langField('tab', item.value)"
               >
                 <el-input
-                  v-model="formFields.tabNameMap[item.value]"
+                  v-model="formFields[langField('tab', item.value)]"
                   :placeholder="t('beautyList.rules.inputTabName')"
                   maxlength="50"
                   clearable
@@ -679,7 +613,7 @@ defineExpose({ addBeauty, editBeauty })
                 v-for="item in formFields.tagOptions"
                 :key="item.id"
                 :value="item.id"
-                :label="item.tag_name_en"
+                :label="item.tagNameEn ?? item.tag_name_en"
               />
             </el-select>
           </el-form-item>
@@ -687,15 +621,15 @@ defineExpose({ addBeauty, editBeauty })
           <el-row :gutter="16">
             <el-col
               v-for="item in langList"
-              :key="`resource_${item.value}`"
+              :key="`resource-${item.value}`"
               :span="24"
             >
               <el-form-item
                 :label="`素材名称 (${item.text})`"
-                :prop="`resource_${item.value}`"
+                :prop="langField('resource', item.value)"
               >
                 <el-input
-                  v-model="formFields.resourceNameMap[item.value]"
+                  v-model="formFields[langField('resource', item.value)]"
                   :placeholder="t('beautyList.rules.inputResourceName')"
                   maxlength="50"
                   clearable

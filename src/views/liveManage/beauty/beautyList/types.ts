@@ -23,20 +23,29 @@ export interface EditTagParamsType {
   id: string
 }
 
+/** 与 kiti-admin / kiti-live BeautyDto 驼峰字段一致 */
 export interface EditBeautyParamsType {
   resourceId?: string
   sort?: string | number
-  resourceSort?: string
+  resourceSort?: string | number
   type?: string
   remark?: string
   fileList?: UploadUserFile[]
   useFlag?: boolean
-  tabNameMap?: Record<string, string>
-  resourceNameMap?: Record<string, string>
+  /** TAG 多语言，对应 tabEn / tabTr / tabAr / tabRu */
+  tabEn?: string
+  tabTr?: string
+  tabAr?: string
+  tabRu?: string
+  /** 素材多语言，对应 resourceEn / resourceTr / resourceAr / resourceRu */
+  resourceEn?: string
+  resourceTr?: string
+  resourceAr?: string
+  resourceRu?: string
   fileIconList?: UploadUserFile[]
   resourceType?: string
   tagId?: string
-  tagOptions?: Record<string, string>[]
+  tagOptions?: Record<string, unknown>[]
   platform?: string
   keyValue?: string
   path?: string
