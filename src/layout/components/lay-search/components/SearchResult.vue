@@ -7,14 +7,12 @@ import { useEpThemeStoreHook } from '@/store/modules/epTheme'
 import { useRenderIcon } from '@/components/ReIcon/src/hooks'
 import { useResizeObserver } from '@pureadmin/utils'
 
-interface Emits {
-  (e: 'update:value', val: string): void
-  (e: 'enter'): void
-}
-
 const resultRef = ref()
 const innerHeight = ref()
-const emit = defineEmits<Emits>()
+const emit = defineEmits<{
+  'update:value': [val: string]
+  enter: []
+}>()
 const instance = getCurrentInstance()!
 const props = withDefaults(defineProps<Props>(), {})
 

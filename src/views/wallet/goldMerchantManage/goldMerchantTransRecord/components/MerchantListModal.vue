@@ -27,7 +27,7 @@ const rules = {
   mobile: [{ pattern: /^\d+$/, message: t('validator.onlyNumber') }]
 }
 const props = defineProps<{
-  handleSelectUser: (params) => void
+  handleSelectUser: (_params) => void
 }>()
 
 const searchColumns: SearchColumns = [

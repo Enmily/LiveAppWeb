@@ -27,7 +27,8 @@ const searchForm = ref({
 
 const tableRef = ref<PureTableInstance>()
 
-const { colProps, searchColumns, tableColumns, regionMap } = useRole()
+// regionMap
+const { colProps, searchColumns, tableColumns } = useRole()
 const {
   loading,
   pagination,

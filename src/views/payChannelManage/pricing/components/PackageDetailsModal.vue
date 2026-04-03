@@ -9,11 +9,6 @@ import { message } from '@/utils/message'
 
 import { t } from '@/plugins/i18n'
 
-interface Emits {
-  (e: 'success'): void
-}
-
-const emit = defineEmits<Emits>()
 const visible = ref(false)
 const loading = ref(false)
 

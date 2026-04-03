@@ -19,13 +19,10 @@ interface Props {
   /** 弹窗显隐 */
   value: boolean
 }
-
-interface Emits {
-  (e: 'update:value', val: boolean): void
-}
-
 const { device } = useNav()
-const emit = defineEmits<Emits>()
+const emit = defineEmits<{
+  'update:value': [val: boolean]
+}>()
 const props = withDefaults(defineProps<Props>(), {})
 
 const router = useRouter()

@@ -206,6 +206,7 @@ const handleCancel = async (type, row?) => {
       }
     }
   } catch (e) {
+    console.error(e)
     message(t('tips.operateFailed'), { type: 'error' })
   }
 }
@@ -256,6 +257,7 @@ const handleWithdraw = async row => {
       message(res.message, { type: 'warning' })
     }
   } catch (e) {
+    console.error(e)
     message(t('tips.operateFailed'), { type: 'error' })
   }
 }
@@ -271,6 +273,7 @@ const handleIssue = async row => {
       message(res.message, { type: 'warning' })
     }
   } catch (e) {
+    console.error(e)
     message(t('tips.operateFailed'), { type: 'error' })
   }
 }

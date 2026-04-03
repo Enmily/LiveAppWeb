@@ -15,10 +15,10 @@ defineOptions({
 const emit = defineEmits<{ refresh: [] }>()
 const ruleFormRef = ref()
 
-const switchStyle = {
-  '--el-switch-on-color': '#6abe39',
-  '--el-switch-off-color': '#e84749'
-}
+// const switchStyle = {
+//   '--el-switch-on-color': '#6abe39',
+//   '--el-switch-off-color': '#e84749'
+// }
 const formRules: ElFormRules = {
   nickname: [{ required: true, message: '用户昵称为必填项', trigger: 'blur' }],
   username: [{ required: true, message: '用户名为必填项', trigger: 'blur' }],
@@ -99,12 +99,10 @@ const submit = async () => {
 
   loading.value = true
   try {
-    let res = null
-
     if (isEdit.value) {
       const data = { ...form.value }
 
-      res = await updateUser(filterEmptyParams(data) as UserInfo)
+      await updateUser(filterEmptyParams(data) as UserInfo)
     } else {
       const data = {
         nickname: form.value.nickname,
@@ -116,7 +114,7 @@ const submit = async () => {
         // status: form.value.status
       }
 
-      res = await registerUser(filterEmptyParams(data) as UserInfo)
+      await registerUser(filterEmptyParams(data) as UserInfo)
     }
 
     message(t('submit.success'), { type: 'success' })

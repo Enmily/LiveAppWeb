@@ -6,7 +6,6 @@ import {
   getSplashScreenBannerList
 } from '@/api/activityConfig/banner'
 import Modal from './Modal.vue'
-import Plus from '~icons/ep/plus'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useBanner } from '../hooks'

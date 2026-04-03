@@ -18,7 +18,7 @@ const props = withDefaults(
     required?: boolean
     headers?: Record<string, any>
     data?: Record<string, any>
-    beforeUpload?: (file: File) => boolean | Promise<boolean>
+    beforeUpload?: (_file: File) => boolean | Promise<boolean>
     accept?: string
   }>(),
   {

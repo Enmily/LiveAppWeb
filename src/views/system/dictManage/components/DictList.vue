@@ -18,9 +18,6 @@ import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
-const emit = defineEmits<{
-  search: []
-}>()
 const uploadLoading = ref(false)
 const { tableColumns } = getPageConfig()
 
@@ -112,6 +109,7 @@ const handleRefreshCache = async () => {
       message(t('dictManage.messages.refreshCacheFailed'), { type: 'warning' })
     }
   } catch (error) {
+    console.error(error)
     message(t('dictManage.messages.refreshCacheFailed'), { type: 'error' })
   }
 }

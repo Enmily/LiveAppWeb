@@ -55,7 +55,7 @@ const sexOptions = [
 ]
 
 const props = defineProps<{
-  handleSelectUser: (params) => void
+  handleSelectUser: (_params) => void
 }>()
 
 const searchColumns: SearchColumns = [

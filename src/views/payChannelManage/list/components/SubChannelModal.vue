@@ -19,7 +19,7 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
 interface Emits {
-  (e: 'success'): void
+  (_e: 'success'): void
 }
 
 const emit = defineEmits<Emits>()
@@ -171,6 +171,7 @@ const handleSave = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
+    console.error(error)
     message(t('payChannelManage.subChannelModal.message.operationFailed'), {
       type: 'error'
     })

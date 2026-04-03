@@ -14,11 +14,6 @@ defineOptions({
   name: 'TeamManageModal'
 })
 
-const emits = defineEmits<{
-  confirm: []
-  cancel: []
-}>()
-
 const teamOperateModalRef = ref<typeof TeamOperationModal>()
 const visible = ref(false)
 const pageLoading = ref(false)
@@ -108,7 +103,9 @@ const handleExportMenu = async (type: 'export' | 'tpl') => {
     })
 
     message(t('tips.operateSuccess'), { type: 'success' })
-  } catch (error) {}
+  } catch (error) {
+    console.error(error)
+  }
 }
 
 const open = async () => {

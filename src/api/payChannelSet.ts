@@ -11,28 +11,52 @@ import { Method, RequestBodyType, ResponseBodyType, RequestConfig, RequestFuncti
 import request from '../utils/http/request'
 
 // makeRequest
-function makeRequestRequired<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestRequired<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequestOptional<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestOptional<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData?: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequest<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(requestConfig: TRequestConfig) {
-  const optional = makeRequestOptional<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  const required = makeRequestRequired<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  return (requestConfig.requestDataOptional ? optional : required) as TRequestConfig['requestDataOptional'] extends true
+function makeRequest<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const optional = makeRequestOptional<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  const required = makeRequestRequired<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  return (
+    requestConfig.requestDataOptional ? optional : required
+  ) as TRequestConfig['requestDataOptional'] extends true
     ? typeof optional
     : typeof required
 }
@@ -41,10 +65,16 @@ function makeRequest<TReqeustData, TResponseData, TRequestConfig extends Request
 export type Request<
   TReqeustData,
   TRequestConfig extends RequestConfig,
-  TRequestResult,
+  TRequestResult
 > = (TRequestConfig['requestDataOptional'] extends true
-  ? (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult
-  : (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult) & {
+  ? (
+      requestData?: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult
+  : (
+      requestData: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult) & {
   requestConfig: TRequestConfig
 }
 
@@ -129,7 +159,7 @@ const postPayChannelSetDoRequestConfig: PostPayChannelSetDoRequestConfig = {
   dataKey: dataKey_0_1_0_0,
   paramNames: [],
   queryNames: [],
-  requestDataOptional: false,
+  requestDataOptional: false
 }
 
 /**
@@ -462,7 +492,7 @@ const postPayChannelSetPageRequestConfig: PostPayChannelSetPageRequestConfig = {
   dataKey: dataKey_0_0_0_0,
   paramNames: [],
   queryNames: [],
-  requestDataOptional: false,
+  requestDataOptional: false
 }
 
 /**
@@ -574,20 +604,21 @@ type PostPayChannelSetExportRequestConfig = Readonly<
  * @分类 [渠道套餐管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_272)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/export`
  */
-const postPayChannelSetExportRequestConfig: PostPayChannelSetExportRequestConfig = {
-  mockUrl: mockUrl_0_0_0_0,
-  devUrl: devUrl_0_0_0_0,
-  prodUrl: prodUrl_0_0_0_0,
-  prodPrefix: prodPrefix_0_0_0_0,
-  path: '/kiti-wallet/api/admin/payChannel/set/export',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_0_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postPayChannelSetExportRequestConfig: PostPayChannelSetExportRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_0_0,
+    devUrl: devUrl_0_0_0_0,
+    prodUrl: prodUrl_0_0_0_0,
+    prodPrefix: prodPrefix_0_0_0_0,
+    path: '/kiti-wallet/api/admin/payChannel/set/export',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_0_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [支付渠道套餐列表导出↗](https://yapi.test.4dim.ai/project/52/interface/api/3572) 的 **请求函数**
@@ -823,20 +854,21 @@ type PostPayChannelSetDetailRequestConfig = Readonly<
  * @分类 [渠道套餐管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_272)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/detail`
  */
-const postPayChannelSetDetailRequestConfig: PostPayChannelSetDetailRequestConfig = {
-  mockUrl: mockUrl_0_0_0_0,
-  devUrl: devUrl_0_0_0_0,
-  prodUrl: prodUrl_0_0_0_0,
-  prodPrefix: prodPrefix_0_0_0_0,
-  path: '/kiti-wallet/api/admin/payChannel/set/detail',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_0_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postPayChannelSetDetailRequestConfig: PostPayChannelSetDetailRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_0_0,
+    devUrl: devUrl_0_0_0_0,
+    prodUrl: prodUrl_0_0_0_0,
+    prodPrefix: prodPrefix_0_0_0_0,
+    path: '/kiti-wallet/api/admin/payChannel/set/detail',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_0_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [查询支付渠道套餐详情↗](https://yapi.test.4dim.ai/project/52/interface/api/3649) 的 **请求函数**
@@ -942,20 +974,21 @@ type PostPayChannelSetGetUsdExchangeRequestConfig = Readonly<
  * @分类 [渠道套餐管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_272)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/getUsdExchange`
  */
-const postPayChannelSetGetUsdExchangeRequestConfig: PostPayChannelSetGetUsdExchangeRequestConfig = {
-  mockUrl: mockUrl_0_0_0_0,
-  devUrl: devUrl_0_0_0_0,
-  prodUrl: prodUrl_0_0_0_0,
-  prodPrefix: prodPrefix_0_0_0_0,
-  path: '/kiti-wallet/api/admin/payChannel/set/getUsdExchange',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_0_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postPayChannelSetGetUsdExchangeRequestConfig: PostPayChannelSetGetUsdExchangeRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_0_0,
+    devUrl: devUrl_0_0_0_0,
+    prodUrl: prodUrl_0_0_0_0,
+    prodPrefix: prodPrefix_0_0_0_0,
+    path: '/kiti-wallet/api/admin/payChannel/set/getUsdExchange',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_0_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [币种兑换美元金币数↗](https://yapi.test.4dim.ai/project/52/interface/api/4062) 的 **请求函数**
@@ -1192,20 +1225,21 @@ type PostPayChannelSetAddAndUpdateRequestConfig = Readonly<
  * @分类 [渠道套餐管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_272)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/addAndUpdate`
  */
-const postPayChannelSetAddAndUpdateRequestConfig: PostPayChannelSetAddAndUpdateRequestConfig = {
-  mockUrl: mockUrl_0_0_0_0,
-  devUrl: devUrl_0_0_0_0,
-  prodUrl: prodUrl_0_0_0_0,
-  prodPrefix: prodPrefix_0_0_0_0,
-  path: '/kiti-wallet/api/admin/payChannel/set/addAndUpdate',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_0_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postPayChannelSetAddAndUpdateRequestConfig: PostPayChannelSetAddAndUpdateRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_0_0,
+    devUrl: devUrl_0_0_0_0,
+    prodUrl: prodUrl_0_0_0_0,
+    prodPrefix: prodPrefix_0_0_0_0,
+    path: '/kiti-wallet/api/admin/payChannel/set/addAndUpdate',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_0_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [新增\/修改支付渠道套餐↗](https://yapi.test.4dim.ai/project/52/interface/api/4069) 的 **请求函数**
@@ -1287,20 +1321,21 @@ type PostPayChannelSetGetPayChannelConfigRequestConfig = Readonly<
  * @分类 [渠道套餐管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_272)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/set/getPayChannelConfig`
  */
-const postPayChannelSetGetPayChannelConfigRequestConfig: PostPayChannelSetGetPayChannelConfigRequestConfig = {
-  mockUrl: mockUrl_0_0_0_0,
-  devUrl: devUrl_0_0_0_0,
-  prodUrl: prodUrl_0_0_0_0,
-  prodPrefix: prodPrefix_0_0_0_0,
-  path: '/kiti-wallet/api/admin/payChannel/set/getPayChannelConfig',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.none,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_0_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: true,
-}
+const postPayChannelSetGetPayChannelConfigRequestConfig: PostPayChannelSetGetPayChannelConfigRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_0_0,
+    devUrl: devUrl_0_0_0_0,
+    prodUrl: prodUrl_0_0_0_0,
+    prodPrefix: prodPrefix_0_0_0_0,
+    path: '/kiti-wallet/api/admin/payChannel/set/getPayChannelConfig',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.none,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_0_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: true
+  }
 
 /**
  * 接口 [查询支付渠道配置 货币种类+白名单↗](https://yapi.test.4dim.ai/project/52/interface/api/4076) 的 **请求函数**

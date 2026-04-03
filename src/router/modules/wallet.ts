@@ -72,9 +72,7 @@ export default {
           path: '/wallet/withdrawal-and-point/account-bill-list',
           name: 'AccountBillList',
           component: () =>
-            import(
-              '@/views/wallet/withdrawalAndPoint/accountBillList/index.vue'
-            ),
+            import('@/views/wallet/withdrawalAndPoint/accountBillList/index.vue'),
           meta: {
             title: $t('menus.accountBillList'),
             showParent: true,
@@ -85,9 +83,7 @@ export default {
           path: '/wallet/withdrawal-and-point/withdrawal-audit',
           name: 'WithdrawalAudit',
           component: () =>
-            import(
-              '@/views/wallet/withdrawalAndPoint/withdrawalAudit/index.vue'
-            ),
+            import('@/views/wallet/withdrawalAndPoint/withdrawalAudit/index.vue'),
           meta: {
             title: $t('menus.withdrawalAudit'),
             showParent: true,
@@ -98,9 +94,7 @@ export default {
           path: '/wallet/withdrawal-and-point/withdrawal-record',
           name: 'WithdrawalRecord',
           component: () =>
-            import(
-              '@/views/wallet/withdrawalAndPoint/withdrawalRecord/index.vue'
-            ),
+            import('@/views/wallet/withdrawalAndPoint/withdrawalRecord/index.vue'),
           meta: {
             title: $t('menus.withdrawalRecord'),
             showParent: true,
@@ -130,9 +124,7 @@ export default {
           path: '/wallet/gold-merchant-manage/gold-merchant-trans-record',
           name: 'GoldMerchantTransRecord',
           component: () =>
-            import(
-              '@/views/wallet/goldMerchantManage/goldMerchantTransRecord/index.vue'
-            ),
+            import('@/views/wallet/goldMerchantManage/goldMerchantTransRecord/index.vue'),
           meta: {
             title: $t('menus.goldMerchantTransRecord'),
             i18nModule: 'goldMerchantTransRecord'
@@ -142,9 +134,7 @@ export default {
           path: '/wallet/gold-merchant-manage/suggest',
           name: 'GoldMerchantSuggestedSellingPrice',
           component: () =>
-            import(
-              '@/views/wallet/goldMerchantManage/suggestedPrice/index.vue'
-            ),
+            import('@/views/wallet/goldMerchantManage/suggestedPrice/index.vue'),
           meta: {
             title: $t('menus.goldMerchantSuggestedSellingPrice')
           }
@@ -153,9 +143,7 @@ export default {
           path: '/wallet/gold-merchant-manage/purchase-transfer',
           name: 'GoldMerchantPurchaseTransfer',
           component: () =>
-            import(
-              '@/views/wallet/goldMerchantManage/purchaseTransfer/index.vue'
-            ),
+            import('@/views/wallet/goldMerchantManage/purchaseTransfer/index.vue'),
           meta: {
             title: $t('menus.purchaseTransfer'),
             i18nModule: 'purchaseTransfer'
@@ -173,9 +161,7 @@ export default {
           path: '/wallet/currency-manage/gold-transaction-task',
           name: 'GoldTransactionTask',
           component: () =>
-            import(
-              '@/views/wallet/rechargeAndCoin/goldTransactionTask/index.vue'
-            ),
+            import('@/views/wallet/rechargeAndCoin/goldTransactionTask/index.vue'),
           meta: {
             title: $t('menus.goldTransactionTask'),
             i18nModule: 'goldTransactionTask'
@@ -185,9 +171,7 @@ export default {
           path: '/wallet/currency-manage/gold-transaction-approval',
           name: 'GoldTransactionApproval',
           component: () =>
-            import(
-              '@/views/wallet/rechargeAndCoin/goldTransactionApproval/index.vue'
-            ),
+            import('@/views/wallet/rechargeAndCoin/goldTransactionApproval/index.vue'),
           meta: {
             title: $t('menus.goldTransactionApproval'),
             i18nModule: 'goldTransactionApproval'

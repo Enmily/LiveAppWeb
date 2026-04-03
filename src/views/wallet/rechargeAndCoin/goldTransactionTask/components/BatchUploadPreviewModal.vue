@@ -70,6 +70,7 @@ const handleConfirm = async () => {
       message(response.message || t('tips.operateFailed'), { type: 'error' })
     }
   } catch (error) {
+    console.error(error)
     message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     importConfirmLoading.value = false

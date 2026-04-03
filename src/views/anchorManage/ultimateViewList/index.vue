@@ -131,6 +131,7 @@ const handleExport = async () => {
 
   downloadFile(params)
     .catch(err => {
+      console.error(err)
       message(t('anchor.ultimateViewList.downloadFailed'), { type: 'error' })
     })
     .finally(() => {

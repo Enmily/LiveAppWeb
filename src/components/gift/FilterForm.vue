@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import {
-  FILTER_LANG_OPTIONS,
-  GIFT_BUS_TYPE_OPTIONS,
-  ROOM_TYPE_OPTIONS
-} from '@/constants/gift'
+import { FILTER_LANG_OPTIONS, GIFT_BUS_TYPE_OPTIONS } from '@/constants/gift'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import type { FilterParams } from '@/types/gift'
 import { ref } from 'vue'
@@ -19,17 +15,6 @@ const emit = defineEmits<{
 }>()
 
 const countries = ref<string[][]>([])
-
-const handleRoomTypeChange = (newValues: number[]) => {
-  // 如果选择了"all"，清空其他选项
-  if (newValues.includes(0) && newValues.length > 1) {
-    filter.value.openLiveRoomType = [0]
-  }
-  // 其他情况保持原值
-  else {
-    filter.value.openLiveRoomType = newValues
-  }
-}
 </script>
 
 <template>

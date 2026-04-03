@@ -178,7 +178,7 @@ export default defineConfig([
       ...pluginVue.configs.essential.rules,
       ...pluginVue.configs.recommended.rules,
       'no-undef': 'off',
-      'no-unused-vars': 'off',
+      'no-unused-vars': 'error',
       'vue/no-v-html': 'off',
       'vue/require-default-prop': 'off',
       'vue/require-explicit-emits': 'off',

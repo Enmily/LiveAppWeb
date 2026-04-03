@@ -13,28 +13,25 @@ import {
   postPayChannelSortDoSort,
   postPayChannelSortSortList
 } from '@/api/payChannelSort'
-import PureTable from '@pureadmin/table'
-
-import {
-  buildSingleCountrySelectionPath,
-  getAreaCodeByCountryCode
-} from '@/utils/country'
 import CountryCascader from '@/components/common/CountryCascader.vue'
+import { buildSingleCountrySelectionPath } from '@/utils/country'
 
 import { getPageConfig } from '../pageConfig'
+
+import PureTable from '@pureadmin/table'
 
 import { message } from '@/utils/message'
 import { postPayChannelList } from '@/api/payChannel'
 import { t } from '@/plugins/i18n'
 
 interface Emits {
-  (e: 'success'): void
+  (_e: 'success'): void
 }
 
 const emit = defineEmits<Emits>()
 const visible = ref(false)
 const isEdit = ref(false)
-const formRef = ref<FormInstance>()
+const _formRef = ref<FormInstance>()
 
 // 获取页面配置
 const { sortingListColumns } = getPageConfig()
@@ -156,7 +153,7 @@ const setupEditMode = async (editData: any) => {
 }
 
 // 设置新增模式的数据
-const setupAddMode = async (editData: any) => {
+const setupAddMode = async (_editData: any) => {
   isEdit.value = false
   // channelList.value = editData.channelNameList
   resetForm()
@@ -400,6 +397,7 @@ const handleSave = async () => {
     visible.value = false
     disabledCountries.value = []
   } catch (error) {
+    console.error(error)
     message(t('payChannelManage.sorting.channelSortingModal.operationFailed'), {
       type: 'error'
     })

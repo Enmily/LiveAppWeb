@@ -75,8 +75,6 @@ const submit = async () => {
   loading.value = true
 
   try {
-    let res = null
-
     if (isEdit.value) {
       const data = { ...form.value }
 
@@ -86,9 +84,9 @@ const submit = async () => {
         return
       }
 
-      res = await updateRole(data)
+      await updateRole(data)
     } else {
-      res = await addRole({
+      await addRole({
         roleKey: form.value.roleKey,
         roleName: form.value.roleName,
         roleSort: form.value.roleSort,

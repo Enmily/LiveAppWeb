@@ -63,6 +63,7 @@ const handleAnchorIdBlur = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
+    console.error(error)
     message(t('tips.operateFailed'), { type: 'error' })
   }
 }
@@ -197,6 +198,7 @@ const handleOk = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
+    console.error(error)
     message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     confirmLoading.value = false
