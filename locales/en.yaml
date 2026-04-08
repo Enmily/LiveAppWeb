@@ -412,6 +412,7 @@ menus:
   whiteBlackList: White/Black List Management
   withdrawAndPoint: Withdrawal & Points
   withdrawalAudit: Withdrawal Audit
+  withdrawChannelUsdRate: Withdraw channel USD rates
   withdrawalRecord: Withdrawal Records
 operation:
   failed: Operation failed

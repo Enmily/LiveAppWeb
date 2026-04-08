@@ -100,6 +100,19 @@ export default {
             showParent: true,
             i18nModule: 'withdrawalRecord'
           }
+        },
+        {
+          path: '/wallet/withdrawal-and-point/withdraw-channel-usd-rate',
+          name: 'WithdrawChannelUsdRate',
+          component: () =>
+            import(
+              '@/views/wallet/withdrawalAndPoint/withdrawChannelUsdRate/index.vue'
+            ),
+          meta: {
+            title: $t('menus.withdrawChannelUsdRate'),
+            showParent: true,
+            i18nModule: 'withdrawChannelUsdRate'
+          }
         }
       ]
     },
