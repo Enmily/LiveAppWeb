@@ -1,4 +1,5 @@
 import type {
+  IAddDomainToUserParams,
   ModesItem,
   NewUserListSearchParams,
   NewUserListTableRow,
@@ -139,3 +140,28 @@ export const addExemptionTimes = (data: object) =>
       data
     }
   )
+
+/**
+ * 当前 domain_config 展开的全量域名替换目录（供管理页勾选）
+ * @returns 域名配置列表
+ */
+export const domainCatalogList = () =>
+  http.request<ApiBaseResponse<string[]>>('get', '/api/auth/domain/catalog')
+
+/**
+ * 指定用户已配置的域名覆盖列表（有序）
+ */
+export const userEntries = (userId: string) =>
+  http.request<ApiBaseResponse<string[]>>(
+    'get',
+    '/api/auth/domain/userEntries',
+    { params: { userId } }
+  )
+
+/**
+ * 将勾选项加入该用户列表：新勾选项插到队首；与已有 (initDomain+domain) 冲突则去重
+ */
+export const addDomainToUser = (data: IAddDomainToUserParams) =>
+  http.request<ApiBaseResponse>('post', '/api/auth/domain/addToUser', {
+    data
+  })

@@ -1,87 +1,95 @@
 userList:
-  title: User List
-  platform:
-    android: Android
-    ios: iOS
   buttons:
-    setVip: Set User VIP
-    more: More...
-    detail: Details
-    handle: Handle
-    configLevel: Configure Level
-    editSex: Change Gender
-    editSuperior: Change Superior
-    editEmail: Edit Email
-    phoneExemption: Phone Exemption
-    setBasicCountryCode: Modify Basic Country Code
     batchSetBasicCountryCode: Batch Modify Country Code
     close: Close
-  placeholders:
-    min: Min
-    max: Max
+    configLevel: Configure Level
+    detail: Details
+    editEmail: Edit Email
+    editSex: Change Gender
+    editSuperior: Change Superior
+    handle: Handle
+    more: More...
+    phoneExemption: Phone Exemption
+    setBasicCountryCode: Modify Basic Country Code
+    setVip: Set User VIP
   columns:
-    index: No.
-    memberId: Member ID
-    userId: User ID
-    nickname: Nickname
     avatar: Avatar
-    region: Region
-    country: Country
     basicCountryCode: Basic Country Code
     basicRegionCode: Basic Region Code
+    country: Country
+    index: No.
+    lastLoginTime: Last Login Time
     locationCountryCode: Location Country Code
     locationRegionCode: Location Region Code
-    lastLoginTime: Last Login Time
-  messages:
-    downloadFailed: File download failed
-    updateSuccess: Update successful
-    updateFailed: Update failed
-  form:
-    oldBasicCountryCode: Old Basic Country Code
-    newBasicCountryCode: New Basic Country Code
-    basicCountryCodePlaceholder: Please select country code
-    basicCountryCode:
-      required: Please select basic country code
-    batchUserIds: User IDs to Modify
-    batchUserIdsPlaceholder: One user ID per line
-    failedIds: Failed ID List
-  dialog:
-    updateBasicCountryCodeTitle: Modify Basic Country Code
-    batchUpdateBasicCountryCodeTitle: Batch Modify Country Code
-
+    memberId: Member ID
+    nickname: Nickname
+    region: Region
+    userId: User ID
   common:
     none: None
     unknown: Unknown
   detail:
-    title: Details
-    sections:
-      basic: Basic Info
-      device: Device Info
-      binding: Account Binding Info
-    labels:
-      nickname: Nickname
-      avatar: Avatar
-      sex: Gender
-      age: Age
-      registerTime: Registration Time
-      region: Region
-      operationRegion: Operation Region
-      country: Country
-      operationCountry: Operation Country
-      svipLevel: SVIP Level
-      unionName: Union Nickname
-      status: Status
-      pointsBalance: Points Balance
-      goldBalance: Gold Balance
-    device:
-      appVersion: App Version
-      sysVersion: System Version
-      registrationId: Device ID
-      platform: Device Type
-      ip: IP
     binding:
-      phone: Phone Number
+      facebook: Facebook Account
       google: Google Account
       ios: Apple Account
-      facebook: Facebook Account
+      phone: Phone Number
       vk: VK Account
+    device:
+      appVersion: App Version
+      ip: IP
+      platform: Device Type
+      registrationId: Device ID
+      sysVersion: System Version
+    domain:
+      available: Available Domains
+      configured: Configured Domains
+      fetchFailed: Failed to fetch domain configuration
+      saveConfig: Save Configuration
+      saveFailed: Failed to save domain configuration
+      saveSuccess: Domain configuration saved successfully
+      searchPlaceholder: Search domains
+    labels:
+      age: Age
+      avatar: Avatar
+      country: Country
+      goldBalance: Gold Balance
+      nickname: Nickname
+      operationCountry: Operation Country
+      operationRegion: Operation Region
+      pointsBalance: Points Balance
+      region: Region
+      registerTime: Registration Time
+      sex: Gender
+      status: Status
+      svipLevel: SVIP Level
+      unionName: Union Nickname
+    sections:
+      basic: Basic Info
+      binding: Account Binding Info
+      device: Device Info
+      domain: Domain Configuration
+    title: Details
+  dialog:
+    batchUpdateBasicCountryCodeTitle: Batch Modify Country Code
+    updateBasicCountryCodeTitle: Modify Basic Country Code
+  form:
+    basicCountryCode:
+      required: Please select basic country code
+    basicCountryCodePlaceholder: Please select country code
+    batchUserIds: User IDs to Modify
+    batchUserIdsPlaceholder: One user ID per line
+    failedIds: Failed ID List
+    newBasicCountryCode: New Basic Country Code
+    oldBasicCountryCode: Old Basic Country Code
+  messages:
+    downloadFailed: File download failed
+    updateFailed: Update failed
+    updateSuccess: Update successful
+  placeholders:
+    max: Max
+    min: Min
+  platform:
+    android: Android
+    ios: iOS
+  title: User List

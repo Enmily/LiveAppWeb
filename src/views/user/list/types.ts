@@ -271,3 +271,8 @@ export interface UserDetailColumn {
   type?: string
   computed?: boolean
 }
+
+export interface IAddDomainToUserParams {
+  userId: string
+  domains: string[]
+}
