@@ -11,7 +11,6 @@ buttons:
   batchAdd: Batch Add
   batchPass: Batch Pass
   batchReject: Batch Reject
-  bind: Bind
   cancel: Cancel
   changeBind: Change
   changePassword: Change Password

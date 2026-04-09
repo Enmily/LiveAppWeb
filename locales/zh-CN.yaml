@@ -616,9 +616,6 @@ tips:
   withdrawSuccess: 撤回成功
 userList:
   confirmRemoveBind: 确定要解除绑定吗？
-  detail:
-    binding:
-      vk: VK账号
   enterOldId: 请输入旧账号ID
   newIdNum: 新账号ID
   oldId: 旧账号ID
