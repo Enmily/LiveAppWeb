@@ -570,7 +570,7 @@ const handleLanguageSave = val => {
   }
 }
 
-const handleRemove = (file, fileList) => {
+const handleRemove = (_file, _fileList) => {
   formModel.value.packageUrl = []
 }
 

@@ -11,28 +11,52 @@ import { Method, RequestBodyType, ResponseBodyType, RequestConfig, RequestFuncti
 import request from '../utils/http/request'
 
 // makeRequest
-function makeRequestRequired<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestRequired<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequestOptional<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestOptional<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData?: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequest<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(requestConfig: TRequestConfig) {
-  const optional = makeRequestOptional<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  const required = makeRequestRequired<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  return (requestConfig.requestDataOptional ? optional : required) as TRequestConfig['requestDataOptional'] extends true
+function makeRequest<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const optional = makeRequestOptional<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  const required = makeRequestRequired<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  return (
+    requestConfig.requestDataOptional ? optional : required
+  ) as TRequestConfig['requestDataOptional'] extends true
     ? typeof optional
     : typeof required
 }
@@ -41,10 +65,16 @@ function makeRequest<TReqeustData, TResponseData, TRequestConfig extends Request
 export type Request<
   TReqeustData,
   TRequestConfig extends RequestConfig,
-  TRequestResult,
+  TRequestResult
 > = (TRequestConfig['requestDataOptional'] extends true
-  ? (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult
-  : (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult) & {
+  ? (
+      requestData?: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult
+  : (
+      requestData: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult) & {
   requestConfig: TRequestConfig
 }
 
@@ -413,7 +443,7 @@ const postPayChannelSubListRequestConfig: PostPayChannelSubListRequestConfig = {
   dataKey: dataKey_0_0_1_0,
   paramNames: [],
   queryNames: [],
-  requestDataOptional: false,
+  requestDataOptional: false
 }
 
 /**
@@ -755,20 +785,21 @@ type PostPayChannelSubInsertRequestConfig = Readonly<
  * @分类 [新支付渠道子渠道后台管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_269)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/sub/insert`
  */
-const postPayChannelSubInsertRequestConfig: PostPayChannelSubInsertRequestConfig = {
-  mockUrl: mockUrl_0_0_1_0,
-  devUrl: devUrl_0_0_1_0,
-  prodUrl: prodUrl_0_0_1_0,
-  prodPrefix: prodPrefix_0_0_1_0,
-  path: '/kiti-wallet/api/admin/payChannel/sub/insert',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_1_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postPayChannelSubInsertRequestConfig: PostPayChannelSubInsertRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_1_0,
+    devUrl: devUrl_0_0_1_0,
+    prodUrl: prodUrl_0_0_1_0,
+    prodPrefix: prodPrefix_0_0_1_0,
+    path: '/kiti-wallet/api/admin/payChannel/sub/insert',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_1_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [新增支付渠道子渠道↗](https://yapi.test.4dim.ai/project/52/interface/api/3544) 的 **请求函数**
@@ -1121,20 +1152,21 @@ type PostPayChannelSubInsertOrUpdateRequestConfig = Readonly<
  * @分类 [新支付渠道子渠道后台管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_269)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/sub/insertOrUpdate`
  */
-const postPayChannelSubInsertOrUpdateRequestConfig: PostPayChannelSubInsertOrUpdateRequestConfig = {
-  mockUrl: mockUrl_0_0_1_0,
-  devUrl: devUrl_0_0_1_0,
-  prodUrl: prodUrl_0_0_1_0,
-  prodPrefix: prodPrefix_0_0_1_0,
-  path: '/kiti-wallet/api/admin/payChannel/sub/insertOrUpdate',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_1_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postPayChannelSubInsertOrUpdateRequestConfig: PostPayChannelSubInsertOrUpdateRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_1_0,
+    devUrl: devUrl_0_0_1_0,
+    prodUrl: prodUrl_0_0_1_0,
+    prodPrefix: prodPrefix_0_0_1_0,
+    path: '/kiti-wallet/api/admin/payChannel/sub/insertOrUpdate',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_1_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [新增或编辑支付渠道子渠道↗](https://yapi.test.4dim.ai/project/52/interface/api/4489) 的 **请求函数**

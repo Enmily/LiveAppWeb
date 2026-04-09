@@ -47,10 +47,6 @@ const open = () => {
   visible.value = true
 }
 
-const cancel = () => {
-  close()
-}
-
 const close = () => {
   resetForm()
   visible.value = false
@@ -63,6 +59,7 @@ const handleConfirm = async () => {
   try {
     await formRef.value.validate()
   } catch (error) {
+    console.error(error)
     return
   }
 
@@ -111,7 +108,7 @@ defineExpose({
   >
     <el-form
       ref="formRef"
-      :model="fo1rmData"
+      :model="formData"
       :rules="rules"
       label-position="left"
     >

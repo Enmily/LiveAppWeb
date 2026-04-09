@@ -46,7 +46,7 @@ const editorConfig = computed<Partial<IEditorConfig>>(() => ({
       base64LimitSize: 100 * 1024, // 使用 base64 插入
       customUpload: (
         file: File,
-        insertFn: (src: string, alt?: string, href?: string) => void
+        insertFn: (_src: string, _alt?: string, _href?: string) => void
       ) => {
         readFileAsDataUrl(file)
           .then(dataUrl => {

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Download, Plus, Upload } from '@element-plus/icons-vue'
 import {
   activateAnchor,
   deleteAnchor,

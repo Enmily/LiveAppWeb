@@ -1,5 +1,5 @@
-import { type GameListItem, GameServiceProviderEnum, GameStatus } from './types'
 import { ElImage, ElLink, ElTag } from 'element-plus'
+import { type GameListItem, GameServiceProviderEnum, GameStatus } from './types'
 import { h } from 'vue'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
@@ -113,6 +113,7 @@ export const getTableColumns = (): TableColumnList => [
     minWidth: 200,
     cellRenderer: data => {
       const row = data.row as GameListItem
+
       if (!row?.previewUrl) {
         return '-'
       }
@@ -135,6 +136,7 @@ export const getTableColumns = (): TableColumnList => [
     minWidth: 100,
     cellRenderer: data => {
       const row = data.row as GameListItem
+
       if (!row?.bgUrl) {
         return '-'
       }

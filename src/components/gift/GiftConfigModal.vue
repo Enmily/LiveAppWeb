@@ -3,7 +3,6 @@ import {
   COUNTRY_VALUE_LIST,
   GIFT_BUS_TYPE_OPTIONS,
   GIFT_EXCLUSIVE_TYPE_OPTIONS,
-  GIFT_TYPE_OPTIONS,
   ROOM_TYPE_OPTIONS
 } from '@/constants/gift'
 import { COUNTRY_OPTIONS } from '@/constants/common'

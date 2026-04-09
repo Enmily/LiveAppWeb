@@ -20,11 +20,6 @@ const { tableColumns } = getDictItemPageConfig()
 
 const { searchColumns } = getDictItemPageConfig()
 
-// emits
-const emit = defineEmits<{
-  success: []
-}>()
-
 const {
   tableData,
   loading,

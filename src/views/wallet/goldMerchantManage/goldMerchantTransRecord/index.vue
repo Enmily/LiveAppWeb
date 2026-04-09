@@ -86,6 +86,7 @@ const handleDownload = async () => {
 
   downloadFile(filterEmptyParams(params))
     .catch(err => {
+      console.error(err)
       message(t('wallet.goldMerchantTransRecord.fileDownloadFailed'), {
         type: 'error'
       })

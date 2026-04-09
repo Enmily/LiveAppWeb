@@ -1,11 +1,8 @@
 <script setup lang="ts">
-import type {
-  UserListSearchParams,
-  UserListTableRow
-} from '@/views/user/list/types'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { getSearchColumns, getUserColumns } from './columnsConfig'
 import type { GameCoinAddFormData } from '../types'
+import type { UserListTableRow } from '@/views/user/list/types'
 import { addGameCoin } from '@/api/game/gameCoinManage'
 import { getListData } from '@/api/userList'
 import { message } from '@/utils/message'

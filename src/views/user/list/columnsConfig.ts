@@ -14,7 +14,7 @@ export const getSearchColumns = (): SearchColumns => [
     prop: 'req.idNum'
   },
   {
-    label: t('common.userId'),
+    label: t('common.longUserId'),
     prop: 'req.id'
   },
   {
@@ -42,12 +42,12 @@ export const getTableColumns = (): TableColumnList => [
     fixed: 'left'
   },
   {
-    label: t('userList.columns.memberId'),
+    label: t('common.userId'),
     prop: 'idNum',
     fixed: 'left'
   },
   {
-    label: t('userList.columns.userId'),
+    label: t('common.longUserId'),
     prop: 'id',
     minWidth: 160
   },

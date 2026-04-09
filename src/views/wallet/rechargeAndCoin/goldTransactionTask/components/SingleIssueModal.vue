@@ -172,6 +172,7 @@ const handleValidateUserId = async () => {
       message(t('goldTransactionTask.thatUserDoesNotExist'), { type: 'error' })
     }
   } catch (error) {
+    console.error(error)
     message(t('goldTransactionTask.validateUserIdError'), { type: 'error' })
   } finally {
     isValidatingUserId.value = false
@@ -195,6 +196,7 @@ const handleCurrencyTypeChange = async () => {
       userBalance.value = balanceResponse.result
     }
   } catch (error) {
+    console.error(error)
     message(t('goldTransactionTask.getUserBalanceError'), { type: 'error' })
   } finally {
     isValidatingUserId.value = false
@@ -527,6 +529,7 @@ const handleConfirm = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (e) {
+    console.error(e)
     message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     confirmLoading.value = false

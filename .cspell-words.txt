@@ -40,6 +40,7 @@ qing
 Rica
 rbga
 reyou
+sortablejs
 spreadsheetml
 sroll
 svgaplayerweb

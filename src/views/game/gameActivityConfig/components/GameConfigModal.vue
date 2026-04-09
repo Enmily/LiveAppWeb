@@ -123,7 +123,7 @@ const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
         }
       }
     } catch (error) {
-      //
+      console.error(error)
     } finally {
       pageLoading.value = false
     }
@@ -200,7 +200,7 @@ const handleConfirm = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
-    console.log(error, 'error')
+    console.warn(error, 'error')
     message(t('tips.operateFailed'), {
       type: 'error'
     })

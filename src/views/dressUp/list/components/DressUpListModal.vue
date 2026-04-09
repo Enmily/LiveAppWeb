@@ -79,9 +79,9 @@ const { getTagDict } = useTags()
 const {
   uploadRef,
   progress: uploadProgress,
-  loading: uploadLoading,
+  loading: _uploadLoading,
   handleUpload: uploadContent,
-  clearFiles: clearContentFiles,
+  clearFiles: _clearContentFiles,
   reset: resetContentUpload
 } = useUpload({
   parseType: UploadTypeEnum.DRESS_CONTENT,
@@ -100,7 +100,7 @@ const {
   uploadRef: uploadTagRef,
   loading: uploadTagLoading,
   handleUpload: uploadTag,
-  clearFiles: clearTagFiles,
+  clearFiles: _clearTagFiles,
   reset: resetTagUpload
 } = useUpload({
   parseType: UploadTypeEnum.DRESS_TAG,
@@ -245,7 +245,7 @@ const handleConfirm = async () => {
 
     if (type.value === 'add' || type.value === 'copy') {
       // 新增或复制都调用新增接口
-      const { id, ...addData } = formData.value
+      const { id: _id, ...addData } = formData.value
 
       await addDressUp(addData)
     } else {

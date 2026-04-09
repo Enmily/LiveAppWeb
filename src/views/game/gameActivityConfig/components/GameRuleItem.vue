@@ -1,14 +1,9 @@
 <script setup lang="ts">
-import {
-  activityDeleteInfoApi,
-  activityRankRewardExportApi
-} from '@/api/game/gameActivityConfig'
-import { formatToken, getToken } from '@/utils/auth'
-import { ref, watch } from 'vue'
-
 import type { CascaderOption, FormRules } from 'element-plus'
 import { GameSlotType, IGameTree } from '../types'
-import { ElMessageBox } from 'element-plus'
+import { formatToken, getToken } from '@/utils/auth'
+import { ref, watch } from 'vue'
+import { activityRankRewardExportApi } from '@/api/game/gameActivityConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
@@ -79,7 +74,9 @@ const handleRankRewardExport = async type => {
     await activityRankRewardExportApi({
       calendarGameId: type === 'detail' ? (model.value?.id ?? -1) : -1
     })
-  } catch (error) {}
+  } catch (error) {
+    console.error(error)
+  }
 }
 
 const handleRankRewardUploadBefore = () => {
@@ -105,6 +102,7 @@ const validate = async () => {
     await formRef.value?.validate()
     return true
   } catch (e) {
+    console.error(e)
     return false
   }
 }

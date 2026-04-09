@@ -1,0 +1,23 @@
+wallet:
+  withdrawChannelUsdRate:
+    addTitle: 新增提现 USD 汇率
+    editTitle: 修改提现 USD 汇率
+    payType: 提现渠道
+    targetCurrency: 目标币种
+    rate: 汇率（1 USD = ?）
+    rateHint: 含义：用户提现金额（USD）乘以该汇率得到目标币种展示/到账参考金额。
+    currencyPlaceholder: 如 TRY、RUB
+    currencyFormat: 币种为 2～10 位字母
+    ratePositive: 汇率须为大于 0 的数字
+    loadFailed: 获取汇率列表失败
+    noPayTypes: 暂无可配置渠道，请检查后端服务
+    clearChannel: 清空某渠道全部汇率
+    selectPayTypeForClear: 请先选择要清空的渠道
+    referenceRate: 公开 API 参考汇率
+    referenceLoading: 正在获取参考汇率…
+    referenceUnavailable: 暂无法获取参考汇率（请检查密钥或网络）
+    referenceCached: 来自 1 小时内缓存
+    referenceLive: 刚拉取的实时汇率
+    deviationOver10Title: 汇率偏差较大
+    deviationOver10Body: 您输入的汇率与参考汇率偏差超过 10%，确定仍要保存吗？
+    deviationHint: 与参考汇率偏差约 {pct}%（超过 10% 时请核对）

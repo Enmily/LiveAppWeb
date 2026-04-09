@@ -10,11 +10,11 @@ import SVGA from 'svgaplayerweb'
 import X from '~icons/ep/close'
 import { usePag } from '../hooks/usePag'
 
-enum EffectsExtEnum {
-  SVGA = 'svga',
-  MP4 = 'mp4',
-  PAG = 'pag'
-}
+const EFFECT_EXT = {
+  MP4: 'mp4',
+  PAG: 'pag',
+  SVGA: 'svga'
+} as const
 
 defineOptions({
   name: 'PreviewEffect'
@@ -107,9 +107,9 @@ const playPag = async (url: string) => {
 defineExpose({ destroyPag })
 
 onMounted(() => {
-  if (ext.value === EffectsExtEnum.SVGA) {
+  if (ext.value === EFFECT_EXT.SVGA) {
     initSvgaplayer()
-  } else if (ext.value === EffectsExtEnum.PAG) {
+  } else if (ext.value === EFFECT_EXT.PAG) {
     playPag(props.src)
   }
 })
@@ -126,13 +126,13 @@ onUnmounted(() => {
   >
     <div class="w-28 h-28">
       <div
-        v-if="ext === EffectsExtEnum.SVGA"
+        v-if="ext === EFFECT_EXT.SVGA"
         ref="svgaPlayer"
         class="w-full h-28"
       />
 
       <div
-        v-else-if="ext === EffectsExtEnum.MP4"
+        v-else-if="ext === EFFECT_EXT.MP4"
         class="w-full h-full flex items-center justify-center bg-black"
       >
         <video
@@ -146,7 +146,7 @@ onUnmounted(() => {
       </div>
 
       <canvas
-        v-if="ext === EffectsExtEnum.PAG"
+        v-if="ext === EFFECT_EXT.PAG"
         ref="pagView"
         class="w-full h-28"
       />

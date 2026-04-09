@@ -56,6 +56,7 @@ watch(
           message(res.message, { type: 'warning' })
         }
       } catch (error) {
+        console.error(error)
         productIdList.value = []
         message(t('tips.searchFailed'), { type: 'error' })
       }
@@ -134,6 +135,7 @@ const handleDownloadTpl = async () => {
       message(res.message, { type: 'error' })
     }
   } catch (error) {
+    console.error(error)
     message(t('tips.operateFailed'), { type: 'error' })
   }
 }
@@ -195,7 +197,7 @@ const handleDownload = async () => {
   const params = searchForm.value
 
   downloadListFile(params)
-    .catch(err => {
+    .catch(_err => {
       message(t('anchorManage.pkList.downloadFailed'), { type: 'error' })
     })
     .finally(() => {

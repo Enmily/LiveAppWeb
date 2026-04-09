@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import type {
-  ApproveSuperParams,
-  Emits,
-  FormData,
-  Props
-} from '@/types/anchor/ultimateViewList'
+import type { Emits, FormData, Props } from '@/types/anchor/ultimateViewList'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import type { FormInstance } from 'element-plus'
 import { approveSuper } from '@/api/anchorManage/ultimateViewList'
@@ -178,7 +173,7 @@ const handleOk = async () => {
 }
 
 // 视频错误处理
-const handleVideoError = (event: Event) => {
+const handleVideoError = (_event: Event) => {
   message(t('anchor.ultimateViewList.videoPlayFailed'), { type: 'error' })
 }
 

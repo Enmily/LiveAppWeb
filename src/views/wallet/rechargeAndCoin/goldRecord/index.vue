@@ -113,118 +113,91 @@ const handleUploadError = error => {
   uploadLoading.value = false
   message(error.message, { type: 'error' })
 }
-
-const jumpToGoldMerchant = () => {
-  const jumpUrl = window.location.host.includes('test')
-    ? 'https://zbhtml.test.4dim.ai/#/live/goldBatchRecord'
-    : 'https://4dimadmin.kitichat.com/#/live/goldBatchRecord'
-
-  window.open(jumpUrl)
-}
 </script>
 
 <template>
   <div>
     <el-card>
-      <el-alert
-        class="mt-2"
-        type="warning"
-        :title="t('wallet.goldRecord.operateTips')"
+      <PlusSearch
+        v-model="searchForm"
+        :columns="getSearchColumns()"
+        :rules="rules"
+        need-validate
+        :hasUnfold="false"
+        :hasErrorTip="false"
+        label-width="auto"
+        label-position="right"
+        @keydown.enter="onSearch"
+        @search="onSearch"
+        @reset="handleReset"
       />
-
-      <CustomButton
-        style="margin-top: 10px"
-        scene="toolbar"
-        type="primary"
-        @click="jumpToGoldMerchant"
-      >
-        {{ t('wallet.goldRecord.jumpToGoldMerchant') }}
-      </CustomButton>
     </el-card>
 
-    <!-- <div>
-      <el-card>
-        <PlusSearch
-          v-model="searchForm"
-          :columns="getSearchColumns()"
-          :rules="rules"
-          need-validate
-          :hasUnfold="false"
-          :hasErrorTip="false"
-          label-width="auto"
-          label-position="right"
-          @keydown.enter="onSearch"
-          @search="onSearch"
-          @reset="handleReset"
-        />
-      </el-card>
+    <el-card class="mt-2">
+      <PureTableBar
+        :title="t('menus.goldRecord')"
+        :columns="getTableColumns()"
+        @refresh="onSearch"
+      >
+        <template #buttons>
+          <el-upload
+            ref="uploadRef"
+            accept=".xlsx, .xls"
+            action="/kiti-newadmin/zhongben-admin/goldBatchRecord/goldBatchRecord/importExcel"
+            :headers="tokenHeader"
+            :limit="1"
+            :before-upload="handleUploadBefore"
+            :on-success="handleUploadSuccess"
+            :on-error="handleUploadError"
+            :show-file-list="false"
+          >
+            <template #trigger>
+              <CustomButton
+                preset="import"
+                :loading="uploadLoading"
+              />
+            </template>
+          </el-upload>
+        </template>
 
-      <el-card class="mt-2">
-        <PureTableBar
-          :title="t('menus.goldRecord')"
-          :columns="getTableColumns()"
-          @refresh="onSearch"
-        >
-          <template #buttons>
-            <el-upload
-              ref="uploadRef"
-              accept=".xlsx, .xls"
-              action="/kiti-newadmin/zhongben-admin/goldBatchRecord/goldBatchRecord/importExcel"
-              :headers="tokenHeader"
-              :limit="1"
-              :before-upload="handleUploadBefore"
-              :on-success="handleUploadSuccess"
-              :on-error="handleUploadError"
-              :show-file-list="false"
-            >
-              <template #trigger>
-                <CustomButton
-                  preset="import"
-                  :loading="uploadLoading"
-                />
-              </template>
-            </el-upload>
-          </template>
+        <template #default="{ size, dynamicColumns }">
+          <PureTable
+            ref="tableRef"
+            border
+            :header-cell-style="headerCellStyle"
+            row-key="id"
+            align-whole="center"
+            :data="tableData"
+            :size="size"
+            :columns="dynamicColumns"
+            :pagination="pagination"
+            :loading="loading"
+            :loading-config="loadingConfig"
+            @page-current-change="onPageCurrentChange"
+            @page-size-change="onPageSizeChange"
+          >
+            <template #operation="{ row }">
+              <span v-if="[2, 3, 4].includes(row.status)"> - </span>
 
-          <template #default="{ size, dynamicColumns }">
-            <PureTable
-              ref="tableRef"
-              border
-              :header-cell-style="headerCellStyle"
-              row-key="id"
-              align-whole="center"
-              :data="tableData"
-              :size="size"
-              :columns="dynamicColumns"
-              :pagination="pagination"
-              :loading="loading"
-              :loading-config="loadingConfig"
-              @page-current-change="onPageCurrentChange"
-              @page-size-change="onPageSizeChange"
-            >
-              <template #operation="{ row }">
-                <span v-if="[2, 3, 4].includes(row.status)"> - </span>
-
-                <el-popconfirm
-                  v-else
-                  :title="`${t('wallet.goldRecord.stopConfirm')}?`"
-                  placement="top"
-                  @confirm="handleActivate(row)"
-                >
-                  <template #reference>
-                    <CustomButton
-                      link
-                      type="primary"
-                    >
-                      {{ t('goldRecord.stop') }}
-                    </CustomButton>
-                  </template>
-                </el-popconfirm>
-              </template>
-            </PureTable>
-          </template>
-        </PureTableBar>
-      </el-card>
-    </div> -->
+              <el-popconfirm
+                v-else
+                :title="`${t('wallet.goldRecord.stopConfirm')}?`"
+                placement="top"
+                @confirm="handleActivate(row)"
+              >
+                <template #reference>
+                  <CustomButton
+                    link
+                    type="primary"
+                  >
+                    {{ t('goldRecord.stop') }}
+                  </CustomButton>
+                </template>
+              </el-popconfirm>
+            </template>
+          </PureTable>
+        </template>
+      </PureTableBar>
+    </el-card>
   </div>
 </template>

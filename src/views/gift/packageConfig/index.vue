@@ -1,13 +1,15 @@
 <script lang="ts" setup>
 import type { LoadingConfig, PaginationProps } from '@pureadmin/table'
-import { addPackageGift, getList } from '@/api/gift/packageConfig'
+
+import { FilterParams, GiftPackageConfig } from './type'
 import { buildColumns, buildSearchColumns } from './config'
 import { computed, onMounted, reactive, ref } from 'vue'
+
+import { getList } from '@/api/gift/packageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useI18n } from 'vue-i18n'
 
-import { FilterParams, GiftPackageConfig } from './type'
 import PackageGiftModal from './components/PackageGiftModal.vue'
 
 defineOptions({

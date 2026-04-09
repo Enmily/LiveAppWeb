@@ -43,7 +43,7 @@ const {
 // 币种列表数据
 const currencyList = ref<Array<{ id: string; name: string }>>([])
 // 上线区域列表数据
-const onlineRegionList = ref<Array<{ id: number; name: string }>>([])
+const _onlineRegionList = ref<Array<{ id: number; name: string }>>([])
 // 导出确认 loading
 const exportConfirmLoading = ref(false)
 
@@ -381,7 +381,7 @@ const parseCurrencyData = (currencyString: string) => {
   return currencyString
     .split(',')
     .map(item => {
-      const [name, id] = item.trim().split('-')
+      const [_name, id] = item.trim().split('-')
 
       return { id: id || '', name: item || '' }
     })
@@ -395,6 +395,7 @@ const handleExport = () => {
 
   downloadFile(params)
     .catch(err => {
+      console.error(err)
       message(t('payChannelManage.pricing.message.exportError'), {
         type: 'error'
       })

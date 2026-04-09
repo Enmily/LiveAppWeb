@@ -415,6 +415,7 @@ menus:
   whiteBlackList: 黑白名单管理
   withdrawAndPoint: 提现 & 积分管理
   withdrawalAudit: 提现审核
+  withdrawChannelUsdRate: 提现渠道 USD 汇率
   withdrawalRecord: 主播工会渠道提现记录
 operation:
   failed: 操作失败

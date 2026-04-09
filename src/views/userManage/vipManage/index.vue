@@ -6,16 +6,14 @@ import {
   getUnionList,
   getVipUserList
 } from '@/api/userManage/vipManage'
-import type { PaginationProps } from '@pureadmin/table'
-import { getPageConfig } from './pageConfig'
-
-import { message } from '@/utils/message'
-import { useTable } from '@/hooks/useTable'
-
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import EditVipModal from './components/EditVipModal.vue'
 import HistoryFormDrawer from '@/views/userManage/vipManage/components/HistoryFormDrawer.vue'
+import type { PaginationProps } from '@pureadmin/table'
+import { getPageConfig } from './pageConfig'
+import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
+import { useTable } from '@/hooks/useTable'
 
 defineOptions({
   name: 'VipManage'
@@ -28,7 +26,6 @@ const unionList = ref<Array<{ id: number; name: string }>>([])
 
 // 导出相关状态
 const exportConfirmLoading = ref(false)
-const selectedRowKeys = ref<string[]>([])
 
 // 搜索表单初始值
 const initialSearchForm: VipManageSearchParams = {
@@ -131,6 +128,7 @@ const handleExport = async () => {
 
   downloadFile(params)
     .catch(err => {
+      console.error(err)
       message(t('vipManage.messages.downloadFailed'), { type: 'error' })
     })
     .finally(() => {

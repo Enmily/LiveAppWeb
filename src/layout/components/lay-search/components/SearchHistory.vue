@@ -7,21 +7,19 @@ import Sortable from 'sortablejs'
 import { useEpThemeStoreHook } from '@/store/modules/epTheme'
 import { useI18n } from 'vue-i18n'
 
-interface Emits {
-  (e: 'update:value', val: string): void
-  (e: 'enter'): void
-  (e: 'collect', val: optionsItem): void
-  (e: 'delete', val: optionsItem): void
-  (e: 'drag', val: dragItem): void
-}
-
 const historyRef = ref()
 const innerHeight = ref()
 /** 判断是否停止鼠标移入事件处理 */
 const stopMouseEvent = ref(false)
 
 const { t } = useI18n()
-const emit = defineEmits<Emits>()
+const emit = defineEmits<{
+  'update:value': [val: string]
+  enter: []
+  collect: [val: optionsItem]
+  delete: [val: optionsItem]
+  drag: [val: dragItem]
+}>()
 const instance = getCurrentInstance()!
 const props = withDefaults(defineProps<Props>(), {})
 

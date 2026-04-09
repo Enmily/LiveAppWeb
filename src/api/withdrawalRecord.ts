@@ -11,28 +11,52 @@ import { Method, RequestBodyType, ResponseBodyType, RequestConfig, RequestFuncti
 import request from '../utils/http/request'
 
 // makeRequest
-function makeRequestRequired<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestRequired<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequestOptional<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestOptional<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData?: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequest<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(requestConfig: TRequestConfig) {
-  const optional = makeRequestOptional<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  const required = makeRequestRequired<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  return (requestConfig.requestDataOptional ? optional : required) as TRequestConfig['requestDataOptional'] extends true
+function makeRequest<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const optional = makeRequestOptional<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  const required = makeRequestRequired<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  return (
+    requestConfig.requestDataOptional ? optional : required
+  ) as TRequestConfig['requestDataOptional'] extends true
     ? typeof optional
     : typeof required
 }
@@ -41,10 +65,16 @@ function makeRequest<TReqeustData, TResponseData, TRequestConfig extends Request
 export type Request<
   TReqeustData,
   TRequestConfig extends RequestConfig,
-  TRequestResult,
+  TRequestResult
 > = (TRequestConfig['requestDataOptional'] extends true
-  ? (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult
-  : (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult) & {
+  ? (
+      requestData?: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult
+  : (
+      requestData: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult) & {
   requestConfig: TRequestConfig
 }
 
@@ -245,20 +275,21 @@ type PostWithdrawalRecordPageRequestConfig = Readonly<
  * @标签 `AdminAnchorWithdrawalToUnion`
  * @请求头 `POST /kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/page`
  */
-const postWithdrawalRecordPageRequestConfig: PostWithdrawalRecordPageRequestConfig = {
-  mockUrl: mockUrl_0_3_0_0,
-  devUrl: devUrl_0_3_0_0,
-  prodUrl: prodUrl_0_3_0_0,
-  prodPrefix: prodPrefix_0_3_0_0,
-  path: '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/page',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_3_0_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postWithdrawalRecordPageRequestConfig: PostWithdrawalRecordPageRequestConfig =
+  {
+    mockUrl: mockUrl_0_3_0_0,
+    devUrl: devUrl_0_3_0_0,
+    prodUrl: prodUrl_0_3_0_0,
+    prodPrefix: prodPrefix_0_3_0_0,
+    path: '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/page',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_3_0_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [后台分页查询-主播提现到公会长交易记录↗](https://yapi.test.4dim.ai/project/76/interface/api/5329) 的 **请求函数**
@@ -358,20 +389,21 @@ type PostWithdrawalRecordExportRequestConfig = Readonly<
  * @标签 `AdminAnchorWithdrawalToUnion`
  * @请求头 `POST /kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/export`
  */
-const postWithdrawalRecordExportRequestConfig: PostWithdrawalRecordExportRequestConfig = {
-  mockUrl: mockUrl_0_3_0_0,
-  devUrl: devUrl_0_3_0_0,
-  prodUrl: prodUrl_0_3_0_0,
-  prodPrefix: prodPrefix_0_3_0_0,
-  path: '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/export',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.raw,
-  dataKey: dataKey_0_3_0_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postWithdrawalRecordExportRequestConfig: PostWithdrawalRecordExportRequestConfig =
+  {
+    mockUrl: mockUrl_0_3_0_0,
+    devUrl: devUrl_0_3_0_0,
+    prodUrl: prodUrl_0_3_0_0,
+    prodPrefix: prodPrefix_0_3_0_0,
+    path: '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/export',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.raw,
+    dataKey: dataKey_0_3_0_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [导出-主播提现到公会长交易记录↗](https://yapi.test.4dim.ai/project/76/interface/api/5336) 的 **请求函数**
@@ -493,20 +525,21 @@ type GetWithdrawalRecordRecallPreviewRequestConfig = Readonly<
  * @标签 `AdminAnchorWithdrawalToUnion`
  * @请求头 `GET /kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview`
  */
-const getWithdrawalRecordRecallPreviewRequestConfig: GetWithdrawalRecordRecallPreviewRequestConfig = {
-  mockUrl: mockUrl_0_3_0_0,
-  devUrl: devUrl_0_3_0_0,
-  prodUrl: prodUrl_0_3_0_0,
-  prodPrefix: prodPrefix_0_3_0_0,
-  path: '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview',
-  method: Method.GET,
-  requestBodyType: RequestBodyType.query,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_3_0_0,
-  paramNames: [],
-  queryNames: ['withdrawalId'],
-  requestDataOptional: false,
-}
+const getWithdrawalRecordRecallPreviewRequestConfig: GetWithdrawalRecordRecallPreviewRequestConfig =
+  {
+    mockUrl: mockUrl_0_3_0_0,
+    devUrl: devUrl_0_3_0_0,
+    prodUrl: prodUrl_0_3_0_0,
+    prodPrefix: prodPrefix_0_3_0_0,
+    path: '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/recallPreview',
+    method: Method.GET,
+    requestBodyType: RequestBodyType.query,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_3_0_0,
+    paramNames: [],
+    queryNames: ['withdrawalId'],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [官方撤回前预览&校验（主播提现到公会长）↗](https://yapi.test.4dim.ai/project/76/interface/api/5357) 的 **请求函数**
@@ -587,20 +620,21 @@ type GetWithdrawalRecordOfficialRecallRequestConfig = Readonly<
  * @标签 `AdminAnchorWithdrawalToUnion`
  * @请求头 `GET /kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/officialRecall`
  */
-const getWithdrawalRecordOfficialRecallRequestConfig: GetWithdrawalRecordOfficialRecallRequestConfig = {
-  mockUrl: mockUrl_0_3_0_0,
-  devUrl: devUrl_0_3_0_0,
-  prodUrl: prodUrl_0_3_0_0,
-  prodPrefix: prodPrefix_0_3_0_0,
-  path: '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/officialRecall',
-  method: Method.GET,
-  requestBodyType: RequestBodyType.query,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_3_0_0,
-  paramNames: [],
-  queryNames: ['withdrawalId'],
-  requestDataOptional: false,
-}
+const getWithdrawalRecordOfficialRecallRequestConfig: GetWithdrawalRecordOfficialRecallRequestConfig =
+  {
+    mockUrl: mockUrl_0_3_0_0,
+    devUrl: devUrl_0_3_0_0,
+    prodUrl: prodUrl_0_3_0_0,
+    prodPrefix: prodPrefix_0_3_0_0,
+    path: '/kiti-newadmin/kiti-wallet/api/admin/anchorWithdrawalToUnion/officialRecall',
+    method: Method.GET,
+    requestBodyType: RequestBodyType.query,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_3_0_0,
+    paramNames: [],
+    queryNames: ['withdrawalId'],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [官方执行撤回一笔主播提现到公会长交易↗](https://yapi.test.4dim.ai/project/76/interface/api/5364) 的 **请求函数**

@@ -41,7 +41,7 @@ const rules = {
 }
 
 const props = defineProps<{
-  handleSelectUser: (params) => void
+  handleSelectUser: (_params) => void
 }>()
 
 const sexOptions = [
