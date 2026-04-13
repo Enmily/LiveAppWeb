@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import {
+  COUNTRY_FULLY_PATH_MAP,
+  COUNTRY_OPTIONS_WITHOUT_ALL
+} from '@/constants/common'
+import { ElMessageBox, type FormRules } from 'element-plus'
 import { GameAddFormData, GameEditFormData, GameListItem } from '../types'
 import { addGame, updateGame } from '@/api/game/list'
 import { computed, nextTick, ref } from 'vue'
@@ -7,9 +12,7 @@ import {
   getServiceProviderOptions,
   getStatusOptions
 } from '../columnsConfig'
-import { COUNTRY_OPTIONS } from '@/constants/common'
 import CountryCascader from '@/components/common/CountryCascader.vue'
-import type { FormRules } from 'element-plus'
 import ImageUpload from '@/components/common/ImageUpload.vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -45,6 +48,17 @@ const formData = ref<GameAddFormData | GameEditFormData>({
   countryList: null
 })
 
+// 是否折叠国家列表
+const isCollapseCountryList = ref(true)
+
+// 是否选择了ALL
+const isSelectAllCountry = computed(
+  () =>
+    !!countryGroupList.value.find(c =>
+      c?.country?.find(cc => cc && cc[cc.length - 1] === 'ALL')
+    )
+)
+
 const rules: FormRules = {
   name: [{ required: true, message: t('validator.required'), trigger: 'blur' }],
   gameId: [
@@ -62,9 +76,35 @@ const rules: FormRules = {
   ],
   type: [{ required: true, message: t('validator.required'), trigger: 'blur' }],
   countryList: [
-    { required: true, message: t('validator.required'), trigger: 'change' }
+    {
+      required: true,
+      validator: (rule, value, callback) => {
+        if (!countryGroupList?.value || countryGroupList.value?.length === 0) {
+          callback(t('validator.atLeastOneCountry'))
+          return
+        }
+        if (
+          countryGroupList.value.some(
+            c => !c || !c?.country || c.country?.length === 0
+          )
+        ) {
+          callback(t('validator.country'))
+          return
+        }
+        if (countryGroupList.value.some(c => c?.sort === undefined)) {
+          callback(t('validator.sort'))
+          return
+        }
+        callback()
+      },
+      trigger: 'change'
+    }
   ]
 }
+
+const countryGroupList = ref<
+  { country: string[][]; sort: number; key: number }[]
+>([])
 
 const resetForm = () => {
   formRef.value?.resetFields()
@@ -73,7 +113,7 @@ const resetForm = () => {
 
 // 将后端返回的最后一级值转换为完整的层级路径
 const convertCountriesToCascaderFormat = (
-  countryValues: string[]
+  countryValues: { country: string[]; sort: number }[]
 ): string[][] => {
   if (!countryValues || countryValues.length === 0) {
     return []
@@ -83,16 +123,20 @@ const convertCountriesToCascaderFormat = (
 
   countryValues.forEach(value => {
     // 如果是顶级选项（TR、OTHER、ALL），直接返回单级数组
-    if (value === 'TR' || value === 'OTHER' || value === 'ALL') {
-      result.push([value])
+    if (
+      value.country[value.country.length - 1] === 'TR' ||
+      value.country[value.country.length - 1] === 'OTHER' ||
+      value.country[value.country.length - 1] === 'ALL'
+    ) {
+      result.push(value.country)
       return
     }
 
     // 查找该值属于哪个父级
-    for (const parentOption of [...COUNTRY_OPTIONS]) {
+    for (const parentOption of [...COUNTRY_OPTIONS_WITHOUT_ALL]) {
       if (parentOption.children) {
         const childOption = parentOption.children.find(
-          child => child.value === value
+          child => child.value === value.country[value.country.length - 1]
         )
 
         if (childOption) {
@@ -132,15 +176,48 @@ const open = (modalType: 'add' | 'edit', row?: GameListItem) => {
         countries.value = convertCountriesToCascaderFormat(
           row?.countryList || []
         )
+        const list = []
+
+        row.countryList.forEach((c, index) => {
+          list.push({
+            country: c.country.map(cc => COUNTRY_FULLY_PATH_MAP[cc]),
+            sort: c.sort,
+            key: index
+          })
+        })
+
+        countryGroupList.value = list.sort((a, b) => b.sort - a.sort)
       } else {
         countries.value = []
+        countryGroupList.value = []
       }
     }
   })
 }
 
+/**
+ * 已选国家列表
+ */
+const disabledCountries = computed(() => {
+  const set = new Set<string>()
+
+  countryGroupList.value.forEach(country => {
+    if (!country.country) {
+      return
+    }
+    country.country.forEach(c => {
+      if (c && c.length > 0) {
+        set.add(c[c.length - 1])
+      }
+    })
+  })
+  return Array.from(set)
+})
+
 const close = () => {
   resetForm()
+  isCollapseCountryList.value = true
+  countryGroupList.value = []
   formData.value = {
     type: '',
     name: '',
@@ -167,6 +244,11 @@ const handleConfirm = async () => {
     console.error(e)
     return
   }
+
+  formData.value.countryList = countryGroupList.value.map(c => ({
+    country: c.country.map(c => c[c.length - 1]),
+    sort: c.sort
+  }))
 
   try {
     loading.value = true
@@ -195,6 +277,40 @@ const handleCancel = () => {
 const modalTitle = computed(() =>
   type.value === 'add' ? t('game.list.addGame') : t('game.list.editGame')
 )
+
+const handleAddCountry = () => {
+  countryGroupList.value.push({
+    country: [],
+    sort: undefined,
+    key: Date.now()
+  })
+}
+
+const handleRemoveCountry = (key: number) => {
+  const handler = () => {
+    countryGroupList.value = countryGroupList.value.filter(
+      country => country.key !== key
+    )
+  }
+
+  const countryGroup = countryGroupList.value.find(group => group.key === key)
+
+  if (countryGroup?.country?.length === 0 && countryGroup?.sort === undefined) {
+    handler()
+  } else {
+    ElMessageBox.confirm(
+      t('game.list.confirmDeleteCountry'),
+      t('common.tips'),
+      {
+        confirmButtonText: t('common.confirm'),
+        cancelButtonText: t('common.cancel'),
+        type: 'warning'
+      }
+    )
+      .then(handler)
+      .catch(() => {})
+  }
+}
 
 defineExpose({
   open,
@@ -402,28 +518,83 @@ defineExpose({
 
         <el-col :span="24">
           <el-form-item
-            :label="t('game.list.sort')"
-            prop="sort"
+            :label="`${t('game.list.country')} (${disabledCountries.length})`"
+            prop="countryList"
           >
-            <el-input-number
-              v-model="formData.sort"
-              :min="0"
-              style="width: 30%"
-            />
+            <div>
+              <div class="flex flex-col gap-2">
+                <CustomButton
+                  :disabled="isSelectAllCountry"
+                  @click="handleAddCountry"
+                >
+                  {{ t('buttons.addCountry') }}
+                </CustomButton>
+
+                <div
+                  v-for="g in isCollapseCountryList
+                    ? [...countryGroupList].toReversed().slice(0, 3)
+                    : [...countryGroupList].toReversed()"
+                  :key="g.key"
+                  class="flex items-center gap-2"
+                  :class="{
+                    disabled:
+                      isSelectAllCountry &&
+                      !g.country?.find(c => c && c[c.length - 1] === 'ALL')
+                  }"
+                >
+                  <CountryCascader
+                    v-model="g.country"
+                    show-checked-strategy="parent-when-all-selected"
+                    :disabled-countries="disabledCountries"
+                    item-style="width: 100%"
+                    :label="''"
+                    :maxTags="1"
+                    :filterable="false"
+                    show-select-all-button
+                    :options="COUNTRY_OPTIONS_WITHOUT_ALL"
+                  />
+
+                  <el-input-number
+                    v-model="g.sort"
+                    :min="0"
+                    :placeholder="t('field.sort')"
+                  />
+
+                  <CustomButton
+                    scene="suffix"
+                    @click="handleRemoveCountry(g.key)"
+                  >
+                    <IconifyIconOnline icon="ep:delete" />
+                  </CustomButton>
+                </div>
+              </div>
+
+              <div v-if="countryGroupList.length > 3">
+                <CustomButton
+                  v-if="isCollapseCountryList"
+                  type="primary"
+                  scene="operation"
+                  @click="isCollapseCountryList = false"
+                >
+                  {{
+                    t('game.list.expandCountry', {
+                      count: countryGroupList.length - 3
+                    })
+                  }}{{ t('buttons.expand') }}
+                </CustomButton>
+
+                <CustomButton
+                  v-else
+                  type="primary"
+                  scene="operation"
+                  @click="isCollapseCountryList = true"
+                >
+                  {{ t('buttons.collapse') }}
+                </CustomButton>
+              </div>
+            </div>
           </el-form-item>
         </el-col>
-
-        <el-form-item
-          :label="t('game.list.country')"
-          prop="countryList"
-        >
-          <CountryCascader
-            v-model="countries"
-            item-style="width: 100%"
-            :label="''"
-            @change="(val: string[]) => (formData.countryList = val)"
-          />
-        </el-form-item>
       </el-row>
     </el-form>
 
@@ -442,3 +613,9 @@ defineExpose({
     </template>
   </el-dialog>
 </template>
+<style lang="scss" scoped>
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+</style>

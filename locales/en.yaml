@@ -6,6 +6,7 @@ app:
   welcome: Welcome To
 buttons:
   add: Add
+  addCountry: Add Country
   audit: Audit
   backTop: BackTop
   batchAdd: Batch Add
@@ -25,6 +26,7 @@ buttons:
   closeOtherTabs: Close OtherTabs
   closeRightTabs: Close RightTabs
   closeText: Close
+  collapse: Collapse
   confirm: Confirm
   contentExitFullScreen: Content ExitFullScreen
   contentFullScreen: Content FullScreen
@@ -33,6 +35,7 @@ buttons:
   disabledBatch: Batch Disable
   downloadTemplate: Download template
   edit: Edit
+  expand: Expand
   export: Export
   import: Import
   login: Login
@@ -45,6 +48,7 @@ buttons:
   refreshCache: Refresh cache
   reload: Reload
   search: Search
+  selectAll: Select All
   submit: Submit
   switch: Switch
   unbind: Unbind
@@ -102,6 +106,7 @@ common:
   payType: Pay Type
   permissions: Permissions
   pleaseInput: Please Input
+  preview: Preview
   price: Price
   rechargeNum: Recharge Num
   region: Region
@@ -166,10 +171,15 @@ field:
   role: Role
   roleKey: Role Key
   roleName: Role Name
+  sort: Sort
   sorting: Sorting
   username: Username
 filename:
   dictList: List of Data Dictionary
+game:
+  list:
+    confirmDeleteCountry: Are you sure you want to delete this item?
+    expandCountry: '{count} item(s) are expanded,'
 gift:
   luckyGiftConfig:
     addRow: Add Row
@@ -413,8 +423,8 @@ menus:
   washTradingRatio: Wash Trading Ratio
   whiteBlackList: White/Black List Management
   withdrawAndPoint: Withdrawal & Points
-  withdrawalAudit: Withdrawal Audit
   withdrawChannelUsdRate: Withdraw channel USD rates
+  withdrawalAudit: Withdrawal Audit
   withdrawalRecord: Withdrawal Records
 operation:
   failed: Operation failed
@@ -458,7 +468,6 @@ panel:
 permissions:
   menu: Menu Permissions
 placeholder:
-  newIdNum: Please enter New ID
   description: Please enter description
   descriptionEn: Please enter description(EN)
   descriptionTr: Please enter description(TR)
@@ -481,10 +490,12 @@ placeholder:
   name: Please input name
   nameEn: Please input name(TR)
   nameTr: Please input name(TR)
+  newIdNum: Please enter New ID
   searchMenu: Search Menu (Support Phonetic Search)
   selectAttributeType: Please select attribute type
   selectGiftPckType: Please select gift package type
   selectListCategory: Please select list type
+  sort: Please enter sort value
   sortOrderTip: Value smaller the closer the front, support decimal
   status: Status
   uploadGiftIcon: Please upload gift icon
@@ -613,6 +624,9 @@ tips:
   uploadImageOnly: Upload Image Only!
   withdrawFailed: withdrawFailed
   withdrawSuccess: Withdraw successful
+title:
+  add: Add
+  edit: Edit
 userList:
   confirmRemoveBind: Are you sure to remove this binding?
   enterOldId: Please enter old account ID
@@ -623,10 +637,9 @@ userList:
   setGoogle: Set Google Account
   setIos: Set Apple Account
   setPhone: Set Phone Number
-title:
-  add: Add
-  edit: Edit
 validator:
+  atLeastOneCountry: At least one country is required
+  country: Please select a country
   dictCodeIsRequired: Dictionary code is required
   dictNameIsRequired: Dictionary name is required
   failed: Validate Failed!
@@ -634,6 +647,7 @@ validator:
   onlyNumber: Numbers only, please.
   pleaseSelectCountry: Please select a country
   required: Required
+  sort: Please enter sort value
 white:
   table:
     operation: Operation
