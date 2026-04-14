@@ -1,5 +1,6 @@
 import type {
   IAddDomainToUserParams,
+  IDomainCatalog,
   ModesItem,
   NewUserListSearchParams,
   NewUserListTableRow,
@@ -146,13 +147,16 @@ export const addExemptionTimes = (data: object) =>
  * @returns 域名配置列表
  */
 export const domainCatalogList = () =>
-  http.request<ApiBaseResponse<string[]>>('get', '/api/auth/domain/catalog')
+  http.request<ApiBaseResponse<IDomainCatalog[]>>(
+    'get',
+    '/api/auth/domain/catalog'
+  )
 
 /**
  * 指定用户已配置的域名覆盖列表（有序）
  */
 export const userEntries = (userId: string) =>
-  http.request<ApiBaseResponse<string[]>>(
+  http.request<ApiBaseResponse<IDomainCatalog[]>>(
     'get',
     '/api/auth/domain/userEntries',
     { params: { userId } }

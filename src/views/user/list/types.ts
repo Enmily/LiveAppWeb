@@ -272,7 +272,12 @@ export interface UserDetailColumn {
   computed?: boolean
 }
 
+export interface IDomainCatalog {
+  initDomain: string
+  domains: string[]
+}
+
 export interface IAddDomainToUserParams {
   userId: string
-  domains: string[]
+  domainConfigs: IDomainCatalog[]
 }

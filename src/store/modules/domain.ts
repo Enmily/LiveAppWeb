@@ -1,10 +1,12 @@
 import { defineStore } from 'pinia'
 import { domainCatalogList } from '@/api/userList'
+
+import type { IDomainCatalog } from '@/views/user/list/types'
 import { store } from '../utils'
 
 export const useDomainStore = defineStore('app-domain', {
   state: () => ({
-    catalog: [] as string[],
+    catalog: [] as IDomainCatalog[],
     isFetched: false
   }),
   actions: {
