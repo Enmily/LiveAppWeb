@@ -25,7 +25,6 @@ const props = withDefaults(
         | 'footer' // 弹窗/抽屉底部
         | 'dropdown' // 下拉菜单
         | 'toolbar' // 工具栏
-        | 'panel' // 面板
         | 'inline' // 内联
     } & ButtonProps
   >(),

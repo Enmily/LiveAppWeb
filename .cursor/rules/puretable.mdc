@@ -1,0 +1,42 @@
+---
+description: PureTable + PureTableBar — list table wiring in views
+globs: "src/views/**/*.vue,src/views/**/*.ts"
+alwaysApply: false
+---
+
+# PureTable (`@pureadmin/table`)
+
+- Registered globally: use `<PureTable>` without importing. Types: `import type { TableColumns, PaginationProps, ... } from '@pureadmin/table'`.
+- Semantics follow Element Plus `el-table` / column docs; extra fields (`slot`, `hide`, `cellRenderer`, `headerRenderer`, `children`, …) are pure-admin extensions — see typings in `node_modules/@pureadmin/table/dist/`.
+
+## Standard layout
+
+Wrap with `PureTableBar` (`src/components/RePureTableBar`). Pass `columns` from the bar slot when columns are dynamic. Full example: `src/views/platform/whiteBlackList/components/BsnCfgList.vue`.
+
+```vue
+<PureTableBar :columns="getTableColumns()" @refresh="onSearch">
+  <template #default="{ size, dynamicColumns }">
+    <PureTable
+      row-key="id"
+      border
+      :data="tableData"
+      :size="size"
+      :columns="dynamicColumns"
+      :pagination="pagination"
+      :loading="loading"
+      :loading-config="loadingConfig"
+      :header-cell-style="headerCellStyle"
+      align-whole="center"
+      @page-current-change="onPageCurrentChange"
+      @page-size-change="onPageSizeChange"
+    />
+  </template>
+</PureTableBar>
+```
+
+Use `@/hooks/useTable` for `tableData`, `loading`, `pagination`, and page handlers when listing data. Keep `currentPage`, `pageSize`, and `total` in sync with the API.
+
+## Do not
+
+- Re-import `PureTable` if it is already global (`main.ts` / `types/global-components.d.ts`).
+- Omit `row-key` when using `type: 'selection'` with `reserveSelection` or tree rows.

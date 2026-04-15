@@ -1,0 +1,27 @@
+---
+description: Vue / TSX SFC structure, emits/props, template hygiene
+globs: "**/*.vue,**/*.tsx"
+alwaysApply: false
+---
+
+# Vue / TSX
+
+## Block order
+
+`<script setup lang="ts">` → `<template>` → `<style scoped lang="scss">` (style only if needed).
+
+## `defineEmits` / `defineProps`
+
+```ts
+const emit = defineEmits<{ eventName: [param: ParamType] }>()
+const props = defineProps<{ propName: PropType }>()
+```
+
+## Computed
+
+If the template repeats the same derived expression, use a `computed`.
+
+## Template
+
+- Keep `{{ }}` on its own lines or in a single line; avoid broken multi-line mustaches inside one tag.
+- Use `@click="handler"` — not `@click="() => handler"` when the handler is already a function reference.
