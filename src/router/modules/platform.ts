@@ -17,6 +17,15 @@ export default {
         title: $t('menus.whiteBlackList'),
         i18nModule: 'whiteBlackList'
       }
+    },
+    {
+      path: '/platform/bigRWhitelist',
+      name: 'BigRWhitelist',
+      component: () => import('@/views/platform/bigRWhitelist/index.vue'),
+      meta: {
+        title: $t('menus.bigRWhitelist'),
+        i18nModule: 'bigRWhitelist'
+      }
     }
   ]
 } satisfies RouteConfigsTable
