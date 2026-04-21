@@ -45,7 +45,7 @@ export interface EditBeautyParamsType {
   fileIconList?: UploadUserFile[]
   resourceType?: string
   tagId?: string
-  tagOptions?: Record<string, unknown>[]
+  tagOptions?: Record<string, string>[]
   platform?: string
   keyValue?: string
   path?: string

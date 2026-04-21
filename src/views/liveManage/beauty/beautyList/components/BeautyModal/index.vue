@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { Connection, SetUp, Setting, Upload } from '@element-plus/icons-vue'
 import type { UploadInstance, UploadRawFile } from 'element-plus'
-import { addBeautyApi, editBeautyApi, getSelectTag } from '@/api/liveManage/beautyList'
+import {
+  addBeautyApi,
+  editBeautyApi,
+  getSelectTag
+} from '@/api/liveManage/beautyList'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { getFileName, getTokenFromCookies } from './utils'
 import { EditBeautyParamsType } from '../../types'
@@ -122,6 +126,8 @@ const handleTypeChange = val => {
 // 重置表单
 const resetForm = () => {
   try {
+    const langs = ['en', 'tr', 'ar', 'ru'] as const
+
     // 重置表单字段
     formRef.value?.resetFields()
 
@@ -141,9 +147,9 @@ const resetForm = () => {
 
     // 特别处理 resourceId
     formFields.resourceId = null
-
-    ;(['en', 'tr', 'ar', 'ru'] as const).forEach(lang => {
+    langs.forEach(lang => {
       const fs = formFields as Record<string, string>
+
       fs[langField('tab', lang)] = ''
       fs[langField('resource', lang)] = ''
     })
@@ -317,9 +323,11 @@ const formRules = computed(() => {
   const rules: any = {}
 
   const fs = formFields as Record<string, string | undefined>
+
   langList.value.forEach(item => {
     const tabKey = langField('tab', item.value)
     const resourceKey = langField('resource', item.value)
+
     rules[tabKey] = [
       {
         required: true,
@@ -707,9 +715,9 @@ defineExpose({ addBeauty, editBeauty })
                 :on-remove="file => handleRemoveIcon(file, 'material')"
               >
                 <template #trigger>
-                  <el-button>
+                  <CustomButton scene="toolbar">
                     {{ t('beautyList.btns.uploadMaterial') }}
-                  </el-button>
+                  </CustomButton>
                 </template>
               </el-upload>
             </el-form-item>
@@ -732,9 +740,9 @@ defineExpose({ addBeauty, editBeauty })
                 :on-remove="file => handleRemoveIcon(file, 'icon')"
               >
                 <template #trigger>
-                  <el-button>
+                  <CustomButton scene="toolbar">
                     {{ t('beautyList.btns.uploadIcon') }}
-                  </el-button>
+                  </CustomButton>
                 </template>
               </el-upload>
             </el-form-item>
