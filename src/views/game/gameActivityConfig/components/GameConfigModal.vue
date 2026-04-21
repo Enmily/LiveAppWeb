@@ -17,7 +17,7 @@ import {
   fetchGameTree,
   saveActivityApi
 } from '@/api/game/gameActivityConfig'
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import GameRuleItem from './GameRuleItem.vue'
 
 import type { FormRules } from 'element-plus'
@@ -43,6 +43,27 @@ const rowData = ref<GameConfigListItem>()
 const slotList = ref<GameActivitySlotItem[]>([])
 const gameRefs = ref<GameRuleItemExpose[]>([])
 
+// 超过该数量时启用折叠/展开功能
+const DEFAULT_VISIBLE_COUNT = 3
+const isExpanded = ref(false)
+// sticky 位：一旦展开或提交过就保持全量挂载，避免反复折叠/展开重新挂载带来的卡顿
+const hasEverExpanded = ref(false)
+const shouldShowToggle = computed(
+  () => slotList.value.length > DEFAULT_VISIBLE_COUNT
+)
+const hiddenCount = computed(() =>
+  Math.max(0, slotList.value.length - DEFAULT_VISIBLE_COUNT)
+)
+
+const toggleExpand = async () => {
+  // 首次展开需要先挂载剩余项，等下一 tick 渲染完再切换可见状态
+  if (!isExpanded.value && !hasEverExpanded.value) {
+    hasEverExpanded.value = true
+    await nextTick()
+  }
+  isExpanded.value = !isExpanded.value
+}
+
 type FormModel = {
   id?: number
   region: string
@@ -62,7 +83,7 @@ const rules: FormRules = {
 }
 
 const addGame = () => {
-  slotList.value.push({})
+  slotList.value.unshift({})
 }
 
 const removeGame = (index: number) => {
@@ -72,6 +93,8 @@ const removeGame = (index: number) => {
 const resetForm = () => {
   slotList.value = []
   gameRefs.value = []
+  isExpanded.value = false
+  hasEverExpanded.value = false
   formRef.value?.resetFields()
 }
 
@@ -93,6 +116,9 @@ const open = async (
 ) => {
   visible.value = true
   type.value = modalType
+  // 每次打开弹窗都默认折叠，避免外部生命周期漏掉重置
+  isExpanded.value = false
+  hasEverExpanded.value = false
   if (modalType === 'add') {
     slotList.value = []
     gameRefs.value = []
@@ -149,6 +175,12 @@ const close = () => {
 
 const handleConfirm = async () => {
   loading.value = true
+
+  // 确保所有 GameRuleItem 已挂载，以便遍历 ref 完整校验
+  if (!hasEverExpanded.value) {
+    hasEverExpanded.value = true
+    await nextTick()
+  }
 
   try {
     await formRef.value.validate()
@@ -343,10 +375,12 @@ defineExpose({
       <template v-if="type === 'edit' || type === 'view'">
         <div
           v-for="(_game, idx) in slotList"
+          v-show="isExpanded || idx < DEFAULT_VISIBLE_COUNT"
           :key="idx"
           class="mt-2"
         >
           <GameRuleItem
+            v-if="hasEverExpanded || idx < DEFAULT_VISIBLE_COUNT"
             ref="gameRefs"
             v-model="slotList[idx]"
             :disabled="type === 'view'"
@@ -355,6 +389,25 @@ defineExpose({
             :game-options="gameTreeList"
             @remove="removeGame(idx)"
           />
+        </div>
+
+        <div
+          v-if="shouldShowToggle"
+          class="mt-2 flex justify-center"
+        >
+          <CustomButton
+            scene="inline"
+            type="primary"
+            @click="toggleExpand"
+          >
+            {{
+              isExpanded
+                ? t('buttons.collapse')
+                : t('gameActivityConfig.expandRemaining', {
+                    count: hiddenCount
+                  })
+            }}
+          </CustomButton>
         </div>
       </template>
 
