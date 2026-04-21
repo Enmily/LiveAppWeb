@@ -15,7 +15,7 @@ export const getPageConfig = billTypeList => {
 
   const searchColumns: SearchColumns = [
     {
-      label: t('common.memberID'),
+      label: t('common.userId'),
       prop: 'idNum'
     },
     {
@@ -69,7 +69,7 @@ export const getPageConfig = billTypeList => {
       fixed: 'left'
     },
     {
-      label: t('common.memberID'),
+      label: t('common.userId'),
       prop: 'idNum',
       minWidth: 100
     },

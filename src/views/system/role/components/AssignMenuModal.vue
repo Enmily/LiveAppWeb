@@ -114,7 +114,7 @@ defineExpose({
     <div class="w-full mt-2 px-2 pb-2 bg-bg_color ml-2 overflow-auto">
       <el-input
         v-model="treeSearchValue"
-        placeholder="请输入菜单进行搜索"
+        :placeholder="t('system.menu.searchPlaceholder')"
         class="mb-1"
         clearable
         @input="onQueryChanged"
@@ -128,12 +128,12 @@ defineExpose({
 
         <el-checkbox
           v-model="isSelectAll"
-          label="全选/全不选"
+          :label="t('system.role.selectAll')"
         />
 
         <el-checkbox
           v-model="isLinkage"
-          label="父子联动"
+          :label="t('system.role.linkage')"
         />
       </div>
 
@@ -153,15 +153,17 @@ defineExpose({
     </div>
 
     <template #footer>
-      <el-button @click="visible = false">{{ t('buttons.close') }}</el-button>
+      <CustomButton @click="visible = false">{{
+        t('buttons.close')
+      }}</CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :loading="loading"
         @click="submit"
       >
         {{ t('buttons.submit') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

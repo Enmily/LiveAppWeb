@@ -128,13 +128,13 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
+      <CustomButton
         type="primary"
         :loading="submitting"
         @click="submit"
       >
         {{ t('buttons.submit') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

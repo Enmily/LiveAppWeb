@@ -171,7 +171,7 @@ defineExpose({
         <el-input
           v-model="form.configName"
           class="app-config-modal-form-config-name"
-          maxlength="30"
+          maxlength="40"
           placeholder="请输入配置名"
           show-word-limit
           :disabled="disabled"
@@ -236,19 +236,15 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="isShow = false"
-      >
-        关闭
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="handleSubmit"
-      >
-        提交
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

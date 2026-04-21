@@ -1,4 +1,4 @@
-import { COUNTRY_OPTIONS } from '@/constants/common'
+import { COUNTRY_OPTIONS, RegionEnum } from '@/constants/common'
 
 /**
  * 根据国家码获取区域码
@@ -16,6 +16,10 @@ export const getAreaCodeByCountryCode = (countryCode: string): string => {
       for (const country of area.children) {
         if (country.value === countryCode) {
           // 子级选项，返回父级区域码
+          if (area.value === 'RUS') {
+            // 俄罗斯特殊处理，返回 RU 区域码
+            return RegionEnum.RU
+          }
           return area.value
         }
       }
@@ -48,6 +52,11 @@ export const buildCountrySelectionPaths = (
         return [areaCode, countryCode]
       }
 
+      // 如果是俄区，返回 [RU, countryCode]
+      if ([RegionEnum.RU, 'RUS'].includes(areaCode)) {
+        return ['RUS', countryCode]
+      }
+
       // 土耳其、其他等顶级选项直接返回国家代码
       return [countryCode]
     })
@@ -70,6 +79,12 @@ export const buildSingleCountrySelectionPath = (
   if (areaCode === 'ME') {
     return [['ME', countryCode]]
   }
+
+  // 如果是俄区，返回 [RU, countryCode]
+  if ([RegionEnum.RU, 'RUS'].includes(areaCode)) {
+    return [['RUS', countryCode]]
+  }
+
   // 其他顶级选项直接返回国家代码
   return [[countryCode]]
 }

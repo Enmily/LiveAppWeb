@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatToken, getToken } from '@/utils/auth'
 import UploadPlaceholder from './UploadPlaceholder.vue'
 import type { UploadProps } from 'element-plus'
 import { message } from '@/utils/message'
@@ -21,12 +22,15 @@ const props = withDefaults(
     accept?: string
   }>(),
   {
-    action: '/kiti-newadmin/zhongben-admin/sys/common/uploadAli',
+    action: '/kiti-newadmin/api/admin/file/upload/v2',
     label: t('buttons.uploadImage'),
+    headers: () => ({
+      Authorization: formatToken(getToken().token || '')
+    }),
     itemClass: '',
     prop: '',
     required: false,
-    data: () => ({ biz: 'temp' }),
+    data: () => ({ type: 'common' }),
     beforeUpload: undefined,
     accept: 'image/*'
   }
@@ -46,7 +50,7 @@ const defaultBeforeUpload: UploadProps['beforeUpload'] = file => {
 const beforeUpload = props.beforeUpload || defaultBeforeUpload
 
 const onUploadSuccess = (res: any) => {
-  img.value = res.message
+  img.value = res.result?.url || ''
 }
 </script>
 

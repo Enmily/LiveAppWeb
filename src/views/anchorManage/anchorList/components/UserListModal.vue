@@ -61,7 +61,7 @@ const searchColumns: SearchColumns = [
     prop: 'nickname'
   },
   {
-    label: t('common.memberID'),
+    label: t('common.userId'),
     prop: 'idNum'
   },
   {
@@ -80,7 +80,7 @@ const columns = [
     fixed: 'left'
   },
   {
-    label: t('common.memberID'),
+    label: t('common.userId'),
     prop: 'idNum'
   },
   {
@@ -189,19 +189,15 @@ defineExpose({ open })
     </el-card>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="handleClose"
-      >
-        {{ t('buttons.close') }}
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="handleOk"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

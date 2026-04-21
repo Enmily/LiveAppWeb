@@ -175,17 +175,26 @@ watch(
         class="required-field"
       >
         <el-space>
-          <el-button @click="handleExportMenu('export')">
+          <CustomButton
+            scene="toolbar"
+            @click="handleExportMenu('export')"
+          >
             {{ t('gameActivityConfig.exportMenu') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button @click="handleExportMenu('tpl')">
+          <CustomButton
+            scene="toolbar"
+            @click="handleExportMenu('tpl')"
+          >
             {{ t('gameActivityConfig.downloadTemplate') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button @click="handleTeamOperation">
+          <CustomButton
+            scene="toolbar"
+            @click="handleTeamOperation"
+          >
             {{ t('gameActivityConfig.teamOperation') }}
-          </el-button>
+          </CustomButton>
         </el-space>
 
         <PureTable

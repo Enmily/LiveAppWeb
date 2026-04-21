@@ -128,13 +128,11 @@ const handleWithdraw = async (data: { orderId: string }) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
             class="toolbar-button-export"
-            type="primary"
+            preset="export"
             @click="onExport"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -162,13 +160,13 @@ const handleWithdraw = async (data: { orderId: string }) => {
                 @confirm="handleWithdraw({ orderId: row.orderId })"
               >
                 <template #reference>
-                  <el-button
+                  <CustomButton
+                    scene="operation"
                     :loading="withdrawLoading"
-                    size="small"
                     type="danger"
                   >
                     {{ t('buttons.withdraw') }}
-                  </el-button>
+                  </CustomButton>
                 </template>
               </el-popconfirm>
             </template>

@@ -1,5 +1,12 @@
+import { COUNTRY_OPTIONS, REGIONS, RegionEnum } from '@/constants/common'
+
+const RUS_COUNTRY_VALUE_LIST =
+  COUNTRY_OPTIONS.find(item => item.value === 'RUS')?.children?.map(
+    x => x.value
+  ) || []
+
 const COUNTRY_VALUE_LIST = [
-  // 排除中东 ME
+  // 排除中东 ME
   'SA',
   'AE',
   'KW',
@@ -24,6 +31,7 @@ const COUNTRY_VALUE_LIST = [
   'PS',
   'IR',
   'IL',
+  ...RUS_COUNTRY_VALUE_LIST,
   'TR',
   'OTHER',
   'ALL'
@@ -31,9 +39,8 @@ const COUNTRY_VALUE_LIST = [
 
 const FILTER_LANG_OPTIONS = [
   { label: '英语 EN', value: 'EN' },
-  { label: '土耳其语 TR', value: 'TR' },
-  { label: '阿拉伯语 AR', value: 'AR' },
-  { label: '简体中文 CN', value: 'CN' }
+  ...REGIONS,
+  { label: '简体中文 CN', value: RegionEnum.CN }
 ]
 
 const GIFT_TYPE_OPTIONS = [{ label: '普通礼物', value: 0 }]

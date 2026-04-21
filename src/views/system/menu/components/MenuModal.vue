@@ -8,6 +8,7 @@ import {
 } from '../enums'
 import { addMenu, updateMenu } from '@/api/system'
 import { computed, ref, toRaw } from 'vue'
+import { ElMessageBox } from 'element-plus'
 import ReCol from '@/components/ReCol'
 import Segmented from '@/components/ReSegmented'
 import { message } from '@/utils/message'
@@ -88,6 +89,23 @@ const submit = async () => {
     return
   }
 
+  /** 'confirm' or 'cancel' */
+  const confirmOperation = await ElMessageBox.confirm(
+    isEdit.value
+      ? t('system.menu.modal.confirmEdit')
+      : t('system.menu.modal.confirmAdd'),
+    t('common.tips'),
+    {
+      confirmButtonText: t('buttons.confirm'),
+      cancelButtonText: t('buttons.cancel'),
+      type: 'warning'
+    }
+  ).catch(() => 'cancel')
+
+  if (confirmOperation !== 'confirm') {
+    return
+  }
+
   const formData = toRaw(form.value)
 
   if (!formData.parentId) {
@@ -158,7 +176,7 @@ defineExpose({ showAdd, showEdit })
       <el-row :gutter="30">
         <ReCol>
           <el-form-item
-            label="菜单类型"
+            :label="t('system.menu.type')"
             prop="menuType"
           >
             <Segmented
@@ -171,7 +189,7 @@ defineExpose({ showAdd, showEdit })
 
         <ReCol>
           <el-form-item
-            label="上级菜单"
+            :label="t('system.menu.parent')"
             prop="parentId"
           >
             <el-cascader
@@ -186,7 +204,7 @@ defineExpose({ showAdd, showEdit })
               }"
               clearable
               filterable
-              placeholder="请选择上级菜单"
+              :placeholder="t('system.menu.parentPlaceholder')"
             >
               <template #default="{ node, data }">
                 <span>{{ data.title }}</span>
@@ -208,14 +226,14 @@ defineExpose({ showAdd, showEdit })
                 content="e.g. `menus.home`"
                 placement="top"
               >
-                <span>菜单名称</span>
+                <span>{{ t('system.menu.name') }}</span>
               </el-tooltip>
             </template>
 
             <el-input
               v-model="form.title"
               clearable
-              placeholder="请输入菜单名称"
+              :placeholder="t('system.menu.namePlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -232,14 +250,14 @@ defineExpose({ showAdd, showEdit })
                 content="e.g. `Home`"
                 placement="top"
               >
-                <span>路由名称</span>
+                <span>{{ t('system.menu.routeName') }}</span>
               </el-tooltip>
             </template>
 
             <el-input
               v-model="form.name"
               clearable
-              placeholder="请输入路由名称"
+              :placeholder="t('system.menu.routeNamePlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -256,14 +274,14 @@ defineExpose({ showAdd, showEdit })
                 content="e.g. `/home`"
                 placement="top"
               >
-                <span>路由路径</span>
+                <span>{{ t('system.menu.routePath') }}</span>
               </el-tooltip>
             </template>
 
             <el-input
               v-model="form.path"
               clearable
-              placeholder="请输入路由路径"
+              :placeholder="t('system.menu.routePathPlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -280,14 +298,14 @@ defineExpose({ showAdd, showEdit })
                 content="e.g. `home/index`"
                 placement="top"
               >
-                <span>组件路径</span>
+                <span>{{ t('system.menu.componentPath') }}</span>
               </el-tooltip>
             </template>
 
             <el-input
               v-model="form.component"
               clearable
-              placeholder="请输入组件路径"
+              :placeholder="t('system.menu.componentPathPlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -297,7 +315,7 @@ defineExpose({ showAdd, showEdit })
           :xs="24"
           :sm="24"
         >
-          <el-form-item label="菜单排序">
+          <el-form-item :label="t('system.menu.sort')">
             <el-input-number
               v-model="form.menuRank"
               class="w-full!"
@@ -320,14 +338,14 @@ defineExpose({ showAdd, showEdit })
                 content="e.g. `/home`"
                 placement="top"
               >
-                <span>路由重定向</span>
+                <span>{{ t('system.menu.redirect') }}</span>
               </el-tooltip>
             </template>
 
             <el-input
               v-model="form.redirect"
               clearable
-              placeholder="请输入默认跳转地址"
+              :placeholder="t('system.menu.redirectPlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -344,7 +362,7 @@ defineExpose({ showAdd, showEdit })
                 content="e.g. `ep:lollipop` | `ri/calendar-event-line`"
                 placement="top"
               >
-                <span>菜单图标</span>
+                <span>{{ t('system.menu.icon') }}</span>
               </el-tooltip>
             </template>
 
@@ -368,14 +386,14 @@ defineExpose({ showAdd, showEdit })
                 content="e.g. `btn:export:page1 | content:area:page2`"
                 placement="top"
               >
-                <span>权限标识</span>
+                <span>{{ t('system.menu.auths') }}</span>
               </el-tooltip>
             </template>
 
             <el-input
               v-model="form.auths"
               clearable
-              placeholder="请输入权限标识"
+              :placeholder="t('system.menu.authsPlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -392,14 +410,14 @@ defineExpose({ showAdd, showEdit })
                 content="e.g. `purchaseTransfer`"
                 placement="top"
               >
-                <span>多语言内容</span>
+                <span>{{ t('system.menu.i18nModule') }}</span>
               </el-tooltip>
             </template>
 
             <el-input
               v-model="form.i18nModule"
               clearable
-              placeholder="请输入多语言内容"
+              :placeholder="t('system.menu.i18nModulePlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -410,7 +428,7 @@ defineExpose({ showAdd, showEdit })
           :xs="24"
           :sm="24"
         >
-          <el-form-item label="菜单">
+          <el-form-item :label="t('system.menu.showLink')">
             <Segmented
               :modelValue="form.showLink ? 0 : 1"
               :options="showLinkOptions"
@@ -429,7 +447,7 @@ defineExpose({ showAdd, showEdit })
           :xs="24"
           :sm="24"
         >
-          <el-form-item label="父级菜单">
+          <el-form-item :label="t('system.menu.showParent')">
             <Segmented
               :modelValue="form.showParent ? 0 : 1"
               :options="showParentOptions"
@@ -457,7 +475,7 @@ defineExpose({ showAdd, showEdit })
                 content="e.g. `12`"
                 placement="top"
               >
-                <span>metabase看板ID</span>
+                <span>{{ t('system.menu.dashboardId') }}</span>
               </el-tooltip>
             </template>
 
@@ -475,15 +493,16 @@ defineExpose({ showAdd, showEdit })
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="closeDialog">{{ t('buttons.close') }}</el-button>
+        <CustomButton
+          preset="close"
+          @click="closeDialog"
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="loading"
           @click="submit"
-        >
-          {{ t('buttons.submit') }}
-        </el-button>
+        />
       </div>
     </template>
   </el-dialog>

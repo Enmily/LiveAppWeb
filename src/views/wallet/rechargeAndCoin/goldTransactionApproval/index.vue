@@ -327,21 +327,23 @@ const searchColumns = computed(() =>
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             :loading="passAllLoading"
             @click="handleAllPass()"
           >
             {{ t('goldTransactionApproval.passAllBtn') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="danger"
             :loading="rejectAllLoading"
             @click="handleAllReject()"
           >
             {{ t('goldTransactionApproval.rejectAllBtn') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #customContent>
@@ -527,34 +529,34 @@ const searchColumns = computed(() =>
 
             <template #operation="{ row }">
               <el-button-group v-if="row.status === 0">
-                <el-button
-                  link
+                <CustomButton
+                  scene="operation"
                   type="primary"
                   :loading="passLoading"
                   @click="handlePass(row)"
                 >
                   {{ t('goldTransactionApproval.pass') }}
-                </el-button>
+                </CustomButton>
 
-                <el-button
-                  link
+                <CustomButton
+                  scene="operation"
                   type="danger"
                   :loading="rejectLoading"
                   @click="handleReject(row)"
                 >
                   {{ t('goldTransactionApproval.rejectBtn') }}
-                </el-button>
+                </CustomButton>
               </el-button-group>
 
-              <el-button
+              <CustomButton
                 v-else-if="row.status === 3"
-                link
+                scene="operation"
                 type="primary"
                 :loading="issueLoading"
                 @click="handleIssue(row)"
               >
                 {{ t('goldTransactionApproval.issueBtn') }}
-              </el-button>
+              </CustomButton>
 
               <el-popconfirm
                 v-else-if="row.status === 1"
@@ -563,13 +565,13 @@ const searchColumns = computed(() =>
                 @confirm="handleCancel(row)"
               >
                 <template #reference>
-                  <el-button
-                    link
+                  <CustomButton
+                    scene="operation"
                     :loading="cancelLoading"
                     type="danger"
                   >
                     {{ t('buttons.cancel') }}
-                  </el-button>
+                  </CustomButton>
                 </template>
               </el-popconfirm>
 

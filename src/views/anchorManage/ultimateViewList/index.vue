@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Document, Download, Upload } from '@element-plus/icons-vue'
+import { Document, Upload } from '@element-plus/icons-vue'
 import {
   batchEdit,
   batchUpload,
@@ -310,23 +310,21 @@ const onSelectionChange = (rows: any[]) => {
             :before-upload="beforeUpload"
             @change="handleBatchUpload"
           >
-            <el-button
+            <CustomButton
+              scene="toolbar"
               type="success"
               :icon="Upload"
             >
               主播勋章登记
-            </el-button>
+            </CustomButton>
           </el-upload>
 
-          <el-button
-            type="primary"
+          <CustomButton
             class="mr-2"
+            preset="export"
             :loading="exportConfirmLoading"
-            :icon="Download"
             @click="handleExport"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
 
           <el-upload
             action="#"
@@ -337,30 +335,33 @@ const onSelectionChange = (rows: any[]) => {
             :before-upload="beforeUpload"
             @change="handleBatchModify"
           >
-            <el-button
+            <CustomButton
+              scene="toolbar"
               type="primary"
               class="ml-2"
               :icon="Upload"
             >
               {{ t('anchor.ultimateViewList.batchModify') }}
-            </el-button>
+            </CustomButton>
           </el-upload>
 
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             class="mr-2"
             :icon="Document"
             @click="handleDownloadTemplate"
           >
             {{ t('anchor.ultimateViewList.downloadTemplate') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             @click="handleAddNewHire"
           >
             {{ t('anchor.ultimateViewList.addNewHire') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -400,13 +401,14 @@ const onSelectionChange = (rows: any[]) => {
             </template>
 
             <template #action="{ row }">
-              <el-button
+              <CustomButton
+                scene="operation"
                 type="primary"
                 link
                 @click="handleAudit(row)"
               >
                 {{ t('anchor.ultimateViewList.audit') }}
-              </el-button>
+              </CustomButton>
             </template>
           </PureTable>
         </template>

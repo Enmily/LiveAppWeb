@@ -1,3 +1,9 @@
+import {
+  REGIONS,
+  REGION_CN_OPTION,
+  REGION_OTHER_OPTION
+} from '@/constants/common'
+
 /** 榜单类型枚举 */
 export enum RANK_CATEGORY_ENUM {
   /** 直播收礼 */
@@ -30,14 +36,6 @@ export enum RANK_CYCLE_TYPE_ENUM {
   DAY = 1
 }
 
-/** 地区枚举 */
-export enum REGION_ENUM {
-  TR = 'TR',
-  AR = 'AR',
-  CN = 'CN',
-  OTHER = 'OTHER'
-}
-
 /** 榜单类型选项 */
 export const RANK_CATEGORY_OPTIONS = [
   { label: '直播收礼', value: RANK_CATEGORY_ENUM.LIVE_GIFT },
@@ -67,12 +65,11 @@ export const RANK_CYCLE_TYPE_OPTIONS = [
   { label: '周榜', value: RANK_CYCLE_TYPE_ENUM.WEEK }
 ]
 
-/** 地区选项 */
+/** 地区选项（基础：TR/AR/RU；按需拼接 CN/OTHER） */
 export const REGION_OPTIONS = [
-  { label: 'TR', value: REGION_ENUM.TR },
-  { label: 'AR', value: REGION_ENUM.AR },
-  { label: 'CN', value: REGION_ENUM.CN },
-  { label: 'OTHER', value: REGION_ENUM.OTHER }
+  ...REGIONS,
+  REGION_CN_OPTION,
+  REGION_OTHER_OPTION
 ]
 
 /** 榜单类型映射 */

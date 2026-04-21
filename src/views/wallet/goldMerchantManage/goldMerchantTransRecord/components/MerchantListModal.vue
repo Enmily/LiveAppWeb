@@ -306,19 +306,15 @@ defineExpose({ open })
     </el-card>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="handleClose"
-      >
-        {{ t('buttons.close') }}
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="handleOk"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

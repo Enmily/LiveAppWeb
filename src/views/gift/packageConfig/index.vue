@@ -137,12 +137,10 @@ const handleCopy = async (row: GiftPackageConfig) => {
         @refresh="listTable"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -176,19 +174,18 @@ const handleCopy = async (row: GiftPackageConfig) => {
             </template>
 
             <template #action="{ row }">
-              <el-button
-                type="primary"
+              <CustomButton
+                preset="edit"
                 @click="handleEdit(row)"
-              >
-                {{ t('buttons.edit') }}
-              </el-button>
+              />
 
-              <el-button
+              <CustomButton
                 type="primary"
+                scene="operation"
                 @click="handleCopy(row)"
               >
                 {{ t('buttons.copy') }}
-              </el-button>
+              </CustomButton>
             </template>
           </PureTable>
         </template>

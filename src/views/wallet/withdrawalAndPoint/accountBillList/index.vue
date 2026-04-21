@@ -141,21 +141,20 @@ onMounted(async () => {
         @refresh="onSearch"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             :loading="exportConfirmLoading"
             @click="handleDownload"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
 
-          <el-button
+          <CustomButton
             v-if="hasAuth('btn:editUserAccount:accountBillList')"
+            scene="toolbar"
             type="primary"
             @click="handleUserAccount"
           >
             {{ t('wallet.accountBillList.modifyUserCredits') }}
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #default="{ size, dynamicColumns }">

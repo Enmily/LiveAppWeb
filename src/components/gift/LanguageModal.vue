@@ -12,6 +12,7 @@ const defaults = () => ({
   tr: '',
   ar: '',
   cn: '',
+  ru: '',
   custom: [] as CustomLangItem[]
 })
 const form = ref(defaults())
@@ -34,7 +35,7 @@ const parse = (
   for (const { language, translation } of origin) {
     const lang = language.toLowerCase()
 
-    if (['en', 'tr', 'ar'].includes(lang)) {
+    if (['en', 'tr', 'ar', 'cn', 'ru'].includes(lang)) {
       form.value[lang] = translation
       continue
     }
@@ -56,6 +57,9 @@ const getValue = (): GiftNameItem[] => {
   }
   if (form.value.cn) {
     values.push({ language: 'CN', translation: form.value.cn })
+  }
+  if (form.value.ru) {
+    values.push({ language: 'RU', translation: form.value.ru })
   }
 
   for (const { name, value } of form.value.custom) {
@@ -126,6 +130,18 @@ defineExpose({
         />
       </el-form-item>
 
+      <el-form-item
+        label="俄语 RU"
+        class="lang-ru"
+      >
+        <el-input
+          v-model="form.ru"
+          placeholder="请输入俄语内容"
+          maxlength="20"
+          show-word-limit
+        />
+      </el-form-item>
+
       <template
         v-for="(item, idx) in form.custom"
         :key="idx"
@@ -150,40 +166,37 @@ defineExpose({
             placeholder="请输入翻译内容"
           />
 
-          <el-button
+          <CustomButton
             type="danger"
             size="small"
             @click="removeCustom(idx)"
           >
             删除
-          </el-button>
+          </CustomButton>
         </el-form-item>
       </template>
 
       <el-form-item>
-        <el-button
+        <CustomButton
+          scene="suffix"
           type="primary"
           @click="addCustom"
         >
           新增自定义项
-        </el-button>
+        </CustomButton>
       </el-form-item>
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="isShow = false"
-      >
-        关闭
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         @click="isShow = false"
-      >
-        确定
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

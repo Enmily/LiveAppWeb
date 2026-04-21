@@ -201,12 +201,10 @@ onMounted(async () => {
         @refresh="listTable"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="export"
             @click="handleExport"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">

@@ -107,14 +107,11 @@ const handleEdit = (row: OperationManageItem) => {
           >
             <!-- 操作列 -->
             <template #operation="{ row }">
-              <el-button
+              <CustomButton
                 v-if="row.status === 4"
-                link
-                type="primary"
+                preset="edit"
                 @click="handleEdit(row)"
-              >
-                {{ t('buttons.edit') }}
-              </el-button>
+              />
 
               <el-text v-else-if="row.status === 1">
                 {{ t('game.operationManage.hasDeducted') }}

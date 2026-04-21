@@ -2,6 +2,7 @@ import type {
   ModesItem,
   NewUserListSearchParams,
   NewUserListTableRow,
+  UpdateBasicCountryCodeReq,
   UserLevel,
   UserListSearchParams,
   UserListTableRow,
@@ -27,6 +28,15 @@ export const fetchUserList = (data: NewUserListSearchParams) =>
   http.request<ApiBaseResponse<BaseListResponse<NewUserListTableRow>>>(
     'post',
     '/api/auth/kiti-user/list',
+    {
+      data
+    }
+  )
+
+export const updateBasicCountryCode = (data: UpdateBasicCountryCodeReq) =>
+  http.request<ApiBaseResponse>(
+    'post',
+    '/api/auth/kiti-user/updateBasicCountryCode',
     {
       data
     }

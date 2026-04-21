@@ -1,6 +1,8 @@
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
+import { REGIONS, REGION_ALL_OPTION } from '@/constants/common'
+
 export const getPageConfig = (
   qualityStatusOptions: Array<{ value: string; label: string }> = []
 ) => {
@@ -19,20 +21,7 @@ export const getPageConfig = (
     }
   ]
 
-  const regionOptions = [
-    {
-      value: '',
-      label: 'All'
-    },
-    {
-      value: 'TR',
-      label: t('anchorViewSimpleList.turkey')
-    },
-    {
-      value: 'AR',
-      label: t('anchorViewSimpleList.middleEast')
-    }
-  ]
+  const regionOptions = [REGION_ALL_OPTION, ...REGIONS]
 
   const searchColumns: SearchColumns = [
     {

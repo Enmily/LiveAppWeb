@@ -47,6 +47,10 @@ const open = () => {
   visible.value = true
 }
 
+const cancel = () => {
+  close()
+}
+
 const close = () => {
   resetForm()
   visible.value = false
@@ -107,7 +111,7 @@ defineExpose({
   >
     <el-form
       ref="formRef"
-      :model="formData"
+      :model="fo1rmData"
       :rules="rules"
       label-position="left"
     >
@@ -123,17 +127,16 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button @click="handleCancel">
-        {{ t('buttons.close') }}
-      </el-button>
+      <CustomButton
+        preset="close"
+        @click="handleCancel"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="loading"
         @click="handleConfirm"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

@@ -39,6 +39,14 @@ export default {
           }
         }
       ]
+    },
+    {
+      path: '/live/living',
+      name: 'Living',
+      component: () => import('@/views/liveManage/living/index.vue'),
+      meta: {
+        title: $t('menus.living')
+      }
     }
   ]
 } satisfies RouteConfigsTable

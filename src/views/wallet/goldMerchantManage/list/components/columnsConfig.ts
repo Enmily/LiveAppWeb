@@ -29,7 +29,7 @@ export const getColumnsConfig = () => {
       fixed: 'left'
     },
     {
-      label: t('common.memberID'),
+      label: t('common.userId'),
       prop: 'idNum',
       fixed: 'left',
       width: 120

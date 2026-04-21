@@ -2,7 +2,6 @@
 import { ref, useTemplateRef } from 'vue'
 import { type GameConfigListItem } from './types'
 import GameConfigModal from './components/GameConfigModal.vue'
-import Plus from '~icons/ep/plus'
 import TeamManageModal from './components/TeamManageModal.vue'
 import { activityPageList } from '@/api/game/gameActivityConfig'
 import { getTableColumns } from './columnsConfig'
@@ -56,20 +55,17 @@ const handleView = (row: GameConfigListItem) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
             type="primary"
             @click="handleTeamOperate"
           >
             {{ t('gameActivityConfig.teamManage') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
-            :icon="Plus"
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleCreate"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template v-slot="{ size, dynamicColumns }">
@@ -93,21 +89,18 @@ const handleView = (row: GameConfigListItem) => {
             <!-- 操作列 -->
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="handleEdit(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
-                <el-button
-                  link
+                <CustomButton
+                  scene="operation"
                   type="primary"
                   @click="handleView(row)"
                 >
                   {{ t('gameActivityConfig.view') }}
-                </el-button>
+                </CustomButton>
               </el-space>
             </template>
           </PureTable>

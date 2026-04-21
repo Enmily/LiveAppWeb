@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Close, Download } from '@element-plus/icons-vue'
+import { Check, Close } from '@element-plus/icons-vue'
 import {
   PayTypeChannel,
   UnionOption,
@@ -255,46 +255,45 @@ onMounted(async () => {
               {{ multipleSelection.length }}
             </span>
             {{ t('wallet.withdrawalAudit.items') }}
-            <el-button
-              link
+            <CustomButton
+              scene="toolbar"
               type="primary"
               class="align-baseline"
               @click="handleClearSelection"
             >
               {{ t('buttons.clear') }}
-            </el-button>
+            </CustomButton>
           </div>
         </template>
 
         <template #buttons>
           <div class="flex items-center">
-            <el-button
+            <CustomButton
               v-perms="['btn:pass:withdrawalAudit']"
+              scene="toolbar"
               type="primary"
               :icon="Check"
               :loading="batchPassLoading"
               @click="handleBatchOperate('pass')"
             >
               {{ t('buttons.batchPass') }}
-            </el-button>
+            </CustomButton>
 
-            <el-button
+            <CustomButton
               v-perms="['btn:reject:withdrawalAudit']"
+              scene="toolbar"
               type="danger"
               :icon="Close"
               :loading="batchRejectLoading"
               @click="handleBatchOperate('reject')"
             >
               {{ t('buttons.batchReject') }}
-            </el-button>
+            </CustomButton>
 
-            <el-button
-              type="primary"
-              :icon="Download"
+            <CustomButton
+              preset="export"
               @click="handleDownload"
-            >
-              {{ t('buttons.export') }}
-            </el-button>
+            />
           </div>
         </template>
 

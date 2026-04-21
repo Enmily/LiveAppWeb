@@ -63,13 +63,10 @@ const onReset = () => {
       >
         <!-- 后端暂未实现导出，隐藏导出按钮 -->
         <!-- <template #buttons>
-          <el-button
-            type="primary"
-            :icon="Download"
+          <CustomButton
+            preset="export"
             @click="handleExport"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template> -->
 
         <template #default="{ size, dynamicColumns }">

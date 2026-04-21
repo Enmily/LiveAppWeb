@@ -292,12 +292,13 @@ defineExpose({
               required
             >
               <template v-if="!user.id">
-                <el-button
+                <CustomButton
+                  scene="suffix"
                   type="primary"
                   @click="openUserListModal()"
                 >
                   {{ t('common.selectUser') }}
-                </el-button>
+                </CustomButton>
               </template>
 
               <template v-else>
@@ -388,7 +389,8 @@ defineExpose({
               :required="showParentMerchant"
             >
               <template v-if="!parentGoldMerchant.id">
-                <el-button
+                <CustomButton
+                  scene="suffix"
                   type="primary"
                   @click="openGoldMerchantListModal()"
                 >
@@ -397,7 +399,7 @@ defineExpose({
                       'wallet.goldMerchantManageList.pleaseSelectParentMerchant'
                     )
                   }}
-                </el-button>
+                </CustomButton>
               </template>
 
               <template v-else>
@@ -518,15 +520,16 @@ defineExpose({
 
     <template #footer>
       <div class="text-right">
-        <el-button @click="handleClose">{{ t('buttons.cancel') }}</el-button>
+        <CustomButton
+          preset="close"
+          @click="handleClose"
+        />
 
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="confirm"
           :loading="loading"
           @click="handleSubmit"
-        >
-          {{ t('buttons.confirm') }}
-        </el-button>
+        />
       </div>
     </template>
   </el-dialog>

@@ -38,9 +38,11 @@ banner:
     ar: Middle East
     other: Other
     tr: Turkey
+    ru: Russia
   sort: Sort
   uploadImage:
     ar: Image (Arabic)
     default: Image (Default)
     en: Image (English)
     tr: Image (Turkish)
+    ru: Image (Russian)

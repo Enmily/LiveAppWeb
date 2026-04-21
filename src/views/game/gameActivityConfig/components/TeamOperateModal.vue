@@ -263,8 +263,18 @@ defineExpose({
       >
         <el-input
           v-model="formData.teamLeaderNumIds"
-          type="textarea"
-          :placeholder="t('gameActivityConfig.pleaseInputTeamLeaderNumId')"
+          :placeholder="t('gameActivityConfig.teamOperationTips')"
+        />
+      </el-form-item>
+
+      <el-form-item
+        v-if="type === 'team' && formData.operationType === 'add'"
+        :label="t('gameActivityConfig.teamName')"
+        prop="teamNameForAdd"
+      >
+        <el-input
+          v-model="formData.teamNameForAdd"
+          :placeholder="t('common.pleaseInput')"
         />
       </el-form-item>
 
@@ -304,20 +314,16 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="close"
-      >
-        {{ t('buttons.cancel') }}
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="loading"
         @click="handleConfirm"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

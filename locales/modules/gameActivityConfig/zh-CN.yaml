@@ -7,6 +7,7 @@ gameActivityConfig:
   activityOnlineTime: 活动上线日期（区域时间）
   tr: 土耳其
   me: 中东 ME
+  ru: 俄罗区 RU
   online: 上架
   offline: 下架
   end: 结束

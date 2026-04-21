@@ -16,7 +16,7 @@ const emits = defineEmits<{
 const props = defineProps<{
   title?: string
   maxLength?: number
-  requiredLanguages?: Array<'tr' | 'ar' | 'en'>
+  requiredLanguages?: Array<'tr' | 'ar' | 'en' | 'ru'>
 }>()
 
 const visible = ref(false)
@@ -39,7 +39,8 @@ const rules = computed<FormRules>(() => {
   return {
     tr: requiredLanguageSet.value.has('tr') ? [requiredRule] : [],
     ar: requiredLanguageSet.value.has('ar') ? [requiredRule] : [],
-    en: requiredLanguageSet.value.has('en') ? [requiredRule] : []
+    en: requiredLanguageSet.value.has('en') ? [requiredRule] : [],
+    ru: requiredLanguageSet.value.has('ru') ? [requiredRule] : []
   }
 })
 
@@ -47,7 +48,8 @@ const rules = computed<FormRules>(() => {
 const formData = ref<I18nData>({
   en: '',
   tr: '',
-  ar: ''
+  ar: '',
+  ru: ''
 })
 
 // 自定义语言项
@@ -74,12 +76,13 @@ const open = (
 
   if (data) {
     // 分离固定语言和自定义语言
-    const { en, tr, ar, ...customData } = data || {}
+    const { en, tr, ar, ru, ...customData } = data || {}
 
     formData.value = {
       en: en || '',
       tr: tr || '',
-      ar: ar || ''
+      ar: ar || '',
+      ru: ru || ''
     }
 
     // 处理自定义语言
@@ -94,7 +97,8 @@ const open = (
     formData.value = {
       en: '',
       tr: '',
-      ar: ''
+      ar: '',
+      ru: ''
     }
     customLanguages.value = []
   }
@@ -106,7 +110,8 @@ const close = () => {
   formData.value = {
     en: '',
     tr: '',
-    ar: ''
+    ar: '',
+    ru: ''
   }
   customLanguages.value = []
   currentFieldType.value = undefined
@@ -137,7 +142,8 @@ const handleConfirm = async () => {
     const result: I18nData = {
       en: formData.value.en,
       tr: formData.value.tr,
-      ar: formData.value.ar
+      ar: formData.value.ar,
+      ru: formData.value.ru
     }
 
     // 添加自定义语言数据
@@ -238,6 +244,21 @@ defineExpose({
         />
       </el-form-item>
 
+      <el-form-item
+        :label="$t('dressUp.list.modal.i18nModal.labels.russian')"
+        prop="ru"
+        :required="requiredLanguageSet.has('ru')"
+      >
+        <el-input
+          v-model="formData.ru"
+          :placeholder="
+            $t('dressUp.list.modal.i18nModal.placeholders.enterRussian')
+          "
+          :maxlength="maxLength"
+          show-word-limit
+        />
+      </el-form-item>
+
       <!-- 自定义语言字段 -->
       <template
         v-for="(item, index) in customLanguages"
@@ -272,43 +293,43 @@ defineExpose({
               show-word-limit
             />
 
-            <el-button
+            <CustomButton
               type="danger"
               text
               @click="removeCustomLanguage(index)"
             >
               {{ $t('buttons.delete') }}
-            </el-button>
+            </CustomButton>
           </div>
         </el-form-item>
       </template>
 
       <!-- 添加自定义项按钮 -->
       <el-form-item>
-        <el-button
+        <CustomButton
           type="primary"
           @click="addCustomLanguage"
         >
           {{ $t('dressUp.list.modal.buttons.addCustomLanguage') }}
-        </el-button>
+        </CustomButton>
       </el-form-item>
     </el-form>
 
     <template #footer>
-      <el-button
+      <CustomButton
         type="info"
         @click="handleCancel"
       >
         {{ $t('buttons.close') }}
-      </el-button>
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :loading="loading"
         @click="handleConfirm"
       >
         {{ $t('buttons.confirm') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

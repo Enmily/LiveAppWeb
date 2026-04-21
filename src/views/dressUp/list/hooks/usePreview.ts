@@ -7,7 +7,7 @@ export function usePreview(formData: Ref<DressUpFormData>) {
   // dressEffects dressEffectsRight 是气泡字段
   // dressImgBig 可能为动效文件，如SVGA
   const i18nKeys = ['dressImgI18n', 'dressImgBigI18n', 'dressEffectsMp4I18n']
-  const languages = ['tr', 'ar', 'en']
+  const languages = ['tr', 'ar', 'en', 'ru']
   const PREVIEW_KEYS = [
     'dressImg',
     'dressImgBig',

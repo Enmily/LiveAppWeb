@@ -1,11 +1,5 @@
 import { t } from '@/plugins/i18n'
 
-// 性别枚举
-export enum SexEnum {
-  FEMALE = 0,
-  MALE = 1
-}
-
 // 状态枚举
 export enum UnionStatusEnum {
   NORMAL = 0,

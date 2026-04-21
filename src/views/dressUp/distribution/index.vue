@@ -14,7 +14,6 @@ import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
 import DistributionListModal from './components/DistributionListModal.vue'
 import Import from '~icons/ep/upload'
-import Plus from '~icons/ep/plus'
 import { UploadRequestHandler } from 'element-plus'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -145,13 +144,10 @@ const handleRevoke = async (row: DistributionItem<TypeEnum>) => {
       >
         <template #buttons>
           <el-space>
-            <el-button
-              :icon="Plus"
-              type="primary"
+            <CustomButton
+              preset="add"
               @click="handleCreate"
-            >
-              {{ t('buttons.add') }}
-            </el-button>
+            />
 
             <el-upload
               ref="uploadRef"
@@ -161,13 +157,13 @@ const handleRevoke = async (row: DistributionItem<TypeEnum>) => {
               :http-request="batchAdd"
             >
               <template #trigger>
-                <el-button
+                <CustomButton
                   type="primary"
                   :icon="Import"
                   :loading="uploadLoading"
                 >
                   {{ t('buttons.batchAdd') }}
-                </el-button>
+                </CustomButton>
               </template>
             </el-upload>
 
@@ -225,12 +221,13 @@ const handleRevoke = async (row: DistributionItem<TypeEnum>) => {
                 @confirm="handleRevoke(row)"
               >
                 <template #reference>
-                  <el-button
-                    type="text"
+                  <CustomButton
+                    scene="operation"
+                    type="danger"
                     :disabled="row.status === StatusEnum.REVOKED"
                   >
                     {{ $t('dressUp.distribution.buttons.revoke') }}
-                  </el-button>
+                  </CustomButton>
                 </template>
               </el-popconfirm>
             </template>

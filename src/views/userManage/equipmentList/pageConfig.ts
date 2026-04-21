@@ -18,7 +18,7 @@ export const getPageConfig = () => {
       prop: 'nickname'
     },
     {
-      label: t('common.memberID'),
+      label: t('common.userId'),
       prop: 'idNum'
     },
     {
@@ -65,7 +65,7 @@ export const getPageConfig = () => {
       fixed: 'left'
     },
     {
-      label: t('common.memberID'),
+      label: t('common.userId'),
       prop: 'idNum'
     },
     {

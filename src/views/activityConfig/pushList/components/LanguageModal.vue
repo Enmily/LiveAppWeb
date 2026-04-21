@@ -19,6 +19,7 @@ const defaults = () => ({
   en: '',
   tr: '',
   ar: '',
+  ru: '',
   default: ''
 })
 
@@ -29,7 +30,8 @@ const lengthInfo = ref({
   default: { currentLength: 0, maxLength: 0 },
   en: { currentLength: 0, maxLength: 0 },
   ar: { currentLength: 0, maxLength: 0 },
-  tr: { currentLength: 0, maxLength: 0 }
+  tr: { currentLength: 0, maxLength: 0 },
+  ru: { currentLength: 0, maxLength: 0 }
 })
 
 // 初始化所有字段的长度检查
@@ -38,7 +40,8 @@ const initializeLengthCheck = async () => {
     checkContentLength(form.value.default, 'default'),
     checkContentLength(form.value.en, 'en'),
     checkContentLength(form.value.ar, 'ar'),
-    checkContentLength(form.value.tr, 'tr')
+    checkContentLength(form.value.tr, 'tr'),
+    checkContentLength(form.value.ru, 'ru')
   ])
 }
 
@@ -64,7 +67,8 @@ const parse = async data => {
       default: parsedData.default || '',
       en: parsedData.en || '',
       ar: parsedData.ar || '',
-      tr: parsedData.tr || ''
+      tr: parsedData.tr || '',
+      ru: parsedData.ru || ''
     }
 
     // 数据解析后初始化长度检查
@@ -76,7 +80,8 @@ const parse = async data => {
       default: '',
       en: '',
       ar: '',
-      tr: ''
+      tr: '',
+      ru: ''
     }
     // 即使解析失败也要初始化长度检查
     await initializeLengthCheck()
@@ -173,7 +178,8 @@ const resetForm = () => {
     default: { currentLength: 0, maxLength: 0 },
     en: { currentLength: 0, maxLength: 0 },
     ar: { currentLength: 0, maxLength: 0 },
-    tr: { currentLength: 0, maxLength: 0 }
+    tr: { currentLength: 0, maxLength: 0 },
+    ru: { currentLength: 0, maxLength: 0 }
   }
 }
 
@@ -225,7 +231,7 @@ const truncateToMaxLength = async (
 // 检查内容长度的函数
 const checkContentLength = async (
   content: string,
-  field: 'default' | 'en' | 'ar' | 'tr'
+  field: 'default' | 'en' | 'ar' | 'tr' | 'ru'
 ) => {
   if (!content || content.trim() === '') {
     lengthInfo.value[field] = { currentLength: 0, maxLength: 0 }
@@ -253,7 +259,7 @@ const checkContentLength = async (
 // 通用的输入处理函数
 const handleLanguageInput = async (
   value: string,
-  language: 'default' | 'en' | 'ar' | 'tr'
+  language: 'default' | 'en' | 'ar' | 'tr' | 'ru'
 ) => {
   if (!value || value.trim() === '') {
     lengthInfo.value[language] = { currentLength: 0, maxLength: 0 }
@@ -317,6 +323,7 @@ const handleDefaultInput = (value: string) =>
 const handleEnInput = (value: string) => handleLanguageInput(value, 'en')
 const handleArInput = (value: string) => handleLanguageInput(value, 'ar')
 const handleTrInput = (value: string) => handleLanguageInput(value, 'tr')
+const handleRuInput = (value: string) => handleLanguageInput(value, 'ru')
 
 const handleClose = () => {
   resetForm()
@@ -340,12 +347,12 @@ defineExpose({
     @close="isShow = false"
   >
     <el-space style="margin-bottom: 20px; margin-left: 288px">
-      <el-button
+      <CustomButton
         type="primary"
         @click="downloadTemplate"
       >
         {{ t('pushList.templateDownload') }}
-      </el-button>
+      </CustomButton>
 
       <el-upload
         :key="uploadKey"
@@ -357,7 +364,7 @@ defineExpose({
         :show-file-list="false"
         :before-upload="() => false"
       >
-        <el-button> {{ t('pushList.uploadFile') }} </el-button>
+        <CustomButton> {{ t('pushList.uploadFile') }} </CustomButton>
       </el-upload>
     </el-space>
 
@@ -437,22 +444,36 @@ defineExpose({
           </div>
         </div>
       </el-form-item>
+
+      <el-form-item :label="t('pushList.languageModal.label.ru')">
+        <div style="position: relative; display: inline-block; width: 100%">
+          <el-input
+            v-model="form.ru"
+            :placeholder="t('pushList.languageModal.placeholder.ru')"
+            @input="handleRuInput"
+          />
+
+          <div
+            v-if="lengthInfo.ru.maxLength > 0"
+            class="length-display"
+          >
+            {{ lengthInfo.ru.currentLength }}/{{ lengthInfo.ru.maxLength }}
+          </div>
+        </div>
+      </el-form-item>
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
-        @click="handleClose"
-      >
+      <CustomButton @click="handleClose">
         {{ t('buttons.close') }}
-      </el-button>
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         @click="handleSave"
       >
         {{ t('buttons.confirm') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

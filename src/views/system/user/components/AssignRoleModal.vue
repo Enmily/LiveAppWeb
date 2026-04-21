@@ -72,12 +72,12 @@ defineExpose({ show })
       label-position="right"
     >
       <el-form-item
-        label="角色列表"
+        :label="t('system.role.list')"
         prop="ids"
       >
         <el-select
           v-model="form.ids"
-          placeholder="请选择角色列表"
+          :placeholder="t('system.role.listPlaceholder')"
           class="w-full"
           filterable
           clearable
@@ -96,15 +96,16 @@ defineExpose({ show })
     </el-form>
 
     <template #footer>
-      <el-button @click="visible = false">{{ t('buttons.close') }}</el-button>
+      <CustomButton
+        preset="close"
+        @click="visible = false"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="loading"
         @click="submit"
-      >
-        {{ t('buttons.submit') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

@@ -210,20 +210,16 @@ defineExpose({ open })
     </el-card>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="visible = false"
-      >
-        关闭
-      </el-button>
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="confirmLoading"
         @click="handleOk"
-      >
-        确定
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

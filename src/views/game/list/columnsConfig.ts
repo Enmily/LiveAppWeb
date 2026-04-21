@@ -1,5 +1,5 @@
 import { type GameListItem, GameServiceProviderEnum, GameStatus } from './types'
-import { ElTag } from 'element-plus'
+import { ElImage, ElLink, ElTag } from 'element-plus'
 import { h } from 'vue'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
@@ -110,13 +110,47 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('game.list.previewUrl'),
     prop: 'previewUrl',
-    minWidth: 200
-    // cellRenderer: data => {
-    //   if (data.row.previewUrl) {
-    //     return `<a href="${data.row.previewUrl}" target="_blank" style="color: #409eff; text-decoration: underline;">${t('common.preview')}</a>`
-    //   }
-    //   return '-'
-    // }
+    minWidth: 200,
+    cellRenderer: data => {
+      const row = data.row as GameListItem
+      if (!row?.previewUrl) {
+        return '-'
+      }
+
+      return h(
+        ElLink,
+        {
+          href: row.previewUrl,
+          target: '_blank',
+          type: 'primary',
+          underline: 'always'
+        },
+        () => t('common.preview')
+      )
+    }
+  },
+  {
+    label: t('game.list.bgUrl'),
+    prop: 'bgUrl',
+    minWidth: 100,
+    cellRenderer: data => {
+      const row = data.row as GameListItem
+      if (!row?.bgUrl) {
+        return '-'
+      }
+
+      return h(
+        'div',
+        { style: { display: 'flex', justifyContent: 'center' } },
+        h(ElImage, {
+          src: row.bgUrl,
+          style: { width: '60px', height: '45px' },
+          previewSrcList: [row.bgUrl],
+          previewTeleported: true,
+          fit: 'cover'
+        })
+      )
+    }
   },
   {
     label: t('game.list.supportSeven'),
@@ -131,6 +165,13 @@ export const getTableColumns = (): TableColumnList => [
     width: 80,
     formatter: (row: GameListItem) =>
       row.supportFull === 1 ? t('common.yes') : t('common.no')
+  },
+  {
+    label: t('game.list.canImmersive'),
+    prop: 'canImmersive',
+    width: 100,
+    formatter: (row: GameListItem) =>
+      row.canImmersive ? t('common.yes') : t('common.no')
   },
   {
     label: t('game.list.isZip'),

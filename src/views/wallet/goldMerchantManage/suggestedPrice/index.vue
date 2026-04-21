@@ -72,15 +72,10 @@ const handleDelete = async (row: GoldMerchantSuggestedPriceListItem) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
-            type="primary"
+          <CustomButton
+            preset="add"
             @click="handleAdd"
-          >
-            <el-icon class="el-icon--left">
-              <IconifyIconOnline icon="ep:plus" />
-            </el-icon>
-            {{ t('buttons.add') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -102,13 +97,10 @@ const handleDelete = async (row: GoldMerchantSuggestedPriceListItem) => {
           >
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  type="primary"
-                  link
+                <CustomButton
+                  preset="edit"
                   @click="handleEdit(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
                 <el-popconfirm
                   :title="t('tips.confirmDelete')"
@@ -118,12 +110,7 @@ const handleDelete = async (row: GoldMerchantSuggestedPriceListItem) => {
                   @confirm="handleDelete(row)"
                 >
                   <template #reference>
-                    <el-button
-                      type="danger"
-                      link
-                    >
-                      {{ t('buttons.delete') }}
-                    </el-button>
+                    <CustomButton preset="delete" />
                   </template>
                 </el-popconfirm>
               </el-space>

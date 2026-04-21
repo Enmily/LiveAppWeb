@@ -106,7 +106,7 @@ export function useUser() {
     //     loginDate ? dayjs(loginDate).format('YYYY-MM-DD HH:mm:ss') : '-'
     // },
     {
-      label: '操作',
+      label: t('common.operate'),
       fixed: 'right',
       width: 220,
       slot: 'operation'

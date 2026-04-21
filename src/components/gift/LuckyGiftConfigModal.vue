@@ -348,14 +348,15 @@ defineExpose({ show, showAdd, showEdit })
         </div>
 
         <div class="row">
-          <el-button
+          <CustomButton
             plain
             class="w-full"
             :icon="Plus"
             :disabled="currentRows >= MAX_ROWS"
             @click="addLuckProbabilityReqListRow"
-            >{{ t('gift.luckyGiftConfig.addRow') }}</el-button
           >
+            {{ t('gift.luckyGiftConfig.addRow') }}
+          </CustomButton>
         </div>
 
         <div class="row">
@@ -416,20 +417,20 @@ defineExpose({ show, showAdd, showEdit })
     </div>
 
     <template #footer>
-      <el-button
+      <CustomButton
         type="info"
         @click="dialogVisible = false"
       >
         {{ t('buttons.close') }}
-      </el-button>
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :disabled="!canSave"
         @click="handleSubmit"
       >
         {{ t('buttons.submit') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

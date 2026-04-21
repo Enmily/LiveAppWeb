@@ -12,8 +12,6 @@ import { useRole } from './hook'
 import { useTable } from '@/hooks/useTable'
 
 import AddFill from '~icons/ri/add-circle-line'
-import Delete from '~icons/ep/delete'
-import EditPen from '~icons/ep/edit-pen'
 import Menu from '~icons/ep/menu'
 
 defineOptions({
@@ -108,13 +106,14 @@ const openMenuModal = (row: RoleItem) => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="success"
             :icon="useRenderIcon(AddFill)"
             @click="openRoleModal()"
           >
             新增角色
-          </el-button>
+          </CustomButton>
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -174,48 +173,40 @@ const openMenuModal = (row: RoleItem) => {
 
             <template #operation="{ row }">
               <div class="table-operation">
-                <el-button
+                <CustomButton
+                  preset="edit"
                   class="reset-margin"
-                  link
-                  type="primary"
                   :size="size"
-                  :icon="useRenderIcon(EditPen)"
                   @click="openRoleModal(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
                 <el-popconfirm
                   :title="`是否确认删除 ${row.roleName} 角色`"
                   @confirm="handleDelete(row)"
                 >
                   <template #reference>
-                    <el-button
+                    <CustomButton
+                      preset="delete"
                       class="reset-margin"
-                      link
-                      type="primary"
                       :size="size"
-                      :icon="useRenderIcon(Delete)"
-                    >
-                      {{ t('buttons.delete') }}
-                    </el-button>
+                    />
                   </template>
                 </el-popconfirm>
 
-                <el-button
+                <CustomButton
                   class="reset-margin"
-                  link
                   type="primary"
                   :size="size"
+                  scene="operation"
                   :icon="useRenderIcon(Menu)"
                   @click="openMenuModal(row)"
                 >
                   {{ t('permissions.menu') }}
-                </el-button>
+                </CustomButton>
               </div>
 
               <!-- <el-dropdown>
-              <el-button
+              <CustomButton
                 class="ml-3 mt-[2px]"
                 link
                 type="primary"
@@ -225,7 +216,7 @@ const openMenuModal = (row: RoleItem) => {
               <template #dropdown>
                 <el-dropdown-menu>
                   <el-dropdown-item>
-                    <el-button
+                    <CustomButton
                       :class="buttonClass"
                       link
                       type="primary"
@@ -234,10 +225,10 @@ const openMenuModal = (row: RoleItem) => {
                       @click="handleMenu"
                     >
                       菜单权限
-                    </el-button>
+                    </CustomButton>
                   </el-dropdown-item>
                   <el-dropdown-item>
-                    <el-button
+                    <CustomButton
                       :class="buttonClass"
                       link
                       type="primary"
@@ -246,7 +237,7 @@ const openMenuModal = (row: RoleItem) => {
                       @click="handleDatabase"
                     >
                       数据权限
-                    </el-button>
+                    </CustomButton>
                   </el-dropdown-item>
                 </el-dropdown-menu>
               </template>

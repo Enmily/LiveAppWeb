@@ -163,7 +163,7 @@ defineExpose({ showAdd, showEdit })
               :disabled="isEdit"
               clearable
               autocomplete="off"
-              placeholder="请输入用户名"
+              :placeholder="t('system.user.usernamePlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -181,7 +181,7 @@ defineExpose({ showAdd, showEdit })
               v-model="form.nickname"
               clearable
               autocomplete="off"
-              placeholder="请输入用户昵称"
+              :placeholder="t('system.user.nicknamePlaceholder')"
             />
           </el-form-item>
         </ReCol>
@@ -279,15 +279,17 @@ defineExpose({ showAdd, showEdit })
     </el-form>
 
     <template #footer>
-      <el-button @click="visible = false">{{ t('buttons.close') }}</el-button>
+      <CustomButton @click="visible = false">{{
+        t('buttons.close')
+      }}</CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :loading="loading"
         @click="submit"
       >
         {{ t('buttons.submit') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

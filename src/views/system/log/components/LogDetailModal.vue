@@ -57,31 +57,31 @@ defineExpose({
       class="p-4"
       border
     >
-      <el-descriptions-item label="操作主键">
+      <el-descriptions-item :label="t('system.log.operationId')">
         {{ item.operId }}
       </el-descriptions-item>
 
-      <el-descriptions-item label="操作人">
+      <el-descriptions-item :label="t('common.operator')">
         【{{ operatorType }}】{{ item.operName }}
       </el-descriptions-item>
 
-      <el-descriptions-item label="请求信息">
+      <el-descriptions-item :label="t('system.log.requestInfo')">
         {{ requestStr }}
       </el-descriptions-item>
 
-      <el-descriptions-item label="操作状态">
+      <el-descriptions-item :label="t('system.log.actionStatus')">
         {{ item.status === 0 ? '成功' : '失败' }}
       </el-descriptions-item>
 
-      <el-descriptions-item label="操作时间">
+      <el-descriptions-item :label="t('common.operationTime')">
         {{ requestTime }}
       </el-descriptions-item>
 
-      <el-descriptions-item label="错误消息">
+      <el-descriptions-item :label="t('system.log.errorMessage')">
         <pre>{{ item.errorMsg }}</pre>
       </el-descriptions-item>
 
-      <el-descriptions-item label="请求参数">
+      <el-descriptions-item :label="t('system.log.requestParams')">
         <el-input
           v-model="item.operParam"
           type="textarea"
@@ -90,7 +90,7 @@ defineExpose({
         />
       </el-descriptions-item>
 
-      <el-descriptions-item label="响应结果">
+      <el-descriptions-item :label="t('system.log.responseResult')">
         <el-input
           v-model="item.jsonResult"
           type="textarea"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { addPush, checkLength, editPush } from '@/api/activityConfig/pushList'
 import { computed, nextTick, ref, watch } from 'vue'
+import { formatToken, getToken } from '@/utils/auth'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import ImageUpload from '@/components/common/ImageUpload.vue'
 import LanguageModal from './LanguageModal.vue'
@@ -521,8 +522,8 @@ const handleOk = async () => {
 const handlePackageUrl = res => {
   formModel.value.packageUrl = [
     {
-      name: getFileName(res.message),
-      url: res.message
+      name: getFileName(res.result.url),
+      url: res.result.url
     }
   ]
 }
@@ -568,37 +569,6 @@ const handleLanguageSave = val => {
     multiLanguageData.value.pushContent = val
   }
 }
-
-const getCookies = () => {
-  const cookies = {}
-
-  if (typeof document !== 'undefined') {
-    document.cookie.split(';').forEach(cookie => {
-      const [name, value] = cookie.split('=').map(c => c.trim())
-
-      cookies[name] = decodeURIComponent(value)
-    })
-  }
-  return cookies
-}
-
-const getTokenFromCookies = () => {
-  try {
-    const authToken = getCookies()['authorized-token']
-
-    if (!authToken) {
-      return ''
-    }
-    return JSON.parse(authToken).token || ''
-  } catch (e) {
-    console.error('解析 token 失败:', e)
-    return ''
-  }
-}
-
-const tokenHeader = ref({
-  TOKEN: getTokenFromCookies()
-})
 
 const handleRemove = (file, fileList) => {
   formModel.value.packageUrl = []
@@ -678,19 +648,18 @@ defineExpose({ handleEdit, handleAdd })
               v-if="lengthInfo.pushTitle.maxLength > 0"
               class="length-display"
             >
-              {{ lengthInfo.pushTitle.currentLength }}/{{
-                lengthInfo.pushTitle.maxLength
-              }}
+              {{ lengthInfo.pushTitle.currentLength }}/
+              {{ lengthInfo.pushTitle.maxLength }}
             </div>
           </div>
 
-          <el-button
+          <CustomButton
             style="width: 25%; margin-left: 5%"
             type="primary"
             @click="showLanguageModal('pushTitle')"
           >
             {{ t('pushList.multiLanguage') }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
 
         <el-form-item
@@ -709,29 +678,24 @@ defineExpose({ handleEdit, handleAdd })
               v-if="lengthInfo.pushContent.maxLength > 0"
               class="length-display"
             >
-              {{ lengthInfo.pushContent.currentLength }}/{{
-                lengthInfo.pushContent.maxLength
-              }}
+              {{ lengthInfo.pushContent.currentLength }}/
+              {{ lengthInfo.pushContent.maxLength }}
             </div>
           </div>
 
-          <el-button
+          <CustomButton
             style="width: 25%; margin-left: 5%"
             type="primary"
             @click="showLanguageModal('pushContent')"
           >
             {{ t('pushList.multiLanguage') }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
 
         <ImageUpload
           v-model="formModel.pushImage"
           :label="t('pushList.pushImage')"
-          :headers="tokenHeader"
-          action="/kiti-newadmin/zhongben-admin/sys/common/uploadAli"
-          item-class="gift-config-modal-form-gift-img"
           prop="pushImage"
-          :data="{ biz: 'temp' }"
         />
 
         <el-form-item
@@ -793,9 +757,11 @@ defineExpose({ handleEdit, handleAdd })
           prop="packageUrl"
         >
           <el-upload
-            action="/kiti-newadmin/zhongben-admin/sys/common/uploadAli"
-            :data="{ biz: 'temp' }"
-            :headers="tokenHeader"
+            action="/kiti-newadmin/api/admin/file/upload/v2"
+            :data="{ type: 'common' }"
+            :headers="{
+              Authorization: formatToken(getToken().token || '')
+            }"
             :class="{ 'no-upload-btn': formModel.packageUrl.length >= 1 }"
             accept=".txt"
             :limit="1"
@@ -807,37 +773,34 @@ defineExpose({ handleEdit, handleAdd })
               v-if="!formModel.packageUrl.length"
               #trigger
             >
-              <el-button type="primary">
+              <CustomButton type="primary">
                 {{ t('pushList.uploadFile') }}
-              </el-button>
+              </CustomButton>
             </template>
           </el-upload>
 
-          <el-button
+          <CustomButton
             class="download-tpl-btn"
             @click="handleDownloadTpl"
           >
             {{ t('pushList.templateDownload') }}
-          </el-button>
+          </CustomButton>
         </el-form-item>
       </el-form>
 
       <template #footer>
         <div class="dialog-footer">
-          <el-button
-            type="info"
-            @click="handleCancel"
-          >
+          <CustomButton @click="handleCancel">
             {{ t('buttons.close') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
+          <CustomButton
             type="primary"
             :loading="confirmLoading"
             @click="handleOk"
           >
             {{ t('buttons.confirm') }}
-          </el-button>
+          </CustomButton>
         </div>
       </template>
     </el-dialog>

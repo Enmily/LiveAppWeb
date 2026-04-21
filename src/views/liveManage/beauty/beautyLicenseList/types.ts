@@ -1,6 +1,6 @@
 export interface ListFilter {
   name: string
-  enabled: string
+  useFlag: string
 }
 
 export interface EditLicenseParamsType {

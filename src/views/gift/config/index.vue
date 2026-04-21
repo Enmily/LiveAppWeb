@@ -206,16 +206,11 @@ onMounted(() => {
 
     <el-form class="table-toolbar">
       <el-form-item>
-        <el-button
+        <CustomButton
           class="toolbar-button-add"
-          type="success"
+          preset="add"
           @click="addGift"
-        >
-          <el-icon class="el-icon--left">
-            <IconifyIconOnline icon="ri:add-line" />
-          </el-icon>
-          新增
-        </el-button>
+        />
       </el-form-item>
     </el-form>
 
@@ -244,12 +239,10 @@ onMounted(() => {
       </template>
 
       <template #action="{ row }">
-        <el-button
-          type="primary"
+        <CustomButton
+          preset="edit"
           @click="tableEdit(row)"
-        >
-          编辑
-        </el-button>
+        />
       </template>
     </PureTable>
 

@@ -55,7 +55,9 @@ pushList:
       ar: please input arabic content
       tr: please input turkish content
       en: please input english content
+      ru: please input russian content
     label:
       ar: AR
       tr: TR
       en: EN
+      ru: RU

@@ -87,13 +87,13 @@ const handleDetail = (row: LogItem) => {
             @page-current-change="onPageCurrentChange"
           >
             <template #action="{ row }">
-              <el-button
+              <CustomButton
+                scene="operation"
                 type="primary"
-                size="small"
                 @click="handleDetail(row)"
               >
                 {{ t('field.detail') }}
-              </el-button>
+              </CustomButton>
             </template>
           </PureTable>
         </template>

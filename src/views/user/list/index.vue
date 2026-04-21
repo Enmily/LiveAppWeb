@@ -9,8 +9,10 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
+import BatchSetBasicCountryCodeModal from '@/components/user/BatchSetBasicCountryCodeModal.vue'
 import DealFormModal from '@/components/user/DealFormModal.vue'
 import DetailInfoModal from '@/components/user/DetailInfoModal.vue'
+import SetBasicCountryCodeModal from '@/components/user/SetBasicCountryCodeModal.vue'
 import SetPhoneExemptionModal from '@/components/user/SetPhoneExemptionModal.vue'
 import SetSexModal from '@/components/user/SetSexModal.vue'
 import SetUserDistributionModal from '@/components/user/SetUserDistributionModal.vue'
@@ -24,12 +26,14 @@ defineOptions({
 
 const tableRef = ref<PureTableInstance>()
 const dealFormRef = ref<typeof DealFormModal>()
-const setUserLevelRef = ref<typeof SetUserLevelModal>()
+const setUserLevelRef = ref<InstanceType<typeof SetUserLevelModal>>()
 const setSexRef = ref<typeof SetSexModal>()
 const setUserVipRef = ref<typeof SetUserVipModal>()
 const setUserDistributionRef = ref<typeof SetUserDistributionModal>()
 const setEmailRef = ref<typeof SetUserEmailModal>()
 const setPhoneExemptionRef = ref<typeof SetPhoneExemptionModal>()
+const setBasicCountryCodeRef = ref<typeof SetBasicCountryCodeModal>()
+const batchSetBasicCountryCodeRef = ref<typeof BatchSetBasicCountryCodeModal>()
 const detailInfoRef = ref<typeof DetailInfoModal>()
 
 const multipleSelection = ref<NewUserListTableRow[]>([])
@@ -137,6 +141,10 @@ const handleSetPhoneExemption = (row: NewUserListTableRow) => {
   }
 }
 
+const handleSetBasicCountryCode = (row: NewUserListTableRow) => {
+  setBasicCountryCodeRef.value?.edit(row)
+}
+
 const handleSetUserVip = () => {
   if (setUserVipRef.value) {
     const ids = multipleSelection.value.map(item => item.id).join(',')
@@ -146,6 +154,10 @@ const handleSetUserVip = () => {
 
     setUserVipRef.value.open(ids, nicknames)
   }
+}
+
+const handleBatchSetBasicCountryCode = () => {
+  batchSetBasicCountryCodeRef.value?.open()
 }
 
 // 初始加载由 useTable immediate 控制
@@ -200,20 +212,26 @@ provide('fetchData', onTableSearch)
         @refresh="onTableSearch"
       >
         <template #buttons>
-          <el-button
+          <CustomButton
             v-if="multipleSelection.length > 0"
             type="primary"
             @click="handleSetUserVip"
           >
             {{ t('userList.buttons.setVip') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button
+          <CustomButton
+            type="primary"
+            @click="handleBatchSetBasicCountryCode"
+          >
+            {{ t('userList.buttons.batchSetBasicCountryCode') }}
+          </CustomButton>
+
+          <CustomButton
+            preset="export"
             type="primary"
             @click="handleDownload"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -244,75 +262,84 @@ provide('fetchData', onTableSearch)
 
             <template #operation="{ row }">
               <el-space>
-                <el-button
-                  link
+                <CustomButton
+                  scene="operation"
                   type="primary"
                   @click="handleDetail(row)"
                 >
                   {{ t('userList.buttons.detail') }}
-                </el-button>
+                </CustomButton>
 
-                <el-button
-                  link
+                <CustomButton
+                  scene="operation"
                   type="primary"
                   @click="handleDealUser(row)"
                 >
                   {{ t('userList.buttons.handle') }}
-                </el-button>
+                </CustomButton>
 
                 <el-dropdown trigger="click">
-                  <el-button
+                  <CustomButton
+                    scene="operation"
                     type="primary"
-                    link
                   >
                     {{ t('userList.buttons.more') }}
-                  </el-button>
+                  </CustomButton>
 
                   <template #dropdown>
                     <el-dropdown-menu>
                       <el-dropdown-item>
-                        <el-button
-                          link
+                        <CustomButton
+                          scene="dropdown"
                           @click="handleUseLevel(row)"
                         >
                           {{ t('userList.buttons.configLevel') }}
-                        </el-button>
+                        </CustomButton>
                       </el-dropdown-item>
 
                       <el-dropdown-item>
-                        <el-button
-                          link
+                        <CustomButton
+                          scene="dropdown"
                           @click="handleEditSex(row)"
                         >
                           {{ t('userList.buttons.editSex') }}
-                        </el-button>
+                        </CustomButton>
                       </el-dropdown-item>
 
                       <el-dropdown-item>
-                        <el-button
-                          link
+                        <CustomButton
+                          scene="dropdown"
                           @click="handleEditLevel(row)"
                         >
                           {{ t('userList.buttons.editSuperior') }}
-                        </el-button>
+                        </CustomButton>
                       </el-dropdown-item>
 
                       <el-dropdown-item>
-                        <el-button
-                          link
+                        <CustomButton
+                          scene="dropdown"
                           @click="handleEditEmail(row)"
                         >
                           {{ t('userList.buttons.editEmail') }}
-                        </el-button>
+                        </CustomButton>
                       </el-dropdown-item>
 
                       <el-dropdown-item>
-                        <el-button
-                          link
+                        <CustomButton
+                          scene="dropdown"
                           @click="handleSetPhoneExemption(row)"
                         >
                           {{ t('userList.buttons.phoneExemption') }}
-                        </el-button>
+                        </CustomButton>
+                      </el-dropdown-item>
+
+                      <el-dropdown-item>
+                        <CustomButton
+                          scene="dropdown"
+                          @click="handleSetBasicCountryCode(row)"
+                        >
+                          {{ t('userList.buttons.setBasicCountryCode') }}
+                        </CustomButton>
                       </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
@@ -342,5 +369,9 @@ provide('fetchData', onTableSearch)
     <SetUserEmailModal ref="setEmailRef" />
 
     <SetPhoneExemptionModal ref="setPhoneExemptionRef" />
+
+    <SetBasicCountryCodeModal ref="setBasicCountryCodeRef" />
+
+    <BatchSetBasicCountryCodeModal ref="batchSetBasicCountryCodeRef" />
   </div>
 </template>

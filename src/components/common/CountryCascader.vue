@@ -98,7 +98,7 @@ const filterMethod = (node: any, keyword: string) => {
 const handleCountryChange = (val: string[][]) => {
   const flatSet = new Set(val.flat(2))
   const hasAll = flatSet.has('ALL')
-  let result = [...flatSet].filter(item => item !== 'ME')
+  let result = [...flatSet].filter(item => !['RUS', 'ME'].includes(item))
 
   const handleAll = (item: any, flag: boolean) => {
     if (flag) {

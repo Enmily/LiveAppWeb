@@ -111,11 +111,15 @@ defineExpose({ open })
           {{ formatValue(record?.registerTime) }}
         </el-descriptions-item>
 
-        <el-descriptions-item :label="t('userList.detail.labels.region')">
+        <el-descriptions-item
+          :label="t('userList.detail.labels.operationRegion')"
+        >
           {{ formatValue(record?.regionCode) }}
         </el-descriptions-item>
 
-        <el-descriptions-item :label="t('userList.detail.labels.country')">
+        <el-descriptions-item
+          :label="t('userList.detail.labels.operationCountry')"
+        >
           {{ formatValue(record?.countryCode) }}
         </el-descriptions-item>
 
@@ -208,12 +212,10 @@ defineExpose({ open })
     </div>
 
     <template #footer>
-      <el-button
-        type="info"
+      <CustomButton
+        preset="close"
         @click="visible = false"
-      >
-        {{ t('userList.buttons.close') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

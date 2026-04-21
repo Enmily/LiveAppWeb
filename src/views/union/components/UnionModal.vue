@@ -183,13 +183,14 @@ defineExpose({
       label-width="100px"
     >
       <el-form-item :label="t('union.selectUser')">
-        <el-button
+        <CustomButton
+          scene="toolbar"
           type="primary"
           :disabled="isEditing"
           @click="selectUser"
         >
           {{ linkContent.linkName || t('union.pleaseSelect') }}
-        </el-button>
+        </CustomButton>
       </el-form-item>
 
       <el-form-item
@@ -232,15 +233,16 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button @click="handleClose"> {{ t('buttons.cancel') }} </el-button>
+      <CustomButton
+        preset="close"
+        @click="handleClose"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="loading"
         @click="handleOk"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
 
     <!-- 用户选择弹窗 -->

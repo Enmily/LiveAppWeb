@@ -193,20 +193,17 @@ defineExpose({
     </el-form>
 
     <template #footer>
-      <el-button
-        type="info"
-        @click="handleCancel"
-      >
+      <CustomButton @click="handleCancel">
         {{ $t('buttons.cancel') }}
-      </el-button>
+      </CustomButton>
 
-      <el-button
+      <CustomButton
         type="primary"
         :loading="loading"
         @click="handleConfirm"
       >
         {{ $t('buttons.confirm') }}
-      </el-button>
+      </CustomButton>
     </template>
   </el-dialog>
 </template>

@@ -1105,32 +1105,27 @@ defineExpose({ open })
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button
-          type="info"
-          @click="handleReset"
-        >
+        <CustomButton @click="handleReset">
           {{ t('goldTransactionTask.reset') }}
-        </el-button>
+        </CustomButton>
 
         <!-- 只有高级的人展示按钮 -->
-        <el-button
+        <CustomButton
           v-if="hasAuth('btn:confirmIssue:goldTransactionTask')"
-          type="primary"
+          preset="confirm"
           :loading="confirmLoading"
           @click="handleOk()"
-        >
-          {{ t('buttons.confirm') }}
-        </el-button>
+        />
 
         <!-- 只有初级的人展示按钮 -->
-        <el-button
+        <CustomButton
           v-else-if="hasAuth('btn:confirmApproval:goldTransactionTask')"
           type="warning"
           :loading="confirmLoading"
           @click="handleOk()"
         >
           {{ t('goldTransactionTask.submitApprovalBtn') }}
-        </el-button>
+        </CustomButton>
       </div>
     </template>
   </el-dialog>

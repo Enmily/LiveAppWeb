@@ -3,6 +3,7 @@ import { ElMessageBox, genFileId } from 'element-plus'
 import type { UploadInstance, UploadProps, UploadRawFile } from 'element-plus'
 import { addMessage, editMessage } from '@/api/contentManage/messageList'
 import { computed, nextTick, ref } from 'vue'
+import { formatToken, getToken } from '@/utils/auth'
 import ImageUpload from '@/components/common/ImageUpload.vue'
 import { Upload } from '@element-plus/icons-vue'
 import dayjs from 'dayjs'
@@ -189,8 +190,8 @@ const onJumpTypeChange = () => {
 const handleFileSuccess = res => {
   formData.value.fileUrl = [
     {
-      name: getFileName(res.message),
-      url: res.message
+      name: getFileName(res.result?.url || ''),
+      url: res.result?.url || ''
     }
   ]
 }
@@ -285,37 +286,6 @@ const handleBeforeClose = (done: () => void) => {
     })
 }
 
-const getCookies = () => {
-  const cookies = {}
-
-  if (typeof document !== 'undefined') {
-    document.cookie.split(';').forEach(cookie => {
-      const [name, value] = cookie.split('=').map(c => c.trim())
-
-      cookies[name] = decodeURIComponent(value)
-    })
-  }
-  return cookies
-}
-
-const getTokenFromCookies = () => {
-  try {
-    const authToken = getCookies()['authorized-token']
-
-    if (!authToken) {
-      return ''
-    }
-    return JSON.parse(authToken).token || ''
-  } catch (e) {
-    console.error('解析 token 失败:', e)
-    return ''
-  }
-}
-
-const tokenHeader = ref({
-  TOKEN: getTokenFromCookies()
-})
-
 const handleRemove = () => {
   formData.value.fileUrl = []
 }
@@ -369,10 +339,8 @@ defineExpose({ handleEdit, handleAdd })
         v-if="isLinkType"
         v-model="formData.imgUrl"
         :label="t('messageList.cover')"
-        :headers="tokenHeader"
-        action="/kiti-newadmin/zhongben-admin/sys/common/uploadAli"
+        action="/kiti-newadmin/api/admin/file/upload/v2"
         prop="imgUrl"
-        :data="{ biz: 'temp' }"
       />
 
       <el-form-item
@@ -518,21 +486,24 @@ defineExpose({ handleEdit, handleAdd })
         <el-upload
           ref="upload"
           :file-list="formData.fileUrl"
-          action="/kiti-newadmin/zhongben-admin/sys/common/uploadAli"
-          :data="{ biz: 'temp' }"
-          :headers="tokenHeader"
+          action="/kiti-newadmin/api/admin/file/upload/v2"
+          :data="{ type: 'common' }"
+          :headers="{
+            Authorization: formatToken(getToken().token || '')
+          }"
           :limit="1"
           :on-success="handleFileSuccess"
           :on-remove="handleRemove"
           :on-exceed="handleExceed"
           accept=".xls,.xlsx"
         >
-          <el-button
+          <CustomButton
+            scene="toolbar"
             type="primary"
             :icon="Upload"
           >
             {{ t('messageList.buttons.upload') }}
-          </el-button>
+          </CustomButton>
         </el-upload>
 
         <el-link
@@ -551,15 +522,16 @@ defineExpose({ handleEdit, handleAdd })
     </el-form>
 
     <template #footer>
-      <el-button @click="handleCancel">{{ t('buttons.close') }}</el-button>
+      <CustomButton
+        preset="close"
+        @click="handleCancel"
+      />
 
-      <el-button
-        type="primary"
+      <CustomButton
+        preset="confirm"
         :loading="confirmLoading"
         @click="handleOk"
-      >
-        {{ t('buttons.confirm') }}
-      </el-button>
+      />
     </template>
   </el-dialog>
 </template>

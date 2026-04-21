@@ -2,6 +2,12 @@ import type { CountryOptionsItem } from '@/types/common'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
+/** 性别枚举, 0: 女, 1: 男 */
+export enum Sex {
+  FEMALE = 0,
+  MALE = 1
+}
+
 /** 国家选项，ME、TR、OTHER、ALL */
 const COUNTRY_OPTIONS: CountryOptionsItem[] = [
   {
@@ -41,6 +47,26 @@ const COUNTRY_OPTIONS: CountryOptionsItem[] = [
     disabled: false
   },
   {
+    label: '俄罗区 RU',
+    value: 'RUS',
+    disabled: false,
+    children: [
+      { label: '亚美尼亚 AM', value: 'AM' },
+      { label: '阿塞拜疆 AZ', value: 'AZ' },
+      { label: '白俄罗斯 BY', value: 'BY' },
+      { label: '车臣 CE', value: 'CE' },
+      { label: '格鲁吉亚 GE', value: 'GE' },
+      { label: '吉尔吉斯斯坦 KG', value: 'KG' },
+      { label: '哈萨克斯坦 KZ', value: 'KZ' },
+      { label: '摩尔多瓦 MD', value: 'MD' },
+      { label: '俄罗斯 RU', value: 'RU' },
+      { label: '塔吉克斯坦 TJ', value: 'TJ' },
+      { label: '土库曼斯坦 TM', value: 'TM' },
+      { label: '乌克兰 UA', value: 'UA' },
+      { label: '乌兹别克斯坦 UZ', value: 'UZ' }
+    ]
+  },
+  {
     label: '其他 OTHER',
     value: 'OTHER',
     disabled: false
@@ -51,17 +77,72 @@ const COUNTRY_OPTIONS: CountryOptionsItem[] = [
   }
 ]
 
-/** 区域选项，仅 AR、TR */
+/** 地区枚举（基础：TR/AR/RU；可选：CN/OTHER） */
+export enum RegionEnum {
+  TR = 'TR',
+  AR = 'AR',
+  RU = 'RU',
+  CN = 'CN',
+  EN = 'EN',
+  OTHER = 'OTHER'
+}
+
+/** 区域选项（基础：TR、AR、RU） */
 const REGIONS = [
   {
-    label: t('regions.ar'),
-    value: 'AR'
+    label: t('regions.tr'),
+    value: RegionEnum.TR
   },
   {
-    label: t('regions.tr'),
-    value: 'TR'
+    label: t('regions.ar'),
+    value: RegionEnum.AR
+  },
+  {
+    label: t('regions.ru'),
+    value: RegionEnum.RU
   }
 ]
+
+/** 可拆分选项：CN */
+const REGION_CN_OPTION = {
+  label: 'CN',
+  value: RegionEnum.CN
+}
+
+/** 可拆分选项：EN */
+const REGION_EN_OPTION = {
+  label: 'EN',
+  value: RegionEnum.EN
+}
+
+/** 可拆分选项：OTHER */
+const REGION_OTHER_OPTION = {
+  label: 'OTHER',
+  value: RegionEnum.OTHER
+}
+
+/** 可拆分选项：ALL */
+const REGION_ALL_OPTION = {
+  label: t('common.all'),
+  value: ''
+}
+
+/** 配置启用状态枚举 */
+export enum ConfigStatus {
+  /** 启用 */
+  ON = '1',
+  /** 未启用 */
+  OFF = '0'
+}
+
 const regionMap = optionArrayToMap(REGIONS)
 
-export { COUNTRY_OPTIONS, REGIONS, regionMap }
+export {
+  COUNTRY_OPTIONS,
+  REGIONS,
+  REGION_CN_OPTION,
+  REGION_EN_OPTION,
+  REGION_OTHER_OPTION,
+  REGION_ALL_OPTION,
+  regionMap
+}

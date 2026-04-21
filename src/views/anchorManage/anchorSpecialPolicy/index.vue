@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Plus, Upload } from '@element-plus/icons-vue'
 import {
   cancelAnchorSpecialPolicyApi,
   downloadListFile,
@@ -245,9 +244,12 @@ const handleDownload = async () => {
         @refresh="fetchData"
       >
         <template #buttons>
-          <el-button @click="handleDownloadTpl">
+          <CustomButton
+            scene="toolbar"
+            @click="handleDownloadTpl"
+          >
             {{ t('anchorSpecialPolicy.templateDownload') }}
-          </el-button>
+          </CustomButton>
 
           <el-upload
             ref="uploadRef"
@@ -262,30 +264,23 @@ const handleDownload = async () => {
             :show-file-list="false"
           >
             <template #trigger>
-              <el-button
-                type="primary"
-                :icon="Upload"
+              <CustomButton
+                preset="import"
                 :loading="importConfirmLoading"
-              >
-                {{ t('anchorSpecialPolicy.batchAdd') }}
-              </el-button>
+              />
             </template>
           </el-upload>
 
-          <el-button
-            type="primary"
-            :icon="Plus"
+          <CustomButton
+            preset="add"
             @click="handleAddPolicy"
-          >
-            {{ t('buttons.add') }}
-          </el-button>
+          />
 
-          <el-button
+          <CustomButton
+            preset="export"
             :loading="exportConfirmLoading"
             @click="handleDownload"
-          >
-            {{ t('buttons.export') }}
-          </el-button>
+          />
         </template>
 
         <template #default="{ size, dynamicColumns }">
@@ -305,13 +300,10 @@ const handleDownload = async () => {
           >
             <template #operation="{ row }">
               <el-space v-if="row.status === 1">
-                <el-button
-                  link
-                  type="primary"
+                <CustomButton
+                  preset="edit"
                   @click="handleEditPolicy(row)"
-                >
-                  {{ t('buttons.edit') }}
-                </el-button>
+                />
 
                 <el-popconfirm
                   :title="t('tips.confirmDelete')"
@@ -319,12 +311,7 @@ const handleDownload = async () => {
                   @confirm="handleDelete(row)"
                 >
                   <template #reference>
-                    <el-button
-                      link
-                      type="primary"
-                    >
-                      {{ t('buttons.cancel') }}
-                    </el-button>
+                    <CustomButton preset="delete" />
                   </template>
                 </el-popconfirm>
               </el-space>

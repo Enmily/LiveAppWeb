@@ -9,8 +9,10 @@ game:
     gameType: Game Type
     serviceProvider: Service Provider
     previewUrl: Preview URL
+    bgUrl: Background Image
     supportSeven: Support 70% Screen
     supportFull: Support Full Screen
+    canImmersive: Support Immersive
     isZip: Support offline Zip
     zipActive: Enable offline Zip
     sort: Sort
