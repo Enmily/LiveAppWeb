@@ -1,55 +1,56 @@
 gameActivityConfig:
-  activityPeriod: 活动期数
-  activityTime: 活动时间
   activityArea: 活动区域
-  teamTotalNum: 团队总计数量
-  activityStatus: 活动状态
   activityOnlineTime: 活动上线日期（区域时间）
-  tr: 土耳其
-  me: 中东 ME
-  ru: 俄罗区 RU
-  online: 上架
-  offline: 下架
-  end: 结束
-  gameSortConfig: 榜单奖励配置
   activityParticipationTeamInfo: 活动参与团队信息
-  assignMenu: 一键导入
-  exportMenu: 一键导出
-  captain: 队长
-  members: 团队成员
-  view: 查看
   activityParticipationTeamInfoRequired: 请上传活动参与团队信息
-  topOrder: top排名
-  topAmount: top奖励金额
-  topRebateRate: top返现比例
-  rankRewardInfoRequired: 请上传榜单奖励配置
-  downloadTemplate: 下载模版
-  specifiedGame: 指定游戏
-  teamOperation: 团队操作
-  memberOperation: 成员操作
-  operationType: 操作类型
-  captainId: 队长ID
-  memberId: 成员ID
+  activityPeriod: 活动期数
+  activityStatus: 活动状态
+  activityTime: 活动时间
   add: 增加
-  delete: 删除
   addGame: 新增游戏
+  assignMenu: 一键导入
+  captain: 队长
+  captainId: 队长ID
+  confirmDeleteMember: 确认删除ID吗？
+  confirmDeleteTeam: 确认删除队伍吗？
+  delete: 删除
   deleteGame: 删除游戏
+  deleteTips: 删除为立即删除，不需要点击保存即生效，确认删除吗?
+  downloadTemplate: 下载模版
+  end: 结束
+  expandRemaining: 展开剩余 {count} 项
+  exportMenu: 一键导出
   gameName: 游戏名称
-  rushTime: 冲榜时间（区域时间）
-  todayMultiRoomRebateTime: 今日多人房返利时间段（区域时间）
-  todayMultiRoomRebateDuration: 今日多人房返利时长
+  gameSortConfig: 榜单奖励配置
+  me: 中东 ME
+  memberId: 成员ID
+  memberIdNums: 成员ID：{memberIdNums}
+  memberOperation: 成员操作
+  members: 团队成员
+  offline: 下架
+  online: 上架
+  operationType: 操作类型
+  pleaseInputMemberIdNums: 请输入成员ID，多个ID用英文逗号隔开
+  pleaseInputTeamLeaderNumId: 请输入队长ID，多个ID用逗号隔开
   pleaseSelect: 请选择
   pleaseUploadFile: 请上传文件
+  rankRewardInfoRequired: 请上传榜单奖励配置
   removeGroup: 删除活动组
+  ru: 俄罗区 RU
+  rushTime: 冲榜时间（区域时间）
+  specifiedGame: 指定游戏
+  teamLeaderNumId: 队长ID：{teamLeaderNumId}
+  teamLeaderNumIds: 队长ID：{teamLeaderNumIds}
   teamManage: 团队管理
   teamName: 团队名称
-  pleaseInputTeamLeaderNumId: 请输入队长ID，多个ID用逗号隔开
-  pleaseInputMemberIdNums: 请输入成员ID，多个ID用英文逗号隔开
-  confirmDeleteTeam: 确认删除队伍吗？
-  confirmDeleteMember: 确认删除ID吗？
-  tips: 提示
-  teamLeaderNumIds: 队长ID：{teamLeaderNumIds}
-  teamLeaderNumId: 队长ID：{teamLeaderNumId}
-  memberIdNums: 成员ID：{memberIdNums}
-  deleteTips: 删除为立即删除，不需要点击保存即生效，确认删除吗?
+  teamOperation: 团队操作
   teamOperationTips: 仅支持1个队长ID
+  teamTotalNum: 团队总计数量
+  tips: 提示
+  todayMultiRoomRebateDuration: 今日多人房返利时长
+  todayMultiRoomRebateTime: 今日多人房返利时间段（区域时间）
+  topAmount: top奖励金额
+  topOrder: top排名
+  topRebateRate: top返现比例
+  tr: 土耳其
+  view: 查看

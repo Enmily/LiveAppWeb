@@ -8,11 +8,6 @@ import { ref } from 'vue'
 
 import { t } from '@/plugins/i18n'
 
-interface Emits {
-  (e: 'success'): void
-}
-
-const emit = defineEmits<Emits>()
 const visible = ref(false)
 const formRef = ref()
 

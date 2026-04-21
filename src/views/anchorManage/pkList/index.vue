@@ -77,6 +77,7 @@ const handleDownload = async () => {
 
   downloadPkListFile(params)
     .catch(err => {
+      console.error(err)
       message(t('anchorManage.pkList.downloadFailed'), { type: 'error' })
     })
     .finally(() => {

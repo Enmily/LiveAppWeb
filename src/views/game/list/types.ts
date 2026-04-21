@@ -63,7 +63,10 @@ export interface GameListItem {
   status: GameStatus
   /** 排序 */
   sort: number
-  countryList: string[]
+  countryList: {
+    country: string[]
+    sort: number
+  }[]
 }
 
 export interface GameAddFormData {
@@ -92,7 +95,10 @@ export interface GameAddFormData {
   status: GameStatus
   /** 排序 */
   sort?: number
-  countryList?: string[]
+  countryList?: {
+    country: string[]
+    sort: number
+  }[]
 }
 
 export interface GameEditFormData extends GameAddFormData {

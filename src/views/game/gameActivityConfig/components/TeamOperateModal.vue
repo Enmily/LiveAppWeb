@@ -181,6 +181,7 @@ const handleConfirm = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
+    console.error(error)
     message(t('tips.operateFailed'), {
       type: 'error'
     })

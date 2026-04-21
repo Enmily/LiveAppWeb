@@ -1,0 +1,36 @@
+---
+description: HTTP wrappers in src/api — methods, params/data, types from views
+globs: src/api/**/*.ts
+alwaysApply: false
+---
+
+# API modules (`src/api/**/*.ts`)
+
+## HTTP method
+
+Use the method from the spec. If unspecified, follow REST defaults (GET list/detail, POST create, PUT/PATCH update, DELETE remove).
+
+## Arguments
+
+Only pass `params` (query) and/or `data` (body) in the options object — put real fields inside them.
+
+## Types
+
+- Do not inline large request/response shapes in API files.
+- Import param types from the colocated view: `@/views/**/types.ts`.
+- Paginated list calls: intersect with `PageRequestParams` (global) when the backend expects page fields.
+
+## Example
+
+```ts
+import type { MallItemPageRequest, MallItemRecord } from '@/views/userManage/svipPointMall/types'
+
+export const getMallItemPage = (data: MallItemPageRequest & PageRequestParams) =>
+  http.request<ApiBaseResponse<BaseListResponse<MallItemRecord>>>(
+    'post',
+    '/api/auth/svip/mall-item/page',
+    { data }
+  )
+```
+
+Do **not** use `Record<string, unknown>` (or similar) for known request bodies in place of a real interface.

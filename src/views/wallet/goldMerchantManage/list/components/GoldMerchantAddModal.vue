@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { FormInstance, FormRules } from 'element-plus'
 import type {
   GoldMerchantAddFormData,
   GoldMerchantListItem,
@@ -38,7 +37,7 @@ const emit = defineEmits<{
 const visible = ref(false)
 const { userTableColumns, goldMerchantTableColumns } = getColumnsConfig()
 // 表单引用
-const formRef = ref<FormInstance>()
+const formRef = ref<ElFormInstance>()
 const loading = ref(false)
 
 // 表单数据
@@ -111,7 +110,7 @@ watch(
 )
 
 // 表单验证规则
-const rules = reactive<FormRules<GoldMerchantAddFormData>>({
+const rules = reactive<ElFormRules<GoldMerchantAddFormData>>({
   userId: [{ required: true, message: t('common.selectUser') }],
   merchantType: [
     { required: true, message: t('validator.required'), trigger: 'change' }
@@ -245,6 +244,16 @@ const openUserListModal = () => {
 
 const openGoldMerchantListModal = () => {
   goldMerchantListModalRef.value?.open()
+}
+
+const fetchGoldMerchantList = (
+  params: GoldMerchantSearchParams & PageRequestParams
+) => getGoldMerchantList(params)
+
+const fetchUserListByParams = (params: Parameters<typeof fetchUserList>[0]) => {
+  const req: UserListSearchParams = params.req || {}
+
+  return fetchUserList({ ...params, req })
 }
 
 const handleSelectUser = (row: UserListTableRow) => {
@@ -486,7 +495,7 @@ defineExpose({
         :search-columns="userSearchColumns()"
         :table-columns="userTableColumns"
         :search-params="userSearchParamsConfig.searchParams"
-        :fetch-api="fetchUserList as any"
+        :fetch-api="fetchUserListByParams as any"
         @confirm="handleSelectUser"
       >
         <template #avatar="{ row }">
@@ -506,7 +515,7 @@ defineExpose({
         :table-columns="goldMerchantTableColumns"
         :search-params="goldMerchantSearchParamsConfig.searchParams"
         :transform-params="goldMerchantSearchParamsConfig.transformParams"
-        :fetch-api="getGoldMerchantList"
+        :fetch-api="fetchGoldMerchantList"
         @confirm="handleSelectGoldMerchant"
       >
         <template #avatar="{ row }">

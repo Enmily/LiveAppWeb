@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { REGIONS, regionMap } from '@/constants/common'
 import {
   addProtectRank,
   searchAnchorRegion
 } from '@/api/anchorManage/anchorProtection'
+import { REGIONS } from '@/constants/common'
 import { message } from '@/utils/message'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'

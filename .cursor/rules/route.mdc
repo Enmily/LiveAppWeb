@@ -1,0 +1,77 @@
+---
+description: Router modules — static vs dynamic, meta, naming, i18nModule
+globs: src/router/**/*.ts
+alwaysApply: false
+---
+
+# Router
+
+Definitions live in `src/router/modules/`. Types: `types/router.d.ts` (`RouteConfigsTable`, `CustomizeRouteMeta`, …).
+
+## Static vs dynamic
+
+`src/router/index.ts` eager-loads only `./modules/**/{error,home,system}.ts`. Other files (`platform.ts`, `wallet.ts`, …) are **dynamic**: backend returns them via `getAsyncRoutes()` (`src/router/utils.ts` → `initRouter`); views resolve with `import.meta.glob('/src/views/**/*.{vue,tsx}')`.
+
+`remaining.ts` default-exports an **array** of non-menu routes (login, redirect, …).
+
+## Module export shape
+
+Default-export one object with `satisfies RouteConfigsTable`. Top-level entries that need the app shell set `component: Layout` where `Layout = () => import('@/layout/index.vue')`. Static special routes may omit `component` (framework wraps them).
+
+```ts
+import { $t } from '@/plugins/i18n'
+
+export default {
+  path: '/example',
+  name: 'Example',
+  redirect: '/example/list',
+  meta: {
+    icon: 'ep:list',
+    title: $t('menus.example'),
+    rank: 10
+  },
+  children: [
+    {
+      path: '/example/list',
+      name: 'ExampleList',
+      component: () => import('@/views/example/list/index.vue'),
+      meta: {
+        title: $t('menus.exampleList'),
+        i18nModule: 'exampleList'
+      }
+    }
+  ]
+} satisfies RouteConfigsTable
+```
+
+Match `path` / parent `path` style to **sibling routes in the same file** (some parents use a segment like `platform`, not always a leading `/` on the parent — follow existing module).
+
+## Naming
+
+- `path`: kebab-case; child routes often use absolute paths like `/platform/foo`.
+- `name`: PascalCase, globally unique; must equal the page’s `defineOptions({ name: '…' })` when using `keep-alive`.
+- Group nodes (menu only): may omit `component` and `name`; carry `path` + `meta.title`.
+
+## `meta` (common)
+
+| Field | Purpose |
+|-------|---------|
+| `title` | Required; use `$t('menus.…')` for menu labels |
+| `icon` | Top-level; e.g. `ri:…`, `ep:…` |
+| `rank` | Top-level sort (lower = higher) |
+| `i18nModule` | Lazy locale bundle under `locales/modules/<name>/` |
+| `roles` / `auths` | Page / button permissions (`hasAuth` in `src/router/utils.ts`) |
+| `keepAlive` | Cache; route `name` must match component `name` |
+
+Full field list: `CustomizeRouteMeta` in `types/router.d.ts`.
+
+## Utilities (`src/router/utils.ts`)
+
+`initRouter`, `ascending`, `formatTwoStageRoutes`, `formatFlatteningRoutes`, `hasAuth` / `getAuths`, `handleAliveRoute`, `filterNoPermissionTree`.
+
+## Adding routes
+
+1. Edit or add `src/router/modules/<area>.ts` following neighbors in that file.
+2. **Static** route file: only if it must be in the eager glob — then update the glob in `src/router/index.ts`.
+3. **Dynamic**: backend config drives registration; ensure the view path exists under `src/views/`.
+4. Add `menus.*` (and optional `locales/modules/<i18nModule>/`) per `.cursor/rules/i18n.mdc`.

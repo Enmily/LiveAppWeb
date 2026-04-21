@@ -8,6 +8,16 @@ export enum Sex {
   MALE = 1
 }
 
+/** 账号绑定类型枚举 */
+export enum AccountBindTypeEnum {
+  PHONE = -1,
+  EMAIL = -2,
+  APPLE = 4,
+  GOOGLE = 5,
+  FACEBOOK = 6,
+  VK = 12
+}
+
 /** 国家选项，ME、TR、OTHER、ALL */
 const COUNTRY_OPTIONS: CountryOptionsItem[] = [
   {
@@ -77,6 +87,31 @@ const COUNTRY_OPTIONS: CountryOptionsItem[] = [
   }
 ]
 
+// 国家选项
+export const COUNTRY_OPTIONS_WITHOUT_ALL = COUNTRY_OPTIONS.filter(
+  option => option.value !== 'ALL'
+)
+
+/** 国家完整路径映射 */
+const COUNTRY_FULLY_PATH_MAP: {
+  [key: string]: string[]
+} = {}
+
+const visitCountry = (country: CountryOptionsItem, path: string[]) => {
+  if (country.children) {
+    country.children.forEach(child => {
+      visitCountry(child, [...path, country.value])
+    })
+  }
+  if (!country.disabled) {
+    COUNTRY_FULLY_PATH_MAP[country.value] = [...path, country.value]
+  }
+}
+
+COUNTRY_OPTIONS.forEach(item => {
+  visitCountry(item, [])
+})
+
 /** 地区枚举（基础：TR/AR/RU；可选：CN/OTHER） */
 export enum RegionEnum {
   TR = 'TR',
@@ -144,5 +179,6 @@ export {
   REGION_EN_OPTION,
   REGION_OTHER_OPTION,
   REGION_ALL_OPTION,
+  COUNTRY_FULLY_PATH_MAP,
   regionMap
 }

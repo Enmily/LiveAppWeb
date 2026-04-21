@@ -70,6 +70,7 @@ const handleDownload = async () => {
 
   downloadFile(filterEmptyParams(params))
     .catch(err => {
+      console.error(err)
       message(t('common.fileDownloadFailed'), { type: 'error' })
     })
     .finally(() => {

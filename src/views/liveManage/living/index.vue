@@ -8,7 +8,6 @@ import {
   queryUserNameByDirectSeedingId
 } from '@/api/liveManage/living'
 import ImageUpload from '@/components/common/ImageUpload.vue'
-import { Plus } from '@element-plus/icons-vue'
 import UserListModal from '@/views/anchorManage/anchorList/components/UserListModal.vue'
 import { message } from '@/utils/message'
 import { ref } from 'vue'
@@ -118,6 +117,7 @@ const handleDissolveSubmit = async () => {
   try {
     await dissolveFormRef.value.validate()
   } catch (error) {
+    console.error(error)
     return
   }
   dissolveLoading.value = true
@@ -221,6 +221,7 @@ const handleEditSubmit = async () => {
   try {
     await editFormRef.value.validate()
   } catch (error) {
+    console.error(error)
     return
   }
   editLoading.value = true

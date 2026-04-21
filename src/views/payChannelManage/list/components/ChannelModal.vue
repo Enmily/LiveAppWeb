@@ -4,7 +4,6 @@ import {
   postPayChannelInsertOrUpdate
 } from '@/api/payChannel'
 import { computed, ref } from 'vue'
-import type { FormData } from '../types'
 import type { FormInstance } from 'element-plus'
 import type { TPayChannelRecord } from '../types'
 
@@ -20,7 +19,7 @@ import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
 interface Emits {
-  (e: 'success'): void
+  (_e: 'success'): void
 }
 
 const emit = defineEmits<Emits>()
@@ -197,6 +196,7 @@ const handleSave = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
+    console.error(error)
     message(t('payChannelManage.channelModal.message.operationFailed'), {
       type: 'error'
     })

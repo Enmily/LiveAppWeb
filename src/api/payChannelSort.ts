@@ -11,28 +11,52 @@ import { Method, RequestBodyType, ResponseBodyType, RequestConfig, RequestFuncti
 import request from '../utils/http/request'
 
 // makeRequest
-function makeRequestRequired<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestRequired<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequestOptional<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestOptional<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData?: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequest<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(requestConfig: TRequestConfig) {
-  const optional = makeRequestOptional<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  const required = makeRequestRequired<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  return (requestConfig.requestDataOptional ? optional : required) as TRequestConfig['requestDataOptional'] extends true
+function makeRequest<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const optional = makeRequestOptional<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  const required = makeRequestRequired<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  return (
+    requestConfig.requestDataOptional ? optional : required
+  ) as TRequestConfig['requestDataOptional'] extends true
     ? typeof optional
     : typeof required
 }
@@ -41,10 +65,16 @@ function makeRequest<TReqeustData, TResponseData, TRequestConfig extends Request
 export type Request<
   TReqeustData,
   TRequestConfig extends RequestConfig,
-  TRequestResult,
+  TRequestResult
 > = (TRequestConfig['requestDataOptional'] extends true
-  ? (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult
-  : (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult) & {
+  ? (
+      requestData?: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult
+  : (
+      requestData: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult) & {
   requestConfig: TRequestConfig
 }
 
@@ -214,20 +244,21 @@ type PostPayChannelSortSortListRequestConfig = Readonly<
  * @分类 [新支付渠道后台排序管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_275)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/sort/sortList`
  */
-const postPayChannelSortSortListRequestConfig: PostPayChannelSortSortListRequestConfig = {
-  mockUrl: mockUrl_0_0_3_0,
-  devUrl: devUrl_0_0_3_0,
-  prodUrl: prodUrl_0_0_3_0,
-  prodPrefix: prodPrefix_0_0_3_0,
-  path: '/kiti-wallet/api/admin/payChannel/sort/sortList',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_3_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postPayChannelSortSortListRequestConfig: PostPayChannelSortSortListRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_3_0,
+    devUrl: devUrl_0_0_3_0,
+    prodUrl: prodUrl_0_0_3_0,
+    prodPrefix: prodPrefix_0_0_3_0,
+    path: '/kiti-wallet/api/admin/payChannel/sort/sortList',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_3_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [排序列表↗](https://yapi.test.4dim.ai/project/52/interface/api/3628) 的 **请求函数**
@@ -361,20 +392,21 @@ type PostPayChannelSortDoSortRequestConfig = Readonly<
  * @分类 [新支付渠道后台排序管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_275)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/sort/doSort`
  */
-const postPayChannelSortDoSortRequestConfig: PostPayChannelSortDoSortRequestConfig = {
-  mockUrl: mockUrl_0_0_3_0,
-  devUrl: devUrl_0_0_3_0,
-  prodUrl: prodUrl_0_0_3_0,
-  prodPrefix: prodPrefix_0_0_3_0,
-  path: '/kiti-wallet/api/admin/payChannel/sort/doSort',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.json,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_3_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: false,
-}
+const postPayChannelSortDoSortRequestConfig: PostPayChannelSortDoSortRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_3_0,
+    devUrl: devUrl_0_0_3_0,
+    prodUrl: prodUrl_0_0_3_0,
+    prodPrefix: prodPrefix_0_0_3_0,
+    path: '/kiti-wallet/api/admin/payChannel/sort/doSort',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.json,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_3_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: false
+  }
 
 /**
  * 接口 [排序↗](https://yapi.test.4dim.ai/project/52/interface/api/3656) 的 **请求函数**
@@ -454,20 +486,21 @@ type PostPayChannelSortCountryRequestConfig = Readonly<
  * @分类 [新支付渠道后台排序管理↗](https://yapi.test.4dim.ai/project/52/interface/api/cat_275)
  * @请求头 `POST /kiti-wallet/api/admin/payChannel/sort/country`
  */
-const postPayChannelSortCountryRequestConfig: PostPayChannelSortCountryRequestConfig = {
-  mockUrl: mockUrl_0_0_3_0,
-  devUrl: devUrl_0_0_3_0,
-  prodUrl: prodUrl_0_0_3_0,
-  prodPrefix: prodPrefix_0_0_3_0,
-  path: '/kiti-wallet/api/admin/payChannel/sort/country',
-  method: Method.POST,
-  requestBodyType: RequestBodyType.none,
-  responseBodyType: ResponseBodyType.json,
-  dataKey: dataKey_0_0_3_0,
-  paramNames: [],
-  queryNames: [],
-  requestDataOptional: true,
-}
+const postPayChannelSortCountryRequestConfig: PostPayChannelSortCountryRequestConfig =
+  {
+    mockUrl: mockUrl_0_0_3_0,
+    devUrl: devUrl_0_0_3_0,
+    prodUrl: prodUrl_0_0_3_0,
+    prodPrefix: prodPrefix_0_0_3_0,
+    path: '/kiti-wallet/api/admin/payChannel/sort/country',
+    method: Method.POST,
+    requestBodyType: RequestBodyType.none,
+    responseBodyType: ResponseBodyType.json,
+    dataKey: dataKey_0_0_3_0,
+    paramNames: [],
+    queryNames: [],
+    requestDataOptional: true
+  }
 
 /**
  * 接口 [查询已排序国家列表↗](https://yapi.test.4dim.ai/project/52/interface/api/4125) 的 **请求函数**

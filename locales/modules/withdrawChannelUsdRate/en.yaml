@@ -1,0 +1,23 @@
+wallet:
+  withdrawChannelUsdRate:
+    addTitle: Add withdraw USD rate
+    editTitle: Edit withdraw USD rate
+    payType: Withdraw channel
+    targetCurrency: Target currency
+    rate: Rate (1 USD = ?)
+    rateHint: 'Meaning: withdraw amount in USD × this rate → amount in target currency.'
+    currencyPlaceholder: e.g. TRY, RUB
+    currencyFormat: Currency must be 2–10 letters
+    ratePositive: Rate must be a number greater than 0
+    loadFailed: Failed to load rate list
+    noPayTypes: No configurable channels; check backend service
+    clearChannel: Clear all rates for a channel
+    selectPayTypeForClear: Select a channel first
+    referenceRate: Public API reference rate
+    referenceLoading: Loading reference rate…
+    referenceUnavailable: Reference rate unavailable (check API key or network)
+    referenceCached: From cache (within 1 hour)
+    referenceLive: Freshly fetched rate
+    deviationOver10Title: Large deviation from reference
+    deviationOver10Body: Your rate deviates more than 10% from the reference. Save anyway?
+    deviationHint: About {pct}% away from reference (verify if over 10%)

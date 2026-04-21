@@ -79,7 +79,8 @@ const {
   headerCellStyle,
   onPageCurrentChange,
   onPageSizeChange,
-  onSearch: onTableSearch
+  onSearch: onTableSearch,
+  refreshKeepPage
 } = useTable<NewUserListSearchParams, NewUserListTableRow>({
   searchParams: searchForm,
   fetchApi: fetchUserList,
@@ -351,7 +352,10 @@ provide('fetchData', onTableSearch)
       </PureTableBar>
     </el-card>
 
-    <DetailInfoModal ref="detailInfoRef" />
+    <DetailInfoModal
+      ref="detailInfoRef"
+      @success="refreshKeepPage"
+    />
 
     <DealFormModal ref="dealFormRef" />
 

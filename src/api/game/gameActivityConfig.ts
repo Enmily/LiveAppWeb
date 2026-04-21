@@ -4,7 +4,9 @@ import type {
   GameConfigListItem,
   GameConfigMemberOperation,
   GameConfigTeamLeaderOperation,
-  IGameTree
+  IGameTree,
+  TeamPageListItem,
+  TeamPageListParams
 } from '@/views/game/gameActivityConfig/types'
 import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
@@ -109,8 +111,8 @@ export const activityMemberExportApi = (data: {
     })
 }
 
-export const teamPageListApi = (data: { teamRegion: string }) =>
-  http.request<BaseResponse<BaseListResponse<any>>>(
+export const teamPageListApi = (data: TeamPageListParams) =>
+  http.request<BaseResponse<BaseListResponse<TeamPageListItem>>>(
     'post',
     '/api/teamManage/teamPageList',
     {

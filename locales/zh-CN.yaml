@@ -6,12 +6,14 @@ app:
   welcome: 欢迎使用
 buttons:
   add: 新增
+  addCountry: 新增国家
   audit: 审核
   backTop: 回到顶部
   batchAdd: 批量新增
   batchPass: 批量通过
   batchReject: 批量不通过
   cancel: 取消
+  changeBind: 换绑
   changePassword: 修改密码
   clear: 清空
   clickCollapse: 点击折叠
@@ -24,6 +26,7 @@ buttons:
   closeOtherTabs: 关闭其他标签页
   closeRightTabs: 关闭右侧标签页
   closeText: 关
+  collapse: 收起
   confirm: 确认
   contentExitFullScreen: 内容区退出全屏
   contentFullScreen: 内容区全屏
@@ -32,6 +35,7 @@ buttons:
   disabledBatch: 批量失效
   downloadTemplate: 下载模板
   edit: 修改
+  expand: 展开
   export: 导出
   import: 导入
   login: 登录
@@ -44,8 +48,10 @@ buttons:
   refreshCache: 刷新缓存
   reload: 重新加载
   search: 搜索
+  selectAll: 选择全部
   submit: 提交
   switch: 切换
+  unbind: 解绑
   uploadImage: 上传图片
   withdraw: 撤回
 captcha:
@@ -100,6 +106,7 @@ common:
   payType: 支付类型
   permissions: 权限
   pleaseInput: 请输入
+  preview: 预览
   price: 价格
   rechargeNum: 充值金币
   region: 地区
@@ -164,10 +171,18 @@ field:
   role: 角色
   roleKey: 角色标识
   roleName: 角色名称
+  sort: 排序
   sorting: 排序
   username: 用户名
 filename:
   dictList: 数据字典列表
+game:
+  list:
+    confirmDeleteCountry: 确认要删除这一项吗？
+    expandCountry: 余下{count}项，
+gameActivityConfig:
+  formValidateFailed: 表单校验失败，请检查必填项后重新提交
+  timeConflict: 时间冲突，请检查时间是否重复
 gift:
   luckyGiftConfig:
     addRow: 添加一行数据
@@ -412,6 +427,7 @@ menus:
   washTradingRatio: 互刷比例
   whiteBlackList: 黑白名单管理
   withdrawAndPoint: 提现 & 积分管理
+  withdrawChannelUsdRate: 提现渠道 USD 汇率
   withdrawalAudit: 提现审核
   withdrawalRecord: 主播工会渠道提现记录
 operation:
@@ -478,10 +494,12 @@ placeholder:
   name: 请输入名称
   nameEn: 请输入名称（英文）
   nameTr: 请输入名称（土耳其语）
+  newIdNum: 请输入新账号ID
   searchMenu: 搜索菜单（支持拼音搜索）
   selectAttributeType: 请选择属性类型
   selectGiftPckType: 请选择包裹礼物类型
   selectListCategory: 请选择名单类型
+  sort: 请输入排序值
   sortOrderTip: 值越小越靠前，支持小数
   status: 选择状态
   uploadGiftIcon: 请上传礼物 ICON
@@ -613,7 +631,19 @@ tips:
 title:
   add: 新增
   edit: 编辑
+userList:
+  confirmRemoveBind: 确定要解除绑定吗？
+  enterOldId: 请输入旧账号ID
+  newIdNum: 新账号ID
+  oldId: 旧账号ID
+  setEmail: 换绑邮箱
+  setFacebook: 换绑Facebook账号
+  setGoogle: 换绑Google账号
+  setIos: 换绑Apple账号
+  setPhone: 换绑手机号
 validator:
+  atLeastOneCountry: 至少需要选择一个国家
+  country: 请选择国家
   dictCodeIsRequired: 字典编号不能为空
   dictNameIsRequired: 字典名称不能为空
   failed: 验证失败！
@@ -621,6 +651,7 @@ validator:
   onlyNumber: 只允许输入数字
   pleaseSelectCountry: 请选择国家
   required: 此项为必填项
+  sort: 排序值不能为空
 white:
   table:
     operation: 操作

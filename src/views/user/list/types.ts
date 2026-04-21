@@ -197,6 +197,8 @@ export interface NewUserListTableRow {
   google: string
   /** facebook 账号绑定 */
   facebook: string
+  /** vk 账号绑定 */
+  vk: string
 }
 
 export interface NewUserListSearchParams {
@@ -268,4 +270,14 @@ export interface UserDetailColumn {
   field: string
   type?: string
   computed?: boolean
+}
+
+export interface IDomainCatalog {
+  initDomain: string
+  domains: string[]
+}
+
+export interface IAddDomainToUserParams {
+  userId: string
+  domainConfigs: IDomainCatalog[]
 }

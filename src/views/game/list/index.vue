@@ -2,6 +2,7 @@
 import { type GameListItem, type GameListSearchParams } from './types'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
+import { COUNTRY_OPTIONS_WITHOUT_ALL } from '@/constants/common'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import GameListModal from './components/GameListModal.vue'
 import { getGameList } from '@/api/game/list'
@@ -34,6 +35,7 @@ const {
 
 const onReset = () => {
   searchParams.value = {}
+  countries.value = []
   onSearch()
 }
 
@@ -62,6 +64,8 @@ const handleEdit = (row: GameListItem) => {
         <template #plus-field-countryCodeList>
           <CountryCascader
             v-model="countries"
+            :options="COUNTRY_OPTIONS_WITHOUT_ALL"
+            show-select-all-button
             :label="t('game.list.country')"
             item-style="width: 320px"
             :maxTags="1"

@@ -1,0 +1,47 @@
+---
+description: View-layer globals — Element Plus, CustomButton, layout, Tailwind
+globs: src/views/**/*.*
+alwaysApply: false
+---
+
+# Views
+
+## Globals (no import)
+
+- **Element Plus**: components under `node_modules/element-plus/es/components` — use in template; no import unless a rule exception exists.
+- **CustomButton** (`src/components/CustomButton`): `scene` (`operation` | `toolbar` | `inline` | `suffix` | `footer` | `dropdown` | `default`), `preset` from `src/components/CustomButton/src/preset.ts` (do not edit that file).
+- **PureTableBar** — `src/components/RePureTableBar`; **PureTable** — see `.cursor/rules/puretable.mdc`. Reference list page: `src/views/platform/whiteBlackList/components/BsnCfgList.vue`.
+
+## HTML / CSS
+
+- Prefer Tailwind utilities; no inline `style`.
+- Page / block class names: kebab-case (`user-list-page`).
+
+## Layout
+
+Separate adjacent `<el-card>` blocks with Tailwind spacing (`mt-2`, `mr-2`, etc.).
+
+## Index Column Label
+
+In `pageConfig` table columns, when a column uses `type: 'index'`, set `label` to `'#'`.
+
+### Why
+
+- Index columns are structural row numbers, not business fields.
+- `'#'` is shorter and consistent with common table conventions.
+
+### Example
+
+```ts
+// ❌ Bad
+{
+  type: 'index',
+  label: t('svipPointMall.table.index')
+}
+
+// ✅ Good
+{
+  type: 'index',
+  label: '#'
+}
+```

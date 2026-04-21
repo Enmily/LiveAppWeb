@@ -9,7 +9,7 @@ import { t } from '@/plugins/i18n'
 defineOptions({ name: 'LocaleEditModal' })
 
 const emit = defineEmits<{
-  (e: 'save', payload: ILocale): void
+  (_e: 'save', _payload: ILocale): void
 }>()
 
 const isShow = ref(false)

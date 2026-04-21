@@ -14,8 +14,8 @@ interface Props {
 
 // 定义组件事件
 interface Emits {
-  (e: 'update:visible', value: boolean): void
-  (e: 'success'): void
+  (_e: 'update:visible', _value: boolean): void
+  (_e: 'success'): void
 }
 
 const props = withDefaults(defineProps<Props>(), {

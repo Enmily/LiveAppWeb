@@ -11,28 +11,52 @@ import { Method, RequestBodyType, ResponseBodyType, RequestConfig, RequestFuncti
 import request from '../utils/http/request'
 
 // makeRequest
-function makeRequestRequired<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestRequired<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequestOptional<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(
-  requestConfig: TRequestConfig,
-) {
-  const req = function (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) {
+function makeRequestOptional<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const req = function (
+    requestData?: TReqeustData,
+    ...args: RequestFunctionRestArgs<typeof request>
+  ) {
     return request<TResponseData>(prepare(requestConfig, requestData), ...args)
   }
   req.requestConfig = requestConfig
   return req
 }
-function makeRequest<TReqeustData, TResponseData, TRequestConfig extends RequestConfig>(requestConfig: TRequestConfig) {
-  const optional = makeRequestOptional<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  const required = makeRequestRequired<TReqeustData, TResponseData, TRequestConfig>(requestConfig)
-  return (requestConfig.requestDataOptional ? optional : required) as TRequestConfig['requestDataOptional'] extends true
+function makeRequest<
+  TReqeustData,
+  TResponseData,
+  TRequestConfig extends RequestConfig
+>(requestConfig: TRequestConfig) {
+  const optional = makeRequestOptional<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  const required = makeRequestRequired<
+    TReqeustData,
+    TResponseData,
+    TRequestConfig
+  >(requestConfig)
+  return (
+    requestConfig.requestDataOptional ? optional : required
+  ) as TRequestConfig['requestDataOptional'] extends true
     ? typeof optional
     : typeof required
 }
@@ -41,10 +65,16 @@ function makeRequest<TReqeustData, TResponseData, TRequestConfig extends Request
 export type Request<
   TReqeustData,
   TRequestConfig extends RequestConfig,
-  TRequestResult,
+  TRequestResult
 > = (TRequestConfig['requestDataOptional'] extends true
-  ? (requestData?: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult
-  : (requestData: TReqeustData, ...args: RequestFunctionRestArgs<typeof request>) => TRequestResult) & {
+  ? (
+      requestData?: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult
+  : (
+      requestData: TReqeustData,
+      ...args: RequestFunctionRestArgs<typeof request>
+    ) => TRequestResult) & {
   requestConfig: TRequestConfig
 }
 
@@ -140,7 +170,7 @@ const postSsoLoginRequestConfig: PostSsoLoginRequestConfig = {
   dataKey: dataKey_0_3_0_0,
   paramNames: [],
   queryNames: [],
-  requestDataOptional: false,
+  requestDataOptional: false
 }
 
 /**
@@ -149,9 +179,11 @@ const postSsoLoginRequestConfig: PostSsoLoginRequestConfig = {
  * @分类 [认证控制器↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_392)
  * @请求头 `POST /kiti-newadmin/api/auth/login`
  */
-export const postSsoLogin = makeRequest<PostSsoLoginRequest, PostSsoLoginResponse, PostSsoLoginRequestConfig>(
-  postSsoLoginRequestConfig,
-)
+export const postSsoLogin = makeRequest<
+  PostSsoLoginRequest,
+  PostSsoLoginResponse,
+  PostSsoLoginRequestConfig
+>(postSsoLoginRequestConfig)
 
 /**
  * 接口 [用户注册接口↗](https://yapi.test.4dim.ai/project/76/interface/api/4503) 的 **请求类型**
@@ -218,7 +250,7 @@ const postSsoRegisterRequestConfig: PostSsoRegisterRequestConfig = {
   dataKey: dataKey_0_3_0_0,
   paramNames: [],
   queryNames: [],
-  requestDataOptional: false,
+  requestDataOptional: false
 }
 
 /**
@@ -293,7 +325,7 @@ const postSsoLogoutRequestConfig: PostSsoLogoutRequestConfig = {
   dataKey: dataKey_0_3_0_0,
   paramNames: [],
   queryNames: [],
-  requestDataOptional: true,
+  requestDataOptional: true
 }
 
 /**
@@ -302,9 +334,11 @@ const postSsoLogoutRequestConfig: PostSsoLogoutRequestConfig = {
  * @分类 [认证控制器↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_392)
  * @请求头 `POST /kiti-newadmin/api/auth/logout`
  */
-export const postSsoLogout = makeRequest<PostSsoLogoutRequest, PostSsoLogoutResponse, PostSsoLogoutRequestConfig>(
-  postSsoLogoutRequestConfig,
-)
+export const postSsoLogout = makeRequest<
+  PostSsoLogoutRequest,
+  PostSsoLogoutResponse,
+  PostSsoLogoutRequestConfig
+>(postSsoLogoutRequestConfig)
 
 /**
  * 接口 [获取当前登录模式↗](https://yapi.test.4dim.ai/project/76/interface/api/4517) 的 **请求类型**
@@ -369,7 +403,7 @@ const getSsoLoginModeRequestConfig: GetSsoLoginModeRequestConfig = {
   dataKey: dataKey_0_3_0_0,
   paramNames: [],
   queryNames: [],
-  requestDataOptional: true,
+  requestDataOptional: true
 }
 
 /**
@@ -446,7 +480,7 @@ const postSsoSetLoginModeRequestConfig: PostSsoSetLoginModeRequestConfig = {
   dataKey: dataKey_0_3_0_0,
   paramNames: [],
   queryNames: ['mode'],
-  requestDataOptional: false,
+  requestDataOptional: false
 }
 
 /**
@@ -524,7 +558,7 @@ const getSsoCaptchaRequestConfig: GetSsoCaptchaRequestConfig = {
   dataKey: dataKey_0_3_0_0,
   paramNames: [],
   queryNames: [],
-  requestDataOptional: true,
+  requestDataOptional: true
 }
 
 /**
@@ -533,9 +567,11 @@ const getSsoCaptchaRequestConfig: GetSsoCaptchaRequestConfig = {
  * @分类 [认证控制器↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_392)
  * @请求头 `GET /kiti-newadmin/api/auth/captcha`
  */
-export const getSsoCaptcha = makeRequest<GetSsoCaptchaRequest, GetSsoCaptchaResponse, GetSsoCaptchaRequestConfig>(
-  getSsoCaptchaRequestConfig,
-)
+export const getSsoCaptcha = makeRequest<
+  GetSsoCaptchaRequest,
+  GetSsoCaptchaResponse,
+  GetSsoCaptchaRequestConfig
+>(getSsoCaptchaRequestConfig)
 
 /**
  * 接口 [刷新企业微信 SSO 令牌↗](https://yapi.test.4dim.ai/project/76/interface/api/4538) 的 **请求类型**
@@ -652,7 +688,7 @@ const postSsoRefreshRequestConfig: PostSsoRefreshRequestConfig = {
   dataKey: dataKey_0_3_0_0,
   paramNames: [],
   queryNames: [],
-  requestDataOptional: false,
+  requestDataOptional: false
 }
 
 /**
@@ -661,8 +697,10 @@ const postSsoRefreshRequestConfig: PostSsoRefreshRequestConfig = {
  * @分类 [认证控制器↗](https://yapi.test.4dim.ai/project/76/interface/api/cat_392)
  * @请求头 `POST /kiti-newadmin/api/auth/token/refresh`
  */
-export const postSsoRefresh = makeRequest<PostSsoRefreshRequest, PostSsoRefreshResponse, PostSsoRefreshRequestConfig>(
-  postSsoRefreshRequestConfig,
-)
+export const postSsoRefresh = makeRequest<
+  PostSsoRefreshRequest,
+  PostSsoRefreshResponse,
+  PostSsoRefreshRequestConfig
+>(postSsoRefreshRequestConfig)
 
 /* prettier-ignore-end */

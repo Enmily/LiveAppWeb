@@ -41,6 +41,7 @@ const {
   },
   fetchApi: queryList,
   onError: err => {
+    console.error(err)
     message(t('tips.searchFailed'), { type: 'error' })
   }
 })
@@ -61,6 +62,7 @@ const handleDelete = async id => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
+    console.error(error)
     message(t('tips.operateFailed'), { type: 'error' })
   }
 }

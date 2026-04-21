@@ -1,0 +1,45 @@
+---
+description: JS/TS/Vue style — quotes, types, errors, deduplication
+globs: "**/*.{js,ts,vue,tsx}"
+alwaysApply: false
+---
+
+# Style
+
+- Use `const` / `let`, not `var`.
+- Single-quoted strings; no semicolons.
+- Prefer arrow functions where they stay readable.
+- Comment non-obvious business rules and edge cases; skip noise on trivial code.
+
+# TypeScript
+
+- Avoid `any`; use concrete types or `unknown` + narrowing.
+- Prefer not to use `enum` in new code.
+- Use `as const` objects + union types instead (better tree-shaking and easier interop).
+- Type aliases must use the `XxxType` suffix (e.g. `StatusType`, `SceneType`).
+
+```ts
+const STATUS = {
+  ENABLED: 'enabled',
+  DISABLED: 'disabled'
+} as const
+
+type StatusType = (typeof STATUS)[keyof typeof STATUS]
+```
+
+# Errors
+
+In `catch`, log with `console.error` (or project logger) so failures are visible.
+
+# Success toasts
+
+After a successful API call, show `message(t('operation.success'), { type: 'success' })` — do not prefer `res.msg` for success text.
+
+# Avoid
+
+- Duplicate computed / helpers that only differ by name but share the same body — merge into one (e.g. one `isEditMode` instead of two `*Disabled` computeds with the same expression).
+- Repeating the same union or object shape — extract a `type` / `interface` and reuse (e.g. `type SceneType = 'add' | 'edit'` for both props and function args).
+
+# Optional cleared fields
+
+Some forms reset optional numbers with `void 0` so fields stay JSON-friendly; follow the convention of the file you are editing.

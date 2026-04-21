@@ -1,0 +1,55 @@
+---
+description: Locale files — t/$t usage, key shape, root vs lazy modules
+globs: "locales/**/*.yaml"
+alwaysApply: false
+---
+
+# i18n
+
+## In code
+
+```ts
+import { t } from '@/plugins/i18n'
+```
+
+Router `meta.title` and module configs: use `$t`:
+
+```ts
+import { $t } from '@/plugins/i18n'
+```
+
+## Where strings live
+
+| Kind | Location |
+|------|----------|
+| Sidebar / menu labels | `locales/zh-CN.yaml` and `locales/en.yaml` under `menus:` |
+| Page copy (lazy) | `locales/modules/<i18nModule>/zh-CN.yaml` and `en.yaml` — must match route `meta.i18nModule`; YAML root key is the namespace (e.g. `svipPointMall:`) |
+| Page copy (eager) | Same two root YAML files under a module key (e.g. `whiteBlackList:`) |
+
+Every user-facing string needs **both** `zh-CN` and `en` (root files and/or both files under `locales/modules/<name>/`).
+
+## Key shape
+
+Reuse shared keys: `buttons.*`, `common.*`, `status.*`, `submit.*`, `operation.*`, `placeholder.*`.
+
+Module-specific nested example:
+
+```yaml
+moduleName:
+  functionName:
+    title: ''
+    table:
+      field1: ''
+    search:
+      a: ''
+      placeholders:
+        a: ''
+    validator:
+      xxxIsRequired: ''
+    editModal:
+      title: ''
+      placeholders:
+        a: ''
+    messages:
+      deleteConfirm: ''
+```

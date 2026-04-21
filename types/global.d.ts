@@ -1,7 +1,8 @@
 import type { FormInstance, FormRules } from 'element-plus'
 import type { PlusColumn, PlusSearch } from 'plus-pro-components'
-import type PureTable, { TableColumns } from '@pureadmin/table'
 import type { ECharts } from 'echarts'
+import type PureTable from '@pureadmin/table'
+import type { TableColumns } from '@pureadmin/table'
 
 /**
  * 全局类型声明，无需引入直接在 `.vue` 、`.ts` 、`.tsx` 文件使用即可获得类型提示
@@ -214,5 +215,5 @@ declare global {
 
   /** 将 Element Plus 的常用组件类型暴露到全局 */
   type ElFormInstance = FormInstance
-  type ElFormRules = FormRules
+  type ElFormRules<T = Record<string, any>> = FormRules<T>
 }

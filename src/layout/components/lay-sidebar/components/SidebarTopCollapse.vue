@@ -14,7 +14,7 @@ withDefaults(defineProps<Props>(), {
 const { t } = useI18n()
 
 const emit = defineEmits<{
-  (e: 'toggleClick'): void
+  (_e: 'toggleClick'): void
 }>()
 
 const toggleClick = () => {

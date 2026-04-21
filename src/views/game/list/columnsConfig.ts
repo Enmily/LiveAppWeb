@@ -104,8 +104,10 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('game.list.country'),
     prop: 'countryList',
-    width: 100,
-    formatter: row => row.countryList?.join(',')
+    width: 300,
+    formatter: row =>
+      row.countryList?.flatMap((c: { country: any }) => c?.country).join(',') ||
+      '-'
   },
   {
     label: t('game.list.previewUrl'),

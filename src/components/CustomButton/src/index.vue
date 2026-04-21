@@ -11,7 +11,8 @@ const props = withDefaults(
     {
       /**
        * 预设按钮
-       * 传入预设按钮后，其它配置、插槽将失效将失效
+       * 传入预设按钮后，样式/图标/文案由预设决定，内部插槽将失效；
+       * 其余 ButtonProps（如 loading、disabled、size 等）仍可透传覆盖
        */
       preset?: CustomButtonPreset
       /**
@@ -25,7 +26,6 @@ const props = withDefaults(
         | 'footer' // 弹窗/抽屉底部
         | 'dropdown' // 下拉菜单
         | 'toolbar' // 工具栏
-        | 'panel' // 面板
         | 'inline' // 内联
     } & ButtonProps
   >(),
@@ -35,19 +35,33 @@ const props = withDefaults(
 )
 
 const cpuAttrs = computed<Attrs>(() => {
-  const p = { ...props }
+  const { preset, scene, ...buttonProps } = props
 
-  if (props.preset) {
-    return getPresetAttrs(props.preset)
+  // 过滤掉值为 undefined 的透传字段，仅保留调用方显式传入的属性
+  const userProps = Object.fromEntries(
+    Object.entries(buttonProps).filter(([, v]) => v !== undefined)
+  ) as Partial<ButtonProps>
+
+  if (preset) {
+    const presetAttrs = getPresetAttrs(preset)
+
+    // 预设属性优先级高于透传属性，确保统一风格不被外部覆盖
+    return {
+      ...presetAttrs,
+      props: { ...userProps, ...presetAttrs.props } as ButtonProps
+    }
   }
 
-  if (['operation', 'dropdown', 'inline'].includes(props.scene)) {
+  const p = { ...userProps } as ButtonProps
+
+  // 场景决定的字段同样优先于透传属性
+  if (['operation', 'dropdown', 'inline'].includes(scene)) {
     p.link = true
   }
-  if (['panel'].includes(props.scene)) {
+  if (['panel'].includes(scene)) {
     p.text = true
   }
-  return { props: p, slot: null }
+  return { props: p }
 })
 </script>
 

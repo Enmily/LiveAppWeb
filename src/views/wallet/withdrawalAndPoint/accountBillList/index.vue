@@ -90,6 +90,7 @@ const handleDownload = async () => {
 
   downloadFile(params)
     .catch(err => {
+      console.error(err)
       message(t('wallet.accountBillList.downloadFileFailed'), { type: 'error' })
     })
     .finally(() => {

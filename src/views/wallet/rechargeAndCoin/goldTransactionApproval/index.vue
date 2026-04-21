@@ -190,6 +190,7 @@ const handleIssue = async row => {
       message(res.message, { type: 'warning' })
     }
   } catch (e) {
+    console.error(e)
     message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     issueLoading.value = false
@@ -210,6 +211,7 @@ const handlePass = async row => {
       message(res.message, { type: 'warning' })
     }
   } catch (e) {
+    console.error(e)
     message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     passLoading.value = false
@@ -229,6 +231,7 @@ const handleAllPass = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (e) {
+    console.error(e)
     message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     passAllLoading.value = false
@@ -249,6 +252,7 @@ const handleAllReject = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (e) {
+    console.error(e)
     message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     rejectAllLoading.value = false
@@ -269,6 +273,7 @@ const handleReject = async row => {
       message(res.message, { type: 'warning' })
     }
   } catch (e) {
+    console.error(e)
     message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     rejectLoading.value = false

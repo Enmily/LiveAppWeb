@@ -34,7 +34,7 @@ import PureTable from '@pureadmin/table'
 import { getPageConfig } from '../pageConfig'
 
 interface Emits {
-  (e: 'success'): void
+  (_e: 'success'): void
 }
 
 const emit = defineEmits<Emits>()
@@ -215,7 +215,7 @@ const parseCurrencyData = (currencyString: string) => {
   return currencyString
     .split(',')
     .map(item => {
-      const [name, code] = item.trim().split('-')
+      const [_name, code] = item.trim().split('-')
 
       return { code: code || '', name: item || '' }
     })
@@ -511,6 +511,7 @@ const handleSave = async () => {
       message(res.message, { type: 'warning' })
     }
   } catch (error) {
+    console.error(error)
     message(t('payChannelManage.pricing.channelPackageModal.operationFailed'), {
       type: 'error'
     })

@@ -1,45 +1,50 @@
 <script setup lang="ts">
+import type { CascaderOption, FormRules, UploadInstance } from 'element-plus'
 import {
-  activityDeleteInfoApi,
-  activityRankRewardExportApi
-} from '@/api/game/gameActivityConfig'
+  type GameActivitySlotItem,
+  type GameCascaderValue,
+  type GameConfigListItem,
+  type GameConfigRankRewardInfo,
+  type GameRuleItemType,
+  GameSlotType,
+  type IGameTree
+} from '../types'
 import { formatToken, getToken } from '@/utils/auth'
 import { ref, watch } from 'vue'
-
-import type { CascaderOption, FormRules } from 'element-plus'
-import { GameSlotType, IGameTree } from '../types'
-import { ElMessageBox } from 'element-plus'
+import { activityRankRewardExportApi } from '@/api/game/gameActivityConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
-const model = defineModel<any>({
-  default: {
+type RankRewardUploadResponse = BaseResponse<GameConfigRankRewardInfo[]>
+
+const model = defineModel<GameActivitySlotItem>({
+  default: () => ({
     gameId: undefined,
     slotType: undefined, // gameId是否为多选，1=单游戏，2=游戏组
     rankingStart: undefined,
     rankingEnd: undefined,
     gameSortConfig: undefined,
     rankRewards: []
-  }
+  })
 })
 
-const rankRewardUploadRef = ref()
+const rankRewardUploadRef = ref<UploadInstance>()
 const rankRewardLoading = ref(false)
-const rankRewardPreviewTable = ref([])
-const formRef = ref()
+const rankRewardPreviewTable = ref<GameConfigRankRewardInfo[]>([])
+const formRef = ref<ElFormInstance>()
 const deleteLoading = ref(false)
 
 const props = withDefaults(
   defineProps<{
     disabled?: boolean
-    type?: string
-    rowData?: any
-    gameOptions?: IGameTree[]
+    type?: GameRuleItemType
+    rowData?: GameConfigListItem | null
+    gameOptions?: IGameTree[] & CascaderOption[]
   }>(),
   {
     disabled: false,
-    type: '',
-    rowData: {},
+    type: 'add',
+    rowData: null,
     gameOptions: () => []
   }
 )
@@ -74,12 +79,14 @@ const handleRemove = async () => {
   emit('remove')
 }
 
-const handleRankRewardExport = async type => {
+const handleRankRewardExport = async (type: 'detail' | 'tpl') => {
   try {
     await activityRankRewardExportApi({
       calendarGameId: type === 'detail' ? (model.value?.id ?? -1) : -1
     })
-  } catch (error) {}
+  } catch (error) {
+    console.error(error)
+  }
 }
 
 const handleRankRewardUploadBefore = () => {
@@ -87,7 +94,7 @@ const handleRankRewardUploadBefore = () => {
   return true
 }
 
-const handleRankRewardUploadSuccess = response => {
+const handleRankRewardUploadSuccess = (response: RankRewardUploadResponse) => {
   rankRewardLoading.value = false
   rankRewardUploadRef.value?.clearFiles()
   if (response.resultCode === 1) {
@@ -105,13 +112,15 @@ const validate = async () => {
     await formRef.value?.validate()
     return true
   } catch (e) {
+    console.error(e)
     return false
   }
 }
+const getRushTime = () => model.value.rushTime
 
-defineExpose({ validate })
+defineExpose({ validate, getRushTime })
 
-const handleRankRewardUploadError = error => {
+const handleRankRewardUploadError = (error: Error) => {
   rankRewardLoading.value = false
   rankRewardUploadRef.value?.clearFiles()
   message(error.message, { type: 'error' })
@@ -134,7 +143,7 @@ const rankRewardTableColumns = [
   }
 ]
 
-const handleRushTimeChange = (val: any) => {
+const handleRushTimeChange = (val?: string[] | null) => {
   if (Array.isArray(val) && val.length >= 2) {
     model.value.rankingStart = val[0]
     model.value.rankingEnd = val[1]
@@ -165,7 +174,7 @@ watch(
  * 第三层的游戏id有可能和第一层的一样，因此不能通过emitPath为false直接取具体值，需要判断选中val的长度来判断选中第几层
  * @param val 选中的游戏id数组
  */
-const handleGameIdChange = (val: string[][]) => {
+const handleGameIdChange = (val: GameCascaderValue) => {
   const firstId = val?.[val.length - 1]?.[0]
 
   if (val?.length && val?.[val.length - 1]?.length === 1) {
@@ -191,11 +200,12 @@ const handleGameIdChange = (val: string[][]) => {
     >
       <el-form-item
         prop="gameId"
+        class="game-name-item"
         :label="t('gameActivityConfig.gameName')"
       >
         <el-cascader
           v-model="model.gameId"
-          :options="props.gameOptions as unknown as CascaderOption[]"
+          :options="props.gameOptions"
           :show-all-levels="false"
           :collapse-tags="true"
           popper-class="game-cascader-popper"
@@ -299,7 +309,7 @@ const handleGameIdChange = (val: string[][]) => {
   </div>
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
 .game-rule-item {
   padding: 8px;
   background: #fff;
@@ -310,8 +320,7 @@ const handleGameIdChange = (val: string[][]) => {
 .ops {
   text-align: right;
 }
-</style>
-<style>
+
 .only-hour-popper .el-time-panel .el-time-spinner__wrapper:nth-child(2),
 .only-hour-popper .el-time-panel .el-time-spinner__wrapper:nth-child(3),
 .only-hour-popper
@@ -321,6 +330,11 @@ const handleGameIdChange = (val: string[][]) => {
   .el-time-range-picker__content
   .el-time-spinner__wrapper:nth-child(3) {
   display: none;
+}
+
+.game-name-item
+  :deep(.el-form-item__content .el-cascader .el-cascader__tags.is-validate) {
+  right: 0 !important;
 }
 </style>
 

@@ -140,6 +140,7 @@ const handleBatchOperate = async (type: 'pass' | 'reject') => {
           message(res.message || t('tips.operateFailed'), { type: 'warning' })
         }
       } catch (e) {
+        console.error(e)
         message(t('tips.operateFailed'), { type: 'error' })
       } finally {
         loadingRef.value = false

@@ -12,7 +12,6 @@ import type { PaginationProps } from '@pureadmin/table'
 import type { TPayChannelRecord } from './types'
 import { getPageConfig } from './pageConfig'
 import { hasAuth } from '@/router/utils'
-import { message } from '@/utils/message'
 import { replaceChannelIdsWithNames } from '@/utils/formatChannelParams'
 import { t } from '@/plugins/i18n'
 

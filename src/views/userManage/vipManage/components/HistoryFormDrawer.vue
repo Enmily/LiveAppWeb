@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-
-import { getHistoryForm } from '@/api/userManage/vipManage'
-import { t } from '@/plugins/i18n'
-
 import type { LatestSvipUserInfo } from '../types'
+import { getHistoryForm } from '@/api/userManage/vipManage'
+import { ref } from 'vue'
+import { t } from '@/plugins/i18n'
 
 const visible = ref(false)
 const loading = ref(false)
