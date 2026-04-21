@@ -15,11 +15,11 @@ export const getPageConfig = () => {
       prop: 'id',
       minWidth: 90
     },
-    {
-      label: t('bigRWhitelist.table.userId'),
-      prop: 'userId',
-      minWidth: 160
-    },
+    // {
+    //   label: t('bigRWhitelist.table.userId'),
+    //   prop: 'userId',
+    //   minWidth: 160
+    // },
     {
       label: t('bigRWhitelist.table.idNum'),
       prop: 'idNum',
@@ -56,13 +56,13 @@ export const getPageConfig = () => {
         return label === key ? String(row.source) : label
       }
     },
-    {
-      label: t('bigRWhitelist.table.rewardAmount'),
-      prop: 'rewardAmount',
-      minWidth: 130,
-      cellRenderer: ({ row }) =>
-        row.rewardAmount === null ? '—' : String(row.rewardAmount)
-    },
+    // {
+    //   label: t('bigRWhitelist.table.rewardAmount'),
+    //   prop: 'rewardAmount',
+    //   minWidth: 130,
+    //   cellRenderer: ({ row }) =>
+    //     row.rewardAmount === null ? '—' : String(row.rewardAmount)
+    // },
     {
       label: t('bigRWhitelist.table.rewardExpireDays'),
       prop: 'rewardExpireDays',
@@ -104,18 +104,18 @@ export const getPageConfig = () => {
       prop: 'createTime',
       minWidth: 170,
       cellRenderer: ({ row }) => formatTime(row.createTime)
-    },
-    {
-      label: t('bigRWhitelist.table.updateUser'),
-      prop: 'updateUser',
-      minWidth: 100
-    },
-    {
-      label: t('bigRWhitelist.table.updateTime'),
-      prop: 'updateTime',
-      minWidth: 170,
-      cellRenderer: ({ row }) => formatTime(row.updateTime)
     }
+    // {
+    //   label: t('bigRWhitelist.table.updateUser'),
+    //   prop: 'updateUser',
+    //   minWidth: 100
+    // },
+    // {
+    //   label: t('bigRWhitelist.table.updateTime'),
+    //   prop: 'updateTime',
+    //   minWidth: 170,
+    //   cellRenderer: ({ row }) => formatTime(row.updateTime)
+    // }
   ]
 
   return { bigRWhitelistTableColumns }
