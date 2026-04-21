@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import {
+  type GameActivitySlotItem,
+  type GameCascaderValue,
   type GameConfigAddFormData,
   type GameConfigEditFormData,
+  type GameConfigListItem,
+  type GameConfigModalType,
+  type GameRuleItemExpose,
+  type GameRushTime,
   GameSlotType,
   type IGameTree
 } from '../types'
@@ -31,16 +37,16 @@ const emits = defineEmits<{
 const visible = ref(false)
 const loading = ref(false)
 const pageLoading = ref(false)
-const type = ref<'add' | 'edit' | 'view'>('add')
+const type = ref<GameConfigModalType>('add')
 const formRef = ref<ElFormInstance>()
-const rowData = ref()
-const slotList = ref<any[]>([])
-const gameRefs = ref<any[]>([])
+const rowData = ref<GameConfigListItem>()
+const slotList = ref<GameActivitySlotItem[]>([])
+const gameRefs = ref<GameRuleItemExpose[]>([])
 
 type FormModel = {
   id?: number
   region: string
-  status?: string
+  status: string
 }
 
 const formData = ref<FormModel>({
@@ -69,16 +75,22 @@ const resetForm = () => {
   formRef.value?.resetFields()
 }
 
-const setGameIdToFetch = (gameId: string | string[][]) =>
+const setGameIdToFetch = (gameId?: string | GameCascaderValue) =>
   // 兼容el-calendar的gameId格式
   {
+    if (!gameId) {
+      return undefined
+    }
     if (typeof gameId === 'string') {
       return gameId
     }
-    return gameId[0][0]
+    return gameId[0]?.[0]
   }
 
-const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
+const open = async (
+  modalType: GameConfigModalType,
+  row?: GameConfigListItem
+) => {
   visible.value = true
   type.value = modalType
   if (modalType === 'add') {
@@ -101,20 +113,15 @@ const open = async (modalType: 'add' | 'edit' | 'view', row?) => {
 
         const serverGroups = response.slotList || []
 
-        const games = []
-
-        serverGroups.forEach(gameItem => {
-          games.push({
-            ...gameItem,
-            gameId:
-              gameItem.slotType === GameSlotType.Group
-                ? gameItem.slotItems
-                : gameItem.gameId,
-            rushTime: [gameItem.rankingStart, gameItem.rankingEnd],
-            calendarGameRewards: gameItem.calendarGameRewards || []
-          })
-        })
-        slotList.value = games
+        slotList.value = serverGroups.map(gameItem => ({
+          ...gameItem,
+          gameId:
+            gameItem.slotType === GameSlotType.Group
+              ? gameItem.slotItems
+              : gameItem.gameId,
+          rushTime: [gameItem.rankingStart, gameItem.rankingEnd],
+          calendarGameRewards: gameItem.calendarGameRewards || []
+        }))
 
         formData.value = {
           id: response.id,
@@ -141,35 +148,57 @@ const close = () => {
 }
 
 const handleConfirm = async () => {
+  loading.value = true
+
   try {
     await formRef.value.validate()
   } catch (e) {
-    console.error('表单校验失败:', e)
+    console.error('Form validate error!', e)
+    loading.value = false
     return
   }
 
-  for (const comp of gameRefs.value) {
-    const ok = await comp?.validate()
+  const rushTimes: GameRushTime[] = []
 
-    if (ok === false) {
-      message('表单校验失败，请检查必填项后重新提交', { type: 'warning' })
+  for (const comp of gameRefs.value) {
+    const ok = await comp.validate()
+
+    if (!ok) {
+      message(t('gameActivityConfig.formValidateFailed'), { type: 'error' })
+      loading.value = false
       return
     }
+
+    const rushTime = comp.getRushTime()
+
+    if (
+      rushTimes.some(
+        item =>
+          item[0].slice(0, 13) === rushTime[0].slice(0, 13) &&
+          item[1].slice(0, 13) === rushTime[1].slice(0, 13)
+      )
+    ) {
+      message(t('gameActivityConfig.timeConflict'), { type: 'error' })
+      loading.value = false
+      return
+    }
+    rushTimes.push(rushTime)
   }
 
   try {
-    loading.value = true
-
     const normalizeHourString = (v?: string) =>
       v && /^\d{4}-\d{2}-\d{2} \d{2}$/.test(v) ? `${v}:00:00` : v
 
-    const list = slotList.value.map(g => ({
+    const list: GameActivitySlotItem[] = slotList.value.map(g => ({
       ...g,
       gameId:
         g.slotType === GameSlotType.Group
           ? undefined
           : setGameIdToFetch(g.gameId),
-      slotItems: g.slotType === GameSlotType.Group ? g.gameId : undefined,
+      slotItems:
+        g.slotType === GameSlotType.Group && Array.isArray(g.gameId)
+          ? g.gameId
+          : undefined,
       rankingStart: normalizeHourString(
         Array.isArray(g.rushTime) ? g.rushTime[0] : g.rankingStart
       ),
@@ -178,26 +207,31 @@ const handleConfirm = async () => {
       )
     }))
 
-    const baseData = {
+    const baseData: GameConfigAddFormData = {
       region: formData.value.region,
       status: formData.value.status
     }
 
+    if (type.value === 'edit' && !formData.value.id) {
+      message(t('tips.operateFailed'), { type: 'error' })
+      return
+    }
+
     const res =
       type.value === 'add'
-        ? await saveActivityApi(baseData as GameConfigAddFormData)
+        ? await saveActivityApi(baseData)
         : await editActivityApi({
-            ...(baseData as GameConfigEditFormData),
+            ...baseData,
             id: formData.value.id,
             slotList: list
           } as GameConfigEditFormData)
 
     if (res.resultCode === 1) {
-      message(res.message, { type: 'success' })
+      message(t('operation.success'), { type: 'success' })
       close()
       emits('confirm')
     } else {
-      message(res.message, { type: 'warning' })
+      message(res.message, { type: 'error' })
     }
   } catch (error) {
     console.warn(error, 'error')
@@ -308,7 +342,7 @@ defineExpose({
 
       <template v-if="type === 'edit' || type === 'view'">
         <div
-          v-for="(game, idx) in slotList"
+          v-for="(_game, idx) in slotList"
           :key="idx"
           class="mt-2"
         >
@@ -340,14 +374,17 @@ defineExpose({
       </el-form-item>
     </el-form>
 
-    <template #footer>
+    <template
+      v-if="!pageLoading"
+      #footer
+    >
       <CustomButton
         preset="close"
         @click="handleCancel"
       />
 
       <CustomButton
-        v-if="type === 'edit' || type === 'add'"
+        v-if="['add', 'edit'].includes(type)"
         preset="confirm"
         :loading="loading"
         @click="handleConfirm"

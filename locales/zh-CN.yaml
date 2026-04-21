@@ -180,6 +180,9 @@ game:
   list:
     confirmDeleteCountry: 确认要删除这一项吗？
     expandCountry: 余下{count}项，
+gameActivityConfig:
+  formValidateFailed: 表单校验失败，请检查必填项后重新提交
+  timeConflict: 时间冲突，请检查时间是否重复
 gift:
   luckyGiftConfig:
     addRow: 添加一行数据

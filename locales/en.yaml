@@ -180,6 +180,9 @@ game:
   list:
     confirmDeleteCountry: Are you sure you want to delete this item?
     expandCountry: '{count} item(s) are expanded,'
+gameActivityConfig:
+  formValidateFailed: Form validation failed. Please check required fields and submit again
+  timeConflict: Time conflict. Please check whether the time range is duplicated
 gift:
   luckyGiftConfig:
     addRow: Add Row
