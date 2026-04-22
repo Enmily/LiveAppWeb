@@ -1,0 +1,89 @@
+---
+description: CustomButton preset="confirm"/"export" must bind :loading whenever its click handler dispatches an async request, to prevent duplicate submissions or exports
+globs: "**/*.vue"
+alwaysApply: false
+---
+
+# CustomButton Loading
+
+## When `:loading` is required
+
+Any `<CustomButton preset="confirm" />` or `<CustomButton preset="export" />` whose click handler dispatches an async request (API call, download, export) MUST bind `:loading`.
+
+```vue
+<CustomButton
+  preset="confirm"
+  :loading="confirmLoading"
+  @click="handleOk"
+/>
+```
+
+Exceptions (no binding needed):
+
+- Handler only runs sync validation, closes the dialog, emits an event, or mutates local state
+- Handler merely calls `props.handleXxx(row)` + `visible.value = false`
+
+## Naming convention
+
+- `preset="confirm"` → `confirmLoading`
+- `preset="export"` → `exportConfirmLoading`
+- If the file already has a semantically equivalent ref (`submitLoading` / `loading` / `editLoading`), reuse it — do not introduce a duplicate `confirmLoading`
+
+## Toggle timing
+
+Flip `true` AFTER sync validation passes and BEFORE the real API call. Avoids flashing loading when validation fails.
+
+```ts
+await formRef.value?.validate()   // validate first
+confirmLoading.value = true       // then flip on
+const res = await postXxx(payload)
+```
+
+## Release timing
+
+Release MUST live in a `finally` branch — covers success, business failure, thrown errors, and early returns uniformly.
+
+```ts
+// async/await
+try {
+  await formRef.value?.validate()
+  confirmLoading.value = true
+  await postXxx(payload)
+} catch (error) {
+  console.error(error)
+  message(t('xxx.operationFailed'), { type: 'error' })
+} finally {
+  confirmLoading.value = false
+}
+
+// Promise chain
+confirmLoading.value = true
+addOrUpdate(data)
+  .then(result => { /* ... */ })
+  .finally(() => {
+    confirmLoading.value = false
+  })
+```
+
+## Anti-patterns
+
+```ts
+// ❌ Flipped on before validation — flashes loading when validate() rejects
+confirmLoading.value = true
+await formRef.value?.validate()
+
+// ❌ Released only in the success branch — error path leaks the locked state
+addOrUpdate(data).then(result => {
+  if (result.ok) {
+    confirmLoading.value = false
+  }
+})
+
+// ❌ Declared & toggled a loading ref but never bound it on the button
+const exportLoading = ref(false)
+// <CustomButton preset="export" @click="handleExport" />  ← missing :loading
+```
+
+## Reference implementation
+
+`src/views/userManage/vipManage/components/EditVipModal.vue`
