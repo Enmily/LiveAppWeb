@@ -455,16 +455,15 @@ const formatGold = (pkg: RechargePackage) => {
 }
 
 // 保存
+const confirmLoading = ref(false)
 const handleSave = async () => {
   try {
     await formRef.value?.validate()
 
-    // 过滤掉空的占位数据，只保留有效的充值套餐
     const filteredDetailList = formData.value.detailList.filter(
       pkg => pkg.price && pkg.price > 0 && pkg.gold && pkg.gold > 0
     )
 
-    // 校验：套餐ID必填
     const missingIdIndex = filteredDetailList.findIndex(pkg => !pkg.productId)
 
     if (missingIdIndex !== -1) {
@@ -476,10 +475,10 @@ const handleSave = async () => {
       return
     }
 
-    // 为每个有效套餐计算 USD 相关数据
+    confirmLoading.value = true
+
     const processedDetailList = await Promise.all(
       filteredDetailList.map(async pkg => {
-        // 如果还没有 USD 数据，则计算
         if (!pkg.goldDollar || !pkg.dollarGold || !pkg.usd) {
           await calculateUsdRechargeGoldCoins(pkg)
         }
@@ -487,13 +486,11 @@ const handleSave = async () => {
       })
     )
 
-    // 创建提交数据，使用处理后的数据
     const submitData = {
       ...formData.value,
       detailList: processedDetailList
     }
 
-    // 这里应该调用保存API
     const res = await postPayChannelSetAddAndUpdate(submitData)
 
     if (res.resultCode === 1) {
@@ -515,6 +512,8 @@ const handleSave = async () => {
     message(t('payChannelManage.pricing.channelPackageModal.operationFailed'), {
       type: 'error'
     })
+  } finally {
+    confirmLoading.value = false
   }
 }
 
@@ -780,6 +779,7 @@ defineExpose({
       <CustomButton
         preset="confirm"
         :disabled="!isUsdReady"
+        :loading="confirmLoading"
         @click="handleSave"
       />
     </template>

@@ -109,6 +109,7 @@ const handleImport = () => {
 
           <CustomButton
             preset="export"
+            :loading="exportLoading"
             @click="handleExport"
           />
 

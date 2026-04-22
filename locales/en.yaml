@@ -421,7 +421,7 @@ menus:
   userManage: User Management
   userOnlineStatus: User Online Status
   userViolationRecords: User Violation Records
-  vipManage: VIP Management
+  svipManage: SVIP Management
   wallet: Payment & Currency
   washTradingRatio: Wash Trading Ratio
   whiteBlackList: White/Black List Management

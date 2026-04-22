@@ -422,7 +422,7 @@ menus:
   userManage: 用户管理
   userOnlineStatus: 用户在线状态
   userViolationRecords: 用户违禁记录
-  vipManage: VIP 管理
+  svipManage: SVIP 管理
   wallet: 支付 & 货币相关
   washTradingRatio: 互刷比例
   whiteBlackList: 黑白名单管理

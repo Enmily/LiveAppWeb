@@ -98,14 +98,20 @@ const onReset = () => {
   onTableSearch()
 }
 
+const exportConfirmLoading = ref(false)
 const handleDownload = () => {
+  exportConfirmLoading.value = true
   downloadFile({
     ...searchForm.value,
     selections: multipleSelection.value.map(item => item.id).join(',')
-  }).catch(err => {
-    console.error('文件下载失败:', err)
-    message(t('userList.messages.downloadFailed'), { type: 'error' })
   })
+    .catch(err => {
+      console.error(err)
+      message(t('tips.exportFailed'), { type: 'error' })
+    })
+    .finally(() => {
+      exportConfirmLoading.value = false
+    })
 }
 
 const handleDetail = (row: NewUserListTableRow) => {
@@ -231,6 +237,7 @@ provide('fetchData', onTableSearch)
           <CustomButton
             preset="export"
             type="primary"
+            :loading="exportConfirmLoading"
             @click="handleDownload"
           />
         </template>

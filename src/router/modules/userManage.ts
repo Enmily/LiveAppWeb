@@ -34,7 +34,7 @@ export default {
       name: 'VipManage',
       component: () => import('@/views/userManage/vipManage/index.vue'),
       meta: {
-        title: $t('menus.vipManage'),
+        title: $t('menus.svipManage'),
         i18nModule: 'vipManage'
       }
     },
