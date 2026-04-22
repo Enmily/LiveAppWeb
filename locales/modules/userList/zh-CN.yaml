@@ -74,16 +74,33 @@ userList:
     batchUpdateBasicCountryCodeTitle: 批量修改国家码
     updateBasicCountryCodeTitle: 基础修改国家码
   form:
+    banNum: 禁言时长（小时）
+    banTime: 封禁到期时间
+    banTimePlaceholder: 选择日期时间
     basicCountryCode:
       required: 请选择基础国家码
     basicCountryCodePlaceholder: 请选择要调整国家码
     batchUserIds: 需要修改用户ID
     batchUserIdsPlaceholder: 一行一个用户ID，支持粘贴
     failedIds: 操作失败ID列表
+    handleType: 处理方式
     newBasicCountryCode: 新基础国家码
     oldBasicCountryCode: 旧基础国家码
+  handleType:
+    banLiveFunction: 直播功能封禁
+    classABan: A类封禁
+    classBBan: B类封禁
+    clearNickname: 用户昵称清除
+    mute: 禁言
+    muteForWeek: 禁言一周
+    mutePermanently: 永久禁言
+    restoreAccount: 注销账号恢复
+    unBan: 解封
   messages:
     downloadFailed: 文件下载失败
+    pleaseInputBanNum: 请输入禁言时长
+    pleaseSelectBanTime: 请选择封禁到期时间
+    pleaseSelectHandleType: 请选择处理方式
     updateFailed: 修改失败
     updateSuccess: 修改成功
   placeholders:

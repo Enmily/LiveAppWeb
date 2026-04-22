@@ -2,14 +2,15 @@ import type { HandleTypeOption } from '@/views/user/list/types'
 import { t } from '@/plugins/i18n'
 
 export const HANDLE_TYPES: HandleTypeOption[] = [
-  { label: '解封 UnBan', value: 1 },
-  { label: '禁言 Mute', value: 2 },
-  { label: '禁言一周 Mute for a week', value: 3 },
-  { label: '永久禁言 Mute permanently', value: 4 },
-  { label: 'A类封禁 Class A', value: 5 },
-  { label: 'B类封禁 Class B', value: 9 },
-  { label: '直播功能封禁 Ban the live function', value: 6 },
-  { label: '注销账号恢复 Restore the cancelled account', value: 8 }
+  { label: t('userList.handleType.unBan'), value: 1 },
+  { label: t('userList.handleType.mute'), value: 2 },
+  { label: t('userList.handleType.muteForWeek'), value: 3 },
+  { label: t('userList.handleType.mutePermanently'), value: 4 },
+  { label: t('userList.handleType.classABan'), value: 5 },
+  { label: t('userList.handleType.classBBan'), value: 9 },
+  { label: t('userList.handleType.banLiveFunction'), value: 6 },
+  { label: t('userList.handleType.restoreAccount'), value: 8 },
+  { label: t('userList.handleType.clearNickname'), value: 10 }
 ]
 
 export const STATUS_TYPE_MAP = {

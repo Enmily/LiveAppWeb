@@ -15,12 +15,26 @@ const formModel = reactive({
 const confirmLoading = ref(false)
 const rules = {
   handleType: [
-    { required: true, message: '请选择处理方式', trigger: 'change' }
+    {
+      required: true,
+      message: t('userList.messages.pleaseSelectHandleType'),
+      trigger: 'change'
+    }
   ],
   banTime: [
-    { required: true, message: '请选择封禁到期时间', trigger: 'change' }
+    {
+      required: true,
+      message: t('userList.messages.pleaseSelectBanTime'),
+      trigger: 'change'
+    }
   ],
-  banNum: [{ required: true, message: '请输入禁言时长', trigger: 'change' }]
+  banNum: [
+    {
+      required: true,
+      message: t('userList.messages.pleaseInputBanNum'),
+      trigger: 'change'
+    }
+  ]
 }
 
 const visible = ref(false)
@@ -81,22 +95,24 @@ defineExpose({ edit })
 <template>
   <el-dialog
     v-model="visible"
-    title="详情"
-    width="800px"
+    :title="t('userList.buttons.handle')"
+    top="20%"
+    width="500px"
+    draggable
+    :close-on-click-modal="false"
   >
     <el-form
       ref="formRef"
       :model="formModel"
-      label-width="130px"
       :rules="rules"
     >
       <el-form-item
-        label="处理方式"
+        :label="t('userList.form.handleType')"
         prop="handleType"
       >
         <el-select
           v-model="formModel.handleType"
-          placeholder="请选择处理方式"
+          :placeholder="t('userList.messages.pleaseSelectHandleType')"
           @change="changeSite"
         >
           <el-option
@@ -110,13 +126,13 @@ defineExpose({ edit })
 
       <el-form-item
         v-if="formModel.handleType === 6"
-        label="封禁到期时间"
+        :label="t('userList.form.banTime')"
         prop="banTime"
       >
         <el-date-picker
           v-model="formModel.banTime"
           type="datetime"
-          placeholder="选择日期时间"
+          :placeholder="t('userList.form.banTimePlaceholder')"
           format="YYYY-MM-DD HH:mm:ss"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
@@ -124,7 +140,7 @@ defineExpose({ edit })
 
       <el-form-item
         v-if="formModel.handleType === 2"
-        label="禁言时长（小时）"
+        :label="t('userList.form.banNum')"
         prop="banNum"
       >
         <el-input-number
