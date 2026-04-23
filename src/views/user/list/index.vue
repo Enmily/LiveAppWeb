@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup lang="tsx">
 import { provide, ref } from 'vue'
 
 import type { NewUserListSearchParams, NewUserListTableRow } from './types'

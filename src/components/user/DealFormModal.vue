@@ -96,7 +96,7 @@ defineExpose({ edit })
   <el-dialog
     v-model="visible"
     :title="t('userList.buttons.handle')"
-    top="20%"
+    top="15%"
     width="500px"
     draggable
     :close-on-click-modal="false"
