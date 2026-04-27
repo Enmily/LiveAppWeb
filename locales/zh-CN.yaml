@@ -408,6 +408,7 @@ menus:
   pushList: push 列表
   rechargeAndCoin: 充值 & 金币管理
   role: 角色管理
+  svipManage: SVIP 管理
   system: 系统管理
   systemConfig: 系统配置
   systemMessage: 系统消息
@@ -422,7 +423,6 @@ menus:
   userManage: 用户管理
   userOnlineStatus: 用户在线状态
   userViolationRecords: 用户违禁记录
-  svipManage: SVIP 管理
   wallet: 支付 & 货币相关
   washTradingRatio: 互刷比例
   whiteBlackList: 黑白名单管理
@@ -633,6 +633,19 @@ title:
   edit: 编辑
 userList:
   confirmRemoveBind: 确定要解除绑定吗？
+  detail:
+    domain:
+      speedList:
+        columns:
+          costMs: 耗时(ms)
+          createTime: 创建时间
+          speedType: 测速类型
+          success: 成功
+          testUrl: 测试地址
+        speedTypeEnum:
+          cdn: CDN
+          route: Route
+        title: 历史测速结果
   enterOldId: 请输入旧账号ID
   newIdNum: 新账号ID
   oldId: 旧账号ID

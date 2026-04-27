@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ArrowLeft, ArrowRight } from '@element-plus/icons-vue'
 import { addDomainToUser, userEntries } from '@/api/userList'
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
+import DomainSpeedListModal from './DomainSpeedListModal.vue'
 import { ElMessage } from 'element-plus'
 import { type IDomainCatalog } from '@/views/user/list/types'
 import { t } from '@/plugins/i18n'
@@ -10,6 +11,16 @@ import { useDomainStore } from '@/store/modules/domain'
 const props = defineProps<{
   userId: string
 }>()
+
+const speedListModalRef = ref<InstanceType<typeof DomainSpeedListModal>>()
+
+const modalVisible = ref(false)
+const openSpeedListModal = () => {
+  modalVisible.value = true
+  nextTick(() => {
+    speedListModalRef.value?.open()
+  })
+}
 
 interface TreeNode {
   id: string
@@ -110,7 +121,7 @@ const fetchData = async () => {
 
   loading.value = true
   try {
-    // 并发请求域名的全量目录和用户已配置的域名
+    // 并发请求 域名的全量目录、用户已配置的域名、用户测速结果列表
     const [catalog, userRes] = await Promise.all([
       domainStore.fetchCatalog(),
       userEntries(props.userId)
@@ -267,6 +278,15 @@ watch(
     v-loading="loading"
     class="domain-transfer-container"
   >
+    <div class="header-actions">
+      <CustomButton
+        type="primary"
+        @click="openSpeedListModal"
+      >
+        查看历史测速结果
+      </CustomButton>
+    </div>
+
     <div class="tree-transfer">
       <!-- 左侧面板 -->
       <div class="transfer-panel">
@@ -345,6 +365,13 @@ watch(
         {{ t('userList.detail.domain.saveConfig') }}
       </el-button>
     </div>
+
+    <DomainSpeedListModal
+      v-if="modalVisible"
+      ref="speedListModalRef"
+      :userId="userId"
+      @close="modalVisible = false"
+    />
   </div>
 </template>
 
@@ -354,6 +381,13 @@ watch(
   flex-direction: column;
   gap: 20px;
   align-items: center;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 932px;
 }
 
 .tree-transfer {

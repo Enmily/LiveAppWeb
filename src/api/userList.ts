@@ -169,3 +169,40 @@ export const addDomainToUser = (data: IAddDomainToUserParams) =>
   http.request<ApiBaseResponse>('post', '/api/auth/domain/addToUser', {
     data
   })
+
+export interface FetchBody {
+  userId: string
+  speedType: SpeedTypeEnumType
+  pageNo?: number
+  pageSize?: number
+}
+
+export const SpeedTypeEnum = {
+  CDN: 1,
+  Route: 2
+} as const
+
+export type SpeedTypeEnumType =
+  (typeof SpeedTypeEnum)[keyof typeof SpeedTypeEnum]
+
+export interface SpeedListItem {
+  id: number
+  /** 测速类型 CDN/Route */
+  speedType: SpeedTypeEnumType
+  /** 请求耗时（毫秒） */
+  costMs: number
+  /** 测速的 url */
+  testUrl: string
+  /** 测速是否成功 */
+  success: 0 | 1
+  /** 本条数据创建时间 */
+  createTime: string
+}
+
+/** 获取当前用户域名测速列表 */
+export const fetchUserDomainSpeedList = (data: FetchBody) =>
+  http.request<BaseResponse<BaseListResult<SpeedListItem>>>(
+    'post',
+    '/api/auth/domain/speed/list',
+    { data }
+  )

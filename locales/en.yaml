@@ -407,6 +407,7 @@ menus:
   pushList: Push List
   rechargeAndCoin: Recharge & Coin
   role: Role Manage
+  svipManage: SVIP Management
   system: System Manage
   systemConfig: System Config
   systemMessage: System Message
@@ -421,7 +422,6 @@ menus:
   userManage: User Management
   userOnlineStatus: User Online Status
   userViolationRecords: User Violation Records
-  svipManage: SVIP Management
   wallet: Payment & Currency
   washTradingRatio: Wash Trading Ratio
   whiteBlackList: White/Black List Management
@@ -632,6 +632,19 @@ title:
   edit: Edit
 userList:
   confirmRemoveBind: Are you sure to remove this binding?
+  detail:
+    domain:
+      speedList:
+        columns:
+          costMs: Cost (ms)
+          createTime: Created Time
+          speedType: Speed Type
+          success: Success
+          testUrl: Test URL
+        speedTypeEnum:
+          cdn: CDN
+          route: Route
+        title: Historical Speed Test Results
   enterOldId: Please enter old account ID
   newIdNum: New Account ID
   oldId: Old Account ID
