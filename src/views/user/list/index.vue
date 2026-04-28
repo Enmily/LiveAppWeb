@@ -1,9 +1,8 @@
 <script setup lang="tsx">
-import { provide, ref } from 'vue'
-
 import type { NewUserListSearchParams, NewUserListTableRow } from './types'
 import { downloadFile, fetchUserList } from '@/api/userList'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
+import { provide, ref } from 'vue'
 import type { PaginationProps } from '@pureadmin/table'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -12,6 +11,7 @@ import { useTable } from '@/hooks/useTable'
 import BatchSetBasicCountryCodeModal from '@/components/user/BatchSetBasicCountryCodeModal.vue'
 import DealFormModal from '@/components/user/DealFormModal.vue'
 import DetailInfoModal from '@/components/user/DetailInfoModal.vue'
+import DomainListConfigModal from './components/DomainListConfigModal.vue'
 import SetBasicCountryCodeModal from '@/components/user/SetBasicCountryCodeModal.vue'
 import SetPhoneExemptionModal from '@/components/user/SetPhoneExemptionModal.vue'
 import SetSexModal from '@/components/user/SetSexModal.vue'
@@ -25,16 +25,20 @@ defineOptions({
 })
 
 const tableRef = ref<PureTableInstance>()
-const dealFormRef = ref<typeof DealFormModal>()
+const dealFormRef = ref<InstanceType<typeof DealFormModal>>()
 const setUserLevelRef = ref<InstanceType<typeof SetUserLevelModal>>()
-const setSexRef = ref<typeof SetSexModal>()
-const setUserVipRef = ref<typeof SetUserVipModal>()
-const setUserDistributionRef = ref<typeof SetUserDistributionModal>()
-const setEmailRef = ref<typeof SetUserEmailModal>()
-const setPhoneExemptionRef = ref<typeof SetPhoneExemptionModal>()
-const setBasicCountryCodeRef = ref<typeof SetBasicCountryCodeModal>()
-const batchSetBasicCountryCodeRef = ref<typeof BatchSetBasicCountryCodeModal>()
-const detailInfoRef = ref<typeof DetailInfoModal>()
+const setSexRef = ref<InstanceType<typeof SetSexModal>>()
+const setUserVipRef = ref<InstanceType<typeof SetUserVipModal>>()
+const setUserDistributionRef =
+  ref<InstanceType<typeof SetUserDistributionModal>>()
+const setEmailRef = ref<InstanceType<typeof SetUserEmailModal>>()
+const setPhoneExemptionRef = ref<InstanceType<typeof SetPhoneExemptionModal>>()
+const setBasicCountryCodeRef =
+  ref<InstanceType<typeof SetBasicCountryCodeModal>>()
+const batchSetBasicCountryCodeRef =
+  ref<InstanceType<typeof BatchSetBasicCountryCodeModal>>()
+const detailInfoRef = ref<InstanceType<typeof DetailInfoModal>>()
+const domainListConfigRef = ref<InstanceType<typeof DomainListConfigModal>>()
 
 const multipleSelection = ref<NewUserListTableRow[]>([])
 const onSelectionChange = (rows: NewUserListTableRow[]) => {
@@ -137,9 +141,7 @@ const handleEditLevel = (row: NewUserListTableRow) => {
 }
 
 const handleEditEmail = (row: NewUserListTableRow) => {
-  if (setEmailRef.value) {
-    setEmailRef.value.open(row)
-  }
+  setEmailRef.value.open(row)
 }
 
 const handleSetPhoneExemption = (row: NewUserListTableRow) => {
@@ -150,6 +152,10 @@ const handleSetPhoneExemption = (row: NewUserListTableRow) => {
 
 const handleSetBasicCountryCode = (row: NewUserListTableRow) => {
   setBasicCountryCodeRef.value?.edit(row)
+}
+
+const handleDomainListConfig = (row: NewUserListTableRow) => {
+  domainListConfigRef.value?.open(row)
 }
 
 const handleSetUserVip = () => {
@@ -349,6 +355,15 @@ provide('fetchData', onTableSearch)
                           {{ t('userList.buttons.setBasicCountryCode') }}
                         </CustomButton>
                       </el-dropdown-item>
+
+                      <el-dropdown-item>
+                        <CustomButton
+                          scene="dropdown"
+                          @click="handleDomainListConfig(row)"
+                        >
+                          {{ t('userList.detail.sections.domain') }}
+                        </CustomButton>
+                      </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
                 </el-dropdown>
@@ -384,5 +399,7 @@ provide('fetchData', onTableSearch)
     <SetBasicCountryCodeModal ref="setBasicCountryCodeRef" />
 
     <BatchSetBasicCountryCodeModal ref="batchSetBasicCountryCodeRef" />
+
+    <DomainListConfigModal ref="domainListConfigRef" />
   </div>
 </template>

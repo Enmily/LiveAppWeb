@@ -90,6 +90,23 @@ common:
   gold: Gold
   goldBalance: Gold Balance
   google: Google
+  i18nModal:
+    buttons:
+      addCustomLanguage: Add custom item
+    labels:
+      arabic: Arabic AR
+      custom: Custom
+      english: English EN
+      russian: Russian RU
+      turkish: Turkish TR
+    placeholders:
+      enterArabic: Please enter Arabic content
+      enterEnglish: Please enter English content
+      enterLanguageCode: Please enter language code (e.g. EN)
+      enterRussian: Please enter Russian content
+      enterTranslation: Please enter translation content
+      enterTurkish: Please enter Turkish content
+    title: Multi-language Configuration
   increase: Increase
   index: Index
   longUserId: Long User ID
@@ -119,27 +136,12 @@ common:
   selectUser: Select User
   sex: Sex
   shortCountryCode: Short Country Code
+  size: Size
+  speed: Speed
   startTime: Start Time
   status: Status
   tips: Tips
   title: Title
-  i18nModal:
-    title: Multi-language Configuration
-    labels:
-      turkish: Turkish TR
-      arabic: Arabic AR
-      english: English EN
-      russian: Russian RU
-      custom: Custom
-    placeholders:
-      enterTurkish: Please enter Turkish content
-      enterArabic: Please enter Arabic content
-      enterEnglish: Please enter English content
-      enterRussian: Please enter Russian content
-      enterLanguageCode: Please enter language code (e.g. EN)
-      enterTranslation: Please enter translation content
-    buttons:
-      addCustomLanguage: Add custom item
   transactionFailed: Transaction failed
   transactionStatus: Transaction Status
   transactionSuccess: Successful transaction
@@ -356,6 +358,7 @@ menus:
   bannerSplashScreen: Splash Screen
   beautyLicenseList: Beauty License List
   beautyList: Beauty List
+  bigRWhitelist: Big R whitelist
   configList: Config List
   contentManage: Content Manage
   currencyManage: Currency Manage
@@ -427,9 +430,9 @@ menus:
   role: Role Manage
   svipExchangeOrder: SVip Exchange Orders
   svipLevelConfig: SVip Level Threshold
+  svipManage: SVIP Management
   svipPointLog: SVip Point Log
   svipPointMall: SVip Point Mall
-  svipManage: SVIP Management
   system: System Manage
   systemConfig: System Config
   systemMessage: System Message
@@ -549,6 +552,7 @@ status:
   noMessage: No Message
   noNotify: No Notify
   noTodo: No Todo
+  none: none
   normal: Normal
   notify: Notify
   passed: Passed
@@ -650,6 +654,7 @@ tips:
   operateFailed: Operate Failed
   operateSuccess: Operate Successful
   searchFailed: Search failed
+  success: Success
   uploadImageOnly: Upload Image Only!
   withdrawFailed: withdrawFailed
   withdrawSuccess: Withdraw successful
@@ -665,11 +670,10 @@ userList:
           costMs: Cost (ms)
           createTime: Created Time
           speedType: Speed Type
-          success: Success
           testUrl: Test URL
         speedTypeEnum:
           cdn: CDN
-          route: Route
+          ga: GA
         title: Historical Speed Test Results
   enterOldId: Please enter old account ID
   newIdNum: New Account ID

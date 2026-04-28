@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  type FetchBody,
+  type FetchDomainSpeedListBody,
   type SpeedListItem,
   SpeedTypeEnum,
   type SpeedTypeEnumType,
@@ -18,7 +18,7 @@ const emit = defineEmits<{
   close: []
 }>()
 const visible = ref(false)
-const searchParams = ref<Partial<FetchBody>>({
+const searchParams = ref<Partial<FetchDomainSpeedListBody>>({
   userId: props.userId,
   speedType: undefined
 })
@@ -35,7 +35,7 @@ const { locale } = useI18n()
 const getSpeedTypeLabel = (speedType: SpeedTypeEnumType) =>
   speedType === SpeedTypeEnum.CDN
     ? t('userList.detail.domain.speedList.speedTypeEnum.cdn')
-    : t('userList.detail.domain.speedList.speedTypeEnum.route')
+    : t('userList.detail.domain.speedList.speedTypeEnum.ga')
 
 const searchColumns = computed<SearchColumns>(() => {
   void locale.value
@@ -50,8 +50,8 @@ const searchColumns = computed<SearchColumns>(() => {
           value: SpeedTypeEnum.CDN
         },
         {
-          label: t('userList.detail.domain.speedList.speedTypeEnum.route'),
-          value: SpeedTypeEnum.Route
+          label: t('userList.detail.domain.speedList.speedTypeEnum.ga'),
+          value: SpeedTypeEnum.GA
         }
       ]
     }

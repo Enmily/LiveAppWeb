@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject, reactive, ref } from 'vue'
 import { HANDLE_TYPES } from '@/constants/user'
-import { UserListTableRow } from '@/views/user/list/types'
+import { NewUserListTableRow } from '@/views/user/list/types'
 import { editUserContraband } from '@/api/userList'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -38,8 +38,8 @@ const rules = {
 }
 
 const visible = ref(false)
-const record = ref<UserListTableRow>(null)
-const edit = (recordVal: UserListTableRow) => {
+const record = ref<NewUserListTableRow>(null)
+const edit = (recordVal: NewUserListTableRow) => {
   record.value = recordVal
   formModel.handleType = null
   visible.value = true

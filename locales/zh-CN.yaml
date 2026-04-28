@@ -90,6 +90,23 @@ common:
   gold: 金币
   goldBalance: 金币余额
   google: 谷歌
+  i18nModal:
+    buttons:
+      addCustomLanguage: 新增自定义项
+    labels:
+      arabic: 阿拉伯语 AR
+      custom: 自定义
+      english: 英语 EN
+      russian: 俄语 RU
+      turkish: 土耳其语 TR
+    placeholders:
+      enterArabic: 请输入阿拉伯语内容
+      enterEnglish: 请输入英语内容
+      enterLanguageCode: 请输入字段(如 EN)
+      enterRussian: 请输入俄语内容
+      enterTranslation: 请输入翻译内容
+      enterTurkish: 请输入土耳其语内容
+    title: 多语言配置
   increase: 增加
   index: 序号
   longUserId: 用户长 ID
@@ -119,27 +136,12 @@ common:
   selectUser: 选择用户
   sex: 性别
   shortCountryCode: 售卖国家
+  size: 大小
+  speed: 速度
   startTime: 开始时间
   status: 状态
   tips: 提示
   title: 标题
-  i18nModal:
-    title: 多语言配置
-    labels:
-      turkish: 土耳其语 TR
-      arabic: 阿拉伯语 AR
-      english: 英语 EN
-      russian: 俄语 RU
-      custom: 自定义
-    placeholders:
-      enterTurkish: 请输入土耳其语内容
-      enterArabic: 请输入阿拉伯语内容
-      enterEnglish: 请输入英语内容
-      enterRussian: 请输入俄语内容
-      enterLanguageCode: 请输入字段(如 EN)
-      enterTranslation: 请输入翻译内容
-    buttons:
-      addCustomLanguage: 新增自定义项
   transactionFailed: 交易失败
   transactionStatus: 交易状态
   transactionSuccess: 交易成功
@@ -357,6 +359,7 @@ menus:
   bannerSplashScreen: 开屏页轮播图
   beautyLicenseList: 美颜Licence下发
   beautyList: 美颜素材管理
+  bigRWhitelist: 大R白名单
   configList: 系统配置管理
   contentManage: 内容管理
   currencyManage: 货币管理
@@ -428,9 +431,9 @@ menus:
   role: 角色管理
   svipExchangeOrder: SVip兑换订单
   svipLevelConfig: SVip等级门槛配置
+  svipManage: SVIP 管理
   svipPointLog: SVip积分记录
   svipPointMall: SVip积分商城
-  svipManage: SVIP 管理
   system: 系统管理
   systemConfig: 系统配置
   systemMessage: 系统消息
@@ -550,6 +553,7 @@ status:
   noMessage: 暂无消息
   noNotify: 暂无通知
   noTodo: 暂无待办
+  none: 无
   normal: 正常
   notify: 通知
   passed: 通过
@@ -651,6 +655,7 @@ tips:
   operateFailed: 操作失败
   operateSuccess: 操作成功
   searchFailed: 搜索失败
+  success: 成功
   uploadImageOnly: 只允许上传图片！
   withdrawFailed: 撤回失败
   withdrawSuccess: 撤回成功
@@ -666,11 +671,10 @@ userList:
           costMs: 耗时(ms)
           createTime: 创建时间
           speedType: 测速类型
-          success: 成功
           testUrl: 测试地址
         speedTypeEnum:
-          cdn: CDN
-          route: Route
+          cdn: CDN 通道
+          ga: GA 通道
         title: 历史测速结果
   enterOldId: 请输入旧账号ID
   newIdNum: 新账号ID

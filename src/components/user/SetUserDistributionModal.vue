@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { editInviteRecord, getListData } from '@/api/userList'
 import { inject, reactive, ref } from 'vue'
-import { UserListTableRow } from '@/views/user/list/types'
+import { NewUserListTableRow } from '@/views/user/list/types'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
 const visible = ref(false)
 const loading = ref(false)
 const confirmLoading = ref(false)
-const record = ref<UserListTableRow>(null)
-const currentRow = ref<UserListTableRow>(null)
+const record = ref<NewUserListTableRow>(null)
+const currentRow = ref<NewUserListTableRow>(null)
 const dataSource = ref([])
 
 const queryParam = reactive({
@@ -113,7 +113,7 @@ const onPageCurrentChange = (val: number) => {
   pagination.currentPage = val
   loadData()
 }
-const onCurrentChange = (row: UserListTableRow) => {
+const onCurrentChange = (row: NewUserListTableRow) => {
   currentRow.value = row
 }
 
@@ -134,7 +134,7 @@ const searchReset = () => {
   loadData()
 }
 
-const open = (recordVal: UserListTableRow) => {
+const open = (recordVal: NewUserListTableRow) => {
   record.value = recordVal
   visible.value = true
   searchQuery()
