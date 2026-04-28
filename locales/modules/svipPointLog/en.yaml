@@ -1,0 +1,63 @@
+svipPointLog:
+  title: SVIP Point Log
+  search:
+    idNum: User ID
+    bizType: Transaction Type
+    incomeType: Income Type
+    exchangeNo: Exchange No.
+    exchangeProduct: Exchange Product
+    exchangeType: Exchange Type
+    timeRange: Time
+    exchangeStatus: Exchange Status
+    placeholders:
+      idNum: Enter user ID
+      country: Enter country
+      exchangeNo: Enter exchange no.
+      exchangeProduct: Enter product name
+  table:
+    index: No.
+    idNum: User ID
+    nickname: Nickname
+    mobile: Phone
+    bizType: Transaction Type
+    incomeType: Income Type
+    exchangeNo: Exchange No.
+    exchangeType: Exchange Type
+    exchangeProduct: Exchange Product
+    unitPrice: Unit Price
+    quantity: Quantity
+    amount: Change Amount
+    balance: SVIP Point Balance
+    time: Time
+    exchangeStatus: Exchange Status
+  bizType:
+    exchange: Mall Exchange
+    levelPromotion: VIP Promotion Grant
+    levelPromotionDeduct: VIP Promotion Clear Old Points
+    renewal: VIP Renewal Grant
+    lostVip: Lost VIP Identity Clear
+  incomeType:
+    in: Income
+    out: Outcome
+  exchangeType:
+    dressUp: Dress-up
+    other: Other
+  exchangeStatus:
+    none: None
+    pending: Pending
+    completed: Completed
+  actions:
+    complete: Complete Delivery
+    markFailed: Mark Failed & Refund
+    revoke: Revoke & Refund
+  actionConfirm:
+    title: Confirm Operation
+    completeManual: |-
+      Confirm completing manual delivery for order {orderNo}?
+      Please complete the offline delivery first; this only flips the order status to "Completed".
+    markFailedManual: |-
+      Mark order {orderNo} as failed and refund {amount} points?
+      Use this when a manual order cannot be delivered offline. This action is irreversible.
+    revokeManual: |-
+      Revoke order {orderNo} and refund {amount} points?
+      This is a manual order; please reclaim the granted benefits offline. This action is irreversible.

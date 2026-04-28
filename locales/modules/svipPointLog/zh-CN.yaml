@@ -1,0 +1,63 @@
+svipPointLog:
+  title: svip积分记录后台
+  search:
+    idNum: 用户ID
+    bizType: 交易类型
+    incomeType: 收支类型
+    exchangeNo: 兑换编号
+    exchangeProduct: 兑换商品
+    exchangeType: 兑换类型
+    timeRange: 时间
+    exchangeStatus: 兑换情况
+    placeholders:
+      idNum: 请输入用户ID
+      country: 请输入国家
+      exchangeNo: 请输入兑换编号
+      exchangeProduct: 请输入兑换商品名称
+  table:
+    index: 排序
+    idNum: 用户id
+    nickname: 昵称
+    mobile: 手机
+    bizType: 交易类型
+    incomeType: 收支类型
+    exchangeNo: 兑换编号
+    exchangeType: 兑换类型
+    exchangeProduct: 兑换商品
+    unitPrice: 单价
+    quantity: 数量
+    amount: 变动数额
+    balance: svip积分余额
+    time: 时间
+    exchangeStatus: 兑换情况
+  bizType:
+    exchange: 商城兑换
+    levelPromotion: VIP晋级发放
+    levelPromotionDeduct: VIP晋级清零旧积分
+    renewal: VIP续费发放
+    lostVip: 失去VIP身份清零
+  incomeType:
+    in: 收入
+    out: 支出
+  exchangeType:
+    dressUp: 装扮
+    other: 其他
+  exchangeStatus:
+    none: 无
+    pending: 待完成
+    completed: 已完成
+  actions:
+    complete: 完成发放
+    markFailed: 标记失败并退款
+    revoke: 撤销并退款
+  actionConfirm:
+    title: 操作确认
+    completeManual: |-
+      确认人工完成订单 {orderNo} 的发放？
+      请先在线下完成实际权益交付，本操作仅修改订单状态为「已完成」。
+    markFailedManual: |-
+      将订单 {orderNo} 标记为失败并退还 {amount} 积分？
+      用于运营确认无法线下交付的人工单。该操作不可逆。
+    revokeManual: |-
+      撤销订单 {orderNo} 并退还 {amount} 积分？
+      该订单为人工发放，权益请运营线下回收。该操作不可逆。

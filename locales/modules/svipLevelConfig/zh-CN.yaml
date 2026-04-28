@@ -1,0 +1,38 @@
+svipLevelConfig:
+  title: SVIP 等级门槛配置
+  search:
+    region: 区域
+    regionPlaceholder: 请选择区域
+    level: SVIP 等级
+    levelPlaceholder: 请选择等级
+    operatorName: 操作人
+    operatorNamePlaceholder: 请输入操作人
+  table:
+    sortOrder: 排序
+    region: 区域
+    sourceRegion: 来源区域
+    level: SVIP 等级
+    thresholdAmount: 充值金币数
+    effectiveMonth: 生效月份
+    viewMonth: 业务月
+    isFallback: 是否回退
+    effectiveTime: 生效时间
+    operateTime: 操作时间
+    operatorName: 操作人
+  editModal:
+    title: 编辑等级门槛
+    regionLabel: '区域：{region}'
+    nextEffectiveMonth: '下月生效月份：{month}'
+    modifyTo: 修改为
+    inputPlaceholder: 请输入正整数
+    errorHighMustNotLowerThanLow: 高等级svip门槛不能低于低等级！
+    currentAmountEmpty: 暂无
+  levelLabels:
+    '1': SVIP
+    '2': SVIP1
+    '3': SVIP2
+    '4': SVIP3
+    '5': SVIP4
+    '6': SVIP5
+  regionOptions:
+    all: ALL

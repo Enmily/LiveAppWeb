@@ -36,6 +36,7 @@ goldTransactionTask:
   integralTemplate: 积分模版
   coinTemplate: 币商金币模版
   gameCoinTemplate: 游戏币模版
+  svipPointTemplate: SVIP积分模版
   availableBalance: 可用余额
   frozenBalance: 冻结余额
   totalBalance: 总余额
@@ -139,6 +140,7 @@ goldTransactionTask:
   integralTransactionRecord: 积分发放记录
   coinTransactionRecord: 币商金币发放记录
   gameCoinTransactionRecord: 游戏币发放记录
+  svipPointTransactionRecord: SVIP积分发放记录
   tips: 发放5min之后请刷新页面查看最新发放状态！
   timedIssueTips: 到了指定时间，开始进入5min缓冲期
 
@@ -147,3 +149,4 @@ goldTransactionTask:
     integral: 积分
     coin: 币商金币
     gameCoin: 游戏币
+    svipPoint: SVIP积分

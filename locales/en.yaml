@@ -47,6 +47,7 @@ buttons:
   refresh: Refresh
   refreshCache: Refresh cache
   reload: Reload
+  reset: Reset
   search: Search
   selectAll: Select All
   submit: Submit
@@ -122,6 +123,23 @@ common:
   status: Status
   tips: Tips
   title: Title
+  i18nModal:
+    title: Multi-language Configuration
+    labels:
+      turkish: Turkish TR
+      arabic: Arabic AR
+      english: English EN
+      russian: Russian RU
+      custom: Custom
+    placeholders:
+      enterTurkish: Please enter Turkish content
+      enterArabic: Please enter Arabic content
+      enterEnglish: Please enter English content
+      enterRussian: Please enter Russian content
+      enterLanguageCode: Please enter language code (e.g. EN)
+      enterTranslation: Please enter translation content
+    buttons:
+      addCustomLanguage: Add custom item
   transactionFailed: Transaction failed
   transactionStatus: Transaction Status
   transactionSuccess: Successful transaction
@@ -407,6 +425,10 @@ menus:
   pushList: Push List
   rechargeAndCoin: Recharge & Coin
   role: Role Manage
+  svipExchangeOrder: SVip Exchange Orders
+  svipLevelConfig: SVip Level Threshold
+  svipPointLog: SVip Point Log
+  svipPointMall: SVip Point Mall
   svipManage: SVIP Management
   system: System Manage
   systemConfig: System Config
@@ -536,6 +558,10 @@ status:
 submit:
   failed: Submit Failed
   success: Submit Success
+svipPointMall:
+  editModal:
+    buttons:
+      upload: Upload package
 system:
   log:
     actionStatus: Operation Status

@@ -47,6 +47,7 @@ buttons:
   refresh: 刷新
   refreshCache: 刷新缓存
   reload: 重新加载
+  reset: 重置
   search: 搜索
   selectAll: 选择全部
   submit: 提交
@@ -122,6 +123,23 @@ common:
   status: 状态
   tips: 提示
   title: 标题
+  i18nModal:
+    title: 多语言配置
+    labels:
+      turkish: 土耳其语 TR
+      arabic: 阿拉伯语 AR
+      english: 英语 EN
+      russian: 俄语 RU
+      custom: 自定义
+    placeholders:
+      enterTurkish: 请输入土耳其语内容
+      enterArabic: 请输入阿拉伯语内容
+      enterEnglish: 请输入英语内容
+      enterRussian: 请输入俄语内容
+      enterLanguageCode: 请输入字段(如 EN)
+      enterTranslation: 请输入翻译内容
+    buttons:
+      addCustomLanguage: 新增自定义项
   transactionFailed: 交易失败
   transactionStatus: 交易状态
   transactionSuccess: 交易成功
@@ -408,6 +426,10 @@ menus:
   pushList: push 列表
   rechargeAndCoin: 充值 & 金币管理
   role: 角色管理
+  svipExchangeOrder: SVip兑换订单
+  svipLevelConfig: SVip等级门槛配置
+  svipPointLog: SVip积分记录
+  svipPointMall: SVip积分商城
   svipManage: SVIP 管理
   system: 系统管理
   systemConfig: 系统配置
@@ -537,6 +559,10 @@ status:
 submit:
   failed: 提交失败
   success: 提交成功
+svipPointMall:
+  editModal:
+    buttons:
+      upload: 上传压缩包
 system:
   log:
     actionStatus: 操作状态

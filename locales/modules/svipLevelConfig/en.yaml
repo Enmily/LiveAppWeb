@@ -1,0 +1,38 @@
+svipLevelConfig:
+  title: SVIP Level Threshold Config
+  search:
+    region: Region
+    regionPlaceholder: Select region
+    level: SVIP Level
+    levelPlaceholder: Select level
+    operatorName: Operator
+    operatorNamePlaceholder: Enter operator name
+  table:
+    sortOrder: Sort
+    region: Region
+    sourceRegion: Source Region
+    level: SVIP Level
+    thresholdAmount: Recharge Coins
+    effectiveMonth: Source Month
+    viewMonth: Business Month
+    isFallback: Fallback
+    effectiveTime: Effective Time
+    operateTime: Operate Time
+    operatorName: Operator
+  editModal:
+    title: Edit Level Threshold
+    regionLabel: 'Region: {region}'
+    nextEffectiveMonth: 'Next effective month: {month}'
+    modifyTo: Modify to
+    inputPlaceholder: Enter a positive integer
+    errorHighMustNotLowerThanLow: Higher SVIP threshold cannot be lower than a lower one!
+    currentAmountEmpty: N/A
+  levelLabels:
+    '1': SVIP
+    '2': SVIP1
+    '3': SVIP2
+    '4': SVIP3
+    '5': SVIP4
+    '6': SVIP5
+  regionOptions:
+    all: ALL

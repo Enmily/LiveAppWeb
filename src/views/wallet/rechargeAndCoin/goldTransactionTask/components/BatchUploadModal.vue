@@ -67,7 +67,9 @@ const selectOption = computed(() => {
   if (idType === 2) {
     options = options.filter(
       o =>
-        o.value !== CurrencyType.POINT && o.value !== CurrencyType.MERCHANT_GOLD
+        o.value !== CurrencyType.POINT &&
+        o.value !== CurrencyType.MERCHANT_GOLD &&
+        o.value !== CurrencyType.SVIP_POINT
     )
   }
 
