@@ -1,18 +1,29 @@
 <script setup lang="ts">
-import { SVIP_LEVELS, getLevelLabel, getRegionLabel } from '../pageConfig'
 import type {
   SvipLevel,
+  SvipLevelConfigEditRow,
   SvipLevelConfigExactRecord,
   SvipLevelConfigRecord,
-  SvipLevelConfigUpsertItem
+  SvipLevelConfigViewRecord
 } from '../types'
-import { computed, ref } from 'vue'
+import {
+  buildSvipLevelConfigEditRows,
+  buildSvipLevelConfigUpsertItems,
+  createEmptyEditRows,
+  findInvalidThresholdLevels,
+  findMissingThresholdLevels,
+  formatThresholdAmount,
+  isValidDraftThreshold
+} from '../utils'
+import { getLevelLabel, getRegionLabel } from '../pageConfig'
 import {
   getSvipLevelConfigExactList,
   getSvipLevelConfigNextEffectiveMonth,
   getSvipLevelConfigPage,
   upsertNextMonthSvipLevelConfig
 } from '@/api/userManage/svipLevelConfig'
+
+import { computed, ref } from 'vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
@@ -23,17 +34,13 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
-interface RowState {
-  level: SvipLevel
-  originalAmount?: number
-  nextAmount: number | null
-}
-
 const regionCode = ref('')
 const nextEffectiveMonth = ref('')
-const rows = ref<RowState[]>(createEmptyRows())
+const rows = ref<SvipLevelConfigEditRow[]>(createEmptyEditRows())
 const loading = ref(false)
 const confirmLoading = ref(false)
+let activeLoadToken = 0
+let activeSaveToken = 0
 
 const title = computed(() => t('svipLevelConfig.editModal.title'))
 const regionLabel = computed(() =>
@@ -49,63 +56,30 @@ const nextEffectiveMonthLabel = computed(() =>
     : ''
 )
 
-const effectiveAmounts = computed(() =>
-  rows.value.map(r => (r.nextAmount !== null ? r.nextAmount : r.originalAmount))
+const invalidLevels = computed<Set<SvipLevel>>(() =>
+  findInvalidThresholdLevels(rows.value)
 )
+const missingLevels = computed(() => findMissingThresholdLevels(rows.value))
+const missingLevelLabels = computed(() =>
+  missingLevels.value.map(level => getLevelLabel(level)).join(' / ')
+)
+const hasInvalidOrder = computed(() => invalidLevels.value.size > 0)
+const hasMissingThreshold = computed(() => missingLevels.value.length > 0)
 
-const invalidLevels = computed<Set<SvipLevel>>(() => {
-  const invalid = new Set<SvipLevel>()
-  const amounts = effectiveAmounts.value
-
-  for (let i = 0; i < rows.value.length - 1; i++) {
-    const low = amounts[i]
-    const high = amounts[i + 1]
-
-    if (
-      low !== null &&
-      low !== undefined &&
-      high !== null &&
-      high !== undefined &&
-      high < low
-    ) {
-      invalid.add(rows.value[i].level)
-      invalid.add(rows.value[i + 1].level)
-    }
-  }
-
-  return invalid
-})
-
-const hasError = computed(() => invalidLevels.value.size > 0)
-
-function createEmptyRows(): RowState[] {
-  return SVIP_LEVELS.map(level => ({
-    level,
-    originalAmount: void 0,
-    nextAmount: null
-  }))
-}
-
-function buildLevelAmountMap(
-  records: Array<Pick<SvipLevelConfigRecord, 'level' | 'thresholdAmount'>>
-): Map<SvipLevel, number> {
-  const map = new Map<SvipLevel, number>()
-
-  records.forEach(record => {
-    if (
-      record.level !== null &&
-      record.level !== undefined &&
-      record.thresholdAmount !== null &&
-      record.thresholdAmount !== undefined
-    ) {
-      map.set(record.level, record.thresholdAmount)
-    }
-  })
-
-  return map
+const resetState = () => {
+  activeLoadToken += 1
+  activeSaveToken += 1
+  visible.value = false
+  regionCode.value = ''
+  nextEffectiveMonth.value = ''
+  rows.value = createEmptyEditRows()
+  loading.value = false
+  confirmLoading.value = false
 }
 
 const loadData = async () => {
+  const loadToken = ++activeLoadToken
+
   loading.value = true
   try {
     const [pageRes, nextMonthRes] = await Promise.all([
@@ -119,113 +93,132 @@ const loadData = async () => {
 
     const currentRecords = (pageRes.result?.records ??
       []) as SvipLevelConfigRecord[]
+    const resolvedNextEffectiveMonth = nextMonthRes.result ?? ''
 
-    nextEffectiveMonth.value = nextMonthRes.result ?? ''
+    if (loadToken !== activeLoadToken || !visible.value) {
+      return
+    }
 
     let nextMonthRecords: SvipLevelConfigExactRecord[] = []
 
-    if (nextEffectiveMonth.value) {
+    if (resolvedNextEffectiveMonth) {
       const exactListRes = await getSvipLevelConfigExactList({
         regionCode: regionCode.value,
-        effectiveMonth: nextEffectiveMonth.value,
+        effectiveMonth: resolvedNextEffectiveMonth,
         fallback: false
       })
+
+      if (loadToken !== activeLoadToken || !visible.value) {
+        return
+      }
 
       nextMonthRecords = exactListRes.result ?? []
     }
 
-    const currentAmountMap = buildLevelAmountMap(currentRecords)
-    const nextAmountMap = buildLevelAmountMap(nextMonthRecords)
-
-    rows.value = SVIP_LEVELS.map(level => ({
-      level,
-      originalAmount: currentAmountMap.get(level),
-      nextAmount: nextAmountMap.get(level) ?? null
-    }))
-  } catch (err) {
-    console.error(err)
+    nextEffectiveMonth.value = resolvedNextEffectiveMonth
+    rows.value = buildSvipLevelConfigEditRows({
+      currentRecords,
+      nextMonthRecords
+    })
+  } catch (error) {
+    console.error(error)
   } finally {
-    loading.value = false
+    if (loadToken === activeLoadToken) {
+      loading.value = false
+    }
   }
 }
 
-const open = (row: SvipLevelConfigRecord) => {
+const open = (row: SvipLevelConfigViewRecord) => {
   visible.value = true
   regionCode.value = row.regionCode
   nextEffectiveMonth.value = ''
-  rows.value = createEmptyRows()
-  loadData()
-}
-
-const close = () => {
-  visible.value = false
-  regionCode.value = ''
-  nextEffectiveMonth.value = ''
-  rows.value = createEmptyRows()
+  rows.value = createEmptyEditRows()
+  void loadData()
 }
 
 const handleCancel = () => {
   emit('cancel')
-  close()
+  resetState()
 }
 
 const handleOk = async () => {
-  if (hasError.value) {
+  if (hasMissingThreshold.value) {
+    message(
+      t('svipLevelConfig.editModal.errorMissingThreshold', {
+        levels: missingLevelLabels.value
+      }),
+      { type: 'error' }
+    )
+    return
+  }
+
+  if (hasInvalidOrder.value) {
     message(t('svipLevelConfig.editModal.errorHighMustNotLowerThanLow'), {
       type: 'error'
     })
     return
   }
 
-  const items: SvipLevelConfigUpsertItem[] = rows.value
-    .filter(r => r.nextAmount !== null && r.nextAmount > 0)
-    .map(r => ({
-      level: r.level,
-      thresholdAmount: r.nextAmount as number
-    }))
-
-  if (!items.length) {
-    handleCancel()
-    return
-  }
+  const saveToken = ++activeSaveToken
 
   confirmLoading.value = true
   try {
     const res = await upsertNextMonthSvipLevelConfig({
       regionCode: regionCode.value,
-      items
+      items: buildSvipLevelConfigUpsertItems(rows.value)
     })
+
+    if (saveToken !== activeSaveToken || !visible.value) {
+      return
+    }
 
     if (res.success) {
       message(t('operation.success'), { type: 'success' })
       emit('ok')
-      close()
+      resetState()
     } else {
       message(res.message || t('operation.failed'), { type: 'error' })
     }
-  } catch (err) {
-    console.error(err)
+  } catch (error) {
+    console.error(error)
   } finally {
-    confirmLoading.value = false
+    if (saveToken === activeSaveToken) {
+      confirmLoading.value = false
+    }
   }
 }
 
-const formatAmount = (value?: number | null) =>
-  value !== null && value !== undefined && !Number.isNaN(Number(value))
-    ? Number(value).toLocaleString()
-    : t('svipLevelConfig.editModal.currentAmountEmpty')
+const getRowHint = (row: SvipLevelConfigEditRow) => {
+  if (
+    row.currentThresholdAmount === null &&
+    !isValidDraftThreshold(row.draftThresholdAmount)
+  ) {
+    return t('svipLevelConfig.editModal.missingConfig')
+  }
 
-defineExpose({ open, close })
+  if (
+    row.nextConfigThresholdAmount === null &&
+    isValidDraftThreshold(row.currentThresholdAmount) &&
+    row.draftThresholdAmount === row.currentThresholdAmount
+  ) {
+    return t('svipLevelConfig.editModal.defaultInherit')
+  }
+
+  return ''
+}
+
+defineExpose({ open, close: resetState })
 </script>
 
 <template>
   <el-dialog
     v-model="visible"
     :title="title"
-    width="560"
+    width="720"
     :close-on-click-modal="false"
     align-center
-    @close="handleCancel"
+    @closed="resetState"
   >
     <div
       v-loading="loading"
@@ -242,34 +235,68 @@ defineExpose({ open, close })
         {{ nextEffectiveMonthLabel }}
       </div>
 
+      <div class="table-head">
+        <span>{{ t('svipLevelConfig.table.level') }}</span>
+
+        <span>{{ t('svipLevelConfig.table.currentThresholdAmount') }}</span>
+
+        <span>{{ t('svipLevelConfig.table.nextThresholdAmount') }}</span>
+      </div>
+
       <div class="rows">
         <div
           v-for="row in rows"
           :key="row.level"
           class="row"
+          :class="{
+            'is-invalid': invalidLevels.has(row.level),
+            'is-missing': !isValidDraftThreshold(row.draftThresholdAmount)
+          }"
         >
-          <span class="label">{{ getLevelLabel(row.level) }}:</span>
+          <span class="level">{{ getLevelLabel(row.level) }}</span>
 
-          <span class="original">{{ formatAmount(row.originalAmount) }}</span>
-
-          <span class="modify-to">
-            {{ t('svipLevelConfig.editModal.modifyTo') }}
+          <span class="current">
+            {{
+              formatThresholdAmount(
+                row.currentThresholdAmount,
+                t('svipLevelConfig.editModal.currentAmountEmpty')
+              )
+            }}
           </span>
 
-          <el-input-number
-            v-model="row.nextAmount"
-            :min="1"
-            :precision="0"
-            :controls="false"
-            :placeholder="t('svipLevelConfig.editModal.inputPlaceholder')"
-            class="amount-input"
-            :class="{ 'is-invalid': invalidLevels.has(row.level) }"
-          />
+          <div class="input-area">
+            <el-input-number
+              v-model="row.draftThresholdAmount"
+              :min="1"
+              :precision="0"
+              :controls="false"
+              :placeholder="t('svipLevelConfig.editModal.inputPlaceholder')"
+              class="amount-input"
+            />
+
+            <div
+              v-if="getRowHint(row)"
+              class="row-hint"
+            >
+              {{ getRowHint(row) }}
+            </div>
+          </div>
         </div>
       </div>
 
       <div
-        v-if="hasError"
+        v-if="hasMissingThreshold"
+        class="error-tip"
+      >
+        {{
+          t('svipLevelConfig.editModal.errorMissingThresholdInline', {
+            levels: missingLevelLabels
+          })
+        }}
+      </div>
+
+      <div
+        v-if="hasInvalidOrder"
         class="error-tip"
       >
         {{ t('svipLevelConfig.editModal.errorHighMustNotLowerThanLow') }}
@@ -284,7 +311,7 @@ defineExpose({ open, close })
       <CustomButton
         type="primary"
         :loading="confirmLoading"
-        :disabled="hasError"
+        :disabled="loading"
         @click="handleOk"
       >
         {{ t('buttons.confirm') }}
@@ -296,61 +323,94 @@ defineExpose({ open, close })
 <style lang="scss" scoped>
 .svip-level-edit {
   padding: 0.5rem 0.25rem 0;
-
-  .region-label {
-    margin-bottom: 0.5rem;
-    font-size: 1rem;
-    font-weight: 500;
-    text-align: center;
-  }
-
-  .month-label {
-    margin-bottom: 1.25rem;
-    font-size: 0.875rem;
-    color: var(--el-text-color-secondary);
-    text-align: center;
-  }
-
-  .rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .row {
-    display: grid;
-    grid-template-columns: 72px 120px 60px 1fr;
-    gap: 0.75rem;
-    align-items: center;
-
-    .label {
-      color: var(--el-text-color-regular);
-      text-align: right;
-    }
-
-    .original {
-      color: var(--el-text-color-primary);
-    }
-
-    .modify-to {
-      color: var(--el-text-color-regular);
-      text-align: center;
-    }
-
-    .amount-input {
-      width: 100%;
-    }
-  }
-
-  .error-tip {
-    margin-top: 0.75rem;
-    font-size: 0.75rem;
-    color: var(--el-color-danger);
-    text-align: center;
-  }
 }
 
-.svip-level-edit :deep(.amount-input.is-invalid .el-input__wrapper) {
-  box-shadow: 0 0 0 1px var(--el-color-danger) inset !important;
+.region-label {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--el-text-color-primary);
+}
+
+.month-label {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--el-text-color-secondary);
+}
+
+.table-head,
+.row {
+  display: grid;
+  grid-template-columns: 96px 160px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.table-head {
+  padding: 0 0.75rem 0.5rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--el-text-color-secondary);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.row {
+  padding: 0.75rem;
+  background: var(--el-fill-color-blank);
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 8px;
+}
+
+.row.is-invalid {
+  border-color: var(--el-color-danger);
+}
+
+.row.is-missing {
+  border-style: dashed;
+}
+
+.level {
+  padding-top: 0.5rem;
+  color: var(--el-text-color-regular);
+}
+
+.current {
+  padding-top: 0.5rem;
+  color: var(--el-text-color-primary);
+}
+
+.input-area {
+  min-width: 0;
+}
+
+.amount-input {
+  width: 100%;
+}
+
+.row-hint {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--el-text-color-secondary);
+}
+
+.row.is-missing .row-hint,
+.row.is-invalid .row-hint,
+.error-tip {
+  color: var(--el-color-danger);
+}
+
+.error-tip {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 </style>

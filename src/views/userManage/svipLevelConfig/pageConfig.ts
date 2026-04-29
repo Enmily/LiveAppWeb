@@ -1,11 +1,11 @@
 import { REGIONS, REGION_OTHER_OPTION, RegionEnum } from '@/constants/common'
-import type { SvipLevel } from './types'
+import { SVIP_LEVELS, type SvipLevel } from './types'
+
+import { formatThresholdAmount } from './utils'
 import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
 export const ALL_REGION_CODE = 'GLOBAL'
-
-export const SVIP_LEVELS: SvipLevel[] = [1, 2, 3, 4, 5, 6]
 
 export const getLevelLabel = (level: SvipLevel) =>
   t(`svipLevelConfig.levelLabels.${level}`)
@@ -69,78 +69,46 @@ export const getPageConfig = () => {
 
   const svipLevelConfigTableColumns: TableColumnList = [
     {
-      label: t('svipLevelConfig.table.sortOrder'),
-      prop: 'sortOrder',
-      width: 80,
-      fixed: 'left'
-    },
-    {
       label: t('svipLevelConfig.table.region'),
       prop: 'regionCode',
-      width: 140,
+      minWidth: 140,
       formatter: row => getRegionLabel(row.regionCode)
-    },
-    {
-      label: t('svipLevelConfig.table.sourceRegion'),
-      prop: 'sourceRegionCode',
-      width: 140,
-      formatter: row => getRegionLabel(row.sourceRegionCode ?? row.regionCode)
     },
     {
       label: t('svipLevelConfig.table.level'),
       prop: 'level',
-      width: 120,
+      minWidth: 120,
       formatter: row => getLevelLabel(row.level as SvipLevel) ?? row.level
     },
     {
-      label: t('svipLevelConfig.table.thresholdAmount'),
-      prop: 'thresholdAmount',
+      label: t('svipLevelConfig.table.currentThresholdAmount'),
+      prop: 'currentThresholdAmount',
       minWidth: 140,
-      formatter: row =>
-        row.thresholdAmount !== null
-          ? Number(row.thresholdAmount).toLocaleString()
-          : '-'
+      formatter: row => formatThresholdAmount(row.currentThresholdAmount)
     },
     {
-      label: t('svipLevelConfig.table.effectiveMonth'),
-      prop: 'effectiveMonth',
-      width: 120,
-      formatter: row => row.effectiveMonth ?? '-'
+      label: t('svipLevelConfig.table.nextThresholdAmount'),
+      prop: 'nextThresholdAmount',
+      minWidth: 140,
+      formatter: row => formatThresholdAmount(row.nextThresholdAmount)
     },
     {
-      label: t('svipLevelConfig.table.viewMonth'),
-      prop: 'viewMonth',
-      width: 120,
-      formatter: row => row.viewMonth ?? '-'
-    },
-    {
-      label: t('svipLevelConfig.table.isFallback'),
-      prop: 'isFallback',
-      width: 100,
-      formatter: row =>
-        row.isFallback === null || row.isFallback === undefined
-          ? '-'
-          : row.isFallback
-            ? t('common.yes')
-            : t('common.no')
-    },
-    {
-      label: t('svipLevelConfig.table.effectiveTime'),
-      prop: 'effectiveTimeDetail',
+      label: t('svipLevelConfig.table.nextEffectiveTime'),
+      prop: 'nextEffectiveTimeDetail',
       minWidth: 180,
-      formatter: row => row.effectiveTimeDetail ?? '-'
+      formatter: row => row.nextEffectiveTimeDetail || '-'
     },
     {
       label: t('svipLevelConfig.table.operateTime'),
-      prop: 'operateTime',
+      prop: 'displayOperateTime',
       minWidth: 180,
-      formatter: row => row.operateTime ?? '-'
+      formatter: row => row.displayOperateTime || '-'
     },
     {
       label: t('svipLevelConfig.table.operatorName'),
-      prop: 'operatorName',
-      width: 140,
-      formatter: row => row.operatorName ?? '-'
+      prop: 'displayOperatorName',
+      minWidth: 140,
+      formatter: row => row.displayOperatorName || '-'
     },
     {
       label: t('common.operate'),

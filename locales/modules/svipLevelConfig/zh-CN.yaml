@@ -7,7 +7,17 @@ svipLevelConfig:
     levelPlaceholder: 请选择等级
     operatorName: 操作人
     operatorNamePlaceholder: 请输入操作人
+  rules:
+    title: 规则说明
+    currentThreshold: 当前门槛展示当前业务月已经生效的门槛值
+    defaultInherit: 若未单独修改，下月门槛默认继承当前门槛
+    switchTime: 业务月切换时间为北京时间每月 1 日 05:00
   table:
+    region: 区域
+    level: SVIP 等级
+    currentThresholdAmount: 当前门槛
+    nextThresholdAmount: 下月门槛
+    nextEffectiveTime: 下月生效时间
     sortOrder: 排序
     region: 区域
     sourceRegion: 来源区域
@@ -23,6 +33,13 @@ svipLevelConfig:
     title: 编辑等级门槛
     regionLabel: '区域：{region}'
     nextEffectiveMonth: '下月生效月份：{month}'
+    inputPlaceholder: 请输入正整数
+    errorHighMustNotLowerThanLow: 高等级 SVIP 门槛不能低于低等级。
+    currentAmountEmpty: 暂无
+    errorMissingThreshold: '以下等级当前和下月都没有门槛值，请先补齐：{levels}'
+    errorMissingThresholdInline: '以下等级缺少可生效门槛：{levels}'
+    defaultInherit: 未单独配置下月门槛，默认沿用当前门槛
+    missingConfig: 当前和下月都没有门槛值，请先补齐
     modifyTo: 修改为
     inputPlaceholder: 请输入正整数
     errorHighMustNotLowerThanLow: 高等级svip门槛不能低于低等级！
