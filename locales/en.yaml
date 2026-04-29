@@ -450,7 +450,6 @@ menus:
   wallet: Payment & Currency
   washTradingRatio: Wash Trading Ratio
   whiteBlackList: White/Black List Management
-  bigRWhitelist: Big R whitelist
   withdrawAndPoint: Withdrawal & Points
   withdrawChannelUsdRate: Withdraw channel USD rates
   withdrawalAudit: Withdrawal Audit

@@ -451,7 +451,6 @@ menus:
   wallet: 支付 & 货币相关
   washTradingRatio: 互刷比例
   whiteBlackList: 黑白名单管理
-  bigRWhitelist: 大R白名单
   withdrawAndPoint: 提现 & 积分管理
   withdrawChannelUsdRate: 提现渠道 USD 汇率
   withdrawalAudit: 提现审核
