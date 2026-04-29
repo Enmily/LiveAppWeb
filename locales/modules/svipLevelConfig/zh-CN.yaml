@@ -19,9 +19,7 @@ svipLevelConfig:
     nextThresholdAmount: 下月门槛
     nextEffectiveTime: 下月生效时间
     sortOrder: 排序
-    region: 区域
     sourceRegion: 来源区域
-    level: SVIP 等级
     thresholdAmount: 充值金币数
     effectiveMonth: 生效月份
     viewMonth: 业务月
@@ -41,9 +39,6 @@ svipLevelConfig:
     defaultInherit: 未单独配置下月门槛，默认沿用当前门槛
     missingConfig: 当前和下月都没有门槛值，请先补齐
     modifyTo: 修改为
-    inputPlaceholder: 请输入正整数
-    errorHighMustNotLowerThanLow: 高等级svip门槛不能低于低等级！
-    currentAmountEmpty: 暂无
   levelLabels:
     '1': SVIP
     '2': SVIP1

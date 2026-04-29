@@ -19,9 +19,7 @@ svipLevelConfig:
     nextThresholdAmount: Next-Month Threshold
     nextEffectiveTime: Next Effective Time
     sortOrder: Sort
-    region: Region
     sourceRegion: Source Region
-    level: SVIP Level
     thresholdAmount: Recharge Coins
     effectiveMonth: Source Month
     viewMonth: Business Month
@@ -41,9 +39,6 @@ svipLevelConfig:
     defaultInherit: No exact next-month config exists, so the current threshold is inherited by default.
     missingConfig: Neither the current nor the next-month threshold is configured yet.
     modifyTo: Modify to
-    inputPlaceholder: Enter a positive integer
-    errorHighMustNotLowerThanLow: Higher SVIP threshold cannot be lower than a lower one!
-    currentAmountEmpty: N/A
   levelLabels:
     '1': SVIP
     '2': SVIP1
