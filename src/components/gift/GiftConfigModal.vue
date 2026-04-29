@@ -24,6 +24,9 @@ defineOptions({
 })
 
 const emit = defineEmits(['submit'])
+const FULL_SITE_GIFT_BUS_TYPE = 6
+const FULL_SITE_GIFT_MIN_PRICE = 675000
+const FULL_SITE_GIFT_RED_PACKET_MIN_GOLD = 1000
 let isFirstOpenLuckyGiftConfigModal = true
 let isSaveLuckyGiftConfig = false
 const defaultForm = (): GiftConfigData => ({
@@ -31,6 +34,7 @@ const defaultForm = (): GiftConfigData => ({
   giftPrice: 1,
   giftScore: 1,
   giftBusType: 0,
+  redPacketNum: 1,
   giftExclusiveType: 1,
   exclusiveLevel: undefined,
   sort: 3,
@@ -102,6 +106,24 @@ const rules: ElFormRules = {
       trigger: 'change'
     }
   ],
+  redPacketNum: [
+    {
+      validator: (rule: any, value: number, callback: any) => {
+        if (form.value.giftBusType !== FULL_SITE_GIFT_BUS_TYPE) {
+          callback()
+          return
+        }
+
+        if (!value || value < 1) {
+          callback(new Error('请输入红包个数'))
+          return
+        }
+
+        callback()
+      },
+      trigger: 'change'
+    }
+  ],
   giftExclusiveType: [
     // 专属类型，选择专属礼物后必选
     {
@@ -149,6 +171,12 @@ const rules: ElFormRules = {
 const title = computed(() => `${isEdit.value ? '编辑' : '添加'}礼物`)
 const exclusiveLevelMax = computed(() =>
   form.value.giftExclusiveType === 1 ? 120 : 5
+)
+const isFullSiteGift = computed(
+  () => Number(form.value.giftBusType) === FULL_SITE_GIFT_BUS_TYPE
+)
+const redPacketTotalGold = computed(
+  () => Number(form.value.giftPrice) - Number(form.value.giftScore)
 )
 
 const COUNTRY_TO_GROUP_MAP = new Map<string, string>(
@@ -207,6 +235,7 @@ const showEdit = (row: any) => {
         'giftPrice',
         'giftScore',
         'giftBusType',
+        'redPacketNum',
         'sort',
         'comboGift',
         'giftImg',
@@ -298,7 +327,25 @@ const handleSubmit = (): void => {
         giftEffectsHigh: form.value.effectsHigh, // 高配动效
         useFlag: form.value.useFlag, // 是否上架
         luckGiftConfigVo: luckGiftConfigVo.value, // 幸运礼物配置信息
-        openLiveRoomType: form.value.openLiveRoomType // 上线房间类型
+        openLiveRoomType: form.value.openLiveRoomType, // 上线房间类型
+        redPacketTotalGold: redPacketTotalGold.value, // 红包金额
+        redPacketNum: form.value.redPacketNum // 红包个数
+      }
+
+      if (Number(data.giftBusType) === FULL_SITE_GIFT_BUS_TYPE) {
+        if (Number(data.giftPrice) <= FULL_SITE_GIFT_MIN_PRICE) {
+          message('全站礼物金币价格需大于675,000金币，不能保存', {
+            type: 'error'
+          })
+          return
+        }
+
+        if (
+          Number(data.redPacketTotalGold) < FULL_SITE_GIFT_RED_PACKET_MIN_GOLD
+        ) {
+          message('需满足礼物价格减主播收入积分≥1000', { type: 'error' })
+          return
+        }
       }
 
       // 校验：giftBusType为1时，luckGiftConfigVo必须填写
@@ -314,6 +361,10 @@ const handleSubmit = (): void => {
       if (data.giftBusType !== 4) {
         delete data.giftExclusiveType
         delete data.exclusiveLevel
+      }
+      if (data.giftBusType !== FULL_SITE_GIFT_BUS_TYPE) {
+        delete data.redPacketTotalGold
+        delete data.redPacketNum
       }
 
       // 发送请求
@@ -375,6 +426,9 @@ const handleGiftBusTypeChange = (value: number) => {
     luckGiftConfigVo.value = {
       luckConfigList: []
     }
+  }
+  if (value !== FULL_SITE_GIFT_BUS_TYPE) {
+    form.value.redPacketNum = 1
   }
 }
 
@@ -478,6 +532,13 @@ defineExpose({
           :step-strictly="true"
           :disabled="isLocked"
         />
+
+        <div
+          v-if="isFullSiteGift"
+          style="width: 100%; margin-top: 8px; color: #f56c6c"
+        >
+          全站礼物红包金额：{{ redPacketTotalGold }}
+        </div>
       </el-form-item>
 
       <el-form-item
@@ -497,6 +558,23 @@ defineExpose({
             :value="item.value"
           />
         </el-select>
+      </el-form-item>
+
+      <el-form-item
+        v-if="isFullSiteGift"
+        label="红包个数"
+        prop="redPacketNum"
+      >
+        <el-input-number
+          v-model="form.redPacketNum"
+          class="gift-config-modal-form-red-packet-num"
+          style="width: 100%"
+          placeholder="请输入红包个数"
+          :min="1"
+          :max="999999999999"
+          :step="1"
+          :step-strictly="true"
+        />
       </el-form-item>
 
       <el-form-item
