@@ -96,16 +96,22 @@ const handleReset = () => {
   onSearch()
 }
 
+const exportConfirmLoading = ref(false)
 const handleDownload = () => {
   const params = handleFormatParams(searchForm.value, pagination.value)
 
+  exportConfirmLoading.value = true
   downloadFile({
     ...params,
     selections: multipleSelection.value.map(item => item.id).join(',')
-  }).catch(err => {
-    console.error('文件下载失败:', err)
-    message(t('common.fileDownloadFailed'), { type: 'error' })
   })
+    .catch(err => {
+      console.error('文件下载失败:', err)
+      message(t('common.fileDownloadFailed'), { type: 'error' })
+    })
+    .finally(() => {
+      exportConfirmLoading.value = false
+    })
 }
 
 const handleBatchOperate = async (type: 'pass' | 'reject') => {
@@ -293,6 +299,7 @@ onMounted(async () => {
 
             <CustomButton
               preset="export"
+              :loading="exportConfirmLoading"
               @click="handleDownload"
             />
           </div>

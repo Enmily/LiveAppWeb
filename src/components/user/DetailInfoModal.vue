@@ -11,7 +11,6 @@ import {
   removeUserSingleBindType
 } from '@/api/user'
 import { AccountBindTypeEnum } from '@/constants/common'
-import DomainTransfer from './DomainTransfer.vue'
 import type { NewUserListTableRow } from '@/views/user/list/types'
 import SetUserBindModal from './SetUserBindModal.vue'
 import dayjs from 'dayjs'
@@ -431,17 +430,6 @@ defineExpose({ open })
           </el-descriptions-item>
         </el-descriptions>
       </div>
-    </div>
-
-    <el-divider content-position="left">
-      {{ t('userList.detail.sections.domain') }}
-    </el-divider>
-
-    <div style="margin-bottom: 20px">
-      <DomainTransfer
-        v-if="record?.id"
-        :user-id="record.id"
-      />
     </div>
 
     <template #footer>

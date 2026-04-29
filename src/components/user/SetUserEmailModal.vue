@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { inject, reactive, ref } from 'vue'
-import { UserListTableRow } from '@/views/user/list/types'
+import { NewUserListTableRow } from '@/views/user/list/types'
 import { message } from '@/utils/message'
 import { updateEmail } from '@/api/userList'
 
 const visible = ref(false)
 const confirmLoading = ref(false)
-const userInfo = ref<UserListTableRow>()
+const userInfo = ref<NewUserListTableRow>()
 const originEmail = ref('')
 
 const formModel = reactive({
@@ -21,7 +21,7 @@ const formRules: ElFormRules = {
   ]
 }
 
-const open = (record: UserListTableRow) => {
+const open = (record: NewUserListTableRow) => {
   userInfo.value = { ...record }
   originEmail.value = `${record?.idNum || '-'}`
   visible.value = true

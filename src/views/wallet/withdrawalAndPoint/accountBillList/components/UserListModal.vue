@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { UserListTableRow } from '@/views/user/list/types'
+import dayjs from 'dayjs'
 import { getListData } from '@/api/userList'
 import { message } from '@/utils/message'
 import { optionArrayToMap } from '@kiti/utils'
@@ -84,15 +85,18 @@ const columns = [
   },
   {
     label: t('common.userId'),
-    prop: 'idNum'
+    prop: 'idNum',
+    width: 110
   },
   {
     label: t('common.userNickname'),
-    prop: 'nickname'
+    prop: 'nickname',
+    minWidth: 150
   },
   {
     label: t('common.sex'),
     prop: 'sex',
+    width: 60,
     formatter: (row, column, cellValue) =>
       optionArrayToMap(sexOptions)[cellValue]
   },
@@ -104,15 +108,24 @@ const columns = [
   },
   {
     label: t('common.birthday'),
-    prop: 'birthday'
+    prop: 'birthday',
+    width: 120,
+    formatter: row => {
+      if (row.birthday) {
+        return dayjs(row.birthday).format('YYYY-MM-DD')
+      }
+      return '-'
+    }
   },
   {
     label: t('common.gold'),
-    prop: 'gold'
+    prop: 'gold',
+    minWidth: 120
   },
   {
     label: t('common.credits'),
-    prop: 'goldBean'
+    prop: 'goldBean',
+    minWidth: 120
   }
 ]
 

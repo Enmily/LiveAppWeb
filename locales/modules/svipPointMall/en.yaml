@@ -1,0 +1,120 @@
+svipPointMall:
+  title: SVIP Points Mall Admin
+  search:
+    productId: Product ID
+    productIdPlaceholder: Enter ID
+    name: Name
+    namePlaceholder: Enter name
+    type: Product Type
+    regionCode: Country / Region
+    regionCodePlaceholder: Enter region code
+    status: Listing Status
+  table:
+    region: Country / Region
+    productId: Product ID
+    productType: Type
+    itemId: Item ID
+    name: Name
+    price: Price
+    cover: Image
+    detail: Details
+    exchangeGuide: Redemption Guide
+    shelfStatus: Listing Status
+    stock: Stock
+    shelfLimit: Listing Limit
+    validity: Validity
+    levelLimit: Min SVIP Level
+    userMonthlyLimit: Per-user Limit
+  productType:
+    dressUp: Dress-up
+    other: Other
+  shelfStatus:
+    on: On shelf
+    off: Off shelf
+  issueType:
+    auto: Automatic
+    manual: Manual
+  rewardTemplate:
+    DRESS_DELIVERY: Dress delivery (auto)
+    HIDE_HOME_PAGE_POINTS: Hide home-page points (auto)
+    MANUAL_DELIVERY: Manual delivery
+  validity:
+    permanent: Permanent
+    limitedDays: 'Limited: {days} days'
+  stock:
+    unlimited: Unlimited
+  userLimit:
+    unlimited: Unlimited
+  stockConfigType:
+    unlimited: Unlimited
+    monthly: Monthly Limited
+  validityType:
+    permanent: Permanent
+    limited: Limited
+  userLimitType:
+    unlimited: Unlimited
+    monthly: Monthly Limited
+  editModal:
+    addTitle: Add Product
+    editTitle: Edit Product
+    stockSwitchTitle: Stock policy change
+    stockSwitchHint: Switching between "Unlimited" and "Limited" will reset this month's sellable stock： switching from "Unlimited" to "Limited" sets this month's remaining to "new cap - redeemed"; switching back to "Unlimited" clears the current remaining. Please confirm before saving.
+    labels:
+      type: Type
+      rewardTemplate: Reward template
+      name: Name
+      price: Price
+      coverImage: Cover Image
+      desc: Product Details
+      exchangeGuide: Redemption Guide
+      validity: Validity
+      stockLimit: Monthly Stock Limit
+      userLimit: Monthly Per-user Limit
+      minLevel: Min Level
+      status: Listing
+      country: Country
+    placeholders:
+      name: Enter product name
+      price: Enter SVIP points required
+      refAssetId: Enter item ID
+      desc: Enter product details (include validity info)
+      exchangeGuide: Enter redemption guide
+      rewardTemplate: Please select reward template
+    buttons:
+      i18nConfig: Multi-language
+      viewId: View ID
+    validityRadio:
+      permanent: Permanent
+      limited: Limited
+      days: days
+      hintDressUp: (from wearing)
+      hintOther: (from redemption)
+    stockRadio:
+      unlimited: Unlimited
+      limited: Limited
+      unit: pcs
+    userLimitRadio:
+      unlimited: Unlimited
+      limited: Limited
+      unit: pcs
+    level:
+      unlimited: No limit
+      andAbove: and above
+  validator:
+    typeIsRequired: Please select product type
+    nameIsRequired: Please enter product name
+    priceIsRequired: Please enter price
+    pricePositiveInt: Price must be a positive integer
+    coverIsRequired: Please upload or select cover image
+    descIsRequired: Please enter product details
+    validityDaysRequired: Please enter validity days
+    stockLimitRequired: Please enter stock limit
+    userLimitRequired: Please enter user limit
+    rewardTemplateRequired: Please select reward template
+  dressUpPicker:
+    title: Select Dress-up
+    name: Name
+    preview: Preview
+    dressId: ID
+    select: Select
+    searchPlaceholder: Search dress-up ID

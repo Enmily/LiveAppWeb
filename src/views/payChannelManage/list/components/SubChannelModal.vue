@@ -151,9 +151,11 @@ const handlePngUpload = (file: File) => {
 }
 
 // 保存
+const confirmLoading = ref(false)
 const handleSave = async () => {
   try {
     await formRef.value?.validate()
+    confirmLoading.value = true
     const res = await postPayChannelSubInsertOrUpdate({
       ...formData.value,
       type: 2
@@ -175,6 +177,8 @@ const handleSave = async () => {
     message(t('payChannelManage.subChannelModal.message.operationFailed'), {
       type: 'error'
     })
+  } finally {
+    confirmLoading.value = false
   }
 }
 
@@ -306,6 +310,7 @@ defineExpose({
 
       <CustomButton
         preset="confirm"
+        :loading="confirmLoading"
         @click="handleSave"
       />
     </template>

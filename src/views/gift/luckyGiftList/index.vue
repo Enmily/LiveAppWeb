@@ -154,15 +154,21 @@ const handleReset = () => {
   filter.value = filterDefaults()
   listTable()
 }
+const exportConfirmLoading = ref(false)
 const handleExport = () => {
   const params = formatParams()
 
+  exportConfirmLoading.value = true
   downloadFile({
     ...params
-  }).catch(err => {
-    console.error('文件下载失败:', err)
-    message('文件下载失败', { type: 'error' })
   })
+    .then(() => {
+      message(t('union.exportSuccess'), { type: 'success' })
+    })
+    .catch(err => {
+      console.error(err)
+      message(t('tips.exportFailed'), { type: 'error' })
+    })
 }
 
 onMounted(async () => {
@@ -203,6 +209,7 @@ onMounted(async () => {
         <template #buttons>
           <CustomButton
             preset="export"
+            :loading="exportConfirmLoading"
             @click="handleExport"
           />
         </template>

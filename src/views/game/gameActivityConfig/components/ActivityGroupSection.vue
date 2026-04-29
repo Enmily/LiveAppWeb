@@ -1,38 +1,44 @@
 <script setup lang="ts">
-import type { FormRules } from 'element-plus'
+import type {
+  ActivityGroupModel,
+  GameConfigListItem,
+  GameRuleItemExpose,
+  GameRuleItemType,
+  IGameTree
+} from '../types'
+import type { CascaderOption } from 'element-plus'
 import GameRuleItem from './GameRuleItem.vue'
-import { IGameTree } from '../types'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
 const props = withDefaults(
   defineProps<{
     disabled?: boolean
-    type?: string
-    rowData?: any
-    gameOptions?: IGameTree[]
+    type?: GameRuleItemType
+    rowData?: GameConfigListItem | null
+    gameOptions?: IGameTree[] & CascaderOption[]
     deleteLoading?: boolean
   }>(),
   {
     disabled: false,
-    type: '',
-    rowData: {},
+    type: 'add',
+    rowData: null,
     gameOptions: () => [],
     deleteLoading: false
   }
 )
 
-const rules: FormRules = {
+const rules: ElFormRules = {
   activityDay: [
     { required: true, message: t('validator.required'), trigger: 'blur' }
   ]
 }
 
-const model = defineModel<any>({
-  default: {
+const model = defineModel<ActivityGroupModel>({
+  default: () => ({
     activityDay: undefined,
     calendarGameList: []
-  }
+  })
 })
 
 const emit = defineEmits<{
@@ -49,8 +55,8 @@ const removeGame = (index: number) => {
   model.value.calendarGameList.splice(index, 1)
 }
 
-const formRef = ref()
-const gameRefs = ref<any[]>([])
+const formRef = ref<ElFormInstance>()
+const gameRefs = ref<GameRuleItemExpose[]>([])
 
 const validate = async () => {
   let groupValid = true
@@ -119,7 +125,7 @@ defineExpose({ validate })
 
     <div class="games">
       <div
-        v-for="(g, idx) in model.calendarGameList"
+        v-for="(_g, idx) in model.calendarGameList"
         :key="idx"
         class="game-item"
       >

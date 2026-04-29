@@ -436,6 +436,7 @@ const handleConfirm = async () => {
 
     if (
       formModel.value.currencyType === 1 ||
+      formModel.value.currencyType === 5 ||
       formModel.value.operationType === 3
     ) {
       delete submitData.delayedChangeAmount
@@ -576,6 +577,22 @@ const handleOk = async () => {
       return
     }
     handleConfirm()
+  } else if (
+    formModel.value.currencyType === 5 &&
+    formModel.value.operationType === 2 &&
+    userBalance.value &&
+    (userBalance.value.svipPoints !== null ||
+      userBalance.value.svipPoint !== null)
+  ) {
+    const svipPoints =
+      userBalance.value.svipPoints ?? userBalance.value.svipPoint ?? 0
+    const balance = svipPoints - formModel.value.amount
+
+    if (balance < 0) {
+      message('Svip积分不支持扣为负数', { type: 'warning' })
+      return
+    }
+    handleConfirm()
   } else {
     handleConfirm()
   }
@@ -710,16 +727,24 @@ defineExpose({ open })
       </el-form-item>
 
       <el-form-item
-        v-if="formModel.currencyType === 1"
+        v-if="formModel.currencyType === 1 || formModel.currencyType === 5"
         :label="t('goldTransactionTask.amount')"
         prop="amount"
       >
         <div class="flex items-center">
           <el-input-number
             v-model="formModel.amount"
+            :min="0"
             controls-position="right"
             :disabled="!formModel.operationType"
             :placeholder="t('common.pleaseInput')"
+            :max="
+              formModel.operationType === 2 &&
+              formModel.currencyType === 5 &&
+              userBalance
+                ? (userBalance.svipPoints ?? userBalance.svipPoint ?? 0)
+                : undefined
+            "
           />
         </div>
 
@@ -727,7 +752,15 @@ defineExpose({ open })
           v-if="formModel.operationType === 2"
           class="ml-2 text-gray-500"
         >
-          {{ t('goldTransactionTask.balance') }}：{{ userBalance?.gold || 0 }}
+          <template v-if="formModel.currencyType === 5">
+            {{ t('goldTransactionTask.maxDeductibleAmount') }}：{{
+              userBalance?.svipPoints ?? userBalance?.svipPoint ?? 0
+            }}
+          </template>
+
+          <template v-else>
+            {{ t('goldTransactionTask.balance') }}：{{ userBalance?.gold || 0 }}
+          </template>
         </span>
       </el-form-item>
 

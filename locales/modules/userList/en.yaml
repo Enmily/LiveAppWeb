@@ -74,16 +74,33 @@ userList:
     batchUpdateBasicCountryCodeTitle: Batch Modify Country Code
     updateBasicCountryCodeTitle: Modify Basic Country Code
   form:
+    banNum: Mute Duration (Hours)
+    banTime: Ban Expiration Time
+    banTimePlaceholder: Select Date Time
     basicCountryCode:
       required: Please select basic country code
     basicCountryCodePlaceholder: Please select country code
     batchUserIds: User IDs to Modify
     batchUserIdsPlaceholder: One user ID per line
     failedIds: Failed ID List
+    handleType: Handle Type
     newBasicCountryCode: New Basic Country Code
     oldBasicCountryCode: Old Basic Country Code
+  handleType:
+    banLiveFunction: Ban the live function
+    classABan: Class A
+    classBBan: Class B
+    clearNickname: Clear user nickname
+    mute: Mute
+    muteForWeek: Mute for a week
+    mutePermanently: Mute permanently
+    restoreAccount: Restore the cancelled account
+    unBan: UnBan
   messages:
     downloadFailed: File download failed
+    pleaseInputBanNum: Please enter mute duration
+    pleaseSelectBanTime: Please select ban expiration time
+    pleaseSelectHandleType: Please select handle type
     updateFailed: Update failed
     updateSuccess: Update successful
   placeholders:

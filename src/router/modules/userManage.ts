@@ -34,7 +34,7 @@ export default {
       name: 'VipManage',
       component: () => import('@/views/userManage/vipManage/index.vue'),
       meta: {
-        title: $t('menus.vipManage'),
+        title: $t('menus.svipManage'),
         i18nModule: 'vipManage'
       }
     },
@@ -45,6 +45,43 @@ export default {
       meta: {
         title: $t('menus.equipmentList'),
         i18nModule: 'equipmentList'
+      }
+    },
+    {
+      path: '/user/svip-point-mall',
+      name: 'SvipPointMall',
+      component: () => import('@/views/userManage/svipPointMall/index.vue'),
+      meta: {
+        title: $t('menus.svipPointMall'),
+        i18nModule: 'svipPointMall'
+      }
+    },
+    {
+      path: '/user/svip-point-log',
+      name: 'SvipPointLog',
+      component: () => import('@/views/userManage/svipPointLog/index.vue'),
+      meta: {
+        title: $t('menus.svipPointLog'),
+        i18nModule: 'svipPointLog'
+      }
+    },
+    {
+      path: '/user/svip-exchange-order',
+      name: 'SvipExchangeOrder',
+      component: () =>
+        import('@/views/userManage/svipExchangeOrder/index.vue'),
+      meta: {
+        title: $t('menus.svipExchangeOrder'),
+        i18nModule: 'svipExchangeOrder'
+      }
+    },
+    {
+      path: '/user/svip-level-config',
+      name: 'SvipLevelConfig',
+      component: () => import('@/views/userManage/svipLevelConfig/index.vue'),
+      meta: {
+        title: $t('menus.svipLevelConfig'),
+        i18nModule: 'svipLevelConfig'
       }
     }
   ]

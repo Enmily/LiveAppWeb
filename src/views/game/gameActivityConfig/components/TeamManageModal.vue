@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type { TeamPageListItem, TeamPageListParams } from '../types'
 import {
   activityMemberExportApi,
   teamPageListApi
 } from '@/api/game/gameActivityConfig'
 import { ref, watch } from 'vue'
+import type { PaginationProps } from '@pureadmin/table'
 import TeamOperationModal from './TeamOperateModal.vue'
 import { getActivityAreaOptions } from '../columnsConfig'
 import { message } from '@/utils/message'
@@ -26,6 +28,7 @@ type FormModel = {
 const formData = ref<FormModel>({
   teamRegion: 'TR'
 })
+const searchParams = ref<TeamPageListParams>({})
 
 const resetForm = () => {
   formRef.value?.resetFields()
@@ -37,16 +40,19 @@ const close = () => {
   tableData.value = []
 }
 
-const handleFormatParams = (params, pagination?) => {
+const handleFormatParams = (
+  _params: TeamPageListParams,
+  pagination?: PaginationProps
+) => {
   const paramsVal = {
-    pageNo: pagination.currentPage,
-    pageSize: pagination.pageSize,
+    pageNo: pagination?.currentPage,
+    pageSize: pagination?.pageSize,
     req: {
-      ...params
+      teamRegion: formData.value.teamRegion
     }
   }
 
-  return paramsVal
+  return paramsVal satisfies TeamPageListParams
 }
 
 const {
@@ -59,10 +65,10 @@ const {
   onPageCurrentChange,
   onPageSizeChange,
   onSearch
-} = useTable({
+} = useTable<TeamPageListParams, TeamPageListItem>({
   fetchApi: teamPageListApi,
   transformParams: handleFormatParams,
-  searchParams: formData,
+  searchParams,
   immediate: false
 })
 
@@ -81,13 +87,13 @@ const tableColumns = [
     label: 'whatsApp',
     prop: 'leaderWhatsapp',
     minWidth: 250,
-    formatter: (row: any) => row.leaderWhatsapp || '-'
+    formatter: (row: TeamPageListItem) => row.leaderWhatsapp || '-'
   },
   {
     label: t('gameActivityConfig.members'),
     prop: 'members',
     minWidth: 250,
-    formatter: (row: any) => row.memberIdNumList?.join('|') || '-'
+    formatter: (row: TeamPageListItem) => row.memberIdNumList?.join('|') || '-'
   }
 ]
 

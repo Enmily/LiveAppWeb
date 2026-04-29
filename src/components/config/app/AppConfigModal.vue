@@ -3,6 +3,7 @@ import type { AppConfigData, AppConfigRow } from '@/types/appConfig'
 import { computed, ref } from 'vue'
 import { addOrUpdate } from '@/api/appConfig'
 import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 
 defineOptions({
   name: 'AppConfigModal'
@@ -105,11 +106,11 @@ const showEdit = (row: AppConfigRow) => {
   // form.value.configValueAr = row.valueAr
 }
 
+const confirmLoading = ref(false)
 const handleSubmit = (): void => {
   formRef.value
     .validate()
     .then(() => {
-      // 提交逻辑
       const data: AppConfigData = {
         id: form.value.id,
         configName: form.value.configName,
@@ -121,7 +122,6 @@ const handleSubmit = (): void => {
         status: 1
       }
 
-      // 发送请求
       postSubmit(data)
     })
     .catch(() => {
@@ -129,15 +129,20 @@ const handleSubmit = (): void => {
     })
 }
 const postSubmit = (data: AppConfigData) => {
-  addOrUpdate(data).then(result => {
-    if (result.code === 0) {
-      message('提交失败', { type: 'error' })
-      return
-    }
-    message('提交成功', { type: 'success' })
-    emit('submit')
-    isShow.value = false
-  })
+  confirmLoading.value = true
+  addOrUpdate(data)
+    .then(result => {
+      if (result.code === 0) {
+        message(t('tips.operateFailed'), { type: 'error' })
+        return
+      }
+      message(t('tips.operateSuccess'), { type: 'success' })
+      emit('submit')
+      isShow.value = false
+    })
+    .finally(() => {
+      confirmLoading.value = false
+    })
 }
 
 defineExpose({
@@ -243,6 +248,7 @@ defineExpose({
 
       <CustomButton
         preset="confirm"
+        :loading="confirmLoading"
         @click="handleSubmit"
       />
     </template>

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { inject, reactive, ref } from 'vue'
-import { UserListTableRow } from '@/views/user/list/types'
+import { NewUserListTableRow } from '@/views/user/list/types'
 import { editSex } from '@/api/userList'
 import { message } from '@/utils/message'
 
 const visible = ref(false)
 const confirmLoading = ref(false)
 const formRef = ref<ElFormInstance>()
-const userInfo = ref<UserListTableRow>()
+const userInfo = ref<NewUserListTableRow>()
 
 const formModel = reactive({
   sex: '' as string
@@ -17,7 +17,7 @@ const formRules: ElFormRules = {
   sex: [{ required: true, message: '请选择性别', trigger: 'change' }]
 }
 
-const open = (record: UserListTableRow) => {
+const open = (record: NewUserListTableRow) => {
   userInfo.value = { ...record }
   formModel.sex = record.sex?.toString() || ''
   visible.value = true

@@ -13,9 +13,9 @@ export interface TagListFilter {
 }
 
 export interface EditTagParamsType {
-  tab_en: string
-  tab_tr: string
-  tab_ar: string
+  tabEn: string
+  tabTr: string
+  tabAr: string
   tabRu: string
   type: string
   sort: number
@@ -23,24 +23,24 @@ export interface EditTagParamsType {
   id: string
 }
 
+/** 与 kiti-admin / kiti-live BeautyDto 驼峰字段一致 */
 export interface EditBeautyParamsType {
   resourceId?: string
   sort?: string | number
-  resourceSort?: string
-  resouceSort?: string | number
+  resourceSort?: string | number
   type?: string
   remark?: string
   fileList?: UploadUserFile[]
   useFlag?: boolean
-  tabNameMap?: Record<string, string>
-  resourceNameMap?: Record<string, string>
-  tab_en?: string
-  tab_tr?: string
-  tab_ar?: string
+  /** TAG 多语言，对应 tabEn / tabTr / tabAr / tabRu */
+  tabEn?: string
+  tabTr?: string
+  tabAr?: string
   tabRu?: string
-  resource_en?: string
-  resource_tr?: string
-  resource_ar?: string
+  /** 素材多语言，对应 resourceEn / resourceTr / resourceAr / resourceRu */
+  resourceEn?: string
+  resourceTr?: string
+  resourceAr?: string
   resourceRu?: string
   fileIconList?: UploadUserFile[]
   resourceType?: string

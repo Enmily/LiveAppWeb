@@ -1,8 +1,9 @@
 export interface GameConfigListItem {
   id: number
-  slotList: any[]
+  slotList: GameActivitySlotItem[]
   region: string
   status: string
+  createTime?: string
 }
 
 export interface GameConfigTeamInfo {
@@ -11,13 +12,51 @@ export interface GameConfigTeamInfo {
   teamNum: number
 }
 
+export interface TeamPageListItem {
+  id: number
+  teamName: string
+  teamLeaderNumId: string
+  leaderWhatsapp?: string
+  memberIdNumList?: string[]
+}
+
+export interface TeamPageListParams {
+  pageNo?: number
+  pageSize?: number
+  req?: {
+    teamRegion?: string
+  }
+}
+
 export interface GameConfigRankRewardInfo {
   topOrder: number
   topAmount: string
   topRebateRate: string
 }
+
+export type GameRushTime = [string, string]
+
+export type GameCascaderValue = string[][]
+
+export interface GameActivitySlotItem {
+  id?: number
+  slotType?: GameSlotType
+  gameId?: string | GameCascaderValue
+  slotItems?: GameCascaderValue
+  rankingStart?: string
+  rankingEnd?: string
+  rushTime?: GameRushTime
+  gameSortConfig?: string
+  rankRewards?: GameConfigRankRewardInfo[]
+  calendarGameRewards?: GameConfigRankRewardInfo[]
+}
+
+export interface ActivityGroupModel {
+  activityDay?: string
+  calendarGameList: GameActivitySlotItem[]
+}
+
 export interface GameConfigBasePayload {
-  slotList: any[]
   region: string
   status: string
 }
@@ -26,6 +65,7 @@ export type GameConfigAddFormData = GameConfigBasePayload
 
 export interface GameConfigEditFormData extends GameConfigBasePayload {
   id: number
+  slotList: GameActivitySlotItem[]
 }
 
 export interface GameConfigTeamLeaderOperation {
@@ -48,6 +88,15 @@ export interface IGameTree {
   level: number
   leaf?: boolean
   children?: IGameTree[]
+}
+
+export type GameConfigModalType = 'add' | 'edit' | 'view'
+
+export type GameRuleItemType = GameConfigModalType | 'detail'
+
+export interface GameRuleItemExpose {
+  validate: () => Promise<boolean>
+  getRushTime: () => GameRushTime | undefined
 }
 
 export enum GameSlotType {

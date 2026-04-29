@@ -32,18 +32,18 @@ export const getColumnsConfig = () => {
       label: t('common.userId'),
       prop: 'idNum',
       fixed: 'left',
-      width: 120
+      width: 110
     },
     {
       label: t('common.userNickname'),
       prop: 'nickname',
-      minWidth: 160
+      minWidth: 150
     },
     {
       label: t('common.sex'),
       prop: 'sex',
-      formatter: row => (row.sex === 0 ? t('common.female') : t('common.male')),
-      width: 60
+      width: 60,
+      formatter: row => (row.sex === 0 ? t('common.female') : t('common.male'))
     },
     {
       label: 'Whatsapp',
@@ -54,7 +54,7 @@ export const getColumnsConfig = () => {
       label: t('common.avatar'),
       prop: 'avatar',
       slot: 'avatar',
-      width: 70
+      width: 80
     },
     {
       label: t('common.birthday'),
@@ -70,12 +70,12 @@ export const getColumnsConfig = () => {
     {
       label: t('common.gold'),
       prop: 'gold',
-      width: 100
+      minWidth: 120
     },
     {
       label: t('common.credits'),
       prop: 'points',
-      width: 100
+      minWidth: 120
     },
     {
       label: t('common.status'),

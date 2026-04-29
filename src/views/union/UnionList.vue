@@ -115,12 +115,16 @@ const handleActive = async (id: string) => {
 }
 
 // 导出Excel
+const exportConfirmLoading = ref(false)
 const handleExportXls = async () => {
+  exportConfirmLoading.value = true
   try {
     await exportUnionExcel(queryParam.value)
     message(t('union.exportSuccess'), { type: 'success' })
   } catch {
     message(t('union.exportFailed'), { type: 'error' })
+  } finally {
+    exportConfirmLoading.value = false
   }
 }
 
@@ -235,6 +239,7 @@ const handleUploadError = error => {
 
             <CustomButton
               preset="export"
+              :loading="exportConfirmLoading"
               @click="handleExportXls()"
             />
           </el-space>

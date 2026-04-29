@@ -17,6 +17,7 @@ import LanguageModal from './LanguageModal.vue'
 import type { LuckGiftConfigVo } from '@/types/luckyGiftConfigModal'
 import LuckyGiftConfigModal from './LuckyGiftConfigModal.vue'
 import { message } from '@/utils/message'
+import { t } from '@/plugins/i18n'
 
 defineOptions({
   name: 'GiftConfigModal'
@@ -54,6 +55,7 @@ const form = ref(defaultForm())
 const isShow = ref(false)
 const isEdit = ref(false)
 const isLocked = ref(false)
+const confirmLoading = ref(false)
 const luckGiftConfigVo = ref<LuckGiftConfigVo>({
   luckConfigList: []
 })
@@ -324,15 +326,20 @@ const handleSubmit = (): void => {
 const postSubmit = (data: any) => {
   const method = isEdit.value ? edit : add
 
-  method(data).then(result => {
-    if (result.code === 0) {
-      message('提交失败', { type: 'error' })
-      return
-    }
-    message('提交成功', { type: 'success' })
-    emit('submit')
-    isShow.value = false
-  })
+  confirmLoading.value = true
+  method(data)
+    .then(result => {
+      if (result.code === 0) {
+        message(t('tips.operateFailed'), { type: 'error' })
+        return
+      }
+      message(t('tips.operateSuccess'), { type: 'success' })
+      emit('submit')
+      isShow.value = false
+    })
+    .finally(() => {
+      confirmLoading.value = false
+    })
 }
 const showLuckyGiftConfigModal = () => {
   if (isEdit.value) {
@@ -649,6 +656,7 @@ defineExpose({
 
       <CustomButton
         preset="confirm"
+        :loading="confirmLoading"
         @click.stop="handleSubmit"
       />
     </template>

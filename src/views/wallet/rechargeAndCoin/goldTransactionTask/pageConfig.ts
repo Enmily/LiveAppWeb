@@ -65,7 +65,8 @@ export const getDefaultGoldTypeMap = () => ({
   [CurrencyType.GOLD]: t('goldTransactionTask.goldType.gold'),
   [CurrencyType.POINT]: t('goldTransactionTask.goldType.integral'),
   [CurrencyType.MERCHANT_GOLD]: t('goldTransactionTask.goldType.coin'),
-  [CurrencyType.GAME_COIN]: t('goldTransactionTask.goldType.gameCoin')
+  [CurrencyType.GAME_COIN]: t('goldTransactionTask.goldType.gameCoin'),
+  [CurrencyType.SVIP_POINT]: t('goldTransactionTask.goldType.svipPoint')
 })
 
 export const getDefaultGoldTypeOptions = () => [
@@ -84,6 +85,10 @@ export const getDefaultGoldTypeOptions = () => [
   {
     label: t('goldTransactionTask.goldType.gameCoin'),
     value: CurrencyType.GAME_COIN
+  },
+  {
+    label: t('goldTransactionTask.goldType.svipPoint'),
+    value: CurrencyType.SVIP_POINT
   }
 ]
 
@@ -385,6 +390,52 @@ export const getOperationReasonOptions = (
               }
             ]
           : []),
+        {
+          label: t('goldTransactionTask.custom'),
+          value: 'custom'
+        }
+      ]
+    }
+
+    // 如果货币类型是SVIP积分(5)并且操作类型是增加(1)
+    if (
+      currencyType === CurrencyType.SVIP_POINT &&
+      operationType === OperationType.INCREASE
+    ) {
+      return [
+        {
+          label: t('goldTransactionTask.activityReward'),
+          value: WalletOperationReason.SVIP_POINT_INC_ACTIVITY_REWARD
+        },
+        {
+          label: t('goldTransactionTask.userCompensation'),
+          value: WalletOperationReason.SVIP_POINT_INC_USER_COMPENSATION
+        },
+        {
+          label: t('goldTransactionTask.test'),
+          value: WalletOperationReason.SVIP_POINT_INC_TEST
+        },
+        {
+          label: t('goldTransactionTask.custom'),
+          value: 'custom'
+        }
+      ]
+    }
+
+    // 如果货币类型是SVIP积分(5)并且操作类型是减少(2)
+    if (
+      currencyType === CurrencyType.SVIP_POINT &&
+      operationType === OperationType.DECREASE
+    ) {
+      return [
+        {
+          label: t('goldTransactionTask.misIssueDeduction'),
+          value: WalletOperationReason.SVIP_POINT_DEC_WRONG_GRANT
+        },
+        {
+          label: t('goldTransactionTask.test'),
+          value: WalletOperationReason.SVIP_POINT_DEC_TEST
+        },
         {
           label: t('goldTransactionTask.custom'),
           value: 'custom'
@@ -711,7 +762,11 @@ export const CUSTOM_OPERATION_REASON_MAP: Record<string, string> = {
   [`${CurrencyType.GAME_COIN}-${OperationType.INCREASE}`]:
     WalletOperationReason.GAME_COIN_INC_CUSTOM,
   [`${CurrencyType.GAME_COIN}-${OperationType.DECREASE}`]:
-    WalletOperationReason.GAME_COIN_DEC_CUSTOM
+    WalletOperationReason.GAME_COIN_DEC_CUSTOM,
+  [`${CurrencyType.SVIP_POINT}-${OperationType.INCREASE}`]:
+    WalletOperationReason.SVIP_POINT_INC_CUSTOM,
+  [`${CurrencyType.SVIP_POINT}-${OperationType.DECREASE}`]:
+    WalletOperationReason.SVIP_POINT_DEC_CUSTOM
 }
 
 export const CUSTOM_CHANNEL_MAP: Record<string, string> = {
