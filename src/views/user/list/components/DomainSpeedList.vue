@@ -187,8 +187,10 @@ const {
   paginationConfig: {
     // pageSize: 12,
     // pageSizes: [12, 24, 36, 60, 120],
-    pageSize: 8,
-    pageSizes: [8, 16, 24, 40, 80],
+    pageSize: 9,
+    pageSizes: [9, 18, 27, 45, 90],
+    // pageSize: 8,
+    // pageSizes: [8, 16, 24, 40, 80],
     background: false
   }
 })
