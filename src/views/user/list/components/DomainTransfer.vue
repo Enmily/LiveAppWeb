@@ -30,6 +30,47 @@ const domainStore = useDomainStore()
 
 const catalogData = ref<IDomainCatalog[]>([])
 const selectedKeys = ref<string[]>([])
+const KEY_SEPARATOR = '###'
+const MAX_ORDER = Number.MAX_SAFE_INTEGER
+
+const parseDomainKey = (key: string) => {
+  const [parentId = '', childDomain] = key.split(KEY_SEPARATOR)
+
+  return { parentId, childDomain }
+}
+
+const buildChildKey = (parentId: string, childDomain: string) =>
+  `${parentId}${KEY_SEPARATOR}${childDomain}`
+
+const isChildKey = (key: string) => key.includes(KEY_SEPARATOR)
+
+const resolveDropPosition = (dropType: 'before' | 'inner' | 'after') => {
+  if (dropType === 'inner') {
+    return null
+  }
+  return dropType === 'before' ? 'before' : 'after'
+}
+
+const buildOrderMapsFromSelectedKeys = (keys: string[]) => {
+  const parentOrderMap = new Map<string, number>()
+  const childOrderMap = new Map<string, number>()
+
+  keys.forEach((key, index) => {
+    const { parentId, childDomain } = parseDomainKey(key)
+
+    if (!parentId) {
+      return
+    }
+    if (!parentOrderMap.has(parentId)) {
+      parentOrderMap.set(parentId, index)
+    }
+    if (childDomain) {
+      childOrderMap.set(buildChildKey(parentId, childDomain), index)
+    }
+  })
+
+  return { parentOrderMap, childOrderMap }
+}
 
 const leftTreeData = computed<TreeNode[]>(() => {
   const tree: TreeNode[] = []
@@ -72,26 +113,13 @@ const rightTreeData = computed<TreeNode[]>(() => {
   const tree: TreeNode[] = []
   // 已配置的域名（右侧的所有键值）
   const allRightKeys = new Set(selectedKeys.value)
-  const parentOrderMap = new Map<string, number>()
-  const childOrderMap = new Map<string, number>()
-
-  selectedKeys.value.forEach((key, index) => {
-    const [parentId, childDomain] = key.split('###')
-
-    if (!parentId) {
-      return
-    }
-    if (!parentOrderMap.has(parentId)) {
-      parentOrderMap.set(parentId, index)
-    }
-    if (childDomain) {
-      childOrderMap.set(`${parentId}###${childDomain}`, index)
-    }
-  })
+  const { parentOrderMap, childOrderMap } = buildOrderMapsFromSelectedKeys(
+    selectedKeys.value
+  )
 
   const sortedCatalogData = [...catalogData.value].sort((a, b) => {
-    const aOrder = parentOrderMap.get(a.initDomain) ?? Number.MAX_SAFE_INTEGER
-    const bOrder = parentOrderMap.get(b.initDomain) ?? Number.MAX_SAFE_INTEGER
+    const aOrder = parentOrderMap.get(a.initDomain) ?? MAX_ORDER
+    const bOrder = parentOrderMap.get(b.initDomain) ?? MAX_ORDER
 
     return aOrder - bOrder
   })
@@ -102,14 +130,12 @@ const rightTreeData = computed<TreeNode[]>(() => {
 
     // 找出已经被分配到右侧的子域名
     const selectedChildren = childrenKeys.filter(childDomain =>
-      allRightKeys.has(`${parentId}###${childDomain}`)
+      allRightKeys.has(buildChildKey(parentId, childDomain))
     )
 
     selectedChildren.sort((a, b) => {
-      const aOrder =
-        childOrderMap.get(`${parentId}###${a}`) ?? Number.MAX_SAFE_INTEGER
-      const bOrder =
-        childOrderMap.get(`${parentId}###${b}`) ?? Number.MAX_SAFE_INTEGER
+      const aOrder = childOrderMap.get(buildChildKey(parentId, a)) ?? MAX_ORDER
+      const bOrder = childOrderMap.get(buildChildKey(parentId, b)) ?? MAX_ORDER
 
       return aOrder - bOrder
     })
@@ -125,7 +151,7 @@ const rightTreeData = computed<TreeNode[]>(() => {
         children:
           selectedChildren.length > 0
             ? selectedChildren.map(childDomain => ({
-                id: `${parentId}###${childDomain}`,
+                id: buildChildKey(parentId, childDomain),
                 label: childDomain
               }))
             : undefined
@@ -162,7 +188,7 @@ const fetchData = async () => {
       // 收集子节点域名，使用 ### 进行拼接以保证 id 全局唯一
       if (item.domains) {
         item.domains.forEach(childDomain => {
-          userKeys.push(`${item.initDomain}###${childDomain}`)
+          userKeys.push(buildChildKey(item.initDomain, childDomain))
         })
       }
     })
@@ -242,7 +268,7 @@ const handleSave = async () => {
 
       // 筛选出属于当前父节点并且存在于选中 keys 里的子节点
       const selectedChildren = childrenKeys.filter(childDomain =>
-        allKeys.has(`${parentId}###${childDomain}`)
+        allKeys.has(buildChildKey(parentId, childDomain))
       )
       const isParentSelected = allKeys.has(parentId)
 
@@ -293,13 +319,13 @@ const allowSameLevelDrop = (
   return draggingNode?.parent?.key === dropNode?.parent?.key
 }
 
-const reorderByDrop = function <T>(
+const reorderByDrop = <T,>(
   list: T[],
   draggingKey: string,
   dropKey: string,
   dropType: 'before' | 'after',
   getKey: (_item: T) => string
-) {
+) => {
   const fromIndex = list.findIndex(item => getKey(item) === draggingKey)
   const dropIndex = list.findIndex(item => getKey(item) === dropKey)
 
@@ -319,6 +345,80 @@ const reorderByDrop = function <T>(
   return nextList
 }
 
+const syncSelectedKeysParentOrder = (
+  draggingParentId: string,
+  dropParentId: string,
+  dropType: 'before' | 'after'
+) => {
+  const groupMap = new Map<string, string[]>()
+  const parentOrder: string[] = []
+
+  selectedKeys.value.forEach(key => {
+    const { parentId } = parseDomainKey(key)
+
+    if (!parentId) {
+      return
+    }
+    if (!groupMap.has(parentId)) {
+      groupMap.set(parentId, [])
+      parentOrder.push(parentId)
+    }
+    groupMap.get(parentId)?.push(key)
+  })
+
+  const nextParentOrder = reorderByDrop(
+    parentOrder,
+    draggingParentId,
+    dropParentId,
+    dropType,
+    item => item
+  )
+
+  selectedKeys.value = nextParentOrder.flatMap(
+    parentId => groupMap.get(parentId) || []
+  )
+}
+
+const syncSelectedKeysChildOrder = (
+  parentId: string,
+  draggingChild: string,
+  dropChild: string,
+  dropType: 'before' | 'after'
+) => {
+  const parentKey = parentId
+  const childPrefix = `${parentId}${KEY_SEPARATOR}`
+  const childKeys = selectedKeys.value.filter(key =>
+    key.startsWith(childPrefix)
+  )
+  const orderedChildKeys = reorderByDrop(
+    childKeys,
+    buildChildKey(parentId, draggingChild),
+    buildChildKey(parentId, dropChild),
+    dropType,
+    item => item
+  )
+
+  const result: string[] = []
+  let childInsertIndex = 0
+
+  selectedKeys.value.forEach(key => {
+    if (key === parentKey) {
+      result.push(key)
+      return
+    }
+    if (key.startsWith(childPrefix)) {
+      if (childInsertIndex < orderedChildKeys.length) {
+        result.push(orderedChildKeys[childInsertIndex])
+        childInsertIndex += 1
+      }
+      return
+    }
+    result.push(key)
+  })
+
+  selectedKeys.value = result
+}
+
 const handleRightTreeDrop = (
   draggingNode: { data?: { id?: string } },
   dropNode: { data?: { id?: string } },
@@ -335,8 +435,14 @@ const handleRightTreeDrop = (
     return
   }
 
-  const isDraggingChild = draggingId.includes('###')
-  const isDropChild = dropId.includes('###')
+  const position = resolveDropPosition(dropType)
+
+  if (!position) {
+    return
+  }
+
+  const isDraggingChild = isChildKey(draggingId)
+  const isDropChild = isChildKey(dropId)
 
   // 父节点排序：调整 catalogData 顶层顺序
   if (!isDraggingChild && !isDropChild) {
@@ -344,16 +450,18 @@ const handleRightTreeDrop = (
       catalogData.value,
       draggingId,
       dropId,
-      dropType === 'before' ? 'before' : 'after',
+      position,
       item => item.initDomain
     )
+    syncSelectedKeysParentOrder(draggingId, dropId, position)
     return
   }
 
   // 子节点排序：调整对应父域名下 domains 的顺序
   if (isDraggingChild && isDropChild) {
-    const [parentId, draggingChild] = draggingId.split('###')
-    const [dropParentId, dropChild] = dropId.split('###')
+    const { parentId, childDomain: draggingChild } = parseDomainKey(draggingId)
+    const { parentId: dropParentId, childDomain: dropChild } =
+      parseDomainKey(dropId)
 
     if (!parentId || !draggingChild || !dropParentId || !dropChild) {
       return
@@ -375,9 +483,10 @@ const handleRightTreeDrop = (
       [...targetCatalog.domains],
       draggingChild,
       dropChild,
-      dropType === 'before' ? 'before' : 'after',
+      position,
       item => item
     )
+    syncSelectedKeysChildOrder(parentId, draggingChild, dropChild, position)
   }
 }
 
