@@ -1,6 +1,17 @@
 <script setup lang="ts">
-import type { MallItemRecord, MallItemSearchParams } from '../types'
-import { MallProductTypeEnum } from '../types'
+import type {
+  MallItemAddOrUpdateRequest,
+  MallItemRecord,
+  MallItemSearchParams
+} from '../types'
+import {
+  MallProductTypeEnum,
+  MallRewardTemplateEnum,
+  MallShelfStatusEnum,
+  MallStockConfigTypeEnum,
+  MallUserLimitTypeEnum,
+  MallValidityTypeEnum
+} from '../types'
 
 import { getPageConfig, pickLocaleText } from '../pageConfig'
 import type { ApiFunction } from '@/hooks/useTable'
@@ -9,11 +20,24 @@ import { collapseLeavesToRegionCodes } from '@/utils/country'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import MallItemEditModal from './MallItemEditModal.vue'
 import type { PaginationProps } from '@pureadmin/table'
-import { getMallItemPage } from '@/api/userManage/mallItem'
+import { getMallItemPage, saveMallItem } from '@/api/userManage/mallItem'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 import { useI18n } from 'vue-i18n'
 import { useTable } from '@/hooks/useTable'
+
+// 一次性运维：批量导入 May 装扮所需依赖
+import mayItems from './svipMallMayItems.json'
+
+import { ElMessageBox } from 'element-plus'
+import { message } from '@/utils/message'
+
+interface MayItem {
+  dressId: number
+  nameCn: string
+  i18n: { en: string; ar: string; tr: string; ru: string }
+  price: number
+}
 
 const { locale } = useI18n()
 const { searchColumns, mallItemTableColumns } = getPageConfig()
@@ -111,6 +135,96 @@ const handleEdit = (row: MallItemRecord) => {
   editModalRef.value?.open(row)
 }
 
+// ============ 批量导入 May 装扮（一次性运维工具，导入完成后可移除） ============
+
+const batchImporting = ref(false)
+
+/**
+ * 多语言空槽位回退到 en；nameI18n 与 descI18n 共用同一份。
+ * 其余字段全部走 defaultMallItemForm 默认值。
+ */
+const buildBatchImportPayload = (it: MayItem): MallItemAddOrUpdateRequest => {
+  const en = it.i18n.en
+  const fill = (v: string) => v?.trim() || en
+  const nameI18n = {
+    en,
+    ar: fill(it.i18n.ar),
+    tr: fill(it.i18n.tr),
+    ru: fill(it.i18n.ru)
+  }
+
+  return {
+    type: MallProductTypeEnum.DRESS_UP,
+    rewardTemplateCode: MallRewardTemplateEnum.DRESS_DELIVERY,
+    refAssetId: it.dressId,
+    nameI18n,
+    descI18n: { ...nameI18n },
+    exchangeGuideI18n: {},
+    price: it.price,
+    status: MallShelfStatusEnum.ON,
+    stockConfigType: MallStockConfigTypeEnum.UNLIMITED,
+    validityType: MallValidityTypeEnum.PERMANENT,
+    userLimitType: MallUserLimitTypeEnum.UNLIMITED,
+    minLevel: 0
+  }
+}
+
+const handleBatchImportMay = async () => {
+  const items = mayItems as MayItem[]
+
+  try {
+    await ElMessageBox.confirm(
+      `将批量新增 ${items.length} 个装扮商品（统一类型：装扮，永久 / 不限库存 / 不限购 / 上架），是否继续？`,
+      '批量导入 May 装扮',
+      { type: 'warning', confirmButtonText: '继续', cancelButtonText: '取消' }
+    )
+  } catch {
+    return
+  }
+
+  batchImporting.value = true
+  let successCount = 0
+  const failed: Array<{ dressId: number; reason: string }> = []
+
+  // 串行调用，便于错误归因 + 避免后端瞬时压力
+  for (const it of items) {
+    try {
+      const res = await saveMallItem(buildBatchImportPayload(it))
+
+      if (res.success) {
+        successCount++
+      } else {
+        failed.push({ dressId: it.dressId, reason: res.message || '未知错误' })
+      }
+    } catch (error: any) {
+      failed.push({
+        dressId: it.dressId,
+        reason: error?.message || '请求异常'
+      })
+    }
+  }
+
+  batchImporting.value = false
+
+  const summary =
+    `成功 ${successCount} 条，失败 ${failed.length} 条。` +
+    (failed.length
+      ? `\n失败装扮：\n${failed
+          .map(f => `  ${f.dressId}: ${f.reason}`)
+          .join('\n')}`
+      : '')
+
+  ElMessageBox.alert(summary, '批量导入完成', {
+    type: failed.length ? 'warning' : 'success',
+    confirmButtonText: '知道了'
+  }).catch(() => void 0)
+
+  if (successCount > 0) {
+    message(`已成功新增 ${successCount} 条`, { type: 'success' })
+    onSearch()
+  }
+}
+
 defineExpose({ onSearch })
 </script>
 
@@ -142,7 +256,11 @@ defineExpose({ onSearch })
             item-class="filter-select-country"
             item-style="width: 17rem"
             :maxTags="1"
-            @change="(val: string[]) => (searchForm.regionCode = collapseLeavesToRegionCodes(val).join(','))"
+            @change="
+              (val: string[]) =>
+                (searchForm.regionCode =
+                  collapseLeavesToRegionCodes(val).join(','))
+            "
           />
         </template>
       </PlusSearch>
@@ -159,6 +277,13 @@ defineExpose({ onSearch })
             preset="add"
             @click="handleAdd"
           />
+
+          <CustomButton
+            :loading="batchImporting"
+            @click="handleBatchImportMay"
+          >
+            批量导入 May 装扮
+          </CustomButton>
         </template>
 
         <template #default="{ size, dynamicColumns }">
