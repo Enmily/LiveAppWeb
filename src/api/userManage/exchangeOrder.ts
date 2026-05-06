@@ -29,3 +29,14 @@ export const markExchangeOrderFailed = (data: ExchangeOrderActionRequest) =>
     '/api/auth/svip/mall/exchangeOrder/markFailedAndRefund',
     { data }
   )
+
+// 撤回兑换订单（72h 内可撤）。
+// 走专用的 /revoke 端点而不是 /markFailedAndRefund：后端会落 status=REVOKED(4)，
+// 失败时会通过 BaseResponse.message 透传 i18n 文案（如装扮已穿戴过期 / 超 72h），
+// 调用方必须把 message 原样 toast，不要静默吞错。
+export const revokeExchangeOrder = (data: ExchangeOrderActionRequest) =>
+  http.request<ApiBaseResponse<boolean>>(
+    'post',
+    '/api/auth/svip/mall/exchangeOrder/revoke',
+    { data }
+  )

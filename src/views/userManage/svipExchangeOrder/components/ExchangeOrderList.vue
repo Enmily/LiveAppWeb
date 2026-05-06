@@ -10,8 +10,14 @@ import {
 import {
   getExchangeOrderPage,
   markExchangeOrderFailed,
+  revokeExchangeOrder,
   retryExchangeOrder
 } from '@/api/userManage/exchangeOrder'
+import {
+  canMarkFailedSvipExchangeOrderRow,
+  canRetrySvipExchangeOrderRow,
+  canRevokeSvipExchangeOrderRow
+} from '@/views/userManage/svipActionRules.js'
 import type { PaginationProps } from '@pureadmin/table'
 import { ElMessageBox } from 'element-plus'
 import dayjs from 'dayjs'
@@ -25,6 +31,7 @@ interface SearchForm {
   orderNo?: string
   userId?: string
   itemId?: number | string
+  dressId?: number | string
   issueType?: ExchangeOrderIssueTypeEnum
   status?: ExchangeOrderStatusEnum
   time?: [string, string]
@@ -36,6 +43,7 @@ const defaultSearchForm = (): SearchForm => ({
   orderNo: '',
   userId: '',
   itemId: void 0,
+  dressId: void 0,
   issueType: void 0,
   status: void 0,
   time: void 0
@@ -65,6 +73,16 @@ const transformParams = (
     const itemIdNum = Number(params.itemId)
     if (!Number.isNaN(itemIdNum)) {
       result.itemId = itemIdNum
+    }
+  }
+  if (
+    params.dressId !== void 0 &&
+    params.dressId !== '' &&
+    params.dressId !== null
+  ) {
+    const dressIdNum = Number(params.dressId)
+    if (!Number.isNaN(dressIdNum)) {
+      result.dressId = dressIdNum
     }
   }
   if (params.issueType !== void 0 && params.issueType !== null) {
@@ -110,23 +128,25 @@ const handleReset = () => {
 // - 重试履约：自动单履约结果未知 / 失败时让系统再调一次下游（依赖下游幂等）
 // - 标记失败并退款：开发确定下游确实没发，主动落 FAIL 并退还积分
 // 人工单的「完成发放 / 撤销」全部由运营在「SVIP 积分流水」页面处理，本页不暴露入口。
-type AdminAction = 'retry' | 'markFailed'
+type AdminAction = 'retry' | 'markFailed' | 'revoke'
 
 const callAction = async (action: AdminAction, orderNo: string) => {
   if (action === 'retry') return retryExchangeOrder({ orderNo })
+  if (action === 'revoke') return revokeExchangeOrder({ orderNo })
   return markExchangeOrderFailed({ orderNo })
 }
 
 const canRetry = (row: ExchangeOrderRecord) =>
-  row.status === ExchangeOrderStatusEnum.WAIT_MANUAL &&
-  row.issueType === ExchangeOrderIssueTypeEnum.AUTO
+  canRetrySvipExchangeOrderRow(row)
 
 const canMarkFailed = (row: ExchangeOrderRecord) =>
-  row.status === ExchangeOrderStatusEnum.WAIT_MANUAL &&
-  row.issueType === ExchangeOrderIssueTypeEnum.AUTO
+  canMarkFailedSvipExchangeOrderRow(row)
+
+const canRevoke = (row: ExchangeOrderRecord) =>
+  canRevokeSvipExchangeOrderRow(row)
 
 const hasAnyAction = (row: ExchangeOrderRecord) =>
-  canRetry(row) || canMarkFailed(row)
+  canRetry(row) || canMarkFailed(row) || canRevoke(row)
 
 const handleAction = async (action: AdminAction, row: ExchangeOrderRecord) => {
   if (!row.orderNo) {
@@ -136,7 +156,7 @@ const handleAction = async (action: AdminAction, row: ExchangeOrderRecord) => {
 
   try {
     await ElMessageBox.confirm(
-      t(confirmKey, { orderNo: row.orderNo }),
+      t(confirmKey, { orderNo: row.orderNo, points: row.cost ?? 0 }),
       t('svipExchangeOrder.actionConfirm.title'),
       { type: 'warning' }
     )
@@ -146,6 +166,8 @@ const handleAction = async (action: AdminAction, row: ExchangeOrderRecord) => {
 
   try {
     const res = await callAction(action, row.orderNo)
+    // 撤回的业务错误（装扮已穿戴过期 / 超 72h）后端用 message 透传 i18n 文案，
+    // 这里必须把 res.message 原样 toast 出去，不能被 t('operation.failed') 兜底吞掉。
     if (res.success && res.data !== false) {
       message(t('operation.success'), { type: 'success' })
       fetchData()
@@ -215,6 +237,14 @@ defineExpose({ onSearch })
                   @click="handleAction('markFailed', row)"
                 >
                   {{ t('svipExchangeOrder.actions.markFailed') }}
+                </CustomButton>
+                <CustomButton
+                  v-if="canRevoke(row)"
+                  type="danger"
+                  link
+                  @click="handleAction('revoke', row)"
+                >
+                  {{ t('svipExchangeOrder.actions.revoke') }}
                 </CustomButton>
                 <span v-if="!hasAnyAction(row)">-</span>
               </el-space>
