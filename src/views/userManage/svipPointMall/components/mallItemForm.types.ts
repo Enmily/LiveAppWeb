@@ -1,7 +1,7 @@
 import type { I18nMap, MallRewardTemplateEnum } from '../types'
 import {
+  MallItemMinLevelEnum,
   MallProductTypeEnum,
-  MallShelfStatusEnum,
   MallStockConfigTypeEnum,
   MallUserLimitTypeEnum,
   MallValidityTypeEnum
@@ -14,6 +14,9 @@ export type I18nField = 'name' | 'desc' | 'guide'
 /**
  * 商品编辑表单的统一表单状态。
  * 为了让 EditModal 和三个子组件共享类型，单独抽到本文件。
+ *
+ * 注：「上架状态」已退役主表 status 字段，按 region 维度由「区域排序」页独立维护，
+ * 新建商品时所有勾选的 region 默认为上架，所以表单不再保留 status。
  */
 export interface MallItemForm {
   type: MallProductTypeEnum
@@ -37,9 +40,8 @@ export interface MallItemForm {
   stockLimitPerMonth?: number
   userLimitType: MallUserLimitTypeEnum
   userLimitPerMonth?: number
-  minLevel: number
-  status: MallShelfStatusEnum
-  countryList: string[]
+  minLevel: MallItemMinLevelEnum
+  regionCodes: string[]
 }
 
 /** 新建表单的初始值；装扮类型默认锁定 DRESS_DELIVERY，OTHER 强制空值让运营手选 */
@@ -62,7 +64,6 @@ export const defaultMallItemForm = (): MallItemForm => ({
   stockLimitPerMonth: void 0,
   userLimitType: MallUserLimitTypeEnum.UNLIMITED,
   userLimitPerMonth: void 0,
-  minLevel: 0,
-  status: MallShelfStatusEnum.ON,
-  countryList: []
+  minLevel: MallItemMinLevelEnum.UNLIMITED,
+  regionCodes: []
 })

@@ -1,12 +1,13 @@
 import {
   type I18nMap,
+  MallItemMinLevelEnum,
   MallProductTypeEnum,
   MallRewardTemplateEnum,
-  MallShelfStatusEnum,
   MallStockConfigTypeEnum,
   MallUserLimitTypeEnum,
   MallValidityTypeEnum
 } from './types'
+import { getRegionBoardOptions } from './regionSort.pageConfig'
 import { t } from '@/plugins/i18n'
 
 export const getProductTypeOptions = () => [
@@ -18,16 +19,6 @@ export const getProductTypeOptions = () => [
     label: t('svipPointMall.productType.other'),
     value: MallProductTypeEnum.OTHER
   }
-]
-
-export const getShelfStatusOptions = () => [
-  { label: t('svipPointMall.shelfStatus.on'), value: MallShelfStatusEnum.ON },
-  { label: t('svipPointMall.shelfStatus.off'), value: MallShelfStatusEnum.OFF }
-]
-
-export const getIssueTypeOptions = () => [
-  { label: t('svipPointMall.issueType.auto'), value: 0 },
-  { label: t('svipPointMall.issueType.manual'), value: 1 }
 ]
 
 /**
@@ -127,26 +118,39 @@ export function pickLocaleText(
   return Object.values(map).find(Boolean) ?? ''
 }
 
-export function parseRegionCodes(raw: string | null | undefined): string[] {
-  if (!raw) {
-    return []
-  }
-  try {
-    const v = JSON.parse(raw)
-
-    return Array.isArray(v) ? v.map(String) : []
-  } catch {
-    return []
-  }
-}
+const MALL_ITEM_MIN_LEVEL_TIER_VALUES = [
+  MallItemMinLevelEnum.SVIP,
+  MallItemMinLevelEnum.SVIP1,
+  MallItemMinLevelEnum.SVIP2,
+  MallItemMinLevelEnum.SVIP3,
+  MallItemMinLevelEnum.SVIP4,
+  MallItemMinLevelEnum.SVIP5
+] as const
 
 export const getMinLevelOptions = () => [
-  { label: t('svipPointMall.editModal.level.unlimited'), value: 0 },
-  ...Array.from({ length: 6 }, (_, i) => ({
+  {
+    label: t('svipPointMall.editModal.level.unlimited'),
+    value: MallItemMinLevelEnum.UNLIMITED
+  },
+  ...MALL_ITEM_MIN_LEVEL_TIER_VALUES.map((value, i) => ({
     label: `SVIP${i === 0 ? '' : i}${t('svipPointMall.editModal.level.andAbove')}`,
-    value: i + 1
+    value
   }))
 ]
+
+/** 列表 / 回显：将 `minLevel` 转为与编辑下拉一致的文案 */
+export const formatMallItemMinLevel = (
+  minLevel: number | null | undefined
+): string => {
+  if (minLevel === null || minLevel === undefined) {
+    return '-'
+  }
+  const map = Object.fromEntries(
+    getMinLevelOptions().map(o => [o.value, o.label])
+  ) as Record<number, string>
+
+  return map[minLevel] ?? '-'
+}
 
 export const getPageConfig = () => {
   const searchColumns: SearchColumns = [
@@ -176,20 +180,13 @@ export const getPageConfig = () => {
       fieldProps: { clearable: true }
     },
     {
-      label: t('svipPointMall.search.regionCode'),
-      prop: 'regionCode',
+      label: t('common.region'),
+      prop: 'regionCodes',
       valueType: 'input',
       fieldProps: {
-        placeholder: t('svipPointMall.search.regionCodePlaceholder'),
+        placeholder: t('svipPointMall.regionSorting.regionPlaceholder'),
         clearable: true
       }
-    },
-    {
-      label: t('svipPointMall.search.status'),
-      prop: 'status',
-      valueType: 'select',
-      options: getShelfStatusOptions(),
-      fieldProps: { clearable: true }
     }
   ]
 
@@ -200,14 +197,6 @@ export const getPageConfig = () => {
       width: 60,
       fixed: 'left'
     },
-    {
-      label: t('svipPointMall.table.region'),
-      prop: 'regionList',
-      minWidth: 120,
-      showOverflowTooltip: true,
-      formatter: row => parseRegionCodes(row.regionList).join(', ') || '-'
-    },
-    { label: t('svipPointMall.table.productId'), prop: 'id', width: 100 },
     {
       label: t('svipPointMall.table.productType'),
       prop: 'type',
@@ -220,6 +209,7 @@ export const getPageConfig = () => {
         return map[row.type] ?? '-'
       }
     },
+    { label: t('svipPointMall.table.productId'), prop: 'id', width: 100 },
     {
       label: t('svipPointMall.table.itemId'),
       prop: 'refAssetId',
@@ -234,6 +224,25 @@ export const getPageConfig = () => {
       showOverflowTooltip: true
     },
     { label: t('svipPointMall.table.price'), prop: 'price', width: 100 },
+    {
+      label: t('svipPointMall.table.configuredRegionCount'),
+      prop: 'configuredRegionCount',
+      width: 120,
+      formatter: row => row.configuredRegionCount ?? '-'
+    },
+    {
+      label: t('svipPointMall.table.onShelfRegionCount'),
+      prop: 'onShelfRegionCount',
+      width: 120,
+      formatter: row => row.onShelfRegionCount ?? '-'
+    },
+    {
+      label: t('svipPointMall.table.regionCodes'),
+      prop: 'regionCodes',
+      slot: 'regions',
+      minWidth: 160,
+      showOverflowTooltip: true
+    },
     {
       label: t('svipPointMall.table.cover'),
       prop: 'coverUrlI18n',
@@ -253,18 +262,6 @@ export const getPageConfig = () => {
       slot: 'exchangeGuide',
       minWidth: 160,
       showOverflowTooltip: true
-    },
-    {
-      label: t('svipPointMall.table.shelfStatus'),
-      prop: 'status',
-      width: 100,
-      formatter: row => {
-        const map = Object.fromEntries(
-          getShelfStatusOptions().map(o => [o.value, o.label])
-        )
-
-        return map[row.status] ?? '-'
-      }
     },
     {
       label: t('svipPointMall.table.stock'),
@@ -312,16 +309,20 @@ export const getPageConfig = () => {
     {
       label: t('svipPointMall.table.levelLimit'),
       prop: 'minLevel',
-      width: 100,
-      formatter: row => row.minLevel ?? '-'
+      minWidth: 140,
+      formatter: row => formatMallItemMinLevel(row.minLevel)
     },
     {
       label: t('common.operate'),
       slot: 'operation',
-      width: 90,
+      minWidth: 180,
       fixed: 'right'
     }
   ]
 
-  return { searchColumns, mallItemTableColumns }
+  return {
+    searchColumns,
+    mallItemTableColumns,
+    regionOptions: getRegionBoardOptions()
+  }
 }
