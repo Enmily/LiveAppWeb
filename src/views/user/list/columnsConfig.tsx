@@ -26,6 +26,15 @@ export const getSearchColumns = (): SearchColumns => [
   {
     label: t('common.registerDevice'),
     prop: 'req.registerDevice'
+  },
+  {
+    label: t('userList.bindAccount.appSource'),
+    prop: 'req.appSource',
+    valueType: 'select',
+    options: [
+      { label: 'CAVA', value: 'CAVA' },
+      { label: 'KITI', value: 'KITI' }
+    ]
   }
 ]
 

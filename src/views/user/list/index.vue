@@ -9,6 +9,7 @@ import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
 import BatchSetBasicCountryCodeModal from '@/components/user/BatchSetBasicCountryCodeModal.vue'
+import BindAccountModal from './components/BindAccountModal.vue'
 import DealFormModal from '@/components/user/DealFormModal.vue'
 import DetailInfoModal from '@/components/user/DetailInfoModal.vue'
 import DomainListConfigModal from './components/DomainListConfigModal.vue'
@@ -39,6 +40,7 @@ const batchSetBasicCountryCodeRef =
   ref<InstanceType<typeof BatchSetBasicCountryCodeModal>>()
 const detailInfoRef = ref<InstanceType<typeof DetailInfoModal>>()
 const domainListConfigRef = ref<InstanceType<typeof DomainListConfigModal>>()
+const bindAccountRef = ref<InstanceType<typeof BindAccountModal>>()
 
 const multipleSelection = ref<NewUserListTableRow[]>([])
 const onSelectionChange = (rows: NewUserListTableRow[]) => {
@@ -156,6 +158,12 @@ const handleSetBasicCountryCode = (row: NewUserListTableRow) => {
 
 const handleDomainListConfig = (row: NewUserListTableRow) => {
   domainListConfigRef.value?.open(row)
+}
+
+const handleBindAccount = (row: NewUserListTableRow) => {
+  if (row.appSource === 'CAVA') {
+    bindAccountRef.value?.open(row)
+  }
 }
 
 const handleSetUserVip = () => {
@@ -364,6 +372,15 @@ provide('fetchData', onTableSearch)
                           {{ t('userList.detail.sections.domain') }}
                         </CustomButton>
                       </el-dropdown-item>
+
+                      <el-dropdown-item v-if="row.appSource === 'CAVA'">
+                        <CustomButton
+                          scene="dropdown"
+                          @click="handleBindAccount(row)"
+                        >
+                          {{ t('userList.buttons.bindAccount') }}
+                        </CustomButton>
+                      </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
                 </el-dropdown>
@@ -401,5 +418,10 @@ provide('fetchData', onTableSearch)
     <BatchSetBasicCountryCodeModal ref="batchSetBasicCountryCodeRef" />
 
     <DomainListConfigModal ref="domainListConfigRef" />
+
+    <BindAccountModal
+      ref="bindAccountRef"
+      @success="refreshKeepPage"
+    />
   </div>
 </template>

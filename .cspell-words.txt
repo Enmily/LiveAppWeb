@@ -3,6 +3,7 @@ axios
 backtop
 baishun
 cascader
+cava
 cssinject
 datetimerange
 daterange

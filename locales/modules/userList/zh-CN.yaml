@@ -1,6 +1,20 @@
 userList:
+  bindAccount:
+    appSource: APP来源
+    bindSuccess: 绑定成功
+    cavaId: Cava ID
+    confirmBind: 确认绑定
+    confirmId: ID：
+    confirmMessage: 确认只保留这个ID供用户使用吗？
+    invalidStatus: 绑定的账号处于异常状态，不能绑定
+    kitiIdPlaceholder: 请输入KITI ID
+    kitiIdToBind: 需要绑定的KITI ID
+    notKitiId: 不能输入非kiti注册的ID
+    title: 新增绑定
+    warning: 绑定成功后不可解绑，请谨慎操作！
   buttons:
     batchSetBasicCountryCode: 批量修改国家码
+    bindAccount: 账号绑定
     close: 关闭
     configLevel: 配置等级
     detail: 详情

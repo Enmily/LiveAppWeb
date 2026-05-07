@@ -142,6 +142,20 @@ export const addExemptionTimes = (data: object) =>
     }
   )
 
+export type AppSource = 'KITI' | 'CAVA'
+export interface IBindAccountReq {
+  appId: AppSource
+  /** cava idNum */
+  wrapperIdNum: number
+  /** kiti idNum */
+  kitiIdNum: number
+}
+
+export const bindKitiAccount = (data: IBindAccountReq) =>
+  http.request<BaseResponse>('post', 'api/auth/kiti-user/wrapperChangeBind', {
+    data
+  })
+
 /**
  * 当前 domain_config 展开的全量域名替换目录（供管理页勾选）
  * @returns 域名配置列表
