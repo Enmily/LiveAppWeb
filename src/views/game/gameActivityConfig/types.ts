@@ -103,3 +103,20 @@ export enum GameSlotType {
   Single = 1,
   Group = 2
 }
+
+export enum GameCategoryCode {
+  Fishing = 'FISHING',
+  NormalBetting = 'NORMAL_BETTING',
+  Slot = 'SLOT',
+  Top = 'TOP'
+}
+
+export interface SaveCategoryGamePayload {
+  categoryCode: GameCategoryCode
+  gameId: string
+  gameName: string
+}
+
+export interface DeleteCategoryGamePayload {
+  gameId: string
+}

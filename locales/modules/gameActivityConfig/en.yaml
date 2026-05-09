@@ -7,37 +7,54 @@ gameActivityConfig:
   activityStatus: Activity Status
   activityTime: Activity Time
   add: Add
+  addCategoryGameTip: 'Category: {category}, Game ID: {gameId}, {gameName}'
   addGame: Add Game
   assignMenu: Assign Menu
   captain: Captain
   captainId: Captain ID
+  categoryFishing: Fishing
+  categoryNodeMissing: Category config error. Please contact ops.
+  categoryNormalBetting: Normal Betting
+  categorySlot: Slot
+  categoryTop: Top 3
+  confirmAddCategoryGame: Confirm to add this game to the category?
+  confirmDeleteCategoryGame: Confirm to remove this game?
   confirmDeleteMember: Confirm delete member?
   confirmDeleteTeam: Confirm delete team?
   delete: Delete
+  deleteCategoryGameTip: 'Game ID: {gameId}, {gameName}'
   deleteGame: Delete Game
   deleteTips: Delete is immediate, no need to click save to take effect. Confirm delete?
   downloadTemplate: Download Template
   end: End
   expandRemaining: Expand remaining {count} item(s)
   exportMenu: Export Menu
+  gameCategory: Game Category
+  gameId: Game ID
+  gameManage: Game Management
   gameName: Game Name
   gameSortConfig: Game Sort Config
+  loadFailed: Failed to load. Please try again.
   me: ME
   memberId: Member ID
   memberIdNums: 'memberIDs: {memberIdNums}'
   memberOperation: Member Operation
   members: Members
+  noGameSelected: No game selected
+  noGamesInCategory: No games in this category. Click "Add" to add one.
   offline: Offline
   online: Online
   operationType: Operation Type
   pleaseInputMemberIdNums: Please input member ID, multiple IDs separated by commas
   pleaseInputTeamLeaderNumId: Please input captain ID, multiple IDs separated by commas
   pleaseSelect: Please Select
+  pleaseSelectGame: Please select a game from the list first
   pleaseUploadFile: Please Upload File
   rankRewardInfoRequired: Please upload rank reward configuration
   removeGroup: Remove Group
   ru: RU
   rushTime: Rush Time (Area Time)
+  selectedGameTip: 'Selected: Game ID: {gameId}, {gameName}'
   specifiedGame: Specified Game
   teamLeaderNumId: 'captainID: {teamLeaderNumId}'
   teamLeaderNumIds: 'captainID: {teamLeaderNumIds}'
