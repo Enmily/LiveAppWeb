@@ -11,6 +11,7 @@ declare module 'vue' {
     PureTableBar: (typeof import('../src/components/RePureTableBar'))['PureTableBar']
     ListModal: (typeof import('../src/components/ListModal'))['ListModal']
     CustomButton: (typeof import('../src/components/CustomButton'))['CustomButton']
+    NumberInputWithCommas: (typeof import('../src/components/NumberInputWithCommas'))['NumberInputWithCommas']
   }
 }
 

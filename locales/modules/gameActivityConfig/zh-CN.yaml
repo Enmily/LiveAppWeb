@@ -7,37 +7,54 @@ gameActivityConfig:
   activityStatus: 活动状态
   activityTime: 活动时间
   add: 增加
+  addCategoryGameTip: '分类：{category}，Game ID：{gameId}，{gameName}'
   addGame: 新增游戏
   assignMenu: 一键导入
   captain: 队长
   captainId: 队长ID
+  categoryFishing: 捕鱼类游戏
+  categoryNodeMissing: 分类配置异常，请联系运维
+  categoryNormalBetting: 普通下注类游戏
+  categorySlot: slot类游戏
+  categoryTop: top3游戏
+  confirmAddCategoryGame: 确定将该游戏添加到该分类下吗？
+  confirmDeleteCategoryGame: 确定移除该游戏吗？
   confirmDeleteMember: 确认删除ID吗？
   confirmDeleteTeam: 确认删除队伍吗？
   delete: 删除
+  deleteCategoryGameTip: 'Game ID：{gameId}，{gameName}'
   deleteGame: 删除游戏
   deleteTips: 删除为立即删除，不需要点击保存即生效，确认删除吗?
   downloadTemplate: 下载模版
   end: 结束
   expandRemaining: 展开剩余 {count} 项
   exportMenu: 一键导出
+  gameCategory: 游戏分类
+  gameId: 游戏ID
+  gameManage: 游戏管理
   gameName: 游戏名称
   gameSortConfig: 榜单奖励配置
+  loadFailed: 加载失败，请稍后重试
   me: 中东 ME
   memberId: 成员ID
   memberIdNums: 成员ID：{memberIdNums}
   memberOperation: 成员操作
   members: 团队成员
+  noGameSelected: 暂未选择游戏
+  noGamesInCategory: 该分类暂无游戏，请点击「新增」
   offline: 下架
   online: 上架
   operationType: 操作类型
   pleaseInputMemberIdNums: 请输入成员ID，多个ID用英文逗号隔开
   pleaseInputTeamLeaderNumId: 请输入队长ID，多个ID用逗号隔开
   pleaseSelect: 请选择
+  pleaseSelectGame: 请先在列表中选择一个游戏
   pleaseUploadFile: 请上传文件
   rankRewardInfoRequired: 请上传榜单奖励配置
   removeGroup: 删除活动组
   ru: 俄罗区 RU
   rushTime: 冲榜时间（区域时间）
+  selectedGameTip: '已选游戏：Game ID：{gameId}，{gameName}'
   specifiedGame: 指定游戏
   teamLeaderNumId: 队长ID：{teamLeaderNumId}
   teamLeaderNumIds: 队长ID：{teamLeaderNumIds}

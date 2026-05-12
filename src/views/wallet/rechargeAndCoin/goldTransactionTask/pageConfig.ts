@@ -4,8 +4,8 @@ import {
   WalletOperationChannel,
   WalletOperationReason
 } from './types'
+import { formatNumberWithCommas, optionArrayToMap } from '@kiti/utils'
 import { hasAuth } from '@/router/utils'
-import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 
 export const sendTimeTypeOptions = [
@@ -666,18 +666,22 @@ export const getTableColumns = (): TableColumnList => [
     prop: 'withdrawablePointsBalance',
     minWidth: 90,
     formatter: row =>
-      row.currencyType === 4
-        ? row?.unLockGameCoinBalance
-        : row?.withdrawablePointsBalance
+      formatNumberWithCommas(
+        (row.currencyType === 4
+          ? row?.unLockGameCoinBalance
+          : row?.withdrawablePointsBalance) || ''
+      )
   },
   {
     label: t('goldTransactionTask.frozenBalance'),
     prop: 'delayedPointsBalance',
     minWidth: 90,
     formatter: row =>
-      row.currencyType === 4
-        ? row?.lockGameCoinBalance
-        : row.delayedPointsBalance
+      formatNumberWithCommas(
+        (row.currencyType === 4
+          ? row?.lockGameCoinBalance
+          : row.delayedPointsBalance) || ''
+      )
   },
   {
     label: t('goldTransactionTask.totalBalance'),

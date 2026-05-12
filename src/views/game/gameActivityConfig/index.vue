@@ -2,6 +2,7 @@
 import { ref, useTemplateRef } from 'vue'
 import { type GameConfigListItem } from './types'
 import GameConfigModal from './components/GameConfigModal.vue'
+import GameManageModal from './components/GameManageModal.vue'
 import TeamManageModal from './components/TeamManageModal.vue'
 import { activityPageList } from '@/api/game/gameActivityConfig'
 import { getTableColumns } from './columnsConfig'
@@ -15,6 +16,7 @@ defineOptions({
 const tableRef = ref<PureTableInstance>()
 const modalRef = useTemplateRef('modal')
 const teamManageModalRef = ref<typeof TeamManageModal>()
+const gameManageModalRef = ref<typeof GameManageModal>()
 
 const {
   fetchData,
@@ -37,6 +39,10 @@ const handleTeamOperate = () => {
   teamManageModalRef.value.open()
 }
 
+const handleGameManage = () => {
+  gameManageModalRef.value?.open()
+}
+
 const handleEdit = (row: GameConfigListItem) => {
   modalRef.value.open('edit', row)
 }
@@ -55,6 +61,13 @@ const handleView = (row: GameConfigListItem) => {
         @refresh="fetchData"
       >
         <template #buttons>
+          <CustomButton
+            type="primary"
+            @click="handleGameManage"
+          >
+            {{ t('gameActivityConfig.gameManage') }}
+          </CustomButton>
+
           <CustomButton
             type="primary"
             @click="handleTeamOperate"
@@ -115,6 +128,11 @@ const handleView = (row: GameConfigListItem) => {
 
     <TeamManageModal
       ref="teamManageModalRef"
+      @confirm="fetchData"
+    />
+
+    <GameManageModal
+      ref="gameManageModalRef"
       @confirm="fetchData"
     />
   </div>
