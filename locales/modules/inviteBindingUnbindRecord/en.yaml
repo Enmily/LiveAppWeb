@@ -1,0 +1,22 @@
+inviteBindingUnbindRecord:
+  search:
+    inviterIdNum: Inviter Short ID
+    inviteeIdNum: Invitee Short ID
+    placeholder:
+      inviterIdNum: Enter inviter short ID
+      inviteeIdNum: Enter invitee short ID
+  table:
+    inviter: Inviter
+    invitee: Invitee
+  unbindDialog:
+    title: Unbind Invite Binding
+    secondConfirmTitle: Confirm Unbinding Again
+    secondConfirmContent: Confirm unbinding the invite binding between inviter short ID {inviterIdNum} and invitee short ID {inviteeIdNum}?
+    inviterIdNum: Inviter Short ID
+    inviteeIdNum: Invitee Short ID
+    placeholder:
+      inviterIdNum: Enter inviter short ID
+      inviteeIdNum: Enter invitee short ID
+  message:
+    sameUser: Inviter and invitee cannot be the same short ID
+    partialSuccess: kiti-activities was unbound successfully, but kiti-user unbinding failed. Check backend logs or the unbind record.

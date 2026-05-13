@@ -30,6 +30,16 @@ export default {
       }
     },
     {
+      path: '/user/invite-binding-unbind-record',
+      name: 'InviteBindingUnbindRecord',
+      component: () =>
+        import('@/views/userManage/inviteBindingUnbindRecord/index.vue'),
+      meta: {
+        title: $t('menus.inviteBindingUnbindRecord'),
+        i18nModule: 'inviteBindingUnbindRecord'
+      }
+    },
+    {
       path: '/user/vip-manage',
       name: 'VipManage',
       component: () => import('@/views/userManage/vipManage/index.vue'),
@@ -68,8 +78,7 @@ export default {
     {
       path: '/user/svip-exchange-order',
       name: 'SvipExchangeOrder',
-      component: () =>
-        import('@/views/userManage/svipExchangeOrder/index.vue'),
+      component: () => import('@/views/userManage/svipExchangeOrder/index.vue'),
       meta: {
         title: $t('menus.svipExchangeOrder'),
         i18nModule: 'svipExchangeOrder'

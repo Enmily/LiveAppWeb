@@ -405,6 +405,7 @@ menus:
   grafanaRankListApp: Grafana Rank List (App Ranking)
   home: Home
   hostListExport: Host List Export
+  inviteBindingUnbindRecord: Invite Binding Unbind Records
   levelConfig: User Level Config
   live: Live Management
   liveBeauty: Live Beauty

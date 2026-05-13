@@ -406,6 +406,7 @@ menus:
   grafanaRankListApp: Grafana 榜单列表(app端排名)
   home: 首页
   hostListExport: 主播列表-导出
+  inviteBindingUnbindRecord: 解绑邀请绑定记录
   levelConfig: 用户等级配置
   live: 直播管理
   liveBeauty: 美颜管理
