@@ -134,7 +134,12 @@ const hasAction = (row: SvipPointLogRecord) =>
 
 const confirmAndCall = async (
   confirmKey: string,
-  apiCall: () => Promise<{ success: boolean; message?: string }>,
+  apiCall: () => Promise<{
+    success?: boolean
+    message?: string
+    result?: boolean
+    resultCode?: number
+  }>,
   row: SvipPointLogRecord
 ) => {
   try {
@@ -149,13 +154,17 @@ const confirmAndCall = async (
 
   try {
     const res = await apiCall()
-    // 撤回失败的业务错误（如装扮已穿戴过期、超 72h）后端会用 message 透传 i18n 文案，
-    // 前端必须原样 toast，不能被 t('operation.failed') 兜底吞掉。
-    if (res.success) {
+    // 撤回失败的业务错误（如装扮已穿戴过期、超 72h、退款失败）后端用 BaseResponse.message
+    // 透传文案：admin 路径不走 i18n，message 已是中文。判定条件兼顾两层：
+    //   - 信封层：success === true 或 resultCode === 200；
+    //   - 业务层：result === true（service 层返回的 boolean），避免 result=false 被吞成 success toast。
+    const isSuccessEnvelope = res?.success === true || res?.resultCode === 200
+    const operationSucceeded = res?.result === true
+    if (isSuccessEnvelope && operationSucceeded) {
       message(t('operation.success'), { type: 'success' })
       onSearch()
     } else {
-      message(res.message || t('operation.failed'), { type: 'error' })
+      message(res?.message || t('operation.failed'), { type: 'error' })
     }
   } catch (error: any) {
     console.error(error)
