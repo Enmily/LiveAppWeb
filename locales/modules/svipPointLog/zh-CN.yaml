@@ -10,12 +10,14 @@ svipPointLog:
     exchangeType: "\u5151\u6362\u7C7B\u578B"
     timeRange: "\u65F6\u95F4"
     displayStatus: "\u5C55\u793A\u72B6\u6001"
+    operator: "\u64CD\u4F5C\u4EBA"
     placeholders:
       idNum: "\u8BF7\u8F93\u5165\u7528\u6237ID"
       country: "\u8BF7\u8F93\u5165\u56FD\u5BB6"
       exchangeNo: "\u8BF7\u8F93\u5165\u5151\u6362\u7F16\u53F7"
       exchangeProduct: "\u8BF7\u8F93\u5165\u5151\u6362\u5546\u54C1\u540D\u79F0"
       dressId: "\u8BF7\u8F93\u5165\u88C5\u626EID"
+      operator: "\u8BF7\u8F93\u5165\u8FD0\u8425\u7528\u6237\u540D"
   table:
     index: "\u5E8F\u53F7"
     idNum: "\u7528\u6237id"

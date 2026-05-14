@@ -71,6 +71,11 @@ export interface SvipPointLogSearchParams {
   exchangeType?: ExchangeTypeEnum
   /** 派生展示态筛选六态。对应后端字段 SvipPointLogAdminQueryReq.displayStatuses。 */
   displayStatuses?: DisplayStatusEnum[]
+  /**
+   * 操作人模糊筛选（运营用户名）。后端 wallet 侧 contains 匹配，
+   * 与表格「操作人」列 row.lastOperator 同源（kiti-user 落表的 svip_exchange_order.last_operator）。
+   */
+  lastOperator?: string
   time?: [string, string]
 }
 
