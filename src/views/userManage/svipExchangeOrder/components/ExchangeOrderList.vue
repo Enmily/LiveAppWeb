@@ -166,13 +166,18 @@ const handleAction = async (action: AdminAction, row: ExchangeOrderRecord) => {
 
   try {
     const res = await callAction(action, row.orderNo)
-    // 撤回的业务错误（装扮已穿戴过期 / 超 72h）后端用 message 透传 i18n 文案，
-    // 这里必须把 res.message 原样 toast 出去，不能被 t('operation.failed') 兜底吞掉。
-    if (res.success && res.data !== false) {
+    // 撤回的业务错误（装扮已穿戴过期 / 超 72h / 退款失败等）后端用 BaseResponse.message
+    // 透传文案到 admin 端：
+    //   - 业务拒绝：resultCode != 200, success=false, result=false → 走 else 分支 toast message；
+    //   - 服务返回 false 兜底（旧版未抛异常的边界）：result=false → 同样走 else 分支兜底；
+    //   - 之前误用 res.data（后端字段名是 result）会让 result=false 也被当成功，运营无法发现失败。
+    const isSuccessEnvelope = res?.success === true || res?.resultCode === 200
+    const operationSucceeded = res?.result === true || res?.data === true
+    if (isSuccessEnvelope && operationSucceeded) {
       message(t('operation.success'), { type: 'success' })
       fetchData()
     } else {
-      message(res.message || t('operation.failed'), { type: 'error' })
+      message(res?.message || t('operation.failed'), { type: 'error' })
     }
   } catch (err: any) {
     console.error(err)
