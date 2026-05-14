@@ -195,6 +195,17 @@ export const getPageConfig = () => {
       valueType: 'select',
       options: getDisplayStatusOptions(),
       fieldProps: { clearable: true, multiple: true }
+    },
+    {
+      // 操作人筛选（运营用户名 contains）：与表格「操作人」列同源；
+      // 仅对兑换/退款流水有效，非兑换流水（LEVEL_PROMOTION 等）传值会被过滤掉。
+      label: t('svipPointLog.search.operator'),
+      prop: 'lastOperator',
+      valueType: 'input',
+      fieldProps: {
+        placeholder: t('svipPointLog.search.placeholders.operator'),
+        clearable: true
+      }
     }
   ]
 

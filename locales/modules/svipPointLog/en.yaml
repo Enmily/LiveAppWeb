@@ -10,12 +10,14 @@ svipPointLog:
     exchangeType: Exchange Type
     timeRange: Time
     displayStatus: Display Status
+    operator: Operator
     placeholders:
       idNum: Enter user ID
       country: Enter country
       exchangeNo: Enter exchange no.
       exchangeProduct: Enter product name
       dressId: Enter dress ID
+      operator: Enter operator username
   table:
     index: No.
     idNum: User ID
