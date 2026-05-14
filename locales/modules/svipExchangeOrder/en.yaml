@@ -1,0 +1,54 @@
+svipExchangeOrder:
+  title: SVIP Exchange Orders (Dev Fallback)
+  search:
+    orderNo: Order No.
+    userId: User ID
+    itemId: Item ID
+    issueType: Issue Type
+    status: Order Status
+    time: Create Time
+    startTime: Start time
+    endTime: End time
+    placeholders:
+      orderNo: Enter order number
+      userId: Enter user ID
+      itemId: Enter item ID
+  table:
+    orderNo: Order No.
+    displayCode: Code
+    userId: User ID
+    itemTitle: Item
+    quantity: Qty
+    unitPrice: Unit Price
+    cost: Total Cost
+    issueType: Issue Type
+    rewardTemplateCode: Template
+    status: Status
+    fulfillmentStatus: Fulfillment
+    fulfillmentMessage: Message
+    createTime: Created
+    finishedAt: Finished
+  status:
+    init: Init
+    success: Success
+    fail: Failed
+    waitManual: Wait manual
+  issueType:
+    auto: Auto
+    manual: Manual
+  fulfillment:
+    notStarted: Not started
+    success: Success
+    failed: Failed
+    compensated: Compensated
+  actions:
+    retry: Retry Fulfillment
+    markFailed: Mark Failed & Refund
+  actionConfirm:
+    title: Confirm
+    retry: |-
+      Retry automatic fulfillment for order {orderNo}?
+      The system will call the downstream service again (relies on downstream idempotency; already-fulfilled orders will not be re-issued).
+    markFailed: |-
+      Mark order {orderNo} as failed and refund the points?
+      Only use this when downstream confirms the benefit was not issued. This action is irreversible.

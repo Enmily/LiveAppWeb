@@ -30,6 +30,16 @@ export default {
       }
     },
     {
+      path: '/user/invite-binding-unbind-record',
+      name: 'InviteBindingUnbindRecord',
+      component: () =>
+        import('@/views/userManage/inviteBindingUnbindRecord/index.vue'),
+      meta: {
+        title: $t('menus.inviteBindingUnbindRecord'),
+        i18nModule: 'inviteBindingUnbindRecord'
+      }
+    },
+    {
       path: '/user/vip-manage',
       name: 'VipManage',
       component: () => import('@/views/userManage/vipManage/index.vue'),
@@ -45,6 +55,42 @@ export default {
       meta: {
         title: $t('menus.equipmentList'),
         i18nModule: 'equipmentList'
+      }
+    },
+    {
+      path: '/user/svip-point-mall',
+      name: 'SvipPointMall',
+      component: () => import('@/views/userManage/svipPointMall/index.vue'),
+      meta: {
+        title: $t('menus.svipPointMall'),
+        i18nModule: 'svipPointMall'
+      }
+    },
+    {
+      path: '/user/svip-point-log',
+      name: 'SvipPointLog',
+      component: () => import('@/views/userManage/svipPointLog/index.vue'),
+      meta: {
+        title: $t('menus.svipPointLog'),
+        i18nModule: 'svipPointLog'
+      }
+    },
+    {
+      path: '/user/svip-exchange-order',
+      name: 'SvipExchangeOrder',
+      component: () => import('@/views/userManage/svipExchangeOrder/index.vue'),
+      meta: {
+        title: $t('menus.svipExchangeOrder'),
+        i18nModule: 'svipExchangeOrder'
+      }
+    },
+    {
+      path: '/user/svip-level-config',
+      name: 'SvipLevelConfig',
+      component: () => import('@/views/userManage/svipLevelConfig/index.vue'),
+      meta: {
+        title: $t('menus.svipLevelConfig'),
+        i18nModule: 'svipLevelConfig'
       }
     }
   ]

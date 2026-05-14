@@ -187,7 +187,7 @@ defineExpose({
   <el-dialog
     v-model="visible"
     width="600px"
-    :title="$t('dressUp.list.modal.title.i18n')"
+    :title="$t('common.i18nModal.title')"
     :close-on-click-modal="false"
     @closed="close"
   >
@@ -200,60 +200,52 @@ defineExpose({
     >
       <!-- 固定语言字段 -->
       <el-form-item
-        :label="$t('dressUp.list.modal.i18nModal.labels.turkish')"
+        :label="$t('common.i18nModal.labels.turkish')"
         prop="tr"
         :required="requiredLanguageSet.has('tr')"
       >
         <el-input
           v-model="formData.tr"
-          :placeholder="
-            $t('dressUp.list.modal.i18nModal.placeholders.enterTurkish')
-          "
+          :placeholder="$t('common.i18nModal.placeholders.enterTurkish')"
           :maxlength="maxLength"
           show-word-limit
         />
       </el-form-item>
 
       <el-form-item
-        :label="$t('dressUp.list.modal.i18nModal.labels.arabic')"
+        :label="$t('common.i18nModal.labels.arabic')"
         prop="ar"
         :required="requiredLanguageSet.has('ar')"
       >
         <el-input
           v-model="formData.ar"
-          :placeholder="
-            $t('dressUp.list.modal.i18nModal.placeholders.enterArabic')
-          "
+          :placeholder="$t('common.i18nModal.placeholders.enterArabic')"
           :maxlength="maxLength"
           show-word-limit
         />
       </el-form-item>
 
       <el-form-item
-        :label="$t('dressUp.list.modal.i18nModal.labels.english')"
+        :label="$t('common.i18nModal.labels.english')"
         prop="en"
         :required="requiredLanguageSet.has('en')"
       >
         <el-input
           v-model="formData.en"
-          :placeholder="
-            $t('dressUp.list.modal.i18nModal.placeholders.enterEnglish')
-          "
+          :placeholder="$t('common.i18nModal.placeholders.enterEnglish')"
           :maxlength="maxLength"
           show-word-limit
         />
       </el-form-item>
 
       <el-form-item
-        :label="$t('dressUp.list.modal.i18nModal.labels.russian')"
+        :label="$t('common.i18nModal.labels.russian')"
         prop="ru"
         :required="requiredLanguageSet.has('ru')"
       >
         <el-input
           v-model="formData.ru"
-          :placeholder="
-            $t('dressUp.list.modal.i18nModal.placeholders.enterRussian')
-          "
+          :placeholder="$t('common.i18nModal.placeholders.enterRussian')"
           :maxlength="maxLength"
           show-word-limit
         />
@@ -265,16 +257,14 @@ defineExpose({
         :key="item.id"
       >
         <el-form-item
-          :label="`${$t('dressUp.list.modal.i18nModal.labels.custom')}${index + 1}`"
+          :label="`${$t('common.i18nModal.labels.custom')}${index + 1}`"
           class="custom-language-item"
         >
           <div class="custom-language-row">
             <el-input
               v-model="item.code"
               :placeholder="
-                $t(
-                  'dressUp.list.modal.i18nModal.placeholders.enterLanguageCode'
-                )
+                $t('common.i18nModal.placeholders.enterLanguageCode')
               "
               style="width: 150px"
               :prop="`custom_${item.id}_code`"
@@ -285,7 +275,7 @@ defineExpose({
             <el-input
               v-model="item.content"
               :placeholder="
-                $t('dressUp.list.modal.i18nModal.placeholders.enterTranslation')
+                $t('common.i18nModal.placeholders.enterTranslation')
               "
               style="flex: 1"
               :prop="`custom_${item.id}_content`"
@@ -310,16 +300,13 @@ defineExpose({
           type="primary"
           @click="addCustomLanguage"
         >
-          {{ $t('dressUp.list.modal.buttons.addCustomLanguage') }}
+          {{ $t('common.i18nModal.buttons.addCustomLanguage') }}
         </CustomButton>
       </el-form-item>
     </el-form>
 
     <template #footer>
-      <CustomButton
-        type="info"
-        @click="handleCancel"
-      >
+      <CustomButton @click="handleCancel">
         {{ $t('buttons.close') }}
       </CustomButton>
 

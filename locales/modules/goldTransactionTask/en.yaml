@@ -36,6 +36,7 @@ goldTransactionTask:
   integralTemplate: Integral Template
   coinTemplate: Coin Template
   gameCoinTemplate: Game Coin Template
+  svipPointTemplate: SVIP Point Template
   availableBalance: Available Balance
   frozenBalance: Frozen Balance
   totalBalance: Total Balance
@@ -139,6 +140,7 @@ goldTransactionTask:
   integralTransactionRecord: Integral Issue Record
   coinTransactionRecord: Coin Issue Record
   gameCoinTransactionRecord: Game Coin Issue Record
+  svipPointTransactionRecord: SVIP Point Issue Record
   tips: Please refresh the page after 5 minutes to view the latest issuance status!
   timedIssueTips: To the specified time, the 5-minute buffer period begins
 
@@ -147,3 +149,4 @@ goldTransactionTask:
     integral: Points
     coin: Reseller Coins
     gameCoin: Game Coin
+    svipPoint: SVIP Points

@@ -17,7 +17,7 @@ import {
   fetchGameTree,
   saveActivityApi
 } from '@/api/game/gameActivityConfig'
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import GameRuleItem from './GameRuleItem.vue'
 
 import type { FormRules } from 'element-plus'
@@ -37,6 +37,8 @@ const emits = defineEmits<{
 const visible = ref(false)
 const loading = ref(false)
 const pageLoading = ref(false)
+// 用于丢弃乱序到达的旧请求响应：getGameTree 每次调用前 ++，回调里比对快照
+let gameTreeReqSeq = 0
 const type = ref<GameConfigModalType>('add')
 const formRef = ref<ElFormInstance>()
 const rowData = ref<GameConfigListItem>()
@@ -119,6 +121,9 @@ const open = async (
   // 每次打开弹窗都默认折叠，避免外部生命周期漏掉重置
   isExpanded.value = false
   hasEverExpanded.value = false
+  // 每次打开都拉最新 categoryGameTree，反映「游戏管理」里的增删
+  // 串行而非并行：edit/view 模式下，cascader 选项必须先于 detail 数据填入，否则无法 highlight 已选游戏
+  await getGameTree()
   if (modalType === 'add') {
     slotList.value = []
     gameRefs.value = []
@@ -170,6 +175,8 @@ const close = () => {
     region: 'TR',
     status: 'normal'
   }
+  // 让所有 in-flight tree 请求失效
+  ++gameTreeReqSeq
   visible.value = false
 }
 
@@ -307,17 +314,27 @@ const getGameTreeMap = (gameTreeList: IGameTree[], parentId?: string) => {
 }
 const gameTreeList = ref<IGameTree[]>([])
 const getGameTree = async () => {
-  const res = await fetchGameTree()
+  const myReq = ++gameTreeReqSeq
 
-  if (res.resultCode === 1) {
-    gameTreeList.value = res.result?.tree || []
-    getGameTreeMap(gameTreeList.value)
+  try {
+    const res = await fetchGameTree()
+
+    if (myReq !== gameTreeReqSeq || !visible.value) {
+      return
+    }
+    if (res.resultCode === 1) {
+      // 重复调用前清掉实例级 map，避免「游戏管理」改动后旧节点残留
+      gameTreeMap.clear()
+      gameTreeList.value = res.result?.tree || []
+      getGameTreeMap(gameTreeList.value)
+    }
+  } catch (error) {
+    if (myReq !== gameTreeReqSeq || !visible.value) {
+      return
+    }
+    console.error(error)
   }
 }
-
-onMounted(() => {
-  getGameTree()
-})
 
 defineExpose({
   open,

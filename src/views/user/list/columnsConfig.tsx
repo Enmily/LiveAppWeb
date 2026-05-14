@@ -26,6 +26,15 @@ export const getSearchColumns = (): SearchColumns => [
   {
     label: t('common.registerDevice'),
     prop: 'req.registerDevice'
+  },
+  {
+    label: t('userList.bindAccount.appSource'),
+    prop: 'req.appSource',
+    valueType: 'select',
+    options: [
+      { label: 'CAVA', value: 'CAVA' },
+      { label: 'KITI', value: 'KITI' }
+    ]
   }
 ]
 
@@ -83,10 +92,10 @@ export const getTableColumns = (): TableColumnList => [
     width: 200,
     formatter: (row: NewUserListTableRow) => {
       const list = [
-        `${t('userList.columns.locationCountryCode')}: ${row.locationCountryCode}`,
-        `${t('userList.columns.locationRegionCode')}: ${row.locationRegionCode}`,
-        `${t('userList.columns.basicCountryCode')}: ${row.basicCountryCode}`,
-        `${t('userList.columns.basicRegionCode')}: ${row.basicRegionCode}`
+        `${t('userList.columns.locationCountryCode')}: ${row.locationCountryCode || '-'}`,
+        `${t('userList.columns.locationRegionCode')}: ${row.locationRegionCode || '-'}`,
+        `${t('userList.columns.basicCountryCode')}: ${row.basicCountryCode || '-'}`,
+        `${t('userList.columns.basicRegionCode')}: ${row.basicRegionCode || '-'}`
       ]
 
       return (

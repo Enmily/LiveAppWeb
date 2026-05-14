@@ -1,0 +1,50 @@
+svipLevelConfig:
+  title: SVIP Level Threshold Config
+  search:
+    region: Region
+    regionPlaceholder: Select region
+    level: SVIP Level
+    levelPlaceholder: Select level
+    operatorName: Operator
+    operatorNamePlaceholder: Enter operator name
+  rules:
+    title: Rules
+    currentThreshold: Current threshold shows the threshold already in effect for the current business month.
+    defaultInherit: If not edited separately, next month inherits the current threshold by default.
+    switchTime: The business month switches at 05:00 on the first day of each month, Beijing time.
+  table:
+    region: Region
+    level: SVIP Level
+    currentThresholdAmount: Current Threshold
+    nextThresholdAmount: Next-Month Threshold
+    nextEffectiveTime: Next Effective Time
+    sortOrder: Sort
+    sourceRegion: Source Region
+    thresholdAmount: Recharge Coins
+    effectiveMonth: Source Month
+    viewMonth: Business Month
+    isFallback: Fallback
+    effectiveTime: Effective Time
+    operateTime: Operate Time
+    operatorName: Operator
+  editModal:
+    title: Edit Level Threshold
+    regionLabel: 'Region: {region}'
+    nextEffectiveMonth: 'Next effective month: {month}'
+    inputPlaceholder: Enter a positive integer
+    errorHighMustNotLowerThanLow: A higher SVIP threshold cannot be lower than a lower level.
+    currentAmountEmpty: N/A
+    errorMissingThreshold: 'The following levels have neither a current nor a next-month threshold: {levels}'
+    errorMissingThresholdInline: 'The following levels still need an effective threshold: {levels}'
+    defaultInherit: No exact next-month config exists, so the current threshold is inherited by default.
+    missingConfig: Neither the current nor the next-month threshold is configured yet.
+    modifyTo: Modify to
+  levelLabels:
+    '1': SVIP
+    '2': SVIP1
+    '3': SVIP2
+    '4': SVIP3
+    '5': SVIP4
+    '6': SVIP5
+  regionOptions:
+    all: ALL

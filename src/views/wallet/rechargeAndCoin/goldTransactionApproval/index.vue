@@ -18,11 +18,11 @@ import {
   restartTaskApi
 } from '@/api/wallet/goldTransactionApproval'
 import { computed, ref, watch } from 'vue'
+import { formatNumberWithCommas, optionArrayToMap } from '@kiti/utils'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import { QuestionFilled } from '@element-plus/icons-vue'
 import dayjs from 'dayjs'
 import { message } from '@/utils/message'
-import { optionArrayToMap } from '@kiti/utils'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
@@ -318,7 +318,7 @@ const searchColumns = computed(() =>
           <CountryCascader
             v-model="countries"
             :label="t('goldTransactionApproval.countryCode')"
-            item-style="width: 320px"
+            item-style="width: 342px"
             :maxTags="1"
             @change="(val: string[]) => (searchForm.countryCodeList = val)"
           />
@@ -380,7 +380,9 @@ const searchColumns = computed(() =>
                   <el-text
                     :type="row.operationType === 2 ? 'danger' : 'success'"
                   >
-                    {{ row.withdrawableChangeAmount }}
+                    {{
+                      formatNumberWithCommas(row.withdrawableChangeAmount || '')
+                    }}
                   </el-text>
                 </div>
 
@@ -389,7 +391,7 @@ const searchColumns = computed(() =>
                   <el-text
                     :type="row.operationType === 2 ? 'danger' : 'success'"
                   >
-                    {{ row.delayedChangeAmount }}
+                    {{ formatNumberWithCommas(row.delayedChangeAmount || '') }}
                   </el-text>
                 </div>
               </div>
@@ -400,7 +402,7 @@ const searchColumns = computed(() =>
                   <el-text
                     :type="row.operationType === 2 ? 'danger' : 'success'"
                   >
-                    {{ row.unLockGameCoin }}
+                    {{ formatNumberWithCommas(row.unLockGameCoin || '') }}
                   </el-text>
                 </div>
 
@@ -409,14 +411,14 @@ const searchColumns = computed(() =>
                   <el-text
                     :type="row.operationType === 2 ? 'danger' : 'success'"
                   >
-                    {{ row.lockGameCoin }}
+                    {{ formatNumberWithCommas(row.lockGameCoin || '') }}
                   </el-text>
                 </div>
               </div>
 
               <div v-else>
                 <el-text :type="row.operationType === 2 ? 'danger' : 'success'">
-                  {{ row.amount }}
+                  {{ formatNumberWithCommas(row.amount || '') }}
                 </el-text>
               </div>
             </template>
@@ -426,10 +428,12 @@ const searchColumns = computed(() =>
                 v-if="row.totalBalance < 0"
                 type="danger"
               >
-                {{ row.totalBalance }}
+                {{ formatNumberWithCommas(row.totalBalance || '') }}
               </el-text>
 
-              <span v-else>{{ row.totalBalance }}</span>
+              <span v-else>
+                {{ formatNumberWithCommas(row.totalBalance || '') }}
+              </span>
             </template>
 
             <template #validPeriodSlot="{ row }">

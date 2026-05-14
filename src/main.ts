@@ -57,6 +57,10 @@ app.component('Perms', Perms)
 import CustomButton from '@/components/CustomButton/index'
 app.component('CustomButton', CustomButton)
 
+// 全局注册 NumberInputWithCommas
+import NumberInputWithCommas from '@/components/NumberInputWithCommas/index'
+app.component('NumberInputWithCommas', NumberInputWithCommas)
+
 // 全局注册 PureTableBar
 import { PureTableBar } from '@/components/RePureTableBar'
 app.component('PureTableBar', PureTableBar)

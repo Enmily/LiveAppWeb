@@ -1,0 +1,29 @@
+bigRWhitelist:
+  listTitle: Big R recharge game-coin benefit whitelist
+  addTitle: Add to whitelist
+  idNum: User ID
+  idNumPlaceholder: Enter user ID
+  idNumRequired: User ID is required
+  idNumFormat: Enter a positive integer user ID
+  status:
+    ACTIVE: Active
+    CONSUMED: Consumed
+    REMOVED: Removed
+  source:
+    MANUAL: Manual
+  table:
+    id: Record ID
+    userId: User Long ID
+    idNum: User ID
+    status: Status
+    source: Source
+    rewardAmount: Custom reward amount
+    rewardExpireDays: Valid days
+    lastPopupTime: Last popup time
+    consumedTime: Benefit used at
+    consumedOrderId: Consumed order ID
+    remark: Remark
+    createUser: Created by
+    createTime: Created at
+    updateUser: Updated by
+    updateTime: Updated at

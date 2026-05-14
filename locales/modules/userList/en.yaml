@@ -1,6 +1,20 @@
 userList:
+  bindAccount:
+    appSource: "APP Source"
+    bindSuccess: Binding successful
+    cavaId: "Cava ID"
+    confirmBind: Confirm Binding
+    confirmId: "ID:"
+    confirmMessage: Confirm to keep only this ID for the user?
+    invalidStatus: The account to be bound is in an abnormal state and cannot be bound
+    kitiIdPlaceholder: Please enter KITI ID
+    kitiIdToBind: "KITI ID to bind"
+    notKitiId: Cannot enter an ID not registered with KITI
+    title: Add Binding
+    warning: Cannot be unbound after successful binding, please operate with caution!
   buttons:
     batchSetBasicCountryCode: Batch Modify Country Code
+    bindAccount: Account Binding
     close: Close
     configLevel: Configure Level
     detail: Details

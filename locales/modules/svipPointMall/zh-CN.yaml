@@ -1,0 +1,120 @@
+svipPointMall:
+  title: SVIP 积分商城后台
+  search:
+    productId: 商品 ID
+    productIdPlaceholder: 请输入 ID
+    name: 名称
+    namePlaceholder: 请输入名称
+    type: 商品类型
+    regionCode: 国家/地区
+    regionCodePlaceholder: 请输入国家或地区代码
+    status: 上架状态
+  table:
+    region: 国家
+    productId: 商品 ID
+    productType: 类型
+    itemId: 物品 ID
+    name: 名称
+    price: 价格
+    cover: 商品图
+    detail: 商品详情
+    exchangeGuide: 兑换说明
+    shelfStatus: 上架状态
+    stock: 库存
+    shelfLimit: 上架限额
+    validity: 有效期
+    levelLimit: 限定等级
+    userMonthlyLimit: 单人限额
+  productType:
+    dressUp: 装扮
+    other: 其他
+  shelfStatus:
+    on: 上架
+    off: 下架
+  issueType:
+    auto: 自动发放
+    manual: 人工发放
+  rewardTemplate:
+    DRESS_DELIVERY: 装扮发放（自动）
+    HIDE_HOME_PAGE_POINTS: 清空主页积分（自动）
+    MANUAL_DELIVERY: 人工下发
+  validity:
+    permanent: 永久
+    limitedDays: '限时 {days} 天'
+  stock:
+    unlimited: 不限
+  userLimit:
+    unlimited: 不限
+  stockConfigType:
+    unlimited: 不限
+    monthly: 每月限量
+  validityType:
+    permanent: 永久
+    limited: 限时
+  userLimitType:
+    unlimited: 不限
+    monthly: 每月限购
+  editModal:
+    addTitle: 新增商品
+    editTitle: 编辑商品
+    stockSwitchTitle: 库存策略变更提示
+    stockSwitchHint: 切换「不限/限量」会重置本月可售库存：从「不限」切到「限量」会以「新上限-已兑换」作为本月剩余；从「限量」切回「不限」会清空当前剩余。请确认后再保存。
+    labels:
+      type: 类型
+      rewardTemplate: 权益模板
+      name: 名称
+      price: 价格
+      coverImage: 商品图
+      desc: 商品详情
+      exchangeGuide: 兑换说明
+      validity: 有效期
+      stockLimit: 每月上架限额
+      userLimit: 每月单人限额
+      minLevel: 限定等级
+      status: 是否上架
+      country: 国家
+    placeholders:
+      name: 请输入商品名称
+      price: 请输入商品兑换所需svip积分
+      refAssetId: 请输入物品id
+      desc: 请输入商品详情（需包含有效期等信息）
+      exchangeGuide: 请输入兑换说明
+      rewardTemplate: 请选择权益模板
+    buttons:
+      i18nConfig: 多语言配置
+      viewId: 查看ID
+    validityRadio:
+      permanent: 永久
+      limited: 限时
+      days: 天
+      hintDressUp: (用户佩戴后起算)
+      hintOther: (兑换成功后起算)
+    stockRadio:
+      unlimited: 不限
+      limited: 限量
+      unit: 个
+    userLimitRadio:
+      unlimited: 不限
+      limited: 限量
+      unit: 个
+    level:
+      unlimited: 不限
+      andAbove: 及以上
+  validator:
+    typeIsRequired: 请选择商品类型
+    nameIsRequired: 请输入商品名称
+    priceIsRequired: 请输入价格
+    pricePositiveInt: 价格必须为正整数
+    coverIsRequired: 请上传或选择商品图
+    descIsRequired: 请输入商品详情
+    validityDaysRequired: 请输入有效期天数
+    stockLimitRequired: 请输入限量数
+    userLimitRequired: 请输入限购数
+    rewardTemplateRequired: 请选择权益模板
+  dressUpPicker:
+    title: 选择装扮
+    name: 名称
+    preview: 预览
+    dressId: ID
+    select: 选择
+    searchPlaceholder: 搜索装扮ID
