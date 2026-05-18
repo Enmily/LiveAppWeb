@@ -1,76 +1,86 @@
 svipPointLog:
-  title: "svip\u79EF\u5206\u8BB0\u5F55\u540E\u53F0"
+  title: SVIP 积分记录后台
   search:
-    idNum: "\u7528\u6237ID"
-    bizType: "\u4EA4\u6613\u7C7B\u578B"
-    incomeType: "\u6536\u652F\u7C7B\u578B"
-    exchangeNo: "\u5151\u6362\u7F16\u53F7"
-    exchangeProduct: "\u5151\u6362\u5546\u54C1"
-    dressId: "\u88C5\u626E ID"
-    exchangeType: "\u5151\u6362\u7C7B\u578B"
-    timeRange: "\u65F6\u95F4"
-    displayStatus: "\u5C55\u793A\u72B6\u6001"
-    operator: "\u64CD\u4F5C\u4EBA"
+    idNum: 用户 ID
+    bizType: 交易类型
+    incomeType: 收支类型
+    exchangeNo: 兑换编号
+    exchangeProduct: 兑换商品
+    dressId: 装扮 ID
+    exchangeType: 兑换类型
+    timeRange: 时间
+    displayStatus: 展示状态
+    operator: 操作人
     placeholders:
-      idNum: "\u8BF7\u8F93\u5165\u7528\u6237ID"
-      country: "\u8BF7\u8F93\u5165\u56FD\u5BB6"
-      exchangeNo: "\u8BF7\u8F93\u5165\u5151\u6362\u7F16\u53F7"
-      exchangeProduct: "\u8BF7\u8F93\u5165\u5151\u6362\u5546\u54C1\u540D\u79F0"
-      dressId: "\u8BF7\u8F93\u5165\u88C5\u626EID"
-      operator: "\u8BF7\u8F93\u5165\u8FD0\u8425\u7528\u6237\u540D"
+      idNum: 请输入用户 ID
+      country: 请输入国家
+      exchangeNo: 请输入兑换编号
+      exchangeProduct: 请输入兑换商品名称
+      dressId: 请输入装扮 ID
+      operator: 请输入运营用户名
   table:
-    index: "\u5E8F\u53F7"
-    idNum: "\u7528\u6237id"
-    nickname: "\u6635\u79F0"
-    recipientIdNum: "\u53D1\u653E\u5BF9\u8C61ID"
-    recipientNickname: "\u53D1\u653E\u5BF9\u8C61\u6635\u79F0"
-    mobile: "\u624B\u673A"
-    bizType: "\u4EA4\u6613\u7C7B\u578B"
-    incomeType: "\u6536\u652F\u7C7B\u578B"
-    exchangeNo: "\u5151\u6362\u7F16\u53F7"
-    exchangeType: "\u5151\u6362\u7C7B\u578B"
-    exchangeProduct: "\u5151\u6362\u5546\u54C1"
-    dressId: "\u88C5\u626E ID"
-    operator: "\u64CD\u4F5C\u4EBA"
-    unitPrice: "\u5355\u4EF7"
-    quantity: "\u6570\u91CF"
-    amount: "\u53D8\u52A8\u79EF\u5206"
-    balance: "svip\u79EF\u5206\u4F59\u989D"
-    time: "\u65F6\u95F4"
-    displayStatus: "\u5C55\u793A\u72B6\u6001"
+    index: 序号
+    idNum: 用户 ID
+    nickname: 昵称
+    recipientIdNum: 发放对象 ID
+    recipientNickname: 发放对象昵称
+    mobile: 手机
+    bizType: 交易类型
+    incomeType: 收支类型
+    exchangeNo: 兑换编号
+    exchangeType: 兑换类型
+    exchangeProduct: 兑换商品
+    dressId: 装扮 ID
+    operator: 操作人
+    unitPrice: 单价
+    quantity: 数量
+    amount: 变动积分
+    balance: SVIP 积分余额
+    time: 时间
+    displayStatus: 展示状态
   # 文案严格对齐后端 SvipPointLogAdminServiceImpl#getBizTypeDesc 的中文描述，
   # 否则筛选下拉与列表 bizTypeDesc 列字面不一致，运营容易误以为是不同分类。
   bizType:
-    exchange: "\u5151\u6362\u5546\u54C1"
-    exchangeRefund: "\u5151\u6362\u9000\u6B3E"
-    levelPromotion: "SVIP\u7B49\u7EA7\u5956\u52B1"
-    levelPromotionDeduct: "\u7B49\u7EA7\u53D8\u5316\u6E05\u9664"
-    renewal: "SVIP\u7EED\u8D39\u5956\u52B1"
-    lostVip: "\u5931\u53BBSVIP\u6E05\u9664"
-    adminAdjust: "\u540E\u53F0\u8C03\u6574"
+    exchange: 兑换商品
+    exchangeRefund: 兑换退款
+    levelPromotion: SVIP 等级奖励
+    levelPromotionDeduct: 等级变化清除
+    renewal: SVIP 续费奖励
+    lostVip: 失去 SVIP 清除
+    adminAdjust: 后台调整
   incomeType:
-    in: "\u6536\u5165"
-    out: "\u652F\u51FA"
+    in: 收入
+    out: 支出
   exchangeType:
-    dressUp: "\u88C5\u626E"
-    other: "\u5176\u4ED6"
+    dressUp: 装扮
+    other: 其他
   displayStatus:
-    none: "\u65E0"
-    pending: "\u5F85\u5B8C\u6210"
-    completed: "\u5DF2\u5B8C\u6210"
-    revoked: "\u5DF2\u64A4\u56DE"
-    ended: "\u5DF2\u7ED3\u675F"
-    failed: "\u5DF2\u5931\u8D25"
+    none: 无
+    pending: 待完成
+    completed: 已完成
+    revoked: 已撤销
+    ended: 已结束
+    failed: 已失败
   actions:
-    complete: "\u5B8C\u6210\u53D1\u653E"
-    markFailed: "\u6807\u8BB0\u5931\u8D25\u5E76\u9000\u6B3E"
-    revoke: "\u64A4\u9500\u5E76\u9000\u6B3E"
+    complete: 完成发放
+    markFailed: 标记失败并退款
+    revoke: 撤销并退款
   messages:
-    exportFailed: "\u5BFC\u51FA\u5931\u8D25"
+    exportFailed: 导出失败
   actionConfirm:
-    revokeAutoDress: "\u64A4\u56DE\u88C5\u626E\u5151\u6362\u8BA2\u5355 {orderNo} \u5E76\u9000\u8FD8 {amount} \u79EF\u5206\uFF1F\n\u7CFB\u7EDF\u4F1A\u5C1D\u8BD5\u6263\u51CF\u5DF2\u53D1\u653E\u88C5\u626E\u7684\u6709\u6548\u671F\uFF1B\u5982\u679C\u5269\u4F59\u6709\u6548\u671F\u5F52\u96F6\uFF0C\u4F1A\u540C\u6B65\u5220\u9664\u5BF9\u5E94\u5E93\u5B58\u8BB0\u5F55\u3002\u8BE5\u64CD\u4F5C\u4E0D\u53EF\u9006\u3002"
-    revokeAutoOther: "\u64A4\u56DE\u8BA2\u5355 {orderNo} \u5E76\u9000\u8FD8 {amount} \u79EF\u5206\uFF1F\n\u7CFB\u7EDF\u4F1A\u5C1D\u8BD5\u53CD\u5411\u51B2\u9500\u5DF2\u53D1\u653E\u7684\u6743\u76CA\uFF08\u5982\u4E3B\u9875\u79EF\u5206\u6E05\u7A7A\u7B49\uFF09\u3002\u8BE5\u64CD\u4F5C\u4E0D\u53EF\u9006\u3002"
-    title: "\u64CD\u4F5C\u786E\u8BA4"
-    completeManual: "\u786E\u8BA4\u4EBA\u5DE5\u5B8C\u6210\u8BA2\u5355 {orderNo} \u7684\u53D1\u653E\uFF1F\n\u8BF7\u5148\u5728\u7EBF\u4E0B\u5B8C\u6210\u5B9E\u9645\u6743\u76CA\u4EA4\u4ED8\uFF0C\u672C\u64CD\u4F5C\u4EC5\u4FEE\u6539\u8BA2\u5355\u72B6\u6001\u4E3A\u201C\u5DF2\u5B8C\u6210\u201D\u3002"
-    markFailedManual: "\u5C06\u8BA2\u5355 {orderNo} \u6807\u8BB0\u4E3A\u5931\u8D25\u5E76\u9000\u8FD8 {amount} \u79EF\u5206\uFF1F\n\u7528\u4E8E\u8FD0\u8425\u786E\u8BA4\u65E0\u6CD5\u7EBF\u4E0B\u4EA4\u4ED8\u7684\u4EBA\u5DE5\u5355\u3002\u8BE5\u64CD\u4F5C\u4E0D\u53EF\u9006\u3002"
-    revokeManual: "\u64A4\u9500\u8BA2\u5355 {orderNo} \u5E76\u9000\u8FD8 {amount} \u79EF\u5206\uFF1F\n\u8BE5\u8BA2\u5355\u4E3A\u4EBA\u5DE5\u53D1\u653E\uFF0C\u6743\u76CA\u8BF7\u8FD0\u8425\u7EBF\u4E0B\u56DE\u6536\u3002\u8BE5\u64CD\u4F5C\u4E0D\u53EF\u9006\u3002"
+    title: 操作确认
+    completeManual: |-
+      确认人工完成订单 {orderNo} 的发放？
+      请先在线下完成实际权益交付，本操作仅修改订单状态为「已完成」。
+    markFailedManual: |-
+      将订单 {orderNo} 标记为失败并退还 {amount} 积分？
+      用于运营确认无法线下交付的人工单。该操作不可逆。
+    revokeManual: |-
+      撤销订单 {orderNo} 并退还 {amount} 积分？
+      该订单为人工发放，权益请运营线下回收。该操作不可逆。
+    revokeAutoDress: |-
+      撤销装扮兑换订单 {orderNo} 并退还 {amount} 积分？
+      系统会尝试扣减已发放装扮的有效期；如果剩余有效期归零，会同步删除对应库存记录。该操作不可逆。
+    revokeAutoOther: |-
+      撤销订单 {orderNo} 并退还 {amount} 积分？
+      系统会尝试反向冲销已发放的权益（如主页积分清空等）。该操作不可逆。
