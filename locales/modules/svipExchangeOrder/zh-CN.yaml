@@ -57,11 +57,13 @@ svipExchangeOrder:
     failed: 失败
     compensated: 已补偿
   actions:
-    revoke: "\u64A4\u56DE\u5E76\u9000\u6B3E"
+    revoke: 撤销并退款
     retry: 重试履约
     markFailed: 标记失败并退款
   actionConfirm:
-    revoke: "\u64A4\u56DE\u81EA\u52A8\u88C5\u626E\u8BA2\u5355 {orderNo} \u5E76\u9000\u8FD8 {points} \u79EF\u5206\uFF1F\n\u7CFB\u7EDF\u4F1A\u5C1D\u8BD5\u6263\u51CF\u5BF9\u5E94\u88C5\u626E\u7684\u6709\u6548\u671F\uFF1B\u5982\u679C\u5269\u4F59\u6709\u6548\u671F\u5F52\u96F6\uFF0C\u4F1A\u540C\u6B65\u5220\u9664\u5BF9\u5E94\u5E93\u5B58\u8BB0\u5F55\u3002\u8BE5\u64CD\u4F5C\u4E0D\u53EF\u9006\u3002"
+    revoke: |-
+      撤销自动装扮订单 {orderNo} 并退还 {points} 积分？
+      系统会尝试扣减对应装扮的有效期；如果剩余有效期归零，会同步删除对应库存记录。该操作不可逆。
     title: 操作确认
     retry: |-
       重试自动履约订单 {orderNo}？
