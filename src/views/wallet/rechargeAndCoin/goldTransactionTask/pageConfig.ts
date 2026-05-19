@@ -612,7 +612,7 @@ export const getSearchColumns = (
 export const getTableColumns = (): TableColumnList => [
   {
     type: 'index',
-    label: t('goldTransactionTask.serialNumber'),
+    label: '#',
     width: 60
   },
   {

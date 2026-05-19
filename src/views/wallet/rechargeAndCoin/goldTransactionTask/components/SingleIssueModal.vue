@@ -147,8 +147,8 @@ const formRules: ElFormRules = {
   ]
 }
 
-const props = defineProps<{
-  handlePageList: () => void
+const emit = defineEmits<{
+  refresh: []
 }>()
 
 // 验证对象ID的函数
@@ -525,7 +525,7 @@ const handleConfirm = async () => {
         message(res.message, { type: 'success' })
       }
       handleCancel()
-      props.handlePageList()
+      emit('refresh')
     } else if (res.resultCode === 500 && res.subCode === 0) {
       handleCurrencyTypeChange()
     } else {

@@ -151,6 +151,9 @@ const {
   onPageSizeChange,
   onSearch
 } = useTable({
+  paginationConfig: {
+    pageSizes: [10, 20, 30, 50, 100, 200]
+  },
   searchParams: searchForm,
   transformParams: handleFormatParams,
   fetchApi: queryGoldList,
@@ -589,17 +592,14 @@ const searchColumns = computed(() =>
 
     <SingleIssueModal
       ref="modalForm"
-      :handlePageList="fetchData"
+      @refresh="fetchData"
     />
 
     <BatchUploadModal
       ref="batchUploadModalRef"
-      :fetchData="onSearch"
+      @refresh="onSearch"
     />
 
-    <DownloadModal
-      ref="downloadModalRef"
-      :fetchData="onSearch"
-    />
+    <DownloadModal ref="downloadModalRef" />
   </div>
 </template>
