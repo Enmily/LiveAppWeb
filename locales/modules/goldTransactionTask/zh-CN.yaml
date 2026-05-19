@@ -1,152 +1,142 @@
 goldTransactionTask:
-  issueType: 发放类型
-  personalIssue: 个人发放
-  teamIssue: 团队发放
-  teamVault: 团队金库
-  timeZone: 时区
-  utc8SendTime: utc+8 发放时间
-  officialWithdraw: 官方提现
-  singleIssue: 单笔发放
-  templateDownload: 模版下载
-  mine: 我的
-  cancelAll: 一键取消
-  taskId: 任务 ID
-  userId: 用户/币商/团队 ID
-  currencyType: 货币类型
-  operationType: 货币增减
-  operationReason: 操作原因
-  timeRange: 时间区间
-  operator: 操作人
-  serialNumber: 序号
-  objectId: 对象 ID
-  operationTitle: 操作标题
-  amount: 变动数额
-  beforeAmount: 变动前(数额)
+  activity: 活动
+  activityReward: 活动奖励
   afterAmount: 变动后(数额)
-  time: 时间
-  countryCode: 国家码
-  successData: 成功的数据
-  failData: 失败的数据
-  noUploadResult: 暂无上传结果
-  batchAddResult: 结果预览（需确认）
-  approveName: 审批人
-  batchAdd: 批量发放
-  reset: 重置
-  goldTemplate: 金币模版
-  integralTemplate: 积分模版
-  coinTemplate: 币商金币模版
-  gameCoinTemplate: 游戏币模版
-  svipPointTemplate: SVIP积分模版
-  availableBalance: 可用余额
-  frozenBalance: 冻结余额
-  totalBalance: 总余额
-  payType: 买入渠道
-  submitterName: 提交人
-  regionCode: 国家码
-  goldTransactionRecord: 货币发放记录
-  pleaseSelectCurrencyTypeBeforeUpload: 请先选择货币类型，在导入文件
   afterTotalBalance: 变动后总余额
-  prompt: 提示
-  selectObjectId: 选择对象
-  customPayType: 自定义渠道
-  customOperationReason: 自定义操作原因
-  balance: 余额
-  maxDeductibleAmount: 最大可扣
-  validPeriod: 有效期
-  permanent: 永久
-  temporary: 限时
-  day: 天
-  isPopup: 是否弹窗
-  yesTips: 用户将在下次进入app时收到弹窗提醒
-  timedIssue: 定时发放
-  frozenBalanceExpireTime: 冻结余额过期时间
+  agentCommissionRecharge: 代理佣金充值
+  agentCommissionRechargeDeduction: 代理佣金充值扣除
+  amount: 变动数额
+  approveName: 审批人
+  availableBalance: 可用余额
   availableBalanceExpireTime: 可用余额过期时间
   availableBalanceValidPeriod: 可用余额有效期
-  frozenBalanceValidPeriod: 冻结余额有效期
-  unLockGameCoinShowPopup: 可用余额是否弹窗
-  lockGameCoinShowPopup: 冻结余额是否弹窗
-
-  issueBtn: 发放
-  cancelWithdrawBtn: 取消发放
-  withdrawBtn: 撤回
-  submitApprovalBtn: 提交审批
-  withdrawAllBtn: 一键撤回
-
-  # 状态
-  pending: 待开始
-  cancel: 已取消
-  issue: 已发放
-  pendingApproval: 待审批
-  reject: 未通过
-  withdraw: 已撤回
-  fail: 发放失败
-
-  #操作原因
-  activityReward: 活动奖励
-  userCompensation: 用户补偿
-  officialRecharge: 官方充值
-  balanceModification: 余额修改
-  test: 测试
-  custom: 自定义
-  badReturnAdd: 恶退追回
-  misIssueDeduction: 误发放扣除
-  officialRefund: 官方退款
-  testDeduction: 测试扣除
-  salary: 薪资
-  coinWithdrawal: 币商提现
-  consultationFee: 咨询费
-  coinWithdrawalDeduction: 币商提现扣除
-  officialIssue: 官方发放
   backgroundDeduction: 后台扣除
-  userIncentive: 用户激励
-  gameActivityReward: 游戏活动奖励
-  gameActivityDeduction: 游戏活动扣除
-  fixedTime: 定时
-
-  #买入渠道
-  userRecharge: u充值
-  activity: 活动
+  badReturnAdd: 恶退追回
+  balance: 余额
+  balanceModification: 余额修改
   bankAccountRecharge: 银行账户充值
-  agentCommissionRecharge: 代理佣金充值
   bankAccountRechargeDeduction: 银行账户充值扣除
-  agentCommissionRechargeDeduction: 代理佣金充值扣除
-
-  #表单提示
-  pleaseSelectCurrencyType: 请选择货币类型
-  uploadFailed: 上传失败
-  pleaseSelectObjectId: 请选择对象
-  pleaseSelectOperationType: 请选择操作类型
-  pleaseSelectOperationReason: 请选择操作原因
-  pleaseInputPositiveInteger: 请输入正整数
-  pleaseInputOperationTitle: 请输入操作标题
-  pleaseInputApproveName: 请输入审批人
-  thatUserDoesNotExist: 该用户不存在
-  validateUserIdError: 验证对象ID时发生错误
-  getUserBalanceError: 获取用户余额时发生错误
-  pleaseInputUserId: 请输入用户/币商/团队 ID
-  pleaseInputOperationChannelCustom: 请输入自定义渠道
-  pleaseInputOperationReasonCustom: 请输入自定义操作原因
-  pleaseInputSendTime: 请输入发送时间
-  pleaseInputLockTime: 请输入冻结限时时间
-  pleaseInputUnlockTime: 请输入解冻限时时间
-  pleaseSelectUnlockGameCoinType: 请选择可用余额有效期
-  pleaseSelectUnlockCoinPop: 请选择可用余额是否弹窗
-  pleaseSelectLockGameCoinValidityType: 请选择冻结余额有效期
-  pleaseSelectLockCoinPop: 请选择冻结余额是否弹窗
-  pleaseInputUnlockGameCoin: 请输入可用余额
-  pleaseInputLockGameCoin: 请输入冻结余额
-
-  goldTransactionRecordXlsx: 金币发放记录
-  integralTransactionRecord: 积分发放记录
+  batchAdd: 批量发放
+  batchAddResult: 结果预览（需确认）
+  beforeAmount: 变动前(数额)
+  cancel: 已取消
+  cancelAll: 一键取消
+  cancelWithdrawBtn: 取消发放
+  coinTemplate: 币商金币模版
   coinTransactionRecord: 币商金币发放记录
+  coinWithdrawal: 币商提现
+  coinWithdrawalDeduction: 币商提现扣除
+  consultationFee: 咨询费
+  countryCode: 国家码
+  currencyType: 货币类型
+  custom: 自定义
+  customOperationReason: 自定义操作原因
+  customPayType: 自定义渠道
+  day: 天
+  fail: 发放失败
+  failData: 失败的数据
+  fixedTime: 定时
+  frozenBalance: 冻结余额
+  frozenBalanceExpireTime: 冻结余额过期时间
+  frozenBalanceValidPeriod: 冻结余额有效期
+  gameActivityDeduction: 游戏活动扣除
+  gameActivityReward: 游戏活动奖励
+  gameCoinTemplate: 游戏币模版
   gameCoinTransactionRecord: 游戏币发放记录
-  svipPointTransactionRecord: SVIP积分发放记录
-  tips: 发放5min之后请刷新页面查看最新发放状态！
-  timedIssueTips: 到了指定时间，开始进入5min缓冲期
-
+  getUserBalanceError: 获取用户余额时发生错误
+  goldTemplate: 金币模版
+  goldTransactionRecord: 货币发放记录
+  goldTransactionRecordXlsx: 金币发放记录
   goldType:
-    gold: 金币
-    integral: 积分
     coin: 币商金币
     gameCoin: 游戏币
+    gold: 金币
+    integral: 积分
     svipPoint: SVIP积分
+  importConfirmTimeoutTip: 本次导入数据量较大，系统正在后台处理中。请稍后刷新页面查看处理结果。
+  integralTemplate: 积分模版
+  integralTransactionRecord: 积分发放记录
+  isPopup: 是否弹窗
+  issue: 已发放
+  issueBtn: 发放
+  issueType: 发放类型
+  lockGameCoinShowPopup: 冻结余额是否弹窗
+  maxDeductibleAmount: 最大可扣
+  mine: 我的
+  misIssueDeduction: 误发放扣除
+  noUploadResult: 暂无上传结果
+  objectId: 对象 ID
+  officialIssue: 官方发放
+  officialRecharge: 官方充值
+  officialRefund: 官方退款
+  officialWithdraw: 官方提现
+  operationReason: 操作原因
+  operationTitle: 操作标题
+  operationType: 货币增减
+  operator: 操作人
+  payType: 买入渠道
+  pending: 待开始
+  pendingApproval: 待审批
+  permanent: 永久
+  personalIssue: 个人发放
+  pleaseInputApproveName: 请输入审批人
+  pleaseInputLockGameCoin: 请输入冻结余额
+  pleaseInputLockTime: 请输入冻结限时时间
+  pleaseInputOperationChannelCustom: 请输入自定义渠道
+  pleaseInputOperationReasonCustom: 请输入自定义操作原因
+  pleaseInputOperationTitle: 请输入操作标题
+  pleaseInputPositiveInteger: 请输入正整数
+  pleaseInputSendTime: 请输入发送时间
+  pleaseInputUnlockGameCoin: 请输入可用余额
+  pleaseInputUnlockTime: 请输入解冻限时时间
+  pleaseInputUserId: 请输入用户/币商/团队 ID
+  pleaseSelectCurrencyType: 请选择货币类型
+  pleaseSelectCurrencyTypeBeforeUpload: 请先选择货币类型，在导入文件
+  pleaseSelectLockCoinPop: 请选择冻结余额是否弹窗
+  pleaseSelectLockGameCoinValidityType: 请选择冻结余额有效期
+  pleaseSelectObjectId: 请选择对象
+  pleaseSelectOperationReason: 请选择操作原因
+  pleaseSelectOperationType: 请选择操作类型
+  pleaseSelectUnlockCoinPop: 请选择可用余额是否弹窗
+  pleaseSelectUnlockGameCoinType: 请选择可用余额有效期
+  prompt: 提示
+  regionCode: 国家码
+  reject: 未通过
+  reset: 重置
+  salary: 薪资
+  selectObjectId: 选择对象
+  serialNumber: 序号
+  singleIssue: 单笔发放
+  submitApprovalBtn: 提交审批
+  submitterName: 提交人
+  successData: 成功的数据
+  svipPointTemplate: SVIP积分模版
+  svipPointTransactionRecord: SVIP积分发放记录
+  taskId: 任务 ID
+  teamIssue: 团队发放
+  teamVault: 团队金库
+  templateDownload: 模版下载
+  temporary: 限时
+  test: 测试
+  testDeduction: 测试扣除
+  thatUserDoesNotExist: 该用户不存在
+  time: 时间
+  timeRange: 时间区间
+  timeZone: 时区
+  timedIssue: 定时发放
+  timedIssueTips: 到了指定时间，开始进入5min缓冲期
+  tips: 发放5min之后请刷新页面查看最新发放状态！
+  totalBalance: 总余额
+  unLockGameCoinShowPopup: 可用余额是否弹窗
+  uploadFailed: 上传失败
+  userCompensation: 用户补偿
+  userId: 用户/币商/团队 ID
+  userIncentive: 用户激励
+  userRecharge: u充值
+  utc8SendTime: utc+8 发放时间
+  validPeriod: 有效期
+  validateUserIdError: 验证对象ID时发生错误
+  withdraw: 已撤回
+  withdrawAllBtn: 一键撤回
+  withdrawBtn: 撤回
+  yesTips: 用户将在下次进入app时收到弹窗提醒
