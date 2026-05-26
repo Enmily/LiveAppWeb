@@ -2,17 +2,24 @@
 import type { SvipPointLogRecord, SvipPointLogSearchParams } from '../types'
 import {
   completeExchangeOrder,
+  exportPointLog,
   getPointLogList,
-  markExchangeOrderFailedAndRefund
+  markExchangeOrderFailedAndRefund,
+  revokeExchangeOrder
 } from '@/api/userManage/pointLog'
+import {
+  canCompleteSvipPointLogRow,
+  canMarkFailedSvipPointLogRow,
+  canRevokeSvipPointLogRow
+} from '@/views/userManage/svipActionRules.js'
 import { COUNTRY_OPTIONS_WITHOUT_ALL } from '@/constants/common'
 import { collapseLeavesToRegionCodes } from '@/utils/country'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import { ElMessageBox } from 'element-plus'
-import { ExchangeStatusEnum, IssueTypeEnum } from '../types'
+import { ExchangeTypeEnum, IssueTypeEnum } from '../types'
 import type { PaginationProps } from '@pureadmin/table'
 import dayjs from 'dayjs'
-import { getPageConfig } from '../pageConfig'
+import { getDisplayStatusLabel, getDisplayStatusTagType, getPageConfig } from '../pageConfig'
 import { message } from '@/utils/message'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
@@ -27,8 +34,9 @@ const defaultSearchForm = (): SvipPointLogSearchParams => ({
   incomeType: void 0,
   exchangeNo: '',
   exchangeProduct: '',
+  dressId: void 0,
   exchangeType: void 0,
-  exchangeStatuses: [],
+  displayStatuses: [],
   time: void 0
 })
 
@@ -39,15 +47,32 @@ const transformParams = (
   params: SvipPointLogSearchParams,
   pagination?: PaginationProps
 ) => {
-  const { time, exchangeStatuses, ...rest } = params
-  const result: Record<string, unknown> = {
-    ...rest,
-    pageNo: pagination?.currentPage ?? 1,
-    pageSize: pagination?.pageSize ?? 10
+  const { time, displayStatuses, idNum, dressId, ...rest } = params
+  const result: Record<string, unknown> = { ...rest }
+
+  if (pagination) {
+    result.pageNo = pagination.currentPage ?? 1
+    result.pageSize = pagination.pageSize ?? 10
   }
 
-  if (exchangeStatuses && exchangeStatuses.length > 0) {
-    result.exchangeStatuses = exchangeStatuses
+  if (displayStatuses && displayStatuses.length > 0) {
+    result.displayStatuses = displayStatuses
+  }
+
+  if (idNum !== void 0 && idNum !== null && idNum !== '') {
+    const idNumNum = Number(idNum)
+
+    if (!Number.isNaN(idNumNum)) {
+      result.idNum = idNumNum
+    }
+  }
+
+  if (dressId !== void 0 && dressId !== null && dressId !== '') {
+    const dressIdNum = Number(dressId)
+
+    if (!Number.isNaN(dressIdNum)) {
+      result.dressId = dressIdNum
+    }
   }
 
   if (time?.length === 2) {
@@ -80,33 +105,41 @@ const handleReset = () => {
   onSearch()
 }
 
+const handleExport = async () => {
+  try {
+    await exportPointLog(transformParams(searchForm.value))
+    message(t('operation.success'), { type: 'success' })
+  } catch (error: any) {
+    console.error(error)
+    message(
+      error?.message || t('svipPointLog.messages.exportFailed'),
+      { type: 'error' }
+    )
+  }
+}
+
 // 流水页严格按角色限定可操作范围：
 // - 只对人工单（issueType === MANUAL）允许做后台操作；
 // - 自动单的「重试履约」由开发在「SVIP 兑换订单管理」页处理，本页不暴露。
-const isManualRow = (row: SvipPointLogRecord) =>
-  row.issueType === IssueTypeEnum.MANUAL
-
 const canComplete = (row: SvipPointLogRecord) =>
-  !!row.orderNo &&
-  row.exchangeStatus === ExchangeStatusEnum.PENDING &&
-  isManualRow(row)
+  canCompleteSvipPointLogRow(row)
 
 const canMarkFailed = (row: SvipPointLogRecord) =>
-  !!row.orderNo &&
-  row.exchangeStatus === ExchangeStatusEnum.PENDING &&
-  isManualRow(row)
+  canMarkFailedSvipPointLogRow(row)
 
-const canRevoke = (row: SvipPointLogRecord) =>
-  !!row.orderNo &&
-  row.exchangeStatus === ExchangeStatusEnum.COMPLETED &&
-  isManualRow(row)
+const canRevoke = (row: SvipPointLogRecord) => canRevokeSvipPointLogRow(row)
 
 const hasAction = (row: SvipPointLogRecord) =>
   canComplete(row) || canMarkFailed(row) || canRevoke(row)
 
 const confirmAndCall = async (
   confirmKey: string,
-  apiCall: () => Promise<{ success: boolean; message?: string }>,
+  apiCall: () => Promise<{
+    success?: boolean
+    message?: string
+    result?: boolean
+    resultCode?: number
+  }>,
   row: SvipPointLogRecord
 ) => {
   try {
@@ -121,11 +154,17 @@ const confirmAndCall = async (
 
   try {
     const res = await apiCall()
-    if (res.success) {
+    // 撤回失败的业务错误（如装扮已穿戴过期、超 72h、退款失败）后端用 BaseResponse.message
+    // 透传文案：admin 路径不走 i18n，message 已是中文。判定条件兼顾两层：
+    //   - 信封层：success === true 或 resultCode === 200；
+    //   - 业务层：result === true（service 层返回的 boolean），避免 result=false 被吞成 success toast。
+    const isSuccessEnvelope = res?.success === true || res?.resultCode === 200
+    const operationSucceeded = res?.result === true
+    if (isSuccessEnvelope && operationSucceeded) {
       message(t('operation.success'), { type: 'success' })
       onSearch()
     } else {
-      message(res.message || t('operation.failed'), { type: 'error' })
+      message(res?.message || t('operation.failed'), { type: 'error' })
     }
   } catch (error: any) {
     console.error(error)
@@ -147,18 +186,31 @@ const handleMarkFailed = (row: SvipPointLogRecord) =>
     row
   )
 
+// 撤回走专用 /revoke 端点：失败时后端会用 BaseResponse.message 透传后端 i18n 文案
+// （如「该装扮商品用户已佩戴过期，不支持撤回」），confirmAndCall 内部已做透传，
+// 这里只需要选对二次确认文案即可。
+//
+// 文案分流策略（按"会发生什么"维度选最贴切文案，避免误导）：
+//   1) 人工单（issueType === MANUAL）→ revokeManual：提示运营线下回收权益；
+//   2) 自动单 + 装扮（exchangeType === DRESS_UP）→ revokeAutoDress：提示系统会反向扣减装扮有效期；
+//   3) 自动单 + 非装扮（如 POINT_ACCUMULATE_RESET 主页积分清空）→ revokeAutoOther：泛化文案，
+//      不再硬贴"装扮"字眼，避免运营误以为只对装扮单生效。
+const resolveRevokeConfirmKey = (row: SvipPointLogRecord): string => {
+  if (row.issueType === IssueTypeEnum.MANUAL) {
+    return 'svipPointLog.actionConfirm.revokeManual'
+  }
+  if (row.exchangeType === ExchangeTypeEnum.DRESS_UP) {
+    return 'svipPointLog.actionConfirm.revokeAutoDress'
+  }
+  return 'svipPointLog.actionConfirm.revokeAutoOther'
+}
+
 const handleRevoke = (row: SvipPointLogRecord) =>
   confirmAndCall(
-    'svipPointLog.actionConfirm.revokeManual',
-    () => markExchangeOrderFailedAndRefund({ orderNo: row.orderNo! }),
+    resolveRevokeConfirmKey(row),
+    () => revokeExchangeOrder({ orderNo: row.orderNo! }),
     row
   )
-
-const exchangeStatusTagType = (status?: ExchangeStatusEnum) => {
-  if (status === ExchangeStatusEnum.PENDING) return 'warning'
-  if (status === ExchangeStatusEnum.COMPLETED) return 'success'
-  return 'info'
-}
 
 defineExpose({ onSearch })
 </script>
@@ -202,6 +254,12 @@ defineExpose({ onSearch })
         :columns="pointLogTableColumns"
         @refresh="onSearch"
       >
+        <template #buttons>
+          <CustomButton
+            preset="export"
+            @click="handleExport"
+          />
+        </template>
         <template #default="{ size, dynamicColumns }">
           <PureTable
             border
@@ -217,41 +275,27 @@ defineExpose({ onSearch })
             @page-current-change="onPageCurrentChange"
             @page-size-change="onPageSizeChange"
           >
-            <template #exchangeStatus="{ row }">
+            <template #displayStatus="{ row }">
+              <!--
+                六态展示：服务端按 status + 72h + 装扮过期统一推导。
+                履约出错（如装扮已穿戴过期）时悬浮 fulfillmentMessage 帮运营快速定位。
+              -->
               <el-tooltip
-                v-if="
-                  (row.exchangeStatus === ExchangeStatusEnum.PENDING ||
-                    row.exchangeStatus === ExchangeStatusEnum.COMPLETED) &&
-                  row.fulfillmentMessage
-                "
+                v-if="row.fulfillmentMessage"
                 :content="row.fulfillmentMessage"
                 placement="top"
               >
-                <el-tag :type="exchangeStatusTagType(row.exchangeStatus)">
+                <el-tag :type="getDisplayStatusTagType(row.displayStatus)">
                   {{
-                    row.exchangeStatusDesc ||
-                    t('svipPointLog.exchangeStatus.none')
+                    row.displayStatusDesc || getDisplayStatusLabel(row.displayStatus)
                   }}
                 </el-tag>
               </el-tooltip>
-              <el-tag
-                v-else-if="
-                  row.exchangeStatus === ExchangeStatusEnum.PENDING ||
-                  row.exchangeStatus === ExchangeStatusEnum.COMPLETED
-                "
-                :type="exchangeStatusTagType(row.exchangeStatus)"
-              >
+              <el-tag v-else :type="getDisplayStatusTagType(row.displayStatus)">
                 {{
-                  row.exchangeStatusDesc ||
-                  t('svipPointLog.exchangeStatus.none')
+                  row.displayStatusDesc || getDisplayStatusLabel(row.displayStatus)
                 }}
               </el-tag>
-              <span v-else>
-                {{
-                  row.exchangeStatusDesc ||
-                  t('svipPointLog.exchangeStatus.none')
-                }}
-              </span>
             </template>
 
             <template #operation="{ row }">

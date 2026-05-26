@@ -1,6 +1,7 @@
 svipExchangeOrder:
   title: SVIP 兑换订单（开发兜底）
   search:
+    dressId: 装扮 ID
     orderNo: 订单号
     userId: 用户 ID
     itemId: 商品 ID
@@ -10,13 +11,16 @@ svipExchangeOrder:
     startTime: 起始时间
     endTime: 结束时间
     placeholders:
+      dressId: 请输入装扮 ID
       orderNo: 请输入订单号
       userId: 请输入用户 ID
       itemId: 请输入商品 ID
   table:
+    dressId: 装扮 ID
     orderNo: 订单号
     displayCode: 短码
     userId: 用户 ID
+    recipientUserId: 发放对象
     itemTitle: 商品
     quantity: 数量
     unitPrice: 单价(积分)
@@ -24,15 +28,26 @@ svipExchangeOrder:
     issueType: 履约方式
     rewardTemplateCode: 权益模板
     status: 订单状态
+    displayStatus: 展示状态
     fulfillmentStatus: 履约状态
     fulfillmentMessage: 履约备注
     createTime: 创建时间
     finishedAt: 结束时间
+  recipient:
+    self: 自兑换
   status:
     init: 待支付
     success: 已完成
     fail: 已失败
     waitManual: 待人工
+    revoked: 已撤回
+  displayStatus:
+    none: 无
+    pending: 待完成
+    completed: 已完成
+    revoked: 已撤回
+    ended: 已结束
+    failed: 已失败
   issueType:
     auto: 自动
     manual: 人工
@@ -42,9 +57,13 @@ svipExchangeOrder:
     failed: 失败
     compensated: 已补偿
   actions:
+    revoke: 撤销并退款
     retry: 重试履约
     markFailed: 标记失败并退款
   actionConfirm:
+    revoke: |-
+      撤销自动装扮订单 {orderNo} 并退还 {points} 积分？
+      系统会尝试扣减对应装扮的有效期；如果剩余有效期归零，会同步删除对应库存记录。该操作不可逆。
     title: 操作确认
     retry: |-
       重试自动履约订单 {orderNo}？

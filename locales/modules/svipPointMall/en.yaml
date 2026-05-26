@@ -1,25 +1,28 @@
 svipPointMall:
   title: SVIP Points Mall Admin
+  main:
+    tabs:
+      products: Product Management
+      regionSorting: Region Sorting
   search:
     productId: Product ID
     productIdPlaceholder: Enter ID
     name: Name
     namePlaceholder: Enter name
     type: Product Type
-    regionCode: Country / Region
-    regionCodePlaceholder: Enter region code
-    status: Listing Status
   table:
-    region: Country / Region
     productId: Product ID
     productType: Type
     itemId: Item ID
     name: Name
     price: Price
+    configuredRegionCount: Configured Regions
+    onShelfRegionCount: On-shelf Regions
+    regionCodes: Region Membership
+    goRegionSorting: Go to Region Sorting
     cover: Image
     detail: Details
     exchangeGuide: Redemption Guide
-    shelfStatus: Listing Status
     stock: Stock
     shelfLimit: Listing Limit
     validity: Validity
@@ -71,8 +74,10 @@ svipPointMall:
       stockLimit: Monthly Stock Limit
       userLimit: Monthly Per-user Limit
       minLevel: Min Level
-      status: Listing
-      country: Country
+      country: Region Membership
+    help:
+      country: Select which regions this product belongs to. Final online order and pinning are maintained in the region-sorting tab.
+      regionStatusHint: Newly added regions are on-shelf by default. Use the region-sorting tab to take a region off shelf.
     placeholders:
       name: Enter product name
       price: Enter SVIP points required
@@ -118,3 +123,32 @@ svipPointMall:
     dressId: ID
     select: Select
     searchPlaceholder: Search dress-up ID
+  regionSorting:
+    title: Region Sorting Workspace
+    regionLabel: Region
+    regionPlaceholder: Please select a region
+    regionScopeHint: Drag, pin, and shelf changes affect only the selected region. Changes stay local until you click Save.
+    selectRegionFirst: Please select a region first
+    empty: No products configured for the selected region
+    buttons:
+      save: Save Region Layout
+    table:
+      drag: Drag
+      position: Position
+      productId: Product ID
+      itemId: Item ID
+      cover: Image
+      name: Name
+      price: Price
+      status: On Shelf
+      pinned: Pinned
+    summary:
+      currentRegion: 'Current region: {region}'
+      total: 'Total: {count}'
+      onShelf: 'On shelf: {count}'
+      pinnedItem: 'Pinned item ID: {itemId}'
+      lastUpdate: 'Last updated by {operator} at {time}'
+    messages:
+      unsavedTitle: Unsaved Changes
+      confirmDiscard: Switching regions or refreshing will discard unsaved changes in the current board. Continue?
+      regionRequired: Please select a region before saving

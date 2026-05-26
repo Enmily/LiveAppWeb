@@ -6,14 +6,6 @@ export enum MallProductTypeEnum {
   OTHER = 1
 }
 
-/** 上架状态 */
-export enum MallShelfStatusEnum {
-  /** 下架 */
-  OFF = 0,
-  /** 上架 */
-  ON = 1
-}
-
 /** 发放方式 */
 export enum MallIssueTypeEnum {
   /** 自动发放 */
@@ -47,6 +39,21 @@ export enum MallUserLimitTypeEnum {
 }
 
 /**
+ * 商品限定等级 `minLevel`（与后端 `SvipMallItem.minLevel`、兑换校验一致）。
+ * - `UNLIMITED`：不限（后端 `null`/`0` 时不做等级校验）
+ * - `SVIP`…`SVIP5`：要求 `user.vipLevel >= minLevel`；运营口径下「SVIP」为第 0 档、`SVIP1` 为第 1 档，依次类推，对应接口值为 1、2…
+ */
+export enum MallItemMinLevelEnum {
+  UNLIMITED = 0,
+  SVIP = 1,
+  SVIP1 = 2,
+  SVIP2 = 3,
+  SVIP3 = 4,
+  SVIP4 = 5,
+  SVIP5 = 6
+}
+
+/**
  * 权益模板编码（与后端 SvipRewardTemplateEnum 对齐）
  *  - DRESS_DELIVERY        装扮发放（自动履约）
  *  - HIDE_HOME_PAGE_POINTS 清空主页积分类（自动履约）
@@ -76,16 +83,14 @@ export interface MallItemSearchParams {
   id?: string
   name?: string
   type?: MallProductTypeEnum
-  regionCode?: string
-  status?: MallShelfStatusEnum
+  regionCodes?: string[]
 }
 
 export interface MallItemPageRequest {
   id?: number
   name?: string
   type?: MallProductTypeEnum
-  regionCode?: string
-  status?: MallShelfStatusEnum
+  regionCodes?: string[]
 }
 
 export interface MallItemDressResource {
@@ -124,10 +129,10 @@ export interface MallItemRecord {
   currentStock?: number
   userLimitType: MallUserLimitTypeEnum
   userLimitPerMonth?: number
-  minLevel?: number
-  regionList?: string
-  status: MallShelfStatusEnum
-  sortOrder?: number
+  minLevel?: MallItemMinLevelEnum | number
+  regionCodes?: string[]
+  configuredRegionCount?: number
+  onShelfRegionCount?: number
   soldCountTotal?: number
   createTime?: string
   updateTime?: string

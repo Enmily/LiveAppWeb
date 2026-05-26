@@ -8,6 +8,7 @@ import type {
   MallItemRecord
 } from '../types'
 import {
+  MallItemMinLevelEnum,
   MallProductTypeEnum,
   MallStockConfigTypeEnum,
   MallUserLimitTypeEnum,
@@ -17,11 +18,9 @@ import { computed, nextTick, ref, watch } from 'vue'
 import {
   getDefaultRewardTemplate,
   getRewardTemplateOptions,
-  parseRegionCodes,
   pickLocaleText
 } from '../pageConfig'
 import { saveMallItem, uploadMallItemAsset } from '@/api/userManage/mallItem'
-import { COUNTRY_OPTIONS } from '@/constants/common'
 import DressUpPickerModal from './DressUpPickerModal.vue'
 import I18nModal from '@/views/dressUp/list/components/I18nModal.vue'
 import MallItemBasicForm from './MallItemBasicForm.vue'
@@ -58,7 +57,6 @@ const emit = defineEmits<{
 
 const formRef = ref()
 const form = ref<MallItemForm>(defaultMallItemForm())
-const countries = ref<string[][]>([])
 
 const isEdit = ref(false)
 const editId = ref<number>()
@@ -270,31 +268,6 @@ const handleClearCover = () => {
 }
 
 // ============ 国家级联：record 回显时把 string[] -> string[][] ============
-const convertCountriesToCascaderFormat = (codes: string[]): string[][] => {
-  if (!codes?.length) {
-    return []
-  }
-  const result: string[][] = []
-
-  codes.forEach(value => {
-    if (['TR', 'OTHER', 'ALL'].includes(value)) {
-      result.push([value])
-      return
-    }
-    for (const parent of COUNTRY_OPTIONS) {
-      if (parent.children) {
-        const child = parent.children.find(c => c.value === value)
-
-        if (child) {
-          result.push([parent.value, child.value])
-          break
-        }
-      }
-    }
-  })
-  return result
-}
-
 // ============ open / close / submit ============
 
 const open = (record?: MallItemRecord) => {
@@ -307,8 +280,6 @@ const open = (record?: MallItemRecord) => {
 
   nextTick(() => {
     if (record) {
-      const codes = parseRegionCodes(record.regionList)
-
       form.value = {
         type: record.type,
         rewardTemplateCode: record.rewardTemplateCode,
@@ -329,14 +300,11 @@ const open = (record?: MallItemRecord) => {
         stockLimitPerMonth: record.stockLimitPerMonth,
         userLimitType: record.userLimitType,
         userLimitPerMonth: record.userLimitPerMonth,
-        minLevel: record.minLevel ?? 0,
-        status: record.status,
-        countryList: codes
+        minLevel: record.minLevel ?? MallItemMinLevelEnum.UNLIMITED,
+        regionCodes: record.regionCodes ? [...record.regionCodes] : []
       }
-      countries.value = convertCountriesToCascaderFormat(codes)
     } else {
       form.value = defaultMallItemForm()
-      countries.value = []
     }
     formRef.value?.clearValidate()
   })
@@ -347,7 +315,6 @@ const close = () => {
   isEdit.value = false
   editId.value = void 0
   form.value = defaultMallItemForm()
-  countries.value = []
 }
 
 const handleCancel = () => {
@@ -384,12 +351,11 @@ const buildSubmitData = (): MallItemAddOrUpdateRequest => {
     price: f.price,
     coverUrlI18n: f.coverUrlI18n || void 0,
     detailUrlI18n: f.detailUrlI18n || void 0,
-    status: f.status,
     stockConfigType: f.stockConfigType,
     validityType: f.validityType,
     userLimitType: f.userLimitType,
-    minLevel: f.minLevel ?? 0,
-    regionList: f.countryList.length ? JSON.stringify(f.countryList) : void 0
+    minLevel: f.minLevel ?? MallItemMinLevelEnum.UNLIMITED,
+    regionCodes: [...f.regionCodes]
   }
 
   if (isDressUp.value) {
@@ -465,10 +431,7 @@ defineExpose({ open, close })
         @open-i18n="openI18nModal"
       />
 
-      <MallItemRulesForm
-        v-model="form"
-        v-model:countries="countries"
-      />
+      <MallItemRulesForm v-model="form" />
     </el-form>
 
     <template #footer>

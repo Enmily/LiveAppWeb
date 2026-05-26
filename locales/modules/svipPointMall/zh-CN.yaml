@@ -1,25 +1,28 @@
 svipPointMall:
   title: SVIP 积分商城后台
+  main:
+    tabs:
+      products: 商品管理
+      regionSorting: 地区排序
   search:
     productId: 商品 ID
     productIdPlaceholder: 请输入 ID
     name: 名称
     namePlaceholder: 请输入名称
     type: 商品类型
-    regionCode: 国家/地区
-    regionCodePlaceholder: 请输入国家或地区代码
-    status: 上架状态
   table:
-    region: 国家
     productId: 商品 ID
     productType: 类型
     itemId: 物品 ID
     name: 名称
     price: 价格
+    configuredRegionCount: 已配置地区数
+    onShelfRegionCount: 上架地区数
+    regionCodes: 地区归属
+    goRegionSorting: 去地区排序
     cover: 商品图
     detail: 商品详情
     exchangeGuide: 兑换说明
-    shelfStatus: 上架状态
     stock: 库存
     shelfLimit: 上架限额
     validity: 有效期
@@ -71,8 +74,10 @@ svipPointMall:
       stockLimit: 每月上架限额
       userLimit: 每月单人限额
       minLevel: 限定等级
-      status: 是否上架
-      country: 国家
+      country: 地区归属
+    help:
+      country: 这里只管理商品属于哪些地区，最终的排序、置顶和上架状态请在「地区排序」中操作。
+      regionStatusHint: 新增地区默认上架，如需下架请到「地区排序」中操作。
     placeholders:
       name: 请输入商品名称
       price: 请输入商品兑换所需svip积分
@@ -118,3 +123,32 @@ svipPointMall:
     dressId: ID
     select: 选择
     searchPlaceholder: 搜索装扮ID
+  regionSorting:
+    title: 地区排序工作台
+    regionLabel: 地区
+    regionPlaceholder: 请选择地区
+    regionScopeHint: 拖拽排序、置顶和上架状态调整都只影响当前选中的地区，点击保存后才会正式生效。
+    selectRegionFirst: 请先选择一个地区
+    empty: 当前地区暂无已配置商品
+    buttons:
+      save: 保存地区排序
+    table:
+      drag: 拖拽
+      position: 顺序
+      productId: 商品 ID
+      itemId: 物品 ID
+      cover: 图片
+      name: 名称
+      price: 价格
+      status: 上架
+      pinned: 置顶
+    summary:
+      currentRegion: '当前地区：{region}'
+      total: '商品总数：{count}'
+      onShelf: '上架数：{count}'
+      pinnedItem: '已置顶商品id：{itemId}'
+      lastUpdate: '最后更新：{operator} / {time}'
+    messages:
+      unsavedTitle: 存在未保存的修改
+      confirmDiscard: 切换地区或刷新将丢弃当前未保存的排序修改，确认继续吗？
+      regionRequired: 请先选择地区再保存

@@ -1,23 +1,25 @@
 <script setup lang="ts">
-import type { MallItemRecord, MallItemSearchParams } from '../types'
-import { MallProductTypeEnum } from '../types'
-
+import { type ApiFunction, useTable } from '@/hooks/useTable'
+import {
+  type MallItemRecord,
+  type MallItemSearchParams,
+  MallProductTypeEnum
+} from '../types'
 import { getPageConfig, pickLocaleText } from '../pageConfig'
-import type { ApiFunction } from '@/hooks/useTable'
-import { COUNTRY_OPTIONS_WITHOUT_ALL } from '@/constants/common'
-import { collapseLeavesToRegionCodes } from '@/utils/country'
-
-import CountryCascader from '@/components/common/CountryCascader.vue'
 import MallItemEditModal from './MallItemEditModal.vue'
 import type { PaginationProps } from '@pureadmin/table'
+import type { RegionSortFocusRequest } from '../regionSort.types'
 import { getMallItemPage } from '@/api/userManage/mallItem'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 import { useI18n } from 'vue-i18n'
-import { useTable } from '@/hooks/useTable'
 
 const { locale } = useI18n()
-const { searchColumns, mallItemTableColumns } = getPageConfig()
+const { searchColumns, mallItemTableColumns, regionOptions } = getPageConfig()
+
+const emit = defineEmits<{
+  'go-region-sorting': [RegionSortFocusRequest]
+}>()
 
 const getCoverUrl = (row: MallItemRecord) => {
   if (row.type === MallProductTypeEnum.DRESS_UP) {
@@ -35,12 +37,10 @@ const defaultSearchForm = (): MallItemSearchParams => ({
   id: '',
   name: '',
   type: void 0,
-  regionCode: '',
-  status: void 0
+  regionCodes: []
 })
 
 const searchForm = ref<MallItemSearchParams>(defaultSearchForm())
-const countries = ref<string[][]>([])
 
 const transformParams = (
   params: MallItemSearchParams,
@@ -63,14 +63,11 @@ const transformParams = (
   if (params.name?.trim()) {
     result.name = params.name.trim()
   }
-  if (params.type !== null) {
+  if (params.type !== null && params.type !== undefined) {
     result.type = params.type
   }
-  if (params.regionCode?.trim()) {
-    result.regionCode = params.regionCode.trim()
-  }
-  if (params.status !== null) {
-    result.status = params.status
+  if (params.regionCodes?.length) {
+    result.regionCodes = [...params.regionCodes]
   }
 
   return result as MallItemSearchParams
@@ -98,7 +95,6 @@ const {
 
 const handleReset = () => {
   searchForm.value = defaultSearchForm()
-  countries.value = []
   onSearch()
 }
 
@@ -110,6 +106,16 @@ const handleAdd = () => {
 
 const handleEdit = (row: MallItemRecord) => {
   editModalRef.value?.open(row)
+}
+
+const getRegionCodes = (row: MallItemRecord) => row.regionCodes ?? []
+
+const handleGoRegionSorting = (row: MallItemRecord) => {
+  emit('go-region-sorting', {
+    preferredRegionCode: getRegionCodes(row)[0],
+    itemId: row.id,
+    nonce: Date.now()
+  })
 }
 
 defineExpose({ onSearch })
@@ -129,26 +135,23 @@ defineExpose({ onSearch })
         @search="onSearch"
         @reset="handleReset"
       >
-        <template #plus-field-regionCode>
-          <!--
-            选「中东 ME / 俄罗区 RUS」全部子节点时，本地折叠成 AR / RU 大区码再上送。
-            后端 SvipMallItemServiceImpl 已统一支持 token=大区码 / token=国家码 同一套匹配语义，
-            折叠后请求体更短，运营在网络面板能直接看出筛的是哪个大区，且与积分流水搜索对齐。
-            注：CountryCascader 是公共组件不动，折叠仅作为本页本地 transform。
-          -->
-          <CountryCascader
-            v-model="countries"
-            label=""
-            :options="COUNTRY_OPTIONS_WITHOUT_ALL"
-            item-class="filter-select-country"
-            item-style="width: 17rem"
-            :maxTags="1"
-            @change="
-              (val: string[]) =>
-                (searchForm.regionCode =
-                  collapseLeavesToRegionCodes(val).join(','))
-            "
-          />
+        <template #plus-field-regionCodes>
+          <el-select
+            v-model="searchForm.regionCodes"
+            class="w-[17rem]"
+            multiple
+            collapse-tags
+            collapse-tags-tooltip
+            clearable
+            :placeholder="t('svipPointMall.regionSorting.regionPlaceholder')"
+          >
+            <el-option
+              v-for="item in regionOptions"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
         </template>
       </PlusSearch>
     </el-card>
@@ -206,11 +209,27 @@ defineExpose({ onSearch })
               {{ pickLocaleText(row.exchangeGuideI18n, locale) || '-' }}
             </template>
 
+            <template #regions="{ row }">
+              {{ getRegionCodes(row).join(', ') || '-' }}
+            </template>
+
             <template #operation="{ row }">
-              <CustomButton
-                preset="edit"
-                @click="handleEdit(row)"
-              />
+              <div
+                class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
+              >
+                <CustomButton
+                  preset="edit"
+                  @click="handleEdit(row)"
+                />
+
+                <el-button
+                  link
+                  type="primary"
+                  @click="handleGoRegionSorting(row)"
+                >
+                  {{ t('svipPointMall.table.goRegionSorting') }}
+                </el-button>
+              </div>
             </template>
           </PureTable>
         </template>
