@@ -126,6 +126,7 @@ common:
   pleaseInput: Please Input
   preview: Preview
   price: Price
+  protectType: Protect Type
   rechargeNum: Recharge Num
   region: Region
   regions: Regions

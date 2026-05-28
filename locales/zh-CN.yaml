@@ -126,6 +126,7 @@ common:
   pleaseInput: 请输入
   preview: 预览
   price: 价格
+  protectType: 保护区类型
   rechargeNum: 充值金币
   region: 地区
   regions: 区域
@@ -655,6 +656,7 @@ tips:
   onlySupportEffect: 仅支持 gif、jpeg、jpg、png、mp4、svga 格式文件
   operateFailed: 操作失败
   operateSuccess: 操作成功
+  pleaseSelectProtectType: 请选择保护区类型
   searchFailed: 搜索失败
   success: 成功
   uploadImageOnly: 只允许上传图片！

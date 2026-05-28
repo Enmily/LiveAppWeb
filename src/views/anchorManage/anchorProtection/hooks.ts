@@ -27,6 +27,15 @@ export function useProtection() {
       options: REGIONS
     },
     {
+      prop: 'protectType',
+      label: t('common.protectType'),
+      valueType: 'select',
+      options: [
+        { label: 'Prime', value: 'prime' },
+        { label: 'Star', value: 'star' }
+      ]
+    },
+    {
       prop: 'status',
       label: t('common.status'),
       valueType: 'select',
@@ -47,6 +56,11 @@ export function useProtection() {
       prop: 'region',
       label: t('common.regions'),
       formatter: (row: ProtectRankRow) => regionMap[row.region] || '-'
+    },
+    {
+      prop: 'protectType',
+      label: t('common.protectType'),
+      formatter: (row: ProtectRankRow) => row.protectType || '-'
     },
     {
       prop: 'status',
