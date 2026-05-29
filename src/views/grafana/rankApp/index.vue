@@ -30,6 +30,7 @@ defineOptions({
 
 // 设置默认值（枚举的第一个值）
 const form = reactive<GetRankInfoReq>({
+  idNum: '',
   startDate: '',
   rankCategory: RANK_CATEGORY_ENUM.LIVE_GIFT, // 默认：直播收礼
   rankCycleType: RANK_CYCLE_TYPE_ENUM.WEEK, // 默认：周榜
@@ -164,6 +165,7 @@ const onSearch = () => {
 }
 const onReset = () => {
   Object.assign(form, {
+    idNum: '',
     startDate: '',
     rankCategory: RANK_CATEGORY_ENUM.LIVE_GIFT, // 重置为默认值
     rankCycleType: RANK_CYCLE_TYPE_ENUM.WEEK, // 重置为默认值

@@ -2,6 +2,8 @@ import type { IS_IN_PROTECT_ENUM } from '@/constants/grafana'
 
 /** 榜单查询请求参数 */
 export interface GetRankInfoReq {
+  /** 主播 ID */
+  idNum: string
   /** 榜单类型 */
   rankCategory: string
   /** 榜单开始时间 */
