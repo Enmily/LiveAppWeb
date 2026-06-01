@@ -12,7 +12,7 @@ import { t } from '@/plugins/i18n'
 import { useProtection } from './hooks'
 import { useTable } from '@/hooks/useTable'
 
-const currentTab = ref('star')
+const currentTab = ref('prime')
 
 defineOptions({
   name: 'AnchorProtection'
