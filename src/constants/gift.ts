@@ -68,6 +68,10 @@ const GIFT_BUS_TYPE_OPTIONS = [
   {
     label: '定制礼物',
     value: 7
+  },
+  {
+    label: '贴脸礼物',
+    value: 8
   }
 ]
 
