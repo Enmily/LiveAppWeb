@@ -6,6 +6,8 @@ export interface QueryProtectRankListRequest {
   region: string
   /** 保护生效状态 */
   status: number
+  /** 保护区类型 */
+  protectType?: string
   pageNo?: number
   pageSize?: number
 }
