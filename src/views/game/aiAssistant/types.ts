@@ -148,3 +148,22 @@ export const STATUS_OPTIONS: { label: string; value: 0 | 1 }[] = [
 ]
 
 export const DEFAULT_GAME_ID = 1121
+
+/** AI 机器人回复记录（来自 Redis 缓存，TTL 1 天，按玩家维度自增 id） */
+export interface AiReplyRecord {
+  /** 单调递增的记录 id（玩家维度） */
+  id: number
+  userId: string
+  gameId?: number
+  gameRoundId?: string
+  /** WIN / EVEN / LOSE */
+  winType?: string
+  /** 本局净流水（正=赢，负=输） */
+  currencyDiff?: number
+  /** 回复时所用助手昵称 */
+  botName?: string
+  /** AI 回复正文 */
+  content: string
+  /** 写入时间戳（毫秒） */
+  createTime: number
+}
