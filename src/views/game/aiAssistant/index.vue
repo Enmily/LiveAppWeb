@@ -1,25 +1,22 @@
 <script setup lang="ts">
+import { type AssistantListParams, type AssistantRecord } from './types'
 import { ElMessageBox } from 'element-plus'
+import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { ref, useTemplateRef } from 'vue'
-import {
-  type AssistantListParams,
-  type AssistantRecord
-} from '../types'
 import {
   deleteAssistant,
   disableAssistant,
   enableAssistant,
   listAssistants,
   setDefaultAssistant
-} from '@/api/aiAssistant'
-import { getSearchColumns, getTableColumns } from '../columnsConfig'
-import AssistantEditModal from './AssistantEditModal.vue'
+} from '@/api/game/aiAssistant'
+import AssistantEditModal from './components/AssistantEditModal.vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
 defineOptions({
-  name: 'AssistantList'
+  name: 'AiAssistant'
 })
 
 const modalRef = useTemplateRef('modal')
@@ -119,9 +116,6 @@ const handleDelete = async (row: AssistantRecord) => {
   }
 }
 
-defineExpose({
-  onSearch
-})
 </script>
 
 <template>
@@ -141,7 +135,7 @@ defineExpose({
 
     <el-card class="mt-2">
       <PureTableBar
-        :title="t('aiAssistant.tabs.assistant')"
+        :title="t('menus.aiAssistant')"
         :columns="getTableColumns()"
         @refresh="fetchData"
       >

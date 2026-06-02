@@ -11,9 +11,9 @@ import {
   WIN_TYPE_KEYS,
   type WinTypeKey
 } from '../types'
-import { computed, nextTick, reactive, ref } from 'vue'
-import { createAssistant, updateAssistant } from '@/api/aiAssistant'
 import type { FormRules } from 'element-plus'
+import { computed, nextTick, reactive, ref } from 'vue'
+import { createAssistant, updateAssistant } from '@/api/game/aiAssistant'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
