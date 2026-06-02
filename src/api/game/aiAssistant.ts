@@ -8,7 +8,7 @@ import type {
 } from '@/views/game/aiAssistant/types'
 import { http } from '@/utils/http'
 
-const ADMIN_BASE = 'kiti-ai/api/admin/assistant'
+const ADMIN_BASE = 'api/admin/assistant'
 
 /** 创建小助手 */
 export const createAssistant = (data: AssistantCreateReq) =>
