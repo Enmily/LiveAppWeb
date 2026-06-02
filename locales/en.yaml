@@ -343,6 +343,8 @@ menus:
   abnormal: Abnormal Page
   accountBillList: Points Flow Records
   activityConfig: Activity Config
+  aiAssistant: AI Assistant Config
+  aiAssistantManage: AI Assistant
   anchorDailySalaryList: Anchor Daily Salary List
   anchorGiftInfo: Anchor Gift Info
   anchorList: Anchor List
