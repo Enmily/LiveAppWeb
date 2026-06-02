@@ -51,7 +51,7 @@ aiAssistant:
   hint:
     requiredPlaceholders: Prompt 必含占位符（绿色已包含 / 红色缺失）：
   validate:
-    code: code 必填且需匹配 [A-Z0-9_]{2,64}
+    code: code 必填，需匹配 [A-Z0-9_]，长度 2-64 位
     nameRequired: 助手名必填
     promptRequired: Prompt 模板必填
     promptMissing: Prompt 模板缺少占位符：{list}

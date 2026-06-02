@@ -51,7 +51,7 @@ aiAssistant:
   hint:
     requiredPlaceholders: 'Required placeholders (green = present, red = missing):'
   validate:
-    code: Code must match [A-Z0-9_]{2,64}
+    code: Code must match [A-Z0-9_] and be 2 to 64 characters long
     nameRequired: Name is required
     promptRequired: Prompt template is required
     promptMissing: 'Prompt template missing placeholders: {list}'
