@@ -3,18 +3,18 @@ import {
   type AssistantRecord,
   DEFAULT_GAME_ID,
   type UserAssistantVO
-} from '../types'
+} from '../aiAssistant/types'
 import {
   getCurrentAssistant,
   listAssistantOptions,
   selectAssistant
-} from '@/api/aiAssistant'
+} from '@/api/game/aiAssistant'
 import { onMounted, ref } from 'vue'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 
 defineOptions({
-  name: 'UserBinding'
+  name: 'AiAssistantBinding'
 })
 
 const userId = ref('')

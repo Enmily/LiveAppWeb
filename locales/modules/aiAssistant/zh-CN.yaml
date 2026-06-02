@@ -1,8 +1,5 @@
 aiAssistant:
   defaultBadge: 默认
-  tabs:
-    assistant: 小助手管理
-    binding: 用户绑定
   search:
     keyword: 关键词
     keywordPlaceholder: 名称 / code 模糊搜索

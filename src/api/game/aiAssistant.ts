@@ -5,7 +5,7 @@ import type {
   AssistantUpdateReq,
   UserAssistantSelectReq,
   UserAssistantVO
-} from '@/views/aiAssistant/types'
+} from '@/views/game/aiAssistant/types'
 import { http } from '@/utils/http'
 
 const ADMIN_BASE = 'kiti-ai/api/admin/assistant'

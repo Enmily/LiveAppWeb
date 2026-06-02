@@ -1,8 +1,5 @@
 aiAssistant:
   defaultBadge: Default
-  tabs:
-    assistant: Assistant Management
-    binding: User Binding
   search:
     keyword: Keyword
     keywordPlaceholder: Search by name / code
