@@ -1,10 +1,8 @@
 import { REGIONS, regionMap } from '@/constants/common'
 import type { ProtectRankRow } from './types'
 import { optionArrayToMap } from '@kiti/utils'
-import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
-export const currentTab = ref('star')
 export function useProtection() {
   const statusOptions = [
     {
