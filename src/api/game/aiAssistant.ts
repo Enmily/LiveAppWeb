@@ -1,4 +1,5 @@
 import type {
+  AiReplyRecord,
   AssistantCreateReq,
   AssistantListParams,
   AssistantRecord,
@@ -89,4 +90,19 @@ export const getCurrentAssistant = (userId: string, gameId?: number) =>
     {
       params: gameId == null ? { userId } : { userId, gameId }
     }
+  )
+
+/**
+ * 增量拉取指定玩家的 AI 回复历史。
+ * `afterId` 为上一次拉取到的最大 id（首次传 0）；后端按 id 升序返回 (afterId, +∞) 的最早 limit 条。
+ */
+export const listAiReplies = (
+  userId: string,
+  afterId: number = 0,
+  limit: number = 50
+) =>
+  http.request<ApiBaseResponse<AiReplyRecord[]>>(
+    'get',
+    `${ADMIN_BASE}/replies`,
+    { params: { userId, afterId, limit } }
   )

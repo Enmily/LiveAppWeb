@@ -78,3 +78,12 @@ aiAssistant:
     selectTime: Selected at
     userIdRequired: Please enter user ID first
     assistantRequired: Please choose an assistant
+  replies:
+    title: AI Reply History (Redis cache, TTL 1 day)
+    refresh: Manual refresh
+    empty: No AI reply yet for this user
+    polling: Polling every second for user {userId}
+    notPolling: Enter user ID and run search to start polling
+    userIdRequired: Enter and search a user ID above first
+    diff: Net
+    footnote: Incrementally fetched by afterId every second; new items append at the bottom
