@@ -1,0 +1,83 @@
+aiAssistant:
+  defaultBadge: Default
+  tabs:
+    assistant: Assistant Management
+    binding: User Binding
+  search:
+    keyword: Keyword
+    keywordPlaceholder: Search by name / code
+    status: Status
+    language: Language
+    gameId: Game ID
+    gameIdPlaceholder: e.g. 1121
+  table:
+    code: Code
+    name: Name
+    avatar: Avatar
+    styleTags: Style Tags
+    region: Region
+    language: Language
+    supportGameIds: Supported Games
+    status: Status
+    isDefault: Default
+    sortOrder: Sort
+    updateTime: Updated At
+  field:
+    code: Code
+    name: Name
+    avatarUrl: Avatar URL
+    styleTags: Style Tags
+    intro: Self Introduction
+    promptTemplate: Prompt Template
+    effects: Reward Effects
+    supportGameIds: Supported Game IDs
+    region: Region
+    language: Language
+    isDefault: Set as Default
+    sortOrder: Sort Order
+    remark: Remark
+  placeholder:
+    code: Uppercase / digit / underscore, 2-64 chars, e.g. K_MR
+    name: e.g. Mr. K
+    avatarUrl: Image or lottie URL
+    styleTags: Pick or input custom tags
+    intro: Self introduction shown to the user
+    promptTemplate: Full prompt template; must contain every placeholder below
+    animationUrl: Animation URL
+    soundUrl: Sound URL
+    duration: Duration (ms)
+    supportGameIds: Comma separated, e.g. 1121
+    remark: Remark (max 255 chars)
+  hint:
+    requiredPlaceholders: 'Required placeholders (green = present, red = missing):'
+  validate:
+    code: Code must match [A-Z0-9_]{2,64}
+    nameRequired: Name is required
+    promptRequired: Prompt template is required
+    promptMissing: 'Prompt template missing placeholders: {list}'
+    languageRequired: Please choose a language
+  modal:
+    addTitle: Create AI Assistant
+    editTitle: Edit AI Assistant
+  actions:
+    setDefault: Set Default
+  confirm:
+    delete: Delete "{name}"? Bound users will block the deletion.
+    setDefault: Set "{name}" as the default assistant? The previous default will be cleared.
+  binding:
+    userId: User ID
+    userIdPlaceholder: Enter user ID and press Enter
+    gameId: Game ID
+    currentTitle: Current Active Assistant
+    switchTitle: Switch / Bind Assistant
+    targetAssistant: Target Assistant
+    selectPlaceholder: Select an assistant
+    bind: Bind
+    refreshOptions: Refresh options
+    noCurrent: User has no selection and no default assistant exists
+    userPicked: User picked
+    userPickedYes: User picked
+    userPickedNo: Default fallback
+    selectTime: Selected at
+    userIdRequired: Please enter user ID first
+    assistantRequired: Please choose an assistant

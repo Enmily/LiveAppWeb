@@ -344,6 +344,8 @@ menus:
   abnormal: 异常页面
   accountBillList: 积分流水记录
   activityConfig: 活动配置
+  aiAssistant: AI 小助手配置
+  aiAssistantManage: AI 小助手
   anchorDailySalaryList: 主播日薪
   anchorGiftInfo: 主播送礼详情
   anchorList: 主播列表

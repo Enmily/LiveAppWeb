@@ -1,0 +1,83 @@
+aiAssistant:
+  defaultBadge: 默认
+  tabs:
+    assistant: 小助手管理
+    binding: 用户绑定
+  search:
+    keyword: 关键词
+    keywordPlaceholder: 名称 / code 模糊搜索
+    status: 状态
+    language: 语言
+    gameId: 游戏 ID
+    gameIdPlaceholder: 例如 1121
+  table:
+    code: 标识 code
+    name: 助手名
+    avatar: 形象
+    styleTags: 风格标签
+    region: 地区
+    language: 语言
+    supportGameIds: 支持游戏
+    status: 状态
+    isDefault: 默认
+    sortOrder: 排序
+    updateTime: 更新时间
+  field:
+    code: 标识 code
+    name: 助手名
+    avatarUrl: 形象 URL
+    styleTags: 风格标签
+    intro: 自我介绍
+    promptTemplate: Prompt 模板
+    effects: 开奖特效
+    supportGameIds: 支持的游戏 ID
+    region: 地区
+    language: 语言
+    isDefault: 设为默认
+    sortOrder: 排序
+    remark: 备注
+  placeholder:
+    code: 大写字母/数字/下划线，2-64 位，例如 K_MR
+    name: 例如 K先生
+    avatarUrl: 输入图片或 lottie 资源 URL
+    styleTags: 选择或输入自定义标签
+    intro: 玩家初次接触时看到的自我介绍
+    promptTemplate: 完整的 prompt 模板，必须包含下方所有占位符
+    animationUrl: 动画 URL
+    soundUrl: 音效 URL
+    duration: 时长(ms)
+    supportGameIds: 多个用逗号分隔，例如 1121
+    remark: 备注（最多 255 字符）
+  hint:
+    requiredPlaceholders: Prompt 必含占位符（绿色已包含 / 红色缺失）：
+  validate:
+    code: code 必填且需匹配 [A-Z0-9_]{2,64}
+    nameRequired: 助手名必填
+    promptRequired: Prompt 模板必填
+    promptMissing: Prompt 模板缺少占位符：{list}
+    languageRequired: 请选择语言
+  modal:
+    addTitle: 新增 AI 小助手
+    editTitle: 编辑 AI 小助手
+  actions:
+    setDefault: 设为默认
+  confirm:
+    delete: 确定要删除「{name}」吗？已绑定该助手的玩家会拒绝删除。
+    setDefault: 确定要将「{name}」设为默认助手？原默认助手会被自动取消。
+  binding:
+    userId: 玩家 ID
+    userIdPlaceholder: 输入玩家 ID 后回车查询
+    gameId: 游戏 ID
+    currentTitle: 当前生效助手
+    switchTitle: 切换 / 绑定助手
+    targetAssistant: 目标助手
+    selectPlaceholder: 选择助手
+    bind: 绑定
+    refreshOptions: 刷新可选列表
+    noCurrent: 玩家未选择助手，且无默认助手
+    userPicked: 是否主动选择
+    userPickedYes: 玩家主动选择
+    userPickedNo: 默认助手回退
+    selectTime: 选择时间
+    userIdRequired: 请先输入玩家 ID
+    assistantRequired: 请先选择助手
