@@ -333,8 +333,8 @@ const handleSubmit = (): void => {
       }
 
       if (Number(data.giftBusType) === FULL_SITE_GIFT_BUS_TYPE) {
-        if (Number(data.giftPrice) <= FULL_SITE_GIFT_MIN_PRICE) {
-          message('全站礼物金币价格需大于675,000金币，不能保存', {
+        if (Number(data.giftPrice) < FULL_SITE_GIFT_MIN_PRICE) {
+          message('全站礼物金币价格需大于等于675,000金币，不能保存', {
             type: 'error'
           })
           return
