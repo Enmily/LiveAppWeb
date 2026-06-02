@@ -115,10 +115,22 @@ const columns: TableColumnList = [
     prop: 'region'
   },
   {
-    label: '是否在保护区内',
+    label: '保护区',
     prop: 'isInProtect',
-    formatter: (row: RankInfoItem) =>
-      row.isInProtect === IS_IN_PROTECT_ENUM.YES ? 'prime protect' : '-'
+    formatter: (row: RankInfoItem) => {
+      const list = []
+
+      if (row.isInProtect === IS_IN_PROTECT_ENUM.YES) {
+        list.push('Prime')
+      }
+      if (row.isInStarProtect === IS_IN_PROTECT_ENUM.YES) {
+        list.push('Star')
+      }
+      if (list.length === 0) {
+        return '-'
+      }
+      return list.join(',')
+    }
   }
 ]
 
