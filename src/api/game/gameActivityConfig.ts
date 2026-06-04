@@ -1,10 +1,14 @@
 import type {
+  DeleteCategoryGamePayload,
   GameConfigAddFormData,
   GameConfigEditFormData,
   GameConfigListItem,
   GameConfigMemberOperation,
   GameConfigTeamLeaderOperation,
-  IGameTree
+  IGameTree,
+  SaveCategoryGamePayload,
+  TeamPageListItem,
+  TeamPageListParams
 } from '@/views/game/gameActivityConfig/types'
 import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
@@ -109,8 +113,8 @@ export const activityMemberExportApi = (data: {
     })
 }
 
-export const teamPageListApi = (data: { teamRegion: string }) =>
-  http.request<BaseResponse<BaseListResponse<any>>>(
+export const teamPageListApi = (data: TeamPageListParams) =>
+  http.request<BaseResponse<BaseListResponse<TeamPageListItem>>>(
     'post',
     '/api/teamManage/teamPageList',
     {
@@ -124,3 +128,27 @@ export const fetchGameTree = () =>
       tree: IGameTree[]
     }>
   >('post', '/api/goldRushActivityInfo/categoryGameTree')
+
+/**
+ * 保存分类游戏（将一个游戏挂到指定分类下）
+ */
+export const saveCategoryGameApi = (data: SaveCategoryGamePayload) =>
+  http.request<BaseResponse>(
+    'post',
+    '/api/goldRushActivityInfo/saveCategoryGame',
+    {
+      data
+    }
+  )
+
+/**
+ * 移除分类下的游戏
+ */
+export const deleteCategoryGameApi = (data: DeleteCategoryGamePayload) =>
+  http.request<BaseResponse>(
+    'post',
+    '/api/goldRushActivityInfo/deleteCategoryGame',
+    {
+      data
+    }
+  )

@@ -1,87 +1,126 @@
 userList:
-  title: 用户列表
-  platform:
-    android: 安卓
-    ios: 苹果
+  bindAccount:
+    appSource: APP来源
+    bindSuccess: 绑定成功
+    cavaId: Cava ID
+    confirmBind: 确认绑定
+    confirmId: ID：
+    confirmMessage: 确认只保留这个ID供用户使用吗？
+    invalidStatus: 绑定的账号处于异常状态，不能绑定
+    kitiIdPlaceholder: 请输入KITI ID
+    kitiIdToBind: 需要绑定的KITI ID
+    notKitiId: 不能输入非kiti注册的ID
+    title: 新增绑定
+    warning: 绑定成功后不可解绑，请谨慎操作！
   buttons:
-    setVip: 设置用户 VIP
-    more: 更多...
-    detail: 详情
-    handle: 处理
+    batchSetBasicCountryCode: 批量修改国家码
+    bindAccount: 账号绑定
+    close: 关闭
     configLevel: 配置等级
+    detail: 详情
+    editEmail: 邮箱修改
     editSex: 修改性别
     editSuperior: 修改上级
-    editEmail: 邮箱修改
+    handle: 处理
+    more: 更多...
     phoneExemption: 手机号豁免
     setBasicCountryCode: 基础国家码修改
-    batchSetBasicCountryCode: 批量修改国家码
-    close: 关闭
-  placeholders:
-    min: 最小值
-    max: 最大值
+    setVip: 设置用户 VIP
   columns:
-    index: 序号
-    memberId: 会员 ID
-    userId: 用户 ID
-    nickname: 用户昵称
     avatar: 头像
-    region: 区域
-    country: 国家
     basicCountryCode: 基础国家码
     basicRegionCode: 基础区域码
+    country: 国家
+    index: 序号
+    lastLoginTime: 最后登录时间
     locationCountryCode: 定位国家码
     locationRegionCode: 定位区域码
-    lastLoginTime: 最后登录时间
-  messages:
-    downloadFailed: 文件下载失败
-    updateSuccess: 修改成功
-    updateFailed: 修改失败
-  form:
-    oldBasicCountryCode: 旧基础国家码
-    newBasicCountryCode: 新基础国家码
-    basicCountryCodePlaceholder: 请选择要调整国家码
-    basicCountryCode:
-      required: 请选择基础国家码
-    batchUserIds: 需要修改用户ID
-    batchUserIdsPlaceholder: 一行一个用户ID，支持粘贴
-    failedIds: 操作失败ID列表
-  dialog:
-    updateBasicCountryCodeTitle: 基础修改国家码
-    batchUpdateBasicCountryCodeTitle: 批量修改国家码
-
+    memberId: 会员 ID
+    nickname: 用户昵称
+    region: 区域
+    userId: 用户 ID
   common:
     none: 无
     unknown: 未知
   detail:
-    title: 详情
-    sections:
-      basic: 基础信息
-      device: 设备信息
-      binding: 账号绑定信息
-    labels:
-      nickname: 昵称
-      avatar: 头像
-      sex: 性别
-      age: 年龄
-      registerTime: 注册时间
-      region: 区域
-      operationRegion: 运营区域
-      country: 国家
-      operationCountry: 运营国家
-      svipLevel: SVIP等级
-      unionName: 公会昵称
-      status: 状态
-      pointsBalance: 账户余额（积分）
-      goldBalance: 账号余额（金币）
-    device:
-      appVersion: 当前APP版本
-      sysVersion: 手机系统版本
-      registrationId: 设备号
-      platform: 设备类型
-      ip: IP
     binding:
-      phone: 手机号
+      facebook: Facebook账号
       google: Google账号
       ios: Apple账号
-      facebook: Facebook账号
+      phone: 手机号
       vk: VK账号
+    device:
+      appVersion: 当前APP版本
+      ip: IP
+      platform: 设备类型
+      registrationId: 设备号
+      sysVersion: 手机系统版本
+    domain:
+      available: 可选域名
+      configured: 已配域名
+      fetchFailed: 获取域名配置失败
+      saveConfig: 保存配置
+      saveFailed: 保存域名配置失败
+      saveSuccess: 域名配置保存成功
+      searchPlaceholder: 搜索域名
+    labels:
+      age: 年龄
+      avatar: 头像
+      country: 国家
+      goldBalance: 账号余额（金币）
+      nickname: 昵称
+      operationCountry: 运营国家
+      operationRegion: 运营区域
+      pointsBalance: 账户余额（积分）
+      region: 区域
+      registerTime: 注册时间
+      sex: 性别
+      status: 状态
+      svipLevel: SVIP等级
+      unionName: 公会昵称
+    sections:
+      basic: 基础信息
+      binding: 账号绑定信息
+      device: 设备信息
+      domain: 域名配置
+    title: 详情
+  dialog:
+    batchUpdateBasicCountryCodeTitle: 批量修改国家码
+    updateBasicCountryCodeTitle: 基础修改国家码
+  form:
+    banNum: 禁言时长（小时）
+    banTime: 封禁到期时间
+    banTimePlaceholder: 选择日期时间
+    basicCountryCode:
+      required: 请选择基础国家码
+    basicCountryCodePlaceholder: 请选择要调整国家码
+    batchUserIds: 需要修改用户ID
+    batchUserIdsPlaceholder: 一行一个用户ID，支持粘贴
+    failedIds: 操作失败ID列表
+    handleType: 处理方式
+    newBasicCountryCode: 新基础国家码
+    oldBasicCountryCode: 旧基础国家码
+  handleType:
+    banLiveFunction: 直播功能封禁
+    classABan: A类封禁
+    classBBan: B类封禁
+    clearNickname: 用户昵称清除
+    mute: 禁言
+    muteForWeek: 禁言一周
+    mutePermanently: 永久禁言
+    restoreAccount: 注销账号恢复
+    unBan: 解封
+  messages:
+    downloadFailed: 文件下载失败
+    pleaseInputBanNum: 请输入禁言时长
+    pleaseSelectBanTime: 请选择封禁到期时间
+    pleaseSelectHandleType: 请选择处理方式
+    updateFailed: 修改失败
+    updateSuccess: 修改成功
+  placeholders:
+    max: 最大值
+    min: 最小值
+  platform:
+    android: 安卓
+    ios: 苹果
+  title: 用户列表

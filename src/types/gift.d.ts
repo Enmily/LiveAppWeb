@@ -13,7 +13,7 @@ interface FilterParams {
   useFlag: 0 | 1
   comboGift: boolean
   giftType: 0
-  giftBusType: 0 | 1 | 4
+  giftBusType: 0 | 1 | 4 | 5 | 6 | 7
   openLiveRoomType?: number[]
   pageNo?: number
   pageSize?: number
@@ -25,7 +25,12 @@ interface GiftConfigData {
   giftName: string
   giftPrice: number
   giftScore: number
-  giftBusType: 0 | 1 | 4
+  /** 0: 普通 1: 幸运 4: 专属 5: 包裹 6: 全站 7: 定制 */
+  giftBusType: 0 | 1 | 4 | 5 | 6 | 7
+  /** 红包金额 */
+  redPacketTotalGold?: number
+  /** 红包个数 */
+  redPacketNum?: number
   /** 礼物专属类型，1:用户荣誉等级 2:SVIP 等级 */
   giftExclusiveType: number
   /** 礼物专属等级，用户荣誉等级:0~120 SVIP 等级:0~5 */

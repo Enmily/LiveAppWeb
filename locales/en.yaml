@@ -47,6 +47,7 @@ buttons:
   refresh: Refresh
   refreshCache: Refresh cache
   reload: Reload
+  reset: Reset
   search: Search
   selectAll: Select All
   submit: Submit
@@ -89,6 +90,23 @@ common:
   gold: Gold
   goldBalance: Gold Balance
   google: Google
+  i18nModal:
+    buttons:
+      addCustomLanguage: Add custom item
+    labels:
+      arabic: Arabic AR
+      custom: Custom
+      english: English EN
+      russian: Russian RU
+      turkish: Turkish TR
+    placeholders:
+      enterArabic: Please enter Arabic content
+      enterEnglish: Please enter English content
+      enterLanguageCode: Please enter language code (e.g. EN)
+      enterRussian: Please enter Russian content
+      enterTranslation: Please enter translation content
+      enterTurkish: Please enter Turkish content
+    title: Multi-language Configuration
   increase: Increase
   index: Index
   longUserId: Long User ID
@@ -118,6 +136,8 @@ common:
   selectUser: Select User
   sex: Sex
   shortCountryCode: Short Country Code
+  size: Size
+  speed: Speed
   startTime: Start Time
   status: Status
   tips: Tips
@@ -180,6 +200,9 @@ game:
   list:
     confirmDeleteCountry: Are you sure you want to delete this item?
     expandCountry: '{count} item(s) are expanded,'
+gameActivityConfig:
+  formValidateFailed: Form validation failed. Please check required fields and submit again
+  timeConflict: Time conflict. Please check whether the time range is duplicated
 gift:
   luckyGiftConfig:
     addRow: Add Row
@@ -335,6 +358,7 @@ menus:
   bannerSplashScreen: Splash Screen
   beautyLicenseList: Beauty License List
   beautyList: Beauty List
+  bigRWhitelist: Big R whitelist
   configList: Config List
   contentManage: Content Manage
   currencyManage: Currency Manage
@@ -382,6 +406,7 @@ menus:
   grafanaRankListApp: Grafana Rank List (App Ranking)
   home: Home
   hostListExport: Host List Export
+  inviteBindingUnbindRecord: Invite Binding Unbind Records
   levelConfig: User Level Config
   live: Live Management
   liveBeauty: Live Beauty
@@ -405,6 +430,11 @@ menus:
   pushList: Push List
   rechargeAndCoin: Recharge & Coin
   role: Role Manage
+  svipExchangeOrder: SVip Exchange Orders
+  svipLevelConfig: SVip Level Threshold
+  svipManage: SVIP Management
+  svipPointLog: SVip Point Log
+  svipPointMall: SVip Point Mall
   system: System Manage
   systemConfig: System Config
   systemMessage: System Message
@@ -419,7 +449,6 @@ menus:
   userManage: User Management
   userOnlineStatus: User Online Status
   userViolationRecords: User Violation Records
-  vipManage: VIP Management
   wallet: Payment & Currency
   washTradingRatio: Wash Trading Ratio
   whiteBlackList: White/Black List Management
@@ -525,6 +554,7 @@ status:
   noMessage: No Message
   noNotify: No Notify
   noTodo: No Todo
+  none: none
   normal: Normal
   notify: Notify
   passed: Passed
@@ -534,6 +564,10 @@ status:
 submit:
   failed: Submit Failed
   success: Submit Success
+svipPointMall:
+  editModal:
+    buttons:
+      upload: Upload package
 system:
   log:
     actionStatus: Operation Status
@@ -622,6 +656,7 @@ tips:
   operateFailed: Operate Failed
   operateSuccess: Operate Successful
   searchFailed: Search failed
+  success: Success
   uploadImageOnly: Upload Image Only!
   withdrawFailed: withdrawFailed
   withdrawSuccess: Withdraw successful
@@ -630,6 +665,18 @@ title:
   edit: Edit
 userList:
   confirmRemoveBind: Are you sure to remove this binding?
+  detail:
+    domain:
+      speedList:
+        columns:
+          costMs: Cost (ms)
+          createTime: Created Time
+          speedType: Speed Type
+          testUrl: Test URL
+        speedTypeEnum:
+          cdn: CDN
+          ga: GA
+        title: Historical Speed Test Results
   enterOldId: Please enter old account ID
   newIdNum: New Account ID
   oldId: Old Account ID

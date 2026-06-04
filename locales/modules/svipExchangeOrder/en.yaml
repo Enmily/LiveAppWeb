@@ -1,0 +1,73 @@
+svipExchangeOrder:
+  title: SVIP Exchange Orders (Dev Fallback)
+  search:
+    orderNo: Order No.
+    userId: User ID
+    itemId: Item ID
+    dressId: Dress ID
+    issueType: Issue Type
+    status: Order Status
+    time: Create Time
+    startTime: Start time
+    endTime: End time
+    placeholders:
+      orderNo: Enter order number
+      userId: Enter user ID
+      itemId: Enter item ID
+      dressId: Enter dress ID
+  table:
+    orderNo: Order No.
+    displayCode: Code
+    userId: User ID
+    recipientUserId: Recipient
+    itemTitle: Item
+    dressId: Dress ID
+    quantity: Qty
+    unitPrice: Unit Price
+    cost: Total Cost
+    issueType: Issue Type
+    rewardTemplateCode: Template
+    status: Status
+    displayStatus: Display Status
+    fulfillmentStatus: Fulfillment
+    fulfillmentMessage: Message
+    createTime: Created
+    finishedAt: Finished
+  recipient:
+    self: Self
+  status:
+    init: Init
+    success: Success
+    fail: Failed
+    waitManual: Wait manual
+    revoked: Revoked
+  displayStatus:
+    none: None
+    pending: Pending
+    completed: Completed
+    revoked: Revoked
+    ended: Ended
+    failed: Failed
+  issueType:
+    auto: Auto
+    manual: Manual
+  fulfillment:
+    notStarted: Not started
+    success: Success
+    failed: Failed
+    compensated: Compensated
+  actions:
+    revoke: Revoke & Refund
+    retry: Retry Fulfillment
+    markFailed: Mark Failed & Refund
+  actionConfirm:
+    revoke: |-
+      Revoke automatic dress order {orderNo} and refund {points} points?
+      The system will try to deduct the related dress validity; if the remaining validity reaches zero, the related inventory record will be removed. This action is irreversible.
+    title: Confirm
+    retry: |-
+      Retry automatic fulfillment for order {orderNo}?
+      The system will call the downstream service again (relies on downstream idempotency; already-fulfilled orders will not be re-issued).
+    markFailed: |-
+      Mark order {orderNo} as failed and refund the points?
+      Only use this when downstream confirms the benefit was not issued. This action is irreversible.

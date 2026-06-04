@@ -186,6 +186,7 @@ defineExpose({
 
         <CustomButton
           preset="export"
+          :loading="exportConfirmLoading"
           @click="handleDownload"
         />
 

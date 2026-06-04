@@ -312,6 +312,7 @@ defineExpose({ open, close })
 
       <CustomButton
         preset="confirm"
+        :loading="confirmLoading"
         @click="handleOk"
       />
     </template>

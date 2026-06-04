@@ -163,7 +163,7 @@ const searchUnionList = async () => {
       message(t('vipManage.messages.getUnionListFailed'), { type: 'warning' })
     }
   } catch (error) {
-    console.error('获取工会列表失败:', error)
+    console.error(error)
     message(t('vipManage.messages.getUnionListFailed'), { type: 'error' })
   }
 }
@@ -195,8 +195,8 @@ onMounted(() => {
         <template #plus-field-country>
           <CountryCascader
             v-model="countrySelection"
-            placeholder="请选择国家"
-            :label="''"
+            :placeholder="t('validator.pleaseSelectCountry')"
+            label=""
             @change="handleCountryChange"
           />
         </template>
@@ -205,7 +205,7 @@ onMounted(() => {
 
     <el-card class="mt-2">
       <PureTableBar
-        :title="t('vipManage.title')"
+        :title="t('menus.svipManage')"
         :columns="tableColumns"
         @refresh="onTableSearch"
       >
@@ -217,6 +217,7 @@ onMounted(() => {
 
           <CustomButton
             preset="export"
+            :loading="exportConfirmLoading"
             @click="handleExport"
           />
         </template>
@@ -277,7 +278,7 @@ onMounted(() => {
                     :preview-src-list="
                       row.latestSvipUserInfo?.screenshots.filter(Boolean)
                     "
-                    :initial-index="index as number"
+                    :initial-index="+index"
                     show-progress
                     fit="contain"
                     style="max-height: 100px"
@@ -293,13 +294,13 @@ onMounted(() => {
               <el-space direction="vertical">
                 <CustomButton
                   preset="edit"
-                  @click="() => handleEdit(row)"
+                  @click="handleEdit(row)"
                 />
 
                 <CustomButton
                   scene="operation"
                   type="primary"
-                  @click="() => handleViewHistory(row)"
+                  @click="handleViewHistory(row)"
                 >
                   {{ t('vipManage.viewHistoryForm') }}
                 </CustomButton>

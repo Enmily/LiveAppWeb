@@ -1,0 +1,22 @@
+inviteBindingUnbindRecord:
+  search:
+    inviterIdNum: 邀请人短 ID
+    inviteeIdNum: 被邀请人短 ID
+    placeholder:
+      inviterIdNum: 请输入邀请人短 ID
+      inviteeIdNum: 请输入被邀请人短 ID
+  table:
+    inviter: 邀请人
+    invitee: 被邀请人
+  unbindDialog:
+    title: 解绑邀请绑定关系
+    secondConfirmTitle: 二次确认解绑
+    secondConfirmContent: 确认解绑邀请人短 ID：{inviterIdNum} 与被邀请人短 ID：{inviteeIdNum} 的邀请绑定关系吗？
+    inviterIdNum: 邀请人短 ID
+    inviteeIdNum: 被邀请人短 ID
+    placeholder:
+      inviterIdNum: 请输入邀请人短 ID
+      inviteeIdNum: 请输入被邀请人短 ID
+  message:
+    sameUser: 邀请人和被邀请人不能是同一个短 ID
+    partialSuccess: kiti-activities 已解绑成功，kiti-user 解绑失败，请查看后端日志或解绑记录

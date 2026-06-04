@@ -125,6 +125,8 @@ export interface UserListSearchParams {
 export interface NewUserListTableRow {
   /** APP版本 */
   appVersion: string | null
+  /** APP */
+  appSource: 'KITI' | 'CAVA'
   /** 头像URL */
   avatar: string
   /** 头像状态 */
@@ -199,6 +201,7 @@ export interface NewUserListTableRow {
   facebook: string
   /** vk 账号绑定 */
   vk: string
+  bindLogs: string
 }
 
 export interface NewUserListSearchParams {
@@ -215,6 +218,7 @@ export interface NewUserListSearchParams {
     mobile?: string
     notId?: string
     registerDevice?: string
+    appSource?: 'KITI' | 'CAVA'
   }
   pageNo?: number
   pageSize?: number
@@ -270,4 +274,14 @@ export interface UserDetailColumn {
   field: string
   type?: string
   computed?: boolean
+}
+
+export interface IDomainCatalog {
+  initDomain: string
+  domains: string[]
+}
+
+export interface IAddDomainToUserParams {
+  userId: string
+  domainConfigs: IDomainCatalog[]
 }

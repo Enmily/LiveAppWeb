@@ -1,0 +1,86 @@
+svipPointLog:
+  title: SVIP Point Log
+  search:
+    idNum: User ID
+    bizType: Transaction Type
+    incomeType: Income Type
+    exchangeNo: Exchange No.
+    exchangeProduct: Exchange Product
+    dressId: Dress ID
+    exchangeType: Exchange Type
+    timeRange: Time
+    displayStatus: Display Status
+    operator: Operator
+    placeholders:
+      idNum: Enter user ID
+      country: Enter country
+      exchangeNo: Enter exchange no.
+      exchangeProduct: Enter product name
+      dressId: Enter dress ID
+      operator: Enter operator username
+  table:
+    index: No.
+    idNum: User ID
+    nickname: Nickname
+    recipientIdNum: Recipient ID
+    recipientNickname: Recipient Nickname
+    mobile: Phone
+    bizType: Transaction Type
+    incomeType: Income Type
+    exchangeNo: Exchange No.
+    exchangeType: Exchange Type
+    exchangeProduct: Exchange Product
+    dressId: Dress ID
+    operator: Operator
+    unitPrice: Unit Price
+    quantity: Quantity
+    amount: Change Amount
+    balance: SVIP Point Balance
+    time: Time
+    displayStatus: Display Status
+  # 字面与后端 SvipPointLogAdminServiceImpl#getBizTypeDesc 中文描述一一对译，
+  # 保证筛选下拉与列表 bizTypeDesc 列语义对齐。
+  bizType:
+    exchange: Exchange Item
+    exchangeRefund: Exchange Refund
+    levelPromotion: SVIP Level Reward
+    levelPromotionDeduct: Level Change Clear
+    renewal: SVIP Renewal Reward
+    lostVip: Lost SVIP Clear
+    adminAdjust: Admin Adjustment
+  incomeType:
+    in: Income
+    out: Outcome
+  exchangeType:
+    dressUp: Dress-up
+    other: Other
+  displayStatus:
+    none: None
+    pending: Pending
+    completed: Completed
+    revoked: Revoked
+    ended: Ended
+    failed: Failed
+  actions:
+    complete: Complete Delivery
+    markFailed: Mark Failed & Refund
+    revoke: Revoke & Refund
+  messages:
+    exportFailed: Export failed
+  actionConfirm:
+    title: Confirm Operation
+    completeManual: |-
+      Confirm completing manual delivery for order {orderNo}?
+      Please complete the offline delivery first; this only flips the order status to "Completed".
+    markFailedManual: |-
+      Mark order {orderNo} as failed and refund {amount} points?
+      Use this when a manual order cannot be delivered offline. This action is irreversible.
+    revokeManual: |-
+      Revoke order {orderNo} and refund {amount} points?
+      This is a manual order; please reclaim the granted benefits offline. This action is irreversible.
+    revokeAutoDress: |-
+      Revoke dress exchange order {orderNo} and refund {amount} points?
+      The system will try to deduct the granted dress validity; if the remaining validity reaches zero, the related inventory record will be removed. This action is irreversible.
+    revokeAutoOther: |-
+      Revoke order {orderNo} and refund {amount} points?
+      The system will try to reverse the granted benefits (e.g., monthly home-page point reset). This action is irreversible.

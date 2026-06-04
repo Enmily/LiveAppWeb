@@ -76,13 +76,19 @@ const onReset = () => {
   filter.value = filterDefaults()
   fetchData()
 }
+const exportConfirmLoading = ref(false)
 const onExport = () => {
   const params = handleFormatParams(filter.value, pagination.value)
 
-  exportTransactionXls(params).catch(err => {
-    console.error(err)
-    message(t('tips.exportFailed'), { type: 'error' })
-  })
+  exportConfirmLoading.value = true
+  exportTransactionXls(params)
+    .catch(err => {
+      console.error(err)
+      message(t('tips.exportFailed'), { type: 'error' })
+    })
+    .finally(() => {
+      exportConfirmLoading.value = false
+    })
 }
 
 const withdrawLoading = ref(false)
@@ -131,6 +137,7 @@ const handleWithdraw = async (data: { orderId: string }) => {
           <CustomButton
             class="toolbar-button-export"
             preset="export"
+            :loading="exportConfirmLoading"
             @click="onExport"
           />
         </template>

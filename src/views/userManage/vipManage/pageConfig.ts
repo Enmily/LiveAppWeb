@@ -31,36 +31,29 @@ export enum PromotionType {
 export const getPageConfig = () => {
   const searchColumns: SearchColumns = [
     {
-      label: t('vipManage.search.idNum'),
-      prop: 'idNum',
-      valueType: 'copy',
-      fieldProps: { placeholder: t('vipManage.placeholders.idNum') }
+      label: t('common.userId'),
+      prop: 'idNum'
     },
     {
       label: t('vipManage.search.nickname'),
-      prop: 'nickname',
-      valueType: 'copy',
-      fieldProps: { placeholder: t('vipManage.placeholders.nickname') }
+      prop: 'nickname'
     },
     {
       label: t('vipManage.search.unionId'),
       prop: 'unionId',
       valueType: 'select',
-      fieldProps: { placeholder: t('vipManage.placeholders.unionId') },
       options: []
     },
     {
       label: t('vipManage.search.vipLevel'),
       prop: 'vipLevel',
       valueType: 'select',
-      fieldProps: { placeholder: t('vipManage.placeholders.vipLevel') },
       options: SVP_LEVEL_OPTIONS
     },
     {
       label: t('vipManage.search.promotionType'),
       prop: 'promotionType',
       valueType: 'select',
-      fieldProps: { placeholder: t('vipManage.placeholders.promotionType') },
       options: [
         { value: PromotionType.ALL, label: 'all' },
         { value: PromotionType.AUTO, label: t('vipManage.promotionType.auto') },
@@ -71,7 +64,7 @@ export const getPageConfig = () => {
       ]
     },
     {
-      label: t('vipManage.search.country'),
+      label: t('common.country'),
       prop: 'country'
     },
     // {
@@ -113,7 +106,7 @@ export const getPageConfig = () => {
       ]
     },
     {
-      label: t('vipManage.search.whatsapp'),
+      label: 'WhatsApp',
       prop: 'whatsapp'
     }
   ]
@@ -126,37 +119,38 @@ export const getPageConfig = () => {
       width: 100
     },
     {
-      label: t('vipManage.table.userId'),
+      label: t('common.userId'),
       prop: 'idNum',
       fixed: 'left'
     },
     {
-      label: t('vipManage.table.whatsapp'),
+      label: 'WhatsApp',
       prop: 'latestSvipUserInfo.whatsapp',
       formatter: row => row.latestSvipUserInfo?.whatsapp || '-',
       width: 120
     },
-    { label: t('vipManage.table.nickname'), prop: 'nickname' },
+    { label: t('common.userNickname'), prop: 'nickname', width: 110 },
     {
-      label: t('vipManage.userTable.sex'),
+      label: t('common.sex'),
       prop: 'sex',
-      formatter: row => {
-        if (row.sex === Sex.FEMALE) {
-          return t('vipManage.userTable.female')
-        }
-        if (row.sex === Sex.MALE) {
-          return t('vipManage.userTable.male')
-        }
-        return ''
-      }
+      formatter: row =>
+        ({
+          [Sex.FEMALE]: t('common.female'),
+          [Sex.MALE]: t('common.male')
+        })[row.sex] || '-'
     },
-    { label: t('vipManage.table.country'), prop: 'shortCountryCode' },
-    { label: t('vipManage.table.unionName'), prop: 'unionName' },
+    { label: t('common.country'), prop: 'shortCountryCode' },
+    {
+      label: t('vipManage.table.unionName'),
+      prop: 'unionName',
+      formatter: row => row.unionName || '-'
+    },
     {
       label: t('vipManage.table.vipLevel'),
       prop: 'vipLevel',
       formatter: row =>
-        SVP_LEVEL_OPTIONS.find(item => item.value === row.vipLevel)?.label
+        SVP_LEVEL_OPTIONS.find(item => item.value === row.vipLevel)?.label ||
+        '-'
     },
     {
       label: t('vipManage.table.svipPointBalance'),
@@ -189,7 +183,7 @@ export const getPageConfig = () => {
         if (row.promotionType === PromotionType.MANUAL) {
           return t('vipManage.promotionType.manual')
         }
-        return ''
+        return '-'
       }
     },
     {
@@ -220,7 +214,11 @@ export const getPageConfig = () => {
           ? 'sysmain'
           : row.updateBy
     },
-    { label: t('vipManage.table.remake'), prop: 'remake' },
+    {
+      label: t('vipManage.table.remake'),
+      prop: 'remake',
+      formatter: row => row.remake || '-'
+    },
     {
       label: t('vipManage.table.info'),
       prop: 'latestSvipUserInfo.externalIdentity',
@@ -237,7 +235,7 @@ export const getPageConfig = () => {
       label: t('vipManage.table.operation'),
       fixed: 'right',
       slot: 'operation',
-      minWidth: 200
+      minWidth: 150
     }
   ]
 

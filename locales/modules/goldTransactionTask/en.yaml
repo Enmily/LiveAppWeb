@@ -1,149 +1,142 @@
 goldTransactionTask:
-  issueType: Issue Type
-  personalIssue: Personal Issue
-  teamIssue: Team Issue
-  teamVault: Team Vault
-  timeZone: Time Zone
-  utc8SendTime: UTC+8 Send Time
-  officialWithdraw: Official Withdraw
-  singleIssue: Single Issue
-  templateDownload: Template Download
-  mine: My
-  cancelAll: Cancel All
-  taskId: Task ID
-  userId: User/Coins/Team ID
-  currencyType: Currency Type
-  operationType: Operation Type
-  operationReason: Operation Reason
-  timeRange: Time Range
-  operator: Operator
-  serialNumber: Serial Number
-  objectId: Object ID
-  operationTitle: Operation Title
-  amount: Amount
-  beforeAmount: Before Amount
+  activity: Activity
+  activityReward: Event Reward
   afterAmount: After Amount
-  time: Time
-  countryCode: Country Code
-  successData: Success Data
-  failData: Failed Data
-  noUploadResult: No Upload Result
-  batchAddResult: Result Preview (Requires Confirmation)
-  approveName: Approver Name
-  batchAdd: Batch Issue
-  reset: Reset
-  goldTemplate: Gold Template
-  integralTemplate: Integral Template
-  coinTemplate: Coin Template
-  gameCoinTemplate: Game Coin Template
-  availableBalance: Available Balance
-  frozenBalance: Frozen Balance
-  totalBalance: Total Balance
-  payType: Buy Channel
-  submitterName: Submitter Name
-  regionCode: Region Code
-  goldTransactionRecord: Currency Issue Record
-  pleaseSelectCurrencyTypeBeforeUpload: Please select currency type before uploading file
   afterTotalBalance: After Total Balance
-  prompt: Prompt
-  selectObjectId: Select Object
-  customPayType: Custom Channel
-  customOperationReason: Custom Operation Reason
-  balance: Balance
-  maxDeductibleAmount: Max Deductible Amount
-  validPeriod: Valid Period
-  permanent: Permanent
-  temporary: Temporary
-  day: Day
-  isPopup: Is Popup
-  yesTips: User will receive a popup reminder the next time they enter the app
-  timedIssue: Timed Issue
-  frozenBalanceExpireTime: Frozen Balance Expire Time
+  agentCommissionRecharge: Agent Commission Recharge
+  agentCommissionRechargeDeduction: Agent Commission Recharge Deduction
+  amount: Amount
+  approveName: Approver Name
+  availableBalance: Available Balance
   availableBalanceExpireTime: Available Balance Expire Time
   availableBalanceValidPeriod: Available Balance Valid Period
-  frozenBalanceValidPeriod: Frozen Balance Valid Period
-  unLockGameCoinShowPopup: Unlock Game Coin Show Popup
-  lockGameCoinShowPopup: Lock Game Coin Show Popup
-  fixedTime: Fixed Time
-
-  issueBtn: Issue
-  cancelWithdrawBtn: Cancel Issue
-  withdrawBtn: Withdraw
-  submitApprovalBtn: Submit Approval
-  withdrawAllBtn: Withdraw All
-
-  # Status
-  pending: Pending
-  cancel: Cancelled
-  issue: Issued
-  pendingApproval: Pending Approval
-  reject: Rejected
-  withdraw: Withdrawn
-  fail: Issuance Failed
-
-  # Operation Reasons
-  activityReward: Event Reward
-  userCompensation: User Compensation
-  officialRecharge: Official Top-up
-  balanceModification: Balance Adjustment
-  test: Test
-  custom: Custom
-  badReturnAdd: Fraud Refund Recovery
-  misIssueDeduction: Mistaken Issuance Deduction
-  officialRefund: Official Refund
-  testDeduction: Test Deduction
-  salary: Salary
-  coinWithdrawal: Reseller Withdrawal
-  consultationFee: Consultation Fee
-  coinWithdrawalDeduction: Reseller Withdrawal Deduction
-  officialIssue: Official Distribution
   backgroundDeduction: Backend Deduction
-  userIncentive: User Incentive
-  gameActivityReward: Game Activity Reward
-  gameActivityDeduction: Game Activity Deduction
-
-  # Buy Channels
-  userRecharge: User Recharge
-  activity: Activity
+  badReturnAdd: Fraud Refund Recovery
+  balance: Balance
+  balanceModification: Balance Adjustment
   bankAccountRecharge: Bank Account Recharge
-  agentCommissionRecharge: Agent Commission Recharge
   bankAccountRechargeDeduction: Bank Account Recharge Deduction
-  agentCommissionRechargeDeduction: Agent Commission Recharge Deduction
-
-  # Form Validation Messages
-  pleaseSelectCurrencyType: Please select currency type
-  uploadFailed: Upload failed
-  pleaseSelectObjectId: Please select object ID
-  pleaseSelectOperationType: Please select operation type
-  pleaseSelectOperationReason: Please select operation reason
-  pleaseInputPositiveInteger: Please input positive integer
-  pleaseInputOperationTitle: Please input operation title
-  pleaseInputApproveName: Please input approver name
-  thatUserDoesNotExist: That user does not exist
-  validateUserIdError: Error occurred while validating user ID
-  getUserBalanceError: Error occurred while getting user balance
-  pleaseInputUserId: Please input user/coin/team ID
-  pleaseInputOperationChannelCustom: Please input custom channel
-  pleaseInputOperationReasonCustom: Please input custom operation reason
-  pleaseInputSendTime: Please input send time
-  pleaseInputLockTime: Please input freeze time limit
-  pleaseInputUnlockTime: Please input thaw time limit
-  pleaseSelectLockGameCoinValidityType: Please select freeze balance validity period
-  pleaseSelectLockGameCoinPop: Please select freeze balance popup
-  pleaseSelectUnlockGameCoinValidityType: Please select thaw balance validity period
-  pleaseSelectUnlockGameCoinPop: Please select thaw balance popup
-  leaseInputUnlockGameCoin: Please input thaw balance
-  pleaseInputLockGameCoin: Please input freeze balance
-
-  goldTransactionRecordXlsx: Gold Issue Record
-  integralTransactionRecord: Integral Issue Record
+  batchAdd: Batch Issue
+  batchAddResult: Result Preview (Requires Confirmation)
+  beforeAmount: Before Amount
+  cancel: Cancelled
+  cancelAll: Cancel All
+  cancelWithdrawBtn: Cancel Issue
+  coinTemplate: Coin Template
   coinTransactionRecord: Coin Issue Record
+  coinWithdrawal: Reseller Withdrawal
+  coinWithdrawalDeduction: Reseller Withdrawal Deduction
+  consultationFee: Consultation Fee
+  countryCode: Country Code
+  currencyType: Currency Type
+  custom: Custom
+  customOperationReason: Custom Operation Reason
+  customPayType: Custom Channel
+  day: Day
+  fail: Issuance Failed
+  failData: Failed Data
+  fixedTime: Fixed Time
+  frozenBalance: Frozen Balance
+  frozenBalanceExpireTime: Frozen Balance Expire Time
+  frozenBalanceValidPeriod: Frozen Balance Valid Period
+  gameActivityDeduction: Game Activity Deduction
+  gameActivityReward: Game Activity Reward
+  gameCoinTemplate: Game Coin Template
   gameCoinTransactionRecord: Game Coin Issue Record
-  tips: Please refresh the page after 5 minutes to view the latest issuance status!
-  timedIssueTips: To the specified time, the 5-minute buffer period begins
-
+  getUserBalanceError: Error occurred while getting user balance
+  goldTemplate: Gold Template
+  goldTransactionRecord: Currency Issue Record
+  goldTransactionRecordXlsx: Gold Issue Record
   goldType:
-    gold: Coins
-    integral: Points
     coin: Reseller Coins
     gameCoin: Game Coin
+    gold: Coins
+    integral: Points
+    svipPoint: SVIP Points
+  importConfirmTimeoutTip: This import contains a large amount of data and is being processed in the background. Please refresh the page later to check the result.
+  integralTemplate: Integral Template
+  integralTransactionRecord: Integral Issue Record
+  isPopup: Is Popup
+  issue: Issued
+  issueBtn: Issue
+  issueType: Issue Type
+  leaseInputUnlockGameCoin: Please input thaw balance
+  lockGameCoinShowPopup: Lock Game Coin Show Popup
+  maxDeductibleAmount: Max Deductible Amount
+  mine: My
+  misIssueDeduction: Mistaken Issuance Deduction
+  noUploadResult: No Upload Result
+  objectId: Object ID
+  officialIssue: Official Distribution
+  officialRecharge: Official Top-up
+  officialRefund: Official Refund
+  officialWithdraw: Official Withdraw
+  operationReason: Operation Reason
+  operationTitle: Operation Title
+  operationType: Operation Type
+  operator: Operator
+  payType: Buy Channel
+  pending: Pending
+  pendingApproval: Pending Approval
+  permanent: Permanent
+  personalIssue: Personal Issue
+  pleaseInputApproveName: Please input approver name
+  pleaseInputLockGameCoin: Please input freeze balance
+  pleaseInputLockTime: Please input freeze time limit
+  pleaseInputOperationChannelCustom: Please input custom channel
+  pleaseInputOperationReasonCustom: Please input custom operation reason
+  pleaseInputOperationTitle: Please input operation title
+  pleaseInputPositiveInteger: Please input positive integer
+  pleaseInputSendTime: Please input send time
+  pleaseInputUnlockTime: Please input thaw time limit
+  pleaseInputUserId: Please input user/coin/team ID
+  pleaseSelectCurrencyType: Please select currency type
+  pleaseSelectCurrencyTypeBeforeUpload: Please select currency type before uploading file
+  pleaseSelectLockGameCoinPop: Please select freeze balance popup
+  pleaseSelectLockGameCoinValidityType: Please select freeze balance validity period
+  pleaseSelectObjectId: Please select object ID
+  pleaseSelectOperationReason: Please select operation reason
+  pleaseSelectOperationType: Please select operation type
+  pleaseSelectUnlockGameCoinPop: Please select thaw balance popup
+  pleaseSelectUnlockGameCoinValidityType: Please select thaw balance validity period
+  prompt: Prompt
+  regionCode: Region Code
+  reject: Rejected
+  reset: Reset
+  salary: Salary
+  selectObjectId: Select Object
+  serialNumber: Serial Number
+  singleIssue: Single Issue
+  submitApprovalBtn: Submit Approval
+  submitterName: Submitter Name
+  successData: Success Data
+  svipPointTemplate: SVIP Point Template
+  svipPointTransactionRecord: SVIP Point Issue Record
+  taskId: Task ID
+  teamIssue: Team Issue
+  teamVault: Team Vault
+  templateDownload: Template Download
+  temporary: Temporary
+  test: Test
+  testDeduction: Test Deduction
+  thatUserDoesNotExist: That user does not exist
+  time: Time
+  timeRange: Time Range
+  timeZone: Time Zone
+  timedIssue: Timed Issue
+  timedIssueTips: To the specified time, the 5-minute buffer period begins
+  tips: Please refresh the page after 5 minutes to view the latest issuance status!
+  totalBalance: Total Balance
+  unLockGameCoinShowPopup: Unlock Game Coin Show Popup
+  uploadFailed: Upload failed
+  userCompensation: User Compensation
+  userId: User/Coins/Team ID
+  userIncentive: User Incentive
+  userRecharge: User Recharge
+  utc8SendTime: UTC+8 Send Time
+  validPeriod: Valid Period
+  validateUserIdError: Error occurred while validating user ID
+  withdraw: Withdrawn
+  withdrawAllBtn: Withdraw All
+  withdrawBtn: Withdraw
+  yesTips: User will receive a popup reminder the next time they enter the app

@@ -1,0 +1,29 @@
+bigRWhitelist:
+  listTitle: 大R充值发游戏币福利白名单
+  addTitle: 新增白名单
+  idNum: 用户 ID
+  idNumPlaceholder: 请输入用户 ID
+  idNumRequired: 请输入用户 ID
+  idNumFormat: 请输入正整数用户 ID
+  status:
+    ACTIVE: 有效
+    CONSUMED: 已使用
+    REMOVED: 已移除
+  source:
+    MANUAL: 手动添加
+  table:
+    id: 记录 ID
+    userId: 用户 长ID
+    idNum: 用户 ID
+    status: 状态
+    source: 来源
+    rewardAmount: 自定义奖励金额
+    rewardExpireDays: 有效天数
+    lastPopupTime: 最近弹窗时间
+    consumedTime: 权益使用时间
+    consumedOrderId: 消耗订单号
+    remark: 备注
+    createUser: 创建人
+    createTime: 创建时间
+    updateUser: 更新人
+    updateTime: 更新时间

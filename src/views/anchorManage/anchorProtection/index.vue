@@ -71,11 +71,17 @@ const handleDelete = async (id: string) => {
   }
   fetchData()
 }
+const exportConfirmLoading = ref(false)
 const handleExport = () => {
-  exportProtectRank(searchParams.value).catch(err => {
-    console.error(err)
-    message(t('tips.exportFailed'), { type: 'error' })
-  })
+  exportConfirmLoading.value = true
+  exportProtectRank(searchParams.value)
+    .catch(err => {
+      console.error(err)
+      message(t('tips.exportFailed'), { type: 'error' })
+    })
+    .finally(() => {
+      exportConfirmLoading.value = false
+    })
 }
 </script>
 
@@ -108,6 +114,7 @@ const handleExport = () => {
 
           <CustomButton
             preset="export"
+            :loading="exportConfirmLoading"
             @click="handleExport"
           />
         </template>

@@ -350,9 +350,9 @@ const validateChannelDuplicates = () => {
 }
 
 // 保存
+const confirmLoading = ref(false)
 const handleSave = async () => {
   try {
-    // 验证国家选择
     if (formData.value.countryList.length === 0) {
       message(
         t('payChannelManage.sorting.channelSortingModal.countryRequired'),
@@ -371,14 +371,13 @@ const handleSave = async () => {
       return
     }
 
-    // 验证渠道重复
     if (!validateChannelDuplicates()) {
       return
     }
 
-    // 构建提交数据
     const submitSortList = buildSubmitSortList(formData.value.sortList)
 
+    confirmLoading.value = true
     const res = await postPayChannelSortDoSort({
       countryList: formData.value.countryList,
       sortList: submitSortList
@@ -401,6 +400,8 @@ const handleSave = async () => {
     message(t('payChannelManage.sorting.channelSortingModal.operationFailed'), {
       type: 'error'
     })
+  } finally {
+    confirmLoading.value = false
   }
 }
 
@@ -501,6 +502,7 @@ defineExpose({
 
       <CustomButton
         preset="confirm"
+        :loading="confirmLoading"
         @click="handleSave"
       />
     </template>

@@ -1,0 +1,35 @@
+---
+description: Enforce ESLint sort-imports rule when writing import statements
+alwaysApply: true
+---
+
+# Import Sorting Rules
+
+Follow the project's `sort-imports` ESLint rule strictly. The sorting order for import statements is based on **member syntax**, from top to bottom:
+
+1. `none` — side-effect imports (`import 'xxx'`)
+2. `all` — namespace imports (`import * as xxx from 'xxx'`)
+3. `multiple` — named imports (`import { a, b } from 'xxx'`)
+4. `single` — default imports (`import xxx from 'xxx'`)
+
+## Within the same member syntax group
+
+- Sort by module path **alphabetically**, case-sensitive (uppercase before lowercase).
+- Named members inside `{ }` must also be sorted alphabetically: `import { a, b, c }` not `import { c, a, b }`.
+- `import type` statements follow the same rules; `type` keyword does not affect sort order — treat them as the same syntax category.
+
+## Separated groups
+
+- `allowSeparatedGroups: true` — a blank line between import groups resets the sort order, so each group is sorted independently.
+- Use blank lines to visually separate import groups (e.g. third-party vs local), but within each group the order must be strictly sorted.
+
+## Example
+
+```ts
+import type { SpeedTableRow, TableColumn } from './types'
+import { computed, onMounted, ref } from 'vue'
+import axios from 'axios'
+
+import { TEST_DOMAIN_LIST } from '@/api/speed'
+import { formatDateTime } from '../utils/datetime'
+```

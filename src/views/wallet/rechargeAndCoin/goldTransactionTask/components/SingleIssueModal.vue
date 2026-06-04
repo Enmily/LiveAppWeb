@@ -9,6 +9,7 @@ import {
   getPayTypeOperation
 } from '../pageConfig'
 import { computed, onMounted, ref, watch } from 'vue'
+import { filterEmptyParams, formatNumberWithCommas } from '@kiti/utils'
 import {
   getApproverOptionsApi,
   getUserBalance,
@@ -17,7 +18,6 @@ import {
 } from '@/api/wallet/goldTransactionTask'
 import { ElMessageBox } from 'element-plus'
 import dayjs from 'dayjs'
-import { filterEmptyParams } from '@kiti/utils'
 import { hasAuth } from '@/router/utils'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -147,8 +147,8 @@ const formRules: ElFormRules = {
   ]
 }
 
-const props = defineProps<{
-  handlePageList: () => void
+const emit = defineEmits<{
+  refresh: []
 }>()
 
 // 验证对象ID的函数
@@ -436,6 +436,7 @@ const handleConfirm = async () => {
 
     if (
       formModel.value.currencyType === 1 ||
+      formModel.value.currencyType === 5 ||
       formModel.value.operationType === 3
     ) {
       delete submitData.delayedChangeAmount
@@ -511,8 +512,10 @@ const handleConfirm = async () => {
 
     if (res.resultCode === 1) {
       if (res.result?.currencyType === 1 && res.result?.operationType === 2) {
+        const afterAmount = formatNumberWithCommas(res.result?.afterAmount ?? 0)
+
         message(
-          `${res.result?.targetUserIdNum}的金币余额已被扣为${res.result?.afterAmount}`,
+          `${res.result?.targetUserIdNum}的金币余额已被扣为${afterAmount}`,
           {
             type: 'warning',
             duration: 5000
@@ -522,7 +525,7 @@ const handleConfirm = async () => {
         message(res.message, { type: 'success' })
       }
       handleCancel()
-      props.handlePageList()
+      emit('refresh')
     } else if (res.resultCode === 500 && res.subCode === 0) {
       handleCurrencyTypeChange()
     } else {
@@ -573,6 +576,22 @@ const handleOk = async () => {
           // 关闭弹窗
           handleCancel()
         })
+      return
+    }
+    handleConfirm()
+  } else if (
+    formModel.value.currencyType === 5 &&
+    formModel.value.operationType === 2 &&
+    userBalance.value &&
+    (userBalance.value.svipPoints !== null ||
+      userBalance.value.svipPoint !== null)
+  ) {
+    const svipPoints =
+      userBalance.value.svipPoints ?? userBalance.value.svipPoint ?? 0
+    const balance = svipPoints - formModel.value.amount
+
+    if (balance < 0) {
+      message('Svip积分不支持扣为负数', { type: 'warning' })
       return
     }
     handleConfirm()
@@ -710,16 +729,23 @@ defineExpose({ open })
       </el-form-item>
 
       <el-form-item
-        v-if="formModel.currencyType === 1"
+        v-if="formModel.currencyType === 1 || formModel.currencyType === 5"
         :label="t('goldTransactionTask.amount')"
         prop="amount"
       >
         <div class="flex items-center">
-          <el-input-number
+          <NumberInputWithCommas
             v-model="formModel.amount"
-            controls-position="right"
             :disabled="!formModel.operationType"
             :placeholder="t('common.pleaseInput')"
+            :min="0"
+            :max="
+              formModel.operationType === 2 &&
+              formModel.currencyType === 5 &&
+              userBalance
+                ? (userBalance.svipPoints ?? userBalance.svipPoint ?? 0)
+                : undefined
+            "
           />
         </div>
 
@@ -727,7 +753,19 @@ defineExpose({ open })
           v-if="formModel.operationType === 2"
           class="ml-2 text-gray-500"
         >
-          {{ t('goldTransactionTask.balance') }}：{{ userBalance?.gold || 0 }}
+          <template v-if="formModel.currencyType === 5">
+            {{ t('goldTransactionTask.maxDeductibleAmount') }}：{{
+              formatNumberWithCommas(
+                userBalance?.svipPoints ?? userBalance?.svipPoint ?? 0
+              )
+            }}
+          </template>
+
+          <template v-else>
+            {{ t('goldTransactionTask.balance') }}：{{
+              formatNumberWithCommas(userBalance?.gold || 0)
+            }}
+          </template>
         </span>
       </el-form-item>
 
@@ -741,11 +779,10 @@ defineExpose({ open })
             {{ t('goldTransactionTask.availableBalance') }}
           </span>
 
-          <el-input-number
+          <NumberInputWithCommas
             v-model="formModel.withdrawableChangeAmount"
-            :min="0"
-            controls-position="right"
             :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
+            :min="0"
             :max="
               formModel.operationType === 2 &&
               userBalance &&
@@ -760,7 +797,7 @@ defineExpose({ open })
             class="ml-2 text-gray-500"
           >
             {{ t('goldTransactionTask.maxDeductibleAmount') }}：
-            {{ userBalance?.withdrawablePoints || 0 }}
+            {{ formatNumberWithCommas(userBalance?.withdrawablePoints || 0) }}
           </span>
         </el-row>
 
@@ -772,10 +809,9 @@ defineExpose({ open })
         >
           <span class="mr-2">{{ t('goldTransactionTask.frozenBalance') }}</span>
 
-          <el-input-number
+          <NumberInputWithCommas
             v-model="formModel.delayedChangeAmount"
             :min="0"
-            controls-position="right"
             :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
             :max="
               formModel.operationType === 2 &&
@@ -791,7 +827,7 @@ defineExpose({ open })
             class="ml-2 text-gray-500"
           >
             {{ t('goldTransactionTask.maxDeductibleAmount') }}：
-            {{ userBalance?.delayedPoints || 0 }}
+            {{ formatNumberWithCommas(userBalance?.delayedPoints || 0) }}
           </span>
         </el-row>
       </el-form-item>
@@ -802,9 +838,8 @@ defineExpose({ open })
         prop="amount"
       >
         <div class="flex items-center">
-          <el-input-number
+          <NumberInputWithCommas
             v-model="formModel.amount"
-            controls-position="right"
             :disabled="!formModel.operationType"
             :placeholder="t('common.pleaseInput')"
             :max="
@@ -821,7 +856,7 @@ defineExpose({ open })
             class="ml-2 text-gray-500"
           >
             {{ t('goldTransactionTask.maxDeductibleAmount') }}：
-            {{ userBalance?.merchantGold || 0 }}
+            {{ formatNumberWithCommas(userBalance?.merchantGold || 0) }}
           </span>
         </div>
       </el-form-item>
@@ -837,10 +872,9 @@ defineExpose({ open })
           </span>
 
           <el-form-item prop="unLockGameCoin">
-            <el-input-number
+            <NumberInputWithCommas
               v-model="formModel.unLockGameCoin"
               :min="0"
-              controls-position="right"
               :disabled="!formModel.operationType"
               :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
               :max="userBalance?.gameCoin ? userBalance.gameCoin : undefined"
@@ -849,7 +883,7 @@ defineExpose({ open })
 
           <span class="ml-2 text-gray-500">
             {{ t('goldTransactionTask.maxDeductibleAmount') }}：
-            {{ userBalance?.gameCoin }}
+            {{ formatNumberWithCommas(userBalance?.gameCoin || 0) }}
           </span>
         </el-row>
 
@@ -857,10 +891,9 @@ defineExpose({ open })
           <span class="mr-2">{{ t('goldTransactionTask.frozenBalance') }}</span>
 
           <el-form-item prop="lockGameCoin">
-            <el-input-number
+            <NumberInputWithCommas
               v-model="formModel.lockGameCoin"
               :min="0"
-              controls-position="right"
               :disabled="!formModel.operationType"
               :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
               :max="userBalance?.lockCoin ? userBalance?.lockCoin : undefined"
@@ -869,7 +902,7 @@ defineExpose({ open })
 
           <span class="ml-2 text-gray-500">
             {{ t('goldTransactionTask.maxDeductibleAmount') }}：
-            {{ userBalance?.lockCoin }}
+            {{ formatNumberWithCommas(userBalance?.lockCoin || 0) }}
           </span>
         </el-row>
       </el-form-item>
@@ -885,10 +918,9 @@ defineExpose({ open })
           </span>
 
           <el-form-item prop="unLockGameCoin">
-            <el-input-number
+            <NumberInputWithCommas
               v-model="formModel.unLockGameCoin"
               :min="0"
-              controls-position="right"
               :disabled="!formModel.operationType"
               :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
             />
@@ -965,10 +997,9 @@ defineExpose({ open })
           <span class="mr-2">{{ t('goldTransactionTask.frozenBalance') }}</span>
 
           <el-form-item prop="lockGameCoin">
-            <el-input-number
+            <NumberInputWithCommas
               v-model="formModel.lockGameCoin"
               :min="0"
-              controls-position="right"
               :disabled="!formModel.operationType"
               :placeholder="t('goldTransactionTask.pleaseInputPositiveInteger')"
             />

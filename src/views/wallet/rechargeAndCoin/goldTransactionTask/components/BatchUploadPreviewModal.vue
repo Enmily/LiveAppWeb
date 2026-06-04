@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getDefaultGoldTypeOptions, getGoldOperationType } from '../pageConfig'
+import { ElMessageBox } from 'element-plus'
 import GameCoinValidityInfo from './GameCoinValidityInfo.vue'
 import dayjs from 'dayjs'
 import { importConfirmApi } from '@/api/wallet/goldTransactionTask'
@@ -10,13 +11,40 @@ import { t } from '@/plugins/i18n'
 
 const props = defineProps<{
   currencyType: number | undefined
-  fetchData: () => void
-  closeUpload: () => void
+}>()
+
+const emit = defineEmits<{
+  'confirm-success': []
 }>()
 
 const visible = ref(false)
 const uploadResult = ref<any>(null)
 const importConfirmLoading = ref(false)
+
+const isTimeoutError = (error: any) =>
+  error?.code === 'ECONNABORTED' ||
+  error?.message?.includes('timeout') ||
+  error?.message?.includes('超时')
+
+const handleConfirmSuccess = () => {
+  handleClose()
+  emit('confirm-success')
+}
+
+const handleTimeoutConfirm = async () => {
+  await ElMessageBox.alert(
+    t('goldTransactionTask.importConfirmTimeoutTip'),
+    t('goldTransactionTask.prompt'),
+    {
+      type: 'warning',
+      confirmButtonText: t('buttons.confirm'),
+      closeOnClickModal: false,
+      closeOnPressEscape: false,
+      showClose: false
+    }
+  )
+  handleConfirmSuccess()
+}
 
 const open = (resultData?: any) => {
   visible.value = true
@@ -63,14 +91,16 @@ const handleConfirm = async () => {
 
     if (response.resultCode === 1) {
       message(t('tips.operateSuccess'), { type: 'success' })
-      handleClose()
-      props.closeUpload()
-      props.fetchData()
+      handleConfirmSuccess()
     } else {
       message(response.message || t('tips.operateFailed'), { type: 'error' })
     }
   } catch (error) {
     console.error(error)
+    if (isTimeoutError(error)) {
+      await handleTimeoutConfirm()
+      return
+    }
     message(t('tips.operateFailed'), { type: 'error' })
   } finally {
     importConfirmLoading.value = false

@@ -69,6 +69,7 @@ const handleCreate = () => {
   addRef.value.open()
 }
 
+const exportConfirmLoading = ref(false)
 const handleExport = () => {
   const params = {
     ...searchParams.value,
@@ -77,10 +78,15 @@ const handleExport = () => {
     endTime: searchParams.value?.endTime?.[1]
   }
 
-  exportGoldMerchantList(filterEmptyParams(params)).catch(err => {
-    console.error(err)
-    message(t('tips.exportFailed'), { type: 'error' })
-  })
+  exportConfirmLoading.value = true
+  exportGoldMerchantList(filterEmptyParams(params))
+    .catch(err => {
+      console.error(err)
+      message(t('tips.exportFailed'), { type: 'error' })
+    })
+    .finally(() => {
+      exportConfirmLoading.value = false
+    })
 }
 
 const handleEdit = (row: GoldMerchantListItem) => {
@@ -177,6 +183,7 @@ onMounted(() => {
 
           <CustomButton
             preset="export"
+            :loading="exportConfirmLoading"
             @click="handleExport"
           />
         </template>

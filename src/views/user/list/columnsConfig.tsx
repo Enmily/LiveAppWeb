@@ -1,3 +1,5 @@
+import { ElTag } from 'element-plus'
+import type { NewUserListTableRow } from '@/views/user/list/types'
 import { t } from '@/plugins/i18n'
 
 export const getSearchColumns = (): SearchColumns => [
@@ -24,6 +26,15 @@ export const getSearchColumns = (): SearchColumns => [
   {
     label: t('common.registerDevice'),
     prop: 'req.registerDevice'
+  },
+  {
+    label: t('userList.bindAccount.appSource'),
+    prop: 'req.appSource',
+    valueType: 'select',
+    options: [
+      { label: 'CAVA', value: 'CAVA' },
+      { label: 'KITI', value: 'KITI' }
+    ]
   }
 ]
 
@@ -36,25 +47,24 @@ export const getTableColumns = (): TableColumnList => [
   },
   {
     type: 'index',
-    label: t('userList.columns.index'),
+    label: '#',
     width: 60,
-    align: 'center',
-    fixed: 'left'
+    align: 'center'
   },
   {
     label: t('common.userId'),
     prop: 'idNum',
-    fixed: 'left'
+    width: 110
   },
   {
     label: t('common.longUserId'),
     prop: 'id',
-    minWidth: 160
+    width: 175
   },
   {
     label: t('userList.columns.nickname'),
     prop: 'nickname',
-    width: 90
+    minWidth: 150
   },
   // {
   //   label: '性别',
@@ -66,7 +76,7 @@ export const getTableColumns = (): TableColumnList => [
     label: t('userList.columns.avatar'),
     prop: 'avatar',
     slot: 'avatar',
-    width: 70
+    width: 80
   },
   // {
   //   label: t('userList.columns.region'),
@@ -77,21 +87,47 @@ export const getTableColumns = (): TableColumnList => [
   //   prop: 'countryCode'
   // },
   {
-    label: t('userList.columns.locationCountryCode'),
-    prop: 'locationCountryCode'
+    label: `${t('common.country')}/${t('common.region')}`,
+    prop: 'countryCode',
+    width: 200,
+    formatter: (row: NewUserListTableRow) => {
+      const list = [
+        `${t('userList.columns.locationCountryCode')}: ${row.locationCountryCode || '-'}`,
+        `${t('userList.columns.locationRegionCode')}: ${row.locationRegionCode || '-'}`,
+        `${t('userList.columns.basicCountryCode')}: ${row.basicCountryCode || '-'}`,
+        `${t('userList.columns.basicRegionCode')}: ${row.basicRegionCode || '-'}`
+      ]
+
+      return (
+        <div>
+          {list.map(item => (
+            <ElTag
+              type="primary"
+              size="small"
+            >
+              {item}
+            </ElTag>
+          ))}
+        </div>
+      )
+    }
   },
-  {
-    label: t('userList.columns.locationRegionCode'),
-    prop: 'locationRegionCode'
-  },
-  {
-    label: t('userList.columns.basicCountryCode'),
-    prop: 'basicCountryCode'
-  },
-  {
-    label: t('userList.columns.basicRegionCode'),
-    prop: 'basicRegionCode'
-  },
+  // {
+  //   label: t('userList.columns.locationCountryCode'),
+  //   prop: 'locationCountryCode'
+  // },
+  // {
+  //   label: t('userList.columns.locationRegionCode'),
+  //   prop: 'locationRegionCode'
+  // },
+  // {
+  //   label: t('userList.columns.basicCountryCode'),
+  //   prop: 'basicCountryCode'
+  // },
+  // {
+  //   label: t('userList.columns.basicRegionCode'),
+  //   prop: 'basicRegionCode'
+  // },
   // {
   //   label: 'VIP 等级',
   //   prop: 'roomVipName',
@@ -112,11 +148,12 @@ export const getTableColumns = (): TableColumnList => [
   {
     label: t('userList.columns.lastLoginTime'),
     prop: 'lastLoginTime',
-    width: 160
+    minWidth: 160
   },
   {
     label: t('common.status'),
     prop: 'status',
+    width: 130,
     formatter: (row, column, cellValue) => {
       const statusMap: Record<number, string> = {
         0: t('status.normal'),
@@ -129,7 +166,7 @@ export const getTableColumns = (): TableColumnList => [
   },
   {
     label: t('common.operate'),
-    width: 160,
+    minWidth: 200,
     fixed: 'right',
     slot: 'operation'
   }

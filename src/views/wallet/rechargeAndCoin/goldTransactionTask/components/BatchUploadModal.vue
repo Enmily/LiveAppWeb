@@ -11,8 +11,8 @@ import BatchUploadPreviewModal from './BatchUploadPreviewModal.vue'
 import { getDefaultGoldTypeOptions, getIdTypeOptions } from '../pageConfig'
 import { CurrencyType } from '../types'
 
-const props = defineProps<{
-  fetchData: () => void
+const emit = defineEmits<{
+  refresh: []
 }>()
 
 const userStore = useUserStoreHook()
@@ -67,7 +67,9 @@ const selectOption = computed(() => {
   if (idType === 2) {
     options = options.filter(
       o =>
-        o.value !== CurrencyType.POINT && o.value !== CurrencyType.MERCHANT_GOLD
+        o.value !== CurrencyType.POINT &&
+        o.value !== CurrencyType.MERCHANT_GOLD &&
+        o.value !== CurrencyType.SVIP_POINT
     )
   }
 
@@ -120,6 +122,11 @@ const handleClose = () => {
   handleReset()
   visible.value = false
   uploadResult.value = null
+}
+
+const handleConfirmSuccess = () => {
+  handleClose()
+  emit('refresh')
 }
 
 defineExpose({
@@ -223,8 +230,7 @@ defineExpose({
     <BatchUploadPreviewModal
       ref="batchUploadPreviewModalRef"
       :currencyType="formModel.currencyType"
-      :fetchData="props.fetchData"
-      :closeUpload="handleClose"
+      @confirm-success="handleConfirmSuccess"
     />
   </el-dialog>
 </template>
