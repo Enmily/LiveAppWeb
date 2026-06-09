@@ -682,9 +682,11 @@ userList:
   enterOldId: 请输入旧账号ID
   newAccountEmail: 新账号邮箱
   newAccountOpenId: 新账号 OpenID
+  newAccountPhone: 新账号手机号
   newIdNum: 新账号ID
   oldAccountEmail: 旧账号邮箱
   oldAccountOpenId: 旧账号 OpenID
+  oldAccountPhone: 旧账号手机号
   oldId: 旧账号ID
   setEmail: 换绑邮箱
   setFacebook: 换绑Facebook账号

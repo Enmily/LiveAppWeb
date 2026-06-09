@@ -128,3 +128,19 @@ export const getUserSingleBindTypeInfo = (data: {
     '/api/auth/kiti-user/bind/getUserSingleBindTypeInfo',
     { data }
   )
+
+export interface UserPhoneBindInfoResp {
+  curMobile?: string
+  targetMobile?: string
+}
+
+/** 查询当前/目标用户的手机号绑定信息 */
+export const getUserPhoneBindInfo = (data: {
+  targetIdNum: string
+  curIdNum: string
+}) =>
+  http.request<BaseResponse<UserPhoneBindInfoResp>>(
+    'post',
+    '/api/auth/kiti-user/bind/getUserPhoneBindInfo',
+    { data }
+  )
