@@ -126,6 +126,7 @@ common:
   pleaseInput: 请输入
   preview: 预览
   price: 价格
+  protectType: 保护区类型
   rechargeNum: 充值金币
   region: 地区
   regions: 区域
@@ -504,6 +505,7 @@ placeholder:
   descriptionTr: 请输入描述（土耳其语）
   dictCode: 请输入字典编号
   dictName: 请输入字典名称
+  enterAnchorId: 请输入主播ID
   enterArabic: 请输入阿拉伯语内容
   enterBusinessGroup: 请输入大业务组名称
   enterBusinessName: 请输入业务名称（业务唯一标识）
@@ -656,6 +658,7 @@ tips:
   onlySupportEffect: 仅支持 gif、jpeg、jpg、png、mp4、svga 格式文件
   operateFailed: 操作失败
   operateSuccess: 操作成功
+  pleaseSelectProtectType: 请选择保护区类型
   searchFailed: 搜索失败
   success: 成功
   uploadImageOnly: 只允许上传图片！

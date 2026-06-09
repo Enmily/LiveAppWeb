@@ -30,6 +30,7 @@ defineOptions({
 
 // 设置默认值（枚举的第一个值）
 const form = reactive<GetRankInfoReq>({
+  idNum: '',
   startDate: '',
   rankCategory: RANK_CATEGORY_ENUM.LIVE_GIFT, // 默认：直播收礼
   rankCycleType: RANK_CYCLE_TYPE_ENUM.WEEK, // 默认：周榜
@@ -114,10 +115,22 @@ const columns: TableColumnList = [
     prop: 'region'
   },
   {
-    label: '是否在保护区内',
+    label: '保护区',
     prop: 'isInProtect',
-    formatter: (row: RankInfoItem) =>
-      row.isInProtect === IS_IN_PROTECT_ENUM.YES ? 'prime protect' : '-'
+    formatter: (row: RankInfoItem) => {
+      const list = []
+
+      if (row.isInProtect === IS_IN_PROTECT_ENUM.YES) {
+        list.push('Prime')
+      }
+      if (row.isInStarProtect === IS_IN_PROTECT_ENUM.YES) {
+        list.push('Star')
+      }
+      if (list.length === 0) {
+        return '-'
+      }
+      return list.join(',')
+    }
   }
 ]
 
@@ -164,6 +177,7 @@ const onSearch = () => {
 }
 const onReset = () => {
   Object.assign(form, {
+    idNum: '',
     startDate: '',
     rankCategory: RANK_CATEGORY_ENUM.LIVE_GIFT, // 重置为默认值
     rankCycleType: RANK_CYCLE_TYPE_ENUM.WEEK, // 重置为默认值

@@ -6,6 +6,8 @@ export interface QueryProtectRankListRequest {
   region: string
   /** 保护生效状态 */
   status: number
+  /** 保护区类型 */
+  protectType?: string
   pageNo?: number
   pageSize?: number
 }
@@ -20,6 +22,8 @@ export interface ProtectRankRow {
   anchorNickname: string
   /** 区域 */
   region: string
+  /** 保护类型 */
+  protectType: string
   /** 保护生效状态 */
   status: number // active: number
   /** 保护生效周期 */
