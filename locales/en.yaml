@@ -382,6 +382,7 @@ menus:
   fourZeroFour: '404'
   fourZeroOne: '403'
   gameActivityConfig: Game Activity Config
+  perpetualRoomSummary: Perpetual Room Activity - Summary
   gameCoinRecord: Game Coin Record
   gameList: Game List
   gameManage: Game Manage
@@ -666,6 +667,7 @@ title:
   add: Add
   edit: Edit
 userList:
+  bindInfoTitle: Binding Info Preview
   confirmRemoveBind: Are you sure to remove this binding?
   detail:
     domain:
@@ -680,7 +682,11 @@ userList:
           ga: GA
         title: Historical Speed Test Results
   enterOldId: Please enter old account ID
+  newAccountEmail: New Account Email
+  newAccountOpenId: New Account OpenID
   newIdNum: New Account ID
+  oldAccountEmail: Old Account Email
+  oldAccountOpenId: Old Account OpenID
   oldId: Old Account ID
   setEmail: Set Email
   setFacebook: Set Facebook Account

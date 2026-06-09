@@ -26,9 +26,36 @@
           v-model="formData.curIdNum"
           maxlength="20"
           :placeholder="t('placeholder.newIdNum')"
+          @blur="handleCurIdNumBlur"
         />
       </el-form-item>
     </el-form>
+
+    <el-descriptions
+      v-if="
+        type !== AccountBindTypeEnum.PHONE && (bindInfo || infoLoading)
+      "
+      v-loading="infoLoading"
+      :title="t('userList.bindInfoTitle')"
+      :column="2"
+      border
+    >
+      <el-descriptions-item :label="t('userList.oldAccountEmail')">
+        {{ bindInfo?.targetEmail || '-' }}
+      </el-descriptions-item>
+
+      <el-descriptions-item :label="t('userList.oldAccountOpenId')">
+        {{ bindInfo?.targetOpenId || '-' }}
+      </el-descriptions-item>
+
+      <el-descriptions-item :label="t('userList.newAccountEmail')">
+        {{ bindInfo?.curEmail || '-' }}
+      </el-descriptions-item>
+
+      <el-descriptions-item :label="t('userList.newAccountOpenId')">
+        {{ bindInfo?.curOpenId || '-' }}
+      </el-descriptions-item>
+    </el-descriptions>
 
     <template #footer>
       <el-button @click="handleClose">
@@ -68,7 +95,12 @@ import type { FormInstance, FormRules } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 
-import { updateUserPhone, updateUserSingleBindType } from '@/api/user'
+import {
+  getUserSingleBindTypeInfo,
+  updateUserPhone,
+  updateUserSingleBindType,
+  type UserSingleBindTypeInfoResp
+} from '@/api/user'
 import { AccountBindTypeEnum } from '@/constants/common'
 import { NewUserListTableRow } from '@/views/user/list/types'
 
@@ -88,6 +120,9 @@ const formData = reactive({
   curIdNum: ''
 })
 
+const bindInfo = ref<UserSingleBindTypeInfoResp | null>(null)
+const infoLoading = ref(false)
+
 const formRules: FormRules = {
   curIdNum: [
     { required: true, message: t('validator.required'), trigger: 'blur' }
@@ -98,7 +133,38 @@ const handleClose = () => {
   visible.value = false
   formData.targetIdNum = ''
   formData.curIdNum = ''
+  bindInfo.value = null
+  infoLoading.value = false
   formRef.value?.clearValidate()
+}
+
+const handleCurIdNumBlur = async () => {
+  if (!formData.curIdNum || type.value === AccountBindTypeEnum.PHONE) {
+    bindInfo.value = null
+    return
+  }
+
+  infoLoading.value = true
+  try {
+    const res = await getUserSingleBindTypeInfo({
+      type: type.value!,
+      targetIdNum: formData.targetIdNum,
+      curIdNum: formData.curIdNum
+    })
+
+    if (!res.success) {
+      ElMessage.error(res.message || t('operation.failed'))
+      bindInfo.value = null
+      return
+    }
+    bindInfo.value = res.result
+  } catch (error: any) {
+    ElMessage.error(error.message || t('operation.failed'))
+    bindInfo.value = null
+    console.error(error)
+  } finally {
+    infoLoading.value = false
+  }
 }
 
 const handleSubmit = async () => {
