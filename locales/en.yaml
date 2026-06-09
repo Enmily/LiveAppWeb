@@ -684,9 +684,11 @@ userList:
   enterOldId: Please enter old account ID
   newAccountEmail: New Account Email
   newAccountOpenId: New Account OpenID
+  newAccountPhone: New Account Phone
   newIdNum: New Account ID
   oldAccountEmail: Old Account Email
   oldAccountOpenId: Old Account OpenID
+  oldAccountPhone: Old Account Phone
   oldId: Old Account ID
   setEmail: Set Email
   setFacebook: Set Facebook Account
