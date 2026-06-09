@@ -29,6 +29,7 @@ const FULL_SITE_GIFT_BUS_TYPE = 6
 const FACE_TOUCHING_GIFT_BUS_TYPE = 8
 const FULL_SITE_GIFT_MIN_PRICE = 675000
 const FULL_SITE_GIFT_RED_PACKET_MIN_GOLD = 1000
+const MILLISECONDS_PER_SECOND = 1000
 let isFirstOpenLuckyGiftConfigModal = true
 let isSaveLuckyGiftConfig = false
 const defaultForm = (): GiftConfigData => ({
@@ -155,7 +156,7 @@ const rules: ElFormRules = {
         }
 
         if (!value || value < 1) {
-          callback(new Error('请输入贴脸礼物播放时长'))
+          callback(new Error('请输入贴脸礼物播放时长(s)'))
           return
         }
 
@@ -238,6 +239,12 @@ const getCountryCascaderPath = (country: string): string[] => {
   return ['ME', country]
 }
 
+const millisecondsToSeconds = (value?: number): number | undefined =>
+  typeof value === 'number' ? value / MILLISECONDS_PER_SECOND : undefined
+
+const secondsToMilliseconds = (value?: number): number | undefined =>
+  typeof value === 'number' ? value * MILLISECONDS_PER_SECOND : undefined
+
 let countryResult: string[] = []
 const reset = () => {
   form.value = defaultForm()
@@ -292,6 +299,9 @@ const showEdit = (row: any) => {
       continue
     }
   }
+  form.value.faceTouchingGiftTime = millisecondsToSeconds(
+    row.faceTouchingGiftTime
+  )
 
   if (row.giftBusType === 4) {
     // 专属礼物选项
@@ -376,7 +386,9 @@ const handleSubmit = (): void => {
         redPacketTotalGold: redPacketTotalGold.value, // 红包金额
         redPacketNum: form.value.redPacketNum, // 红包个数
         faceTouchingGift: form.value.faceTouchingGift, // 贴脸礼物 ZIP 资源 URL
-        faceTouchingGiftTime: form.value.faceTouchingGiftTime // 贴脸礼物播放时长
+        faceTouchingGiftTime: secondsToMilliseconds(
+          form.value.faceTouchingGiftTime
+        ) // 贴脸礼物播放时长，后端单位 ms
       }
 
       if (Number(data.giftBusType) === FULL_SITE_GIFT_BUS_TYPE) {
@@ -687,7 +699,7 @@ defineExpose({
         <el-input-number
           v-model="form.faceTouchingGiftTime"
           style="width: 100%"
-          placeholder="请输入贴脸礼物播放时长(ms)"
+          placeholder="请输入贴脸礼物播放时长(s)"
           :min="1"
           :max="999999999999"
           :step="1"

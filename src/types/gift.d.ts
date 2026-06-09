@@ -33,7 +33,7 @@ interface GiftConfigData {
   redPacketNum?: number
   /** 贴脸礼物 ZIP 资源 URL */
   faceTouchingGift?: string
-  /** 贴脸礼物播放时长（ms） */
+  /** 贴脸礼物播放时长（s） */
   faceTouchingGiftTime?: number
   /** 礼物专属类型，1:用户荣誉等级 2:SVIP 等级 */
   giftExclusiveType: number
