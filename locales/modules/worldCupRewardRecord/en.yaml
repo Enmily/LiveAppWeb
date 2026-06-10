@@ -1,0 +1,68 @@
+worldCupRewardRecord:
+  title: World Cup Reward Records
+  manualOnly:
+    yes: Manual only
+    no: All
+  search:
+    businessId: Business ID
+    periodId: Period ID
+    countryId: Country ID
+    userId: User ID
+    rewardType: Reward Type
+    grantMode: Grant Mode
+    status: Status
+    redeemCode: Redeem Code
+    manualOnly: Manual Records
+    rankStart: Min Rank
+    rankEnd: Max Rank
+    time: Created Time
+    startTime: Start time
+    endTime: End time
+    placeholders:
+      businessId: Enter business ID
+      periodId: Enter period ID
+      countryId: Enter country ID
+      userId: Enter user ID
+      redeemCode: Enter redeem code
+      rankStart: Enter min rank
+      rankEnd: Enter max rank
+  table:
+    redeemCode: Redeem Code
+    businessId: Business ID
+    periodId: Period ID
+    countryId: Country ID
+    userId: User ID
+    rankIndex: Rank
+    rewardType: Reward Type
+    rewardRef: Reward Ref
+    amount: Game Coins
+    effectiveDays: Days
+    grantMode: Grant Mode
+    status: Status
+    retryCount: Retries
+    manualOperator: Operator
+    createdAt: Created
+    manualCompletedAt: Manual Completed
+  rewardType:
+    gameCoin: Game Coins
+    medal: Medal
+    avatarFrame: Avatar Frame
+    gift: Custom Gift
+    splash: Splash Page
+  grantMode:
+    auto: Auto
+    manual: Manual
+  status:
+    init: Pending
+    granting: Granting
+    success: Success
+    failed: Failed
+    manualPending: Pending Manual
+    manualSuccess: Manual Completed
+  actions:
+    complete: Complete
+    pending: Move Pending
+  actionConfirm:
+    title: Confirm
+    complete: Confirm the offline reward for redeem code {redeemCode} has been completed?
+    pending: Move redeem code {redeemCode} back to pending?
