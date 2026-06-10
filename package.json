@@ -69,7 +69,7 @@
     "@commitlint/types": "^19.8.0",
     "@eslint/js": "^9.25.1",
     "@faker-js/faker": "^9.7.0",
-    "@iconify/json": "^2.2.331",
+    "@iconify/json": "^2.2.354",
     "@iconify/vue": "4.2.0",
     "@intlify/unplugin-vue-i18n": "^6.0.8",
     "@tailwindcss/vite": "^4.1.4",
@@ -124,6 +124,5 @@
   "engines": {
     "node": "^18.18.0 || ^20.9.0 || >=22.0.0",
     "pnpm": ">=9"
-  },
-  "packageManager": "pnpm@11.5.0+sha512.dbfcc4f81cf48597afd4bc391ffdf12c11f1a9fb83a395bfa6b0a2d9cc2fd8ffebafdb1ccbd529632153f793904c2615b7f09fe1a345473fd1c35845172a8eb1"
+  }
 }

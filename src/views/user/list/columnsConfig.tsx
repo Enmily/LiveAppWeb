@@ -1,6 +1,26 @@
+import type {
+  AppSource,
+  BindableAppSource,
+  NewUserListTableRow
+} from '@/views/user/list/types'
 import { ElTag } from 'element-plus'
-import type { NewUserListTableRow } from '@/views/user/list/types'
 import { t } from '@/plugins/i18n'
+
+export const APP_SOURCE_OPTIONS: { label: string; value: AppSource }[] = [
+  { label: 'CAVA', value: 'CAVA' },
+  { label: 'KITI', value: 'KITI' },
+  { label: 'FAB_AIR', value: 'FAB_AIR' }
+]
+
+const BINDABLE_APP_SOURCE_OPTIONS: BindableAppSource[] = ['CAVA', 'FAB_AIR']
+
+export const isBindableAppSource = (
+  appSource?: AppSource | null
+): appSource is BindableAppSource =>
+  Boolean(
+    appSource &&
+      BINDABLE_APP_SOURCE_OPTIONS.includes(appSource as BindableAppSource)
+  )
 
 export const getSearchColumns = (): SearchColumns => [
   {
@@ -31,10 +51,7 @@ export const getSearchColumns = (): SearchColumns => [
     label: t('userList.bindAccount.appSource'),
     prop: 'req.appSource',
     valueType: 'select',
-    options: [
-      { label: 'CAVA', value: 'CAVA' },
-      { label: 'KITI', value: 'KITI' }
-    ]
+    options: APP_SOURCE_OPTIONS
   }
 ]
 

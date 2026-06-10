@@ -1,9 +1,10 @@
 <script setup lang="tsx">
-import type { NewUserListSearchParams, NewUserListTableRow } from './types'
+import { type NewUserListSearchParams, type NewUserListTableRow } from './types'
 import { downloadFile, fetchUserList } from '@/api/userList'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
 import { provide, ref } from 'vue'
 import type { PaginationProps } from '@pureadmin/table'
+import { isBindableAppSource } from './columnsConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
@@ -161,7 +162,7 @@ const handleDomainListConfig = (row: NewUserListTableRow) => {
 }
 
 const handleBindAccount = (row: NewUserListTableRow) => {
-  if (row.appSource === 'CAVA') {
+  if (isBindableAppSource(row.appSource)) {
     bindAccountRef.value?.open(row)
   }
 }
@@ -373,7 +374,9 @@ provide('fetchData', onTableSearch)
                         </CustomButton>
                       </el-dropdown-item>
 
-                      <el-dropdown-item v-if="row.appSource === 'CAVA'">
+                      <el-dropdown-item
+                        v-if="isBindableAppSource(row.appSource)"
+                      >
                         <CustomButton
                           scene="dropdown"
                           @click="handleBindAccount(row)"
