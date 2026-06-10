@@ -29,6 +29,11 @@ dressUp:
       family: Family
       other: Other
 
+    # Medal shape types
+    medalShapeTypes:
+      square: Square Medal
+      rectangle: Rectangle Medal
+
     # Tips
     tips:
       online: Online
@@ -50,6 +55,7 @@ dressUp:
         dressDesc: Dress Description
         content: Content
         dressImg: Dress Image
+        medalShapeType: Medal Shape
         tagType: Tag
         textColor: Text Color
         useFlag: Online Status
@@ -60,6 +66,7 @@ dressUp:
         enterDressName: Please enter dress name
         enterDressDesc: Please enter dress description
         enterDressImg: Please enter dress image URL
+        selectMedalShapeType: Please select medal shape
         selectTagType: Please select tag type
         selectTextColor: Please select text color
         enterRemark: Please enter remark

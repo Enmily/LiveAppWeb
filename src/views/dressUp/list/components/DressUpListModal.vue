@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   DressTagTypeEnum,
+  DressTypeEnum,
   DressUpFormData,
   type DressUpListItem,
   I18nData,
@@ -10,7 +11,11 @@ import {
 } from '../types'
 import { addDressUp, updateDressUp } from '@/api/dressUp/list'
 import { computed, ref, useTemplateRef, watch } from 'vue'
-import { getDressTagTypeOptions, getDressTypeOptions } from '../columnsConfig'
+import {
+  getDressTagTypeOptions,
+  getDressTypeOptions,
+  getMedalShapeTypeOptions
+} from '../columnsConfig'
 import DocumentChecked from '~icons/ep/document-checked'
 import type { FormRules } from 'element-plus'
 import I18nModal from './I18nModal.vue'
@@ -44,6 +49,9 @@ const canUploadTag = computed(
   () =>
     DressTagTypeEnum.OTHER === formData.value.dressTagType &&
     formData.value.dressType
+)
+const isMedalType = computed(
+  () => formData.value.dressType === DressTypeEnum.MEDAL
 )
 
 const modalTitle = computed(() => {
@@ -126,6 +134,15 @@ const validateDressImg = (rule: any, value: any, callback: any) => {
   callback(new Error(t('validator.required')))
 }
 
+const validateMedalShapeType = (rule: any, value: any, callback: any) => {
+  if (!isMedalType.value || value) {
+    callback()
+    return
+  }
+
+  callback(new Error(t('validator.required')))
+}
+
 const rules: FormRules = {
   dressName: [
     { required: true, message: t('validator.required'), trigger: 'blur' }
@@ -134,6 +151,7 @@ const rules: FormRules = {
     { required: true, message: t('validator.required'), trigger: 'blur' }
   ],
   dressImg: [{ validator: validateDressImg, trigger: 'blur' }],
+  medalShapeType: [{ validator: validateMedalShapeType, trigger: 'change' }],
   useFlag: [
     { required: true, message: t('validator.required'), trigger: 'blur' }
   ]
@@ -232,6 +250,16 @@ watch(
   }
 )
 
+// 勋章形态只对勋章类型生效
+watch(
+  () => formData.value.dressType,
+  newDressType => {
+    if (newDressType !== DressTypeEnum.MEDAL) {
+      formData.value.medalShapeType = undefined
+    }
+  }
+)
+
 const handleSelectTagType = async (tagType: DressTagTypeEnum) => {
   const tagI18n = await getTagDict(tagType)
 
@@ -240,17 +268,23 @@ const handleSelectTagType = async (tagType: DressTagTypeEnum) => {
 
 const handleConfirm = async () => {
   try {
-    loading.value = true
     await formRef.value?.validate()
+    loading.value = true
+
+    const submitData = { ...formData.value }
+
+    if (submitData.dressType !== DressTypeEnum.MEDAL) {
+      delete submitData.medalShapeType
+    }
 
     if (type.value === 'add' || type.value === 'copy') {
       // 新增或复制都调用新增接口
-      const { id: _id, ...addData } = formData.value
+      const { id: _id, ...addData } = submitData
 
       await addDressUp(addData)
     } else {
       // 编辑调用更新接口
-      await updateDressUp(formData.value as DressUpListItem)
+      await updateDressUp(submitData as DressUpListItem)
     }
 
     emits('confirm')
@@ -326,6 +360,31 @@ defineExpose({
             >
               <el-option
                 v-for="option in getDressTypeOptions()"
+                :key="option.value"
+                :label="option.label"
+                :value="option.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+
+        <el-col
+          v-if="isMedalType"
+          :span="24"
+        >
+          <el-form-item
+            :label="t('dressUp.list.modal.fields.medalShapeType')"
+            prop="medalShapeType"
+          >
+            <el-select
+              v-model="formData.medalShapeType"
+              :placeholder="
+                t('dressUp.list.modal.placeholders.selectMedalShapeType')
+              "
+              style="flex: 1"
+            >
+              <el-option
+                v-for="option in getMedalShapeTypeOptions()"
                 :key="option.value"
                 :label="option.label"
                 :value="option.value"
@@ -515,7 +574,7 @@ defineExpose({
               </el-icon>
 
               <div
-                class="absolute -top-1 -right-1 rounded-full bg-red-500 cursor-pointer p-[1px]"
+                class="absolute -top-1 -right-1 rounded-full bg-red-500 cursor-pointer p-px"
                 @click="() => (showFileIcon = false)"
               >
                 <X
