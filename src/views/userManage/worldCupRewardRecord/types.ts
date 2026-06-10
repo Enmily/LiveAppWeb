@@ -31,7 +31,6 @@ export interface WorldCupRewardRecordQueryParams {
   grantMode?: WorldCupRewardGrantModeEnum
   status?: WorldCupRewardStatusEnum
   redeemCode?: string
-  manualOnly?: boolean
   rankStart?: number
   rankEnd?: number
   createdAtStart?: string
@@ -39,7 +38,7 @@ export interface WorldCupRewardRecordQueryParams {
 }
 
 export interface WorldCupRewardRecord {
-  id: number
+  id: string
   businessId?: string
   periodId?: string
   countryId?: string
@@ -63,5 +62,5 @@ export interface WorldCupRewardRecord {
 }
 
 export interface WorldCupManualRewardActionRequest {
-  id: number
+  id: string
 }

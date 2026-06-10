@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { Check, RefreshLeft } from '@element-plus/icons-vue'
-import {
-  WorldCupRewardGrantModeEnum,
-  WorldCupRewardStatusEnum,
-  WorldCupRewardTypeEnum
-} from '../types'
+import { WorldCupRewardGrantModeEnum, WorldCupRewardStatusEnum } from '../types'
 import type {
   WorldCupRewardRecord,
   WorldCupRewardRecordQueryParams
@@ -12,7 +8,8 @@ import type {
 import {
   completeWorldCupManualReward,
   getWorldCupRewardRecordPage,
-  pendingWorldCupManualReward
+  pendingWorldCupManualReward,
+  resetWorldCupAutoReward
 } from '@/api/userManage/worldCupRewardRecord'
 import { ElMessageBox } from 'element-plus'
 import type { PaginationProps } from '@pureadmin/table'
@@ -32,13 +29,12 @@ interface SearchForm {
   grantMode?: string
   status?: string
   redeemCode?: string
-  manualOnly?: boolean
   rankStart?: number | string
   rankEnd?: number | string
   time?: [string, string]
 }
 
-type ManualAction = 'complete' | 'pending'
+type RewardAction = 'complete' | 'pending' | 'resetAuto'
 
 const { searchColumns, tableColumns } = getPageConfig()
 
@@ -51,7 +47,6 @@ const defaultSearchForm = (): SearchForm => ({
   grantMode: void 0,
   status: void 0,
   redeemCode: '',
-  manualOnly: void 0,
   rankStart: void 0,
   rankEnd: void 0,
   time: void 0
@@ -88,9 +83,6 @@ const transformParams = (params: SearchForm, pagination?: PaginationProps) => {
   }
   if (params.redeemCode?.trim()) {
     result.redeemCode = params.redeemCode.trim()
-  }
-  if (params.manualOnly !== void 0 && params.manualOnly !== null) {
-    result.manualOnly = params.manualOnly
   }
   if (
     params.rankStart !== void 0 &&
@@ -146,34 +138,37 @@ const handleReset = () => {
 }
 
 const isManualReward = (row: WorldCupRewardRecord) =>
-  row.grantMode === WorldCupRewardGrantModeEnum.MANUAL ||
-  row.rewardType === WorldCupRewardTypeEnum.GIFT ||
-  row.rewardType === WorldCupRewardTypeEnum.SPLASH
+  row.grantMode === WorldCupRewardGrantModeEnum.MANUAL
 
 const canComplete = (row: WorldCupRewardRecord) =>
-  isManualReward(row) &&
-  [
-    WorldCupRewardStatusEnum.MANUAL_PENDING,
-    WorldCupRewardStatusEnum.INIT,
-    WorldCupRewardStatusEnum.FAILED
-  ].includes(row.status as WorldCupRewardStatusEnum)
+  isManualReward(row) && row.status === WorldCupRewardStatusEnum.MANUAL_PENDING
 
 const canPending = (row: WorldCupRewardRecord) =>
   isManualReward(row) && row.status === WorldCupRewardStatusEnum.MANUAL_SUCCESS
 
-const hasAction = (row: WorldCupRewardRecord) =>
-  canComplete(row) || canPending(row)
+const canResetAuto = (row: WorldCupRewardRecord) =>
+  row.grantMode === WorldCupRewardGrantModeEnum.AUTO &&
+  [WorldCupRewardStatusEnum.FAILED, WorldCupRewardStatusEnum.GRANTING].includes(
+    row.status as WorldCupRewardStatusEnum
+  )
 
-const callAction = (action: ManualAction, row: WorldCupRewardRecord) => {
+const hasAction = (row: WorldCupRewardRecord) =>
+  canComplete(row) || canPending(row) || canResetAuto(row)
+
+const callAction = (action: RewardAction, row: WorldCupRewardRecord) => {
   const payload = { id: row.id }
 
-  return action === 'complete'
-    ? completeWorldCupManualReward(payload)
-    : pendingWorldCupManualReward(payload)
+  if (action === 'complete') {
+    return completeWorldCupManualReward(payload)
+  }
+  if (action === 'pending') {
+    return pendingWorldCupManualReward(payload)
+  }
+  return resetWorldCupAutoReward(payload)
 }
 
 const handleAction = async (
-  action: ManualAction,
+  action: RewardAction,
   row: WorldCupRewardRecord
 ) => {
   if (!row.id) {
@@ -274,6 +269,16 @@ defineExpose({ onSearch })
                   @click="handleAction('pending', row)"
                 >
                   {{ t('worldCupRewardRecord.actions.pending') }}
+                </el-button>
+
+                <el-button
+                  v-if="canResetAuto(row)"
+                  link
+                  type="warning"
+                  :icon="RefreshLeft"
+                  @click="handleAction('resetAuto', row)"
+                >
+                  {{ t('worldCupRewardRecord.actions.resetAuto') }}
                 </el-button>
 
                 <span v-if="!hasAction(row)">-</span>

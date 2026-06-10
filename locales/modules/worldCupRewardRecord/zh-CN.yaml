@@ -60,9 +60,11 @@ worldCupRewardRecord:
     manualPending: 待手动发放
     manualSuccess: 手动已完成
   actions:
+    resetAuto: 改为待发放
     complete: 已完成
     pending: 改为待发放
   actionConfirm:
+    resetAuto: 确认将该自动奖励改回待发放状态？请先确认外部服务未实际发放。
     title: 操作确认
     complete: 确认兑换码 {redeemCode} 的线下奖励已发放完成？
     pending: 将兑换码 {redeemCode} 改回待发放状态？
