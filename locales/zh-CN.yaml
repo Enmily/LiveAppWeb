@@ -431,6 +431,7 @@ menus:
   rechargeAndCoin: 充值 & 金币管理
   role: 角色管理
   svipExchangeOrder: SVip兑换订单
+  worldCupRewardRecord: World Cup 奖励记录
   svipLevelConfig: SVip等级门槛配置
   svipManage: SVIP 管理
   svipPointLog: SVip积分记录

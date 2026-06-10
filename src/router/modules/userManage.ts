@@ -85,6 +85,16 @@ export default {
       }
     },
     {
+      path: '/user/world-cup-reward-record',
+      name: 'WorldCupRewardRecord',
+      component: () =>
+        import('@/views/userManage/worldCupRewardRecord/index.vue'),
+      meta: {
+        title: $t('menus.worldCupRewardRecord'),
+        i18nModule: 'worldCupRewardRecord'
+      }
+    },
+    {
       path: '/user/svip-level-config',
       name: 'SvipLevelConfig',
       component: () => import('@/views/userManage/svipLevelConfig/index.vue'),
