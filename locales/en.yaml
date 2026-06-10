@@ -506,6 +506,7 @@ placeholder:
   descriptionTr: Please enter description(TR)
   dictCode: Please enter dictionary code
   dictName: Please enter dictionary name
+  enterAnchorId: Please enter anchorId
   enterArabic: Please enter Arabic content
   enterBusinessGroup: Please enter business group
   enterBusinessName: Please enter business name

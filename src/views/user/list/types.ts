@@ -121,12 +121,15 @@ export interface UserListSearchParams {
   mobile?: string
   notId?: string
 }
+export type AppSource = 'KITI' | 'CAVA' | 'FAB_AIR'
+
+export type BindableAppSource = Exclude<AppSource, 'KITI'>
 
 export interface NewUserListTableRow {
   /** APP版本 */
   appVersion: string | null
   /** APP */
-  appSource: 'KITI' | 'CAVA'
+  appSource: AppSource
   /** 头像URL */
   avatar: string
   /** 头像状态 */
@@ -218,7 +221,7 @@ export interface NewUserListSearchParams {
     mobile?: string
     notId?: string
     registerDevice?: string
-    appSource?: 'KITI' | 'CAVA'
+    appSource?: AppSource
   }
   pageNo?: number
   pageSize?: number

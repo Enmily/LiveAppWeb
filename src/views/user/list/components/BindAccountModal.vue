@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { bindKitiAccount, fetchUserList } from '@/api/userList'
+import { computed, ref } from 'vue'
 import ConfirmBindModal from './ConfirmBindModal.vue'
-import type { NewUserListTableRow } from '../types'
+import { type NewUserListTableRow } from '../types'
+import { isBindableAppSource } from '../columnsConfig.jsx'
 import { message } from '@/utils/message'
-import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
 defineOptions({
@@ -18,6 +19,11 @@ const currentUser = ref<NewUserListTableRow | null>(null)
 const kitiIdNum = ref('')
 const kitiUser = ref<NewUserListTableRow | null>(null)
 const searchLoading = ref(false)
+const currentSourceIdLabel = computed(() =>
+  currentUser.value?.appSource
+    ? `${currentUser.value.appSource} ID`
+    : t('common.userId')
+)
 
 const open = (row: NewUserListTableRow) => {
   currentUser.value = row
@@ -65,6 +71,10 @@ const handleSearchKitiUser = async () => {
 }
 
 const handleConfirm = () => {
+  if (!isBindableAppSource(currentUser.value?.appSource)) {
+    return
+  }
+
   if (!kitiUser.value) {
     message(t('userList.bindAccount.kitiIdPlaceholder'), { type: 'warning' })
     return
@@ -80,12 +90,16 @@ const handleConfirm = () => {
 }
 
 const handleRealConfirm = async () => {
+  if (!isBindableAppSource(currentUser.value?.appSource) || !kitiUser.value) {
+    return
+  }
+
   confirmBindModalRef.value?.setLoading(true)
   try {
     const res = await bindKitiAccount({
-      appId: 'CAVA',
-      wrapperIdNum: Number(currentUser.value!.idNum),
-      kitiIdNum: Number(kitiUser.value!.idNum)
+      appId: currentUser.value.appSource,
+      wrapperIdNum: Number(currentUser.value.idNum),
+      kitiIdNum: Number(kitiUser.value.idNum)
     })
 
     if (res.resultCode !== 1) {
@@ -132,14 +146,14 @@ defineExpose({ open })
           <el-col :span="8">
             <el-form-item :label="t('userList.bindAccount.appSource')">
               <el-input
-                :value="currentUser.appSource"
+                :value="currentUser?.appSource"
                 disabled
               />
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
-            <el-form-item :label="t('userList.bindAccount.cavaId')">
+            <el-form-item :label="currentSourceIdLabel">
               <el-input
                 :value="currentUser?.idNum"
                 disabled

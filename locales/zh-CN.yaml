@@ -507,6 +507,7 @@ placeholder:
   descriptionTr: 请输入描述（土耳其语）
   dictCode: 请输入字典编号
   dictName: 请输入字典名称
+  enterAnchorId: 请输入主播ID
   enterArabic: 请输入阿拉伯语内容
   enterBusinessGroup: 请输入大业务组名称
   enterBusinessName: 请输入业务名称（业务唯一标识）

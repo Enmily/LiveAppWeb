@@ -1,4 +1,5 @@
 import type {
+  BindableAppSource,
   IAddDomainToUserParams,
   IDomainCatalog,
   ModesItem,
@@ -142,10 +143,11 @@ export const addExemptionTimes = (data: object) =>
     }
   )
 
-export type AppSource = 'KITI' | 'CAVA'
+export type { AppSource, BindableAppSource } from '@/views/user/list/types'
+
 export interface IBindAccountReq {
-  appId: AppSource
-  /** cava idNum */
+  appId: BindableAppSource
+  /** source app idNum */
   wrapperIdNum: number
   /** kiti idNum */
   kitiIdNum: number
