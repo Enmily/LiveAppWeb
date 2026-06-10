@@ -31,7 +31,6 @@ export interface WorldCupRewardRecordQueryParams {
   grantMode?: WorldCupRewardGrantModeEnum
   status?: WorldCupRewardStatusEnum
   redeemCode?: string
-  manualOnly?: boolean
   rankStart?: number
   rankEnd?: number
   createdAtStart?: string

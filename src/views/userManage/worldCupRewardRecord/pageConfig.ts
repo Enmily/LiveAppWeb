@@ -147,16 +147,6 @@ export const getPageConfig = () => {
       }
     },
     {
-      label: t('worldCupRewardRecord.search.manualOnly'),
-      prop: 'manualOnly',
-      valueType: 'select',
-      options: [
-        { label: t('worldCupRewardRecord.manualOnly.yes'), value: true },
-        { label: t('worldCupRewardRecord.manualOnly.no'), value: false }
-      ],
-      fieldProps: { clearable: true }
-    },
-    {
       label: t('worldCupRewardRecord.search.rankStart'),
       prop: 'rankStart',
       valueType: 'input',
