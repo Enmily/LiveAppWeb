@@ -38,7 +38,7 @@ export interface WorldCupRewardRecordQueryParams {
 }
 
 export interface WorldCupRewardRecord {
-  id: number
+  id: string
   businessId?: string
   periodId?: string
   countryId?: string
@@ -62,5 +62,5 @@ export interface WorldCupRewardRecord {
 }
 
 export interface WorldCupManualRewardActionRequest {
-  id: number
+  id: string
 }
