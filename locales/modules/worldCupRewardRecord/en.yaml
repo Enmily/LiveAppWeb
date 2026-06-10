@@ -60,9 +60,11 @@ worldCupRewardRecord:
     manualPending: Pending Manual
     manualSuccess: Manual Completed
   actions:
+    resetAuto: Move Pending
     complete: Complete
     pending: Move Pending
   actionConfirm:
+    resetAuto: Move this auto reward back to pending? Confirm the external service has not actually granted it first.
     title: Confirm
     complete: Confirm the offline reward for redeem code {redeemCode} has been completed?
     pending: Move redeem code {redeemCode} back to pending?

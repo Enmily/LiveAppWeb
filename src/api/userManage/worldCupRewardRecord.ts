@@ -31,3 +31,12 @@ export const pendingWorldCupManualReward = (
     '/api/auth/world-cup/reward-record/pending',
     { data }
   )
+
+export const resetWorldCupAutoReward = (
+  data: WorldCupManualRewardActionRequest
+) =>
+  http.request<ApiBaseResponse<boolean>>(
+    'post',
+    '/api/auth/world-cup/reward-record/reset-auto',
+    { data }
+  )
