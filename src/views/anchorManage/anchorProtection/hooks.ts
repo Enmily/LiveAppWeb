@@ -49,6 +49,11 @@ export function useProtection() {
       formatter: (row: ProtectRankRow) => regionMap[row.region] || '-'
     },
     {
+      prop: 'protectType',
+      label: t('common.protectType'),
+      formatter: (row: ProtectRankRow) => row.protectType || '-'
+    },
+    {
       prop: 'status',
       label: t('common.status'),
       formatter: (row: ProtectRankRow) =>

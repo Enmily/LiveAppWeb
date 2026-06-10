@@ -3,9 +3,9 @@ import {
   addProtectRank,
   searchAnchorRegion
 } from '@/api/anchorManage/anchorProtection'
+import { computed, ref } from 'vue'
 import { REGIONS } from '@/constants/common'
 import { message } from '@/utils/message'
-import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
 defineOptions({
@@ -19,9 +19,12 @@ const emit = defineEmits<{
 const visible = ref(false)
 const loading = ref(false)
 const formData = ref({
+  protectType: 'prime',
   anchorIdNum: undefined,
   region: ''
 })
+
+const protectTypeErrorTips = ref('')
 const errorTips = ref('')
 
 const handleChange = (e: InputEvent) => {
@@ -39,7 +42,10 @@ const handleChange = (e: InputEvent) => {
       if (code) {
         const c = code === 'ME' ? 'AR' : code
 
+        errorTips.value = ''
         formData.value.region = c
+      } else {
+        errorTips.value = t('tips.notExist')
       }
     })
     .catch(err => {
@@ -48,6 +54,11 @@ const handleChange = (e: InputEvent) => {
       errorTips.value = t('tips.notExist')
     })
     .finally(() => {
+      formData.value.protectType = formData.value.region
+        ? formData.value.region === 'AR'
+          ? null
+          : 'prime'
+        : null
       loading.value = false
     })
 }
@@ -58,6 +69,12 @@ const submit = async () => {
     return
   }
 
+  if (!formData.value.protectType) {
+    protectTypeErrorTips.value = t('tips.pleaseSelectProtectType')
+    return
+  }
+
+  protectTypeErrorTips.value = ''
   submitting.value = true
   try {
     const res = await addProtectRank(formData.value)
@@ -78,10 +95,29 @@ const submit = async () => {
   }
 }
 
+const handleProtectTypeChange = () => {
+  if (formData.value.protectType) {
+    protectTypeErrorTips.value = ''
+  }
+}
+
+const protectTypeOptions = computed(() => {
+  const options = []
+
+  if (formData.value.region) {
+    options.push({ label: 'Prime', value: 'prime' })
+  }
+  if (formData.value.region === 'AR') {
+    options.push({ label: 'Star', value: 'star' })
+  }
+  return options
+})
+
 defineExpose({
   show: () => {
     visible.value = true
     formData.value = {
+      protectType: null,
       anchorIdNum: undefined,
       region: ''
     }
@@ -123,6 +159,18 @@ defineExpose({
           v-loading="loading"
           :options="REGIONS"
           disabled
+        />
+      </el-form-item>
+
+      <el-form-item
+        required
+        :error="protectTypeErrorTips"
+        :label="t('common.protectType')"
+      >
+        <el-select
+          v-model="formData.protectType"
+          :options="protectTypeOptions"
+          @change="handleProtectTypeChange"
         />
       </el-form-item>
     </el-form>

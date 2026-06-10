@@ -6,6 +6,7 @@ import {
 } from '@/constants/grafana'
 import { computed, ref } from 'vue'
 import type { GetRankInfoReq } from '@/types/grafana'
+import { t } from '@/plugins/i18n'
 
 const props = defineProps<{
   form: Partial<GetRankInfoReq>
@@ -66,6 +67,18 @@ const handleReset = () => {
     :model="localForm"
     :rules="formRules"
   >
+    <el-form-item
+      label="主播 ID"
+      prop="anchorIdNum"
+    >
+      <el-input
+        v-model="localForm.idNum"
+        :placeholder="t('placeholder.enterAnchorId')"
+        class="input-anchor-id"
+        style="width: 200px"
+      />
+    </el-form-item>
+
     <el-form-item
       label="榜单开始时间"
       prop="startDate"
