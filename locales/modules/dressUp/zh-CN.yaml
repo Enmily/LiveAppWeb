@@ -29,6 +29,11 @@ dressUp:
       family: 家族
       other: 其他
 
+    # 勋章形态
+    medalShapeTypes:
+      square: 正方形勋章
+      rectangle: 长方形勋章
+
     # 提示信息
     tips:
       online: 上架
@@ -50,6 +55,7 @@ dressUp:
         dressDesc: 装扮描述
         content: 内容
         dressImg: 装扮图片
+        medalShapeType: 勋章形态
         tagType: 标签
         textColor: 文字颜色
         useFlag: 是否上架
@@ -60,6 +66,7 @@ dressUp:
         enterDressName: 请输入装扮名称
         enterDressDesc: 请输入装扮描述
         enterDressImg: 请输入装扮图片URL
+        selectMedalShapeType: 请选择勋章形态
         selectTagType: 请选择标签类型
         selectTextColor: 请选择文字颜色
         enterRemark: 请输入备注

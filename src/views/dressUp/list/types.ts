@@ -41,6 +41,14 @@ export enum DressTagTypeEnum {
   OTHER = 5
 }
 
+/** 勋章形态枚举 */
+export enum MedalShapeTypeEnum {
+  /** 正方形勋章 */
+  SQUARE = 1,
+  /** 长方形勋章 */
+  RECTANGLE = 2
+}
+
 /** I18nModal type */
 export enum I18nModalTypeEnum {
   DRESS_NAME = 'dressName',
@@ -101,6 +109,8 @@ export interface DressUpListItem {
   dressTagType: DressTagTypeEnum
   /** 上传装扮标签（国际化） */
   dressTagI18n?: I18nData
+  /** 勋章形态，仅 dressType = 3 时生效 */
+  medalShapeType?: MedalShapeTypeEnum
   /** 备注 */
   remark: string
 }
@@ -143,6 +153,8 @@ export interface DressUpFormData {
   dressEffectsMp4I18n?: I18nData
   dressTagType: DressTagTypeEnum
   dressTagI18n?: I18nData
+  /** 勋章形态，仅 dressType = 3 时生效 */
+  medalShapeType?: MedalShapeTypeEnum
   useFlag: UseFlagEnum
   remark: string
 }
