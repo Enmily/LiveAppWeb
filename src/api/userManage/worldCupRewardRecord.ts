@@ -40,3 +40,12 @@ export const resetWorldCupAutoReward = (
     '/api/auth/world-cup/reward-record/reset-auto',
     { data }
   )
+
+export const completeWorldCupAutoReward = (
+  data: WorldCupManualRewardActionRequest
+) =>
+  http.request<ApiBaseResponse<boolean>>(
+    'post',
+    '/api/auth/world-cup/reward-record/complete-auto',
+    { data }
+  )

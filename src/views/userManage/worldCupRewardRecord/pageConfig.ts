@@ -282,7 +282,7 @@ export const getPageConfig = () => {
       label: t('common.operate'),
       slot: 'operation',
       fixed: 'right',
-      width: 180
+      width: 240
     }
   ]
 
