@@ -6,6 +6,7 @@ import type {
   WorldCupRewardRecordQueryParams
 } from '../types'
 import {
+  completeWorldCupAutoReward,
   completeWorldCupManualReward,
   getWorldCupRewardRecordPage,
   pendingWorldCupManualReward,
@@ -34,7 +35,7 @@ interface SearchForm {
   time?: [string, string]
 }
 
-type RewardAction = 'complete' | 'pending' | 'resetAuto'
+type RewardAction = 'complete' | 'pending' | 'resetAuto' | 'completeAuto'
 
 const { searchColumns, tableColumns } = getPageConfig()
 
@@ -152,8 +153,17 @@ const canResetAuto = (row: WorldCupRewardRecord) =>
     row.status as WorldCupRewardStatusEnum
   )
 
+const canCompleteAuto = (row: WorldCupRewardRecord) =>
+  row.grantMode === WorldCupRewardGrantModeEnum.AUTO &&
+  [WorldCupRewardStatusEnum.FAILED, WorldCupRewardStatusEnum.GRANTING].includes(
+    row.status as WorldCupRewardStatusEnum
+  )
+
 const hasAction = (row: WorldCupRewardRecord) =>
-  canComplete(row) || canPending(row) || canResetAuto(row)
+  canComplete(row) ||
+  canPending(row) ||
+  canResetAuto(row) ||
+  canCompleteAuto(row)
 
 const callAction = (action: RewardAction, row: WorldCupRewardRecord) => {
   const payload = { id: row.id }
@@ -163,6 +173,9 @@ const callAction = (action: RewardAction, row: WorldCupRewardRecord) => {
   }
   if (action === 'pending') {
     return pendingWorldCupManualReward(payload)
+  }
+  if (action === 'completeAuto') {
+    return completeWorldCupAutoReward(payload)
   }
   return resetWorldCupAutoReward(payload)
 }
@@ -181,7 +194,11 @@ const handleAction = async (
         redeemCode: row.redeemCode || '-'
       }),
       t('worldCupRewardRecord.actionConfirm.title'),
-      { type: action === 'complete' ? 'success' : 'warning' }
+      {
+        type: ['complete', 'completeAuto'].includes(action)
+          ? 'success'
+          : 'warning'
+      }
     )
   } catch {
     return
@@ -269,6 +286,16 @@ defineExpose({ onSearch })
                   @click="handleAction('pending', row)"
                 >
                   {{ t('worldCupRewardRecord.actions.pending') }}
+                </el-button>
+
+                <el-button
+                  v-if="canCompleteAuto(row)"
+                  link
+                  type="success"
+                  :icon="Check"
+                  @click="handleAction('completeAuto', row)"
+                >
+                  {{ t('worldCupRewardRecord.actions.completeAuto') }}
                 </el-button>
 
                 <el-button
