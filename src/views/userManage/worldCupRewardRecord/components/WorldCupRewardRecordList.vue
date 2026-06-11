@@ -166,7 +166,7 @@ const hasAction = (row: WorldCupRewardRecord) =>
   canCompleteAuto(row)
 
 const callAction = (action: RewardAction, row: WorldCupRewardRecord) => {
-  const payload = { id: row.id }
+  const payload = { businessId: row.businessId || '' }
 
   if (action === 'complete') {
     return completeWorldCupManualReward(payload)
@@ -184,7 +184,7 @@ const handleAction = async (
   action: RewardAction,
   row: WorldCupRewardRecord
 ) => {
-  if (!row.id) {
+  if (!row.businessId) {
     return
   }
 
