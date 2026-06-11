@@ -62,5 +62,5 @@ export interface WorldCupRewardRecord {
 }
 
 export interface WorldCupManualRewardActionRequest {
-  id: string
+  businessId: string
 }
