@@ -9,6 +9,7 @@ import { COUNTRY_OPTIONS } from '@/constants/common'
 
 import { add, edit } from '@/api/gift'
 import { computed, nextTick, ref } from 'vue'
+import { formatToken, getToken } from '@/utils/auth.js'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import EffectsUpload from '@/components/gift/EffectsUpload.vue'
 import type { GiftConfigData } from '@/types/gift'
@@ -24,6 +25,11 @@ defineOptions({
 })
 
 const emit = defineEmits(['submit'])
+const FULL_SITE_GIFT_BUS_TYPE = 6
+const FACE_TOUCHING_GIFT_BUS_TYPE = 8
+const FULL_SITE_GIFT_MIN_PRICE = 675000
+const FULL_SITE_GIFT_RED_PACKET_MIN_GOLD = 1000
+const MILLISECONDS_PER_SECOND = 1000
 let isFirstOpenLuckyGiftConfigModal = true
 let isSaveLuckyGiftConfig = false
 const defaultForm = (): GiftConfigData => ({
@@ -31,10 +37,13 @@ const defaultForm = (): GiftConfigData => ({
   giftPrice: 1,
   giftScore: 1,
   giftBusType: 0,
+  redPacketNum: 1,
   giftExclusiveType: 1,
   exclusiveLevel: undefined,
   sort: 3,
   comboGift: false,
+  faceTouchingGift: '',
+  faceTouchingGiftTime: undefined,
   countries: [],
   giftImg: '',
   useFlag: 0,
@@ -102,6 +111,60 @@ const rules: ElFormRules = {
       trigger: 'change'
     }
   ],
+  redPacketNum: [
+    {
+      validator: (rule: any, value: number, callback: any) => {
+        if (form.value.giftBusType !== FULL_SITE_GIFT_BUS_TYPE) {
+          callback()
+          return
+        }
+
+        if (!value || value < 1) {
+          callback(new Error('请输入红包个数'))
+          return
+        }
+
+        callback()
+      },
+      trigger: 'change'
+    }
+  ],
+  faceTouchingGift: [
+    {
+      validator: (rule: any, value: string, callback: any) => {
+        if (form.value.giftBusType !== FACE_TOUCHING_GIFT_BUS_TYPE) {
+          callback()
+          return
+        }
+
+        if (!value) {
+          callback(new Error('请上传贴脸礼物 ZIP'))
+          return
+        }
+
+        callback()
+      },
+      trigger: 'change'
+    }
+  ],
+  faceTouchingGiftTime: [
+    {
+      validator: (rule: any, value: number, callback: any) => {
+        if (form.value.giftBusType !== FACE_TOUCHING_GIFT_BUS_TYPE) {
+          callback()
+          return
+        }
+
+        if (!value || value < 1) {
+          callback(new Error('请输入贴脸礼物播放时长(s)'))
+          return
+        }
+
+        callback()
+      },
+      trigger: 'change'
+    }
+  ],
   giftExclusiveType: [
     // 专属类型，选择专属礼物后必选
     {
@@ -150,6 +213,15 @@ const title = computed(() => `${isEdit.value ? '编辑' : '添加'}礼物`)
 const exclusiveLevelMax = computed(() =>
   form.value.giftExclusiveType === 1 ? 120 : 5
 )
+const isFullSiteGift = computed(
+  () => Number(form.value.giftBusType) === FULL_SITE_GIFT_BUS_TYPE
+)
+const isFaceTouchingGift = computed(
+  () => Number(form.value.giftBusType) === FACE_TOUCHING_GIFT_BUS_TYPE
+)
+const redPacketTotalGold = computed(
+  () => Number(form.value.giftPrice) - Number(form.value.giftScore)
+)
 
 const COUNTRY_TO_GROUP_MAP = new Map<string, string>(
   COUNTRY_OPTIONS.flatMap(group =>
@@ -166,6 +238,12 @@ const getCountryCascaderPath = (country: string): string[] => {
 
   return ['ME', country]
 }
+
+const millisecondsToSeconds = (value?: number): number | undefined =>
+  typeof value === 'number' ? value / MILLISECONDS_PER_SECOND : undefined
+
+const secondsToMilliseconds = (value?: number): number | undefined =>
+  typeof value === 'number' ? value * MILLISECONDS_PER_SECOND : undefined
 
 let countryResult: string[] = []
 const reset = () => {
@@ -207,6 +285,9 @@ const showEdit = (row: any) => {
         'giftPrice',
         'giftScore',
         'giftBusType',
+        'redPacketNum',
+        'faceTouchingGift',
+        'faceTouchingGiftTime',
         'sort',
         'comboGift',
         'giftImg',
@@ -218,6 +299,9 @@ const showEdit = (row: any) => {
       continue
     }
   }
+  form.value.faceTouchingGiftTime = millisecondsToSeconds(
+    row.faceTouchingGiftTime
+  )
 
   if (row.giftBusType === 4) {
     // 专属礼物选项
@@ -298,7 +382,29 @@ const handleSubmit = (): void => {
         giftEffectsHigh: form.value.effectsHigh, // 高配动效
         useFlag: form.value.useFlag, // 是否上架
         luckGiftConfigVo: luckGiftConfigVo.value, // 幸运礼物配置信息
-        openLiveRoomType: form.value.openLiveRoomType // 上线房间类型
+        openLiveRoomType: form.value.openLiveRoomType, // 上线房间类型
+        redPacketTotalGold: redPacketTotalGold.value, // 红包金额
+        redPacketNum: form.value.redPacketNum, // 红包个数
+        faceTouchingGift: form.value.faceTouchingGift, // 贴脸礼物 ZIP 资源 URL
+        faceTouchingGiftTime: secondsToMilliseconds(
+          form.value.faceTouchingGiftTime
+        ) // 贴脸礼物播放时长，后端单位 ms
+      }
+
+      if (Number(data.giftBusType) === FULL_SITE_GIFT_BUS_TYPE) {
+        if (Number(data.giftPrice) < FULL_SITE_GIFT_MIN_PRICE) {
+          message('全站礼物金币价格需大于等于675,000金币，不能保存', {
+            type: 'error'
+          })
+          return
+        }
+
+        if (
+          Number(data.redPacketTotalGold) < FULL_SITE_GIFT_RED_PACKET_MIN_GOLD
+        ) {
+          message('需满足礼物价格减主播收入积分≥1000', { type: 'error' })
+          return
+        }
       }
 
       // 校验：giftBusType为1时，luckGiftConfigVo必须填写
@@ -314,6 +420,14 @@ const handleSubmit = (): void => {
       if (data.giftBusType !== 4) {
         delete data.giftExclusiveType
         delete data.exclusiveLevel
+      }
+      if (data.giftBusType !== FULL_SITE_GIFT_BUS_TYPE) {
+        delete data.redPacketTotalGold
+        delete data.redPacketNum
+      }
+      if (data.giftBusType !== FACE_TOUCHING_GIFT_BUS_TYPE) {
+        delete data.faceTouchingGift
+        delete data.faceTouchingGiftTime
       }
 
       // 发送请求
@@ -376,6 +490,19 @@ const handleGiftBusTypeChange = (value: number) => {
       luckConfigList: []
     }
   }
+  if (value !== FULL_SITE_GIFT_BUS_TYPE) {
+    form.value.redPacketNum = 1
+  }
+  if (value !== FACE_TOUCHING_GIFT_BUS_TYPE) {
+    form.value.faceTouchingGift = ''
+    form.value.faceTouchingGiftTime = undefined
+  }
+}
+
+const handleFaceTouchingGiftUploadSuccess = (res: {
+  result?: { url?: string }
+}) => {
+  form.value.faceTouchingGift = res.result?.url || ''
 }
 
 const handleRoomTypeChange = (newValues: number[]) => {
@@ -478,6 +605,13 @@ defineExpose({
           :step-strictly="true"
           :disabled="isLocked"
         />
+
+        <div
+          v-if="isFullSiteGift"
+          style="width: 100%; margin-top: 8px; color: #f56c6c"
+        >
+          全站礼物红包金额：{{ redPacketTotalGold }}
+        </div>
       </el-form-item>
 
       <el-form-item
@@ -497,6 +631,80 @@ defineExpose({
             :value="item.value"
           />
         </el-select>
+      </el-form-item>
+
+      <el-form-item
+        v-if="isFullSiteGift"
+        label="红包个数"
+        prop="redPacketNum"
+      >
+        <el-input-number
+          v-model="form.redPacketNum"
+          class="gift-config-modal-form-red-packet-num"
+          style="width: 100%"
+          placeholder="请输入红包个数"
+          :min="1"
+          :max="999999999999"
+          :step="1"
+          :step-strictly="true"
+        />
+      </el-form-item>
+
+      <el-form-item
+        v-if="isFaceTouchingGift"
+        label="贴脸礼物"
+        prop="faceTouchingGift"
+        class="gift-config-modal-form-face-touching-gift"
+      >
+        <div class="face-touching-gift-wrap">
+          <el-upload
+            action="/kiti-newadmin/api/admin/file/upload/v2"
+            :data="{ type: 'common' }"
+            :headers="{
+              Authorization: formatToken(getToken().token || '')
+            }"
+            :show-file-list="false"
+            accept=".zip"
+            :on-success="handleFaceTouchingGiftUploadSuccess"
+          >
+            <CustomButton
+              type="primary"
+              plain
+            >
+              上传 ZIP
+            </CustomButton>
+          </el-upload>
+
+          <div
+            v-if="form.faceTouchingGift"
+            class="face-touching-gift-link"
+          >
+            <el-link
+              :href="form.faceTouchingGift"
+              target="_blank"
+              type="primary"
+            >
+              {{ form.faceTouchingGift }}
+            </el-link>
+          </div>
+        </div>
+      </el-form-item>
+
+      <el-form-item
+        v-if="isFaceTouchingGift"
+        label="贴脸礼物播放时长"
+        prop="faceTouchingGiftTime"
+        class="gift-config-modal-form-face-touching-gift-time"
+      >
+        <el-input-number
+          v-model="form.faceTouchingGiftTime"
+          style="width: 100%"
+          placeholder="请输入贴脸礼物播放时长(s)"
+          :min="1"
+          :max="999999999999"
+          :step="1"
+          :step-strictly="true"
+        />
       </el-form-item>
 
       <el-form-item
@@ -672,3 +880,28 @@ defineExpose({
     />
   </el-dialog>
 </template>
+
+<style scoped>
+.face-touching-gift-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.face-touching-gift-link {
+  width: 100%;
+  padding: 10px 12px;
+  line-height: 1.6;
+  background-color: var(--el-fill-color-light);
+  border-radius: 8px;
+}
+
+.face-touching-gift-link :deep(.el-link) {
+  max-width: 100%;
+  text-align: left;
+  word-break: break-all;
+  white-space: normal;
+}
+</style>

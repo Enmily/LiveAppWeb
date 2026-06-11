@@ -56,6 +56,22 @@ const GIFT_BUS_TYPE_OPTIONS = [
   {
     label: '幸运礼物',
     value: 1
+  },
+  {
+    label: '礼物包裹',
+    value: 5
+  },
+  {
+    label: '全站礼物',
+    value: 6
+  },
+  {
+    label: '定制礼物',
+    value: 7
+  },
+  {
+    label: '贴脸礼物',
+    value: 8
   }
 ]
 

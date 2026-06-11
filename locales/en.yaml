@@ -126,6 +126,7 @@ common:
   pleaseInput: Please Input
   preview: Preview
   price: Price
+  protectType: Protect Type
   rechargeNum: Recharge Num
   region: Region
   regions: Regions
@@ -379,6 +380,7 @@ menus:
   fourZeroFour: '404'
   fourZeroOne: '403'
   gameActivityConfig: Game Activity Config
+  perpetualRoomSummary: Perpetual Room Activity - Summary
   gameCoinRecord: Game Coin Record
   gameList: Game List
   gameManage: Game Manage
@@ -503,6 +505,7 @@ placeholder:
   descriptionTr: Please enter description(TR)
   dictCode: Please enter dictionary code
   dictName: Please enter dictionary name
+  enterAnchorId: Please enter anchorId
   enterArabic: Please enter Arabic content
   enterBusinessGroup: Please enter business group
   enterBusinessName: Please enter business name
@@ -664,6 +667,7 @@ title:
   add: Add
   edit: Edit
 userList:
+  bindInfoTitle: Binding Info Preview
   confirmRemoveBind: Are you sure to remove this binding?
   detail:
     domain:
@@ -678,7 +682,13 @@ userList:
           ga: GA
         title: Historical Speed Test Results
   enterOldId: Please enter old account ID
+  newAccountEmail: New Account Email
+  newAccountOpenId: New Account OpenID
+  newAccountPhone: New Account Phone
   newIdNum: New Account ID
+  oldAccountEmail: Old Account Email
+  oldAccountOpenId: Old Account OpenID
+  oldAccountPhone: Old Account Phone
   oldId: Old Account ID
   setEmail: Set Email
   setFacebook: Set Facebook Account

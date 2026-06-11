@@ -12,6 +12,8 @@ import { t } from '@/plugins/i18n'
 import { useProtection } from './hooks'
 import { useTable } from '@/hooks/useTable'
 
+const currentTab = ref('prime')
+
 defineOptions({
   name: 'AnchorProtection'
 })
@@ -35,7 +37,11 @@ const {
   onSearch
 } = useTable({
   searchParams,
-  fetchApi: queryProtectRankList as any,
+  fetchApi: async data =>
+    (await queryProtectRankList({
+      ...data,
+      protectType: currentTab.value
+    })) as any,
   onError: err => {
     console.error(err)
     message(t('tips.searchFailed'), { type: 'error' })
@@ -87,6 +93,22 @@ const handleExport = () => {
 
 <template>
   <div class="anchor-protection-page">
+    <el-tabs
+      v-model="currentTab"
+      class="w-full"
+      @tab-change="onSearch"
+    >
+      <el-tab-pane
+        label="Prime"
+        name="prime"
+      />
+
+      <el-tab-pane
+        label="Star"
+        name="star"
+      />
+    </el-tabs>
+
     <el-card>
       <PlusSearch
         v-model="searchParams"
