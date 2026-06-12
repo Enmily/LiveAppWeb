@@ -1,3 +1,5 @@
+export type RewardAction = 'complete' | 'pending' | 'resetAuto' | 'completeAuto'
+
 export enum WorldCupRewardTypeEnum {
   GAME_COIN = 'GAME_COIN',
   MEDAL = 'MEDAL',
@@ -35,6 +37,7 @@ export interface WorldCupRewardRecordQueryParams {
   rankEnd?: number
   createdAtStart?: string
   createdAtEnd?: string
+  time?: [string, string]
 }
 
 export interface WorldCupRewardRecord {

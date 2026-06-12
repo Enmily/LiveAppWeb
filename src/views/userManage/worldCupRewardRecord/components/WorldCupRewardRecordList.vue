@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { Check, RefreshLeft } from '@element-plus/icons-vue'
-import { WorldCupRewardGrantModeEnum, WorldCupRewardStatusEnum } from '../types'
 import type {
+  RewardAction,
   WorldCupRewardRecord,
   WorldCupRewardRecordQueryParams
 } from '../types'
+import { WorldCupRewardGrantModeEnum, WorldCupRewardStatusEnum } from '../types'
 import {
   completeWorldCupAutoReward,
   completeWorldCupManualReward,
@@ -13,107 +14,15 @@ import {
   resetWorldCupAutoReward
 } from '@/api/userManage/worldCupRewardRecord'
 import { ElMessageBox } from 'element-plus'
-import type { PaginationProps } from '@pureadmin/table'
-import dayjs from 'dayjs'
 import { getPageConfig } from '../pageConfig'
 import { message } from '@/utils/message'
 import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
 
-interface SearchForm {
-  businessId?: string
-  periodId?: string
-  countryId?: string
-  userId?: string
-  rewardType?: string
-  grantMode?: string
-  status?: string
-  redeemCode?: string
-  rankStart?: number | string
-  rankEnd?: number | string
-  time?: [string, string]
-}
-
-type RewardAction = 'complete' | 'pending' | 'resetAuto' | 'completeAuto'
-
 const { searchColumns, tableColumns } = getPageConfig()
 
-const defaultSearchForm = (): SearchForm => ({
-  businessId: '',
-  periodId: '',
-  countryId: '',
-  userId: '',
-  rewardType: void 0,
-  grantMode: void 0,
-  status: void 0,
-  redeemCode: '',
-  rankStart: void 0,
-  rankEnd: void 0,
-  time: void 0
-})
-
-const searchForm = ref<SearchForm>(defaultSearchForm())
-
-const transformParams = (params: SearchForm, pagination?: PaginationProps) => {
-  const result: WorldCupRewardRecordQueryParams = {
-    current: pagination?.currentPage ?? 1,
-    size: pagination?.pageSize ?? 20
-  }
-
-  if (params.businessId?.trim()) {
-    result.businessId = params.businessId.trim()
-  }
-  if (params.periodId?.trim()) {
-    result.periodId = params.periodId.trim()
-  }
-  if (params.countryId?.trim()) {
-    result.countryId = params.countryId.trim()
-  }
-  if (params.userId?.trim()) {
-    result.userId = params.userId.trim()
-  }
-  if (params.rewardType) {
-    result.rewardType = params.rewardType as any
-  }
-  if (params.grantMode) {
-    result.grantMode = params.grantMode as any
-  }
-  if (params.status) {
-    result.status = params.status as any
-  }
-  if (params.redeemCode?.trim()) {
-    result.redeemCode = params.redeemCode.trim()
-  }
-  if (
-    params.rankStart !== void 0 &&
-    params.rankStart !== '' &&
-    params.rankStart !== null
-  ) {
-    const rankStart = Number(params.rankStart)
-
-    if (!Number.isNaN(rankStart)) {
-      result.rankStart = rankStart
-    }
-  }
-  if (
-    params.rankEnd !== void 0 &&
-    params.rankEnd !== '' &&
-    params.rankEnd !== null
-  ) {
-    const rankEnd = Number(params.rankEnd)
-
-    if (!Number.isNaN(rankEnd)) {
-      result.rankEnd = rankEnd
-    }
-  }
-  if (params.time?.length === 2) {
-    result.createdAtStart = dayjs(params.time[0]).format('YYYY-MM-DDTHH:mm:ss')
-    result.createdAtEnd = dayjs(params.time[1]).format('YYYY-MM-DDTHH:mm:ss')
-  }
-
-  return result as SearchForm
-}
+const searchForm = ref<WorldCupRewardRecordQueryParams>({})
 
 const {
   loading,
@@ -125,16 +34,21 @@ const {
   onPageSizeChange,
   onSearch,
   fetchData
-} = useTable<SearchForm, WorldCupRewardRecord>({
+} = useTable<WorldCupRewardRecordQueryParams, WorldCupRewardRecord>({
   searchParams: searchForm,
-  fetchApi: getWorldCupRewardRecordPage as any,
-  transformParams,
-  paginationConfig: { pageSize: 20, pageSizes: [10, 20, 50, 100] },
+  fetchApi: getWorldCupRewardRecordPage,
+  transformParams: (params, pagination) => ({
+    ...params,
+    createdAtStart: params.time?.[0],
+    createdAtEnd: params.time?.[1],
+    current: pagination.currentPage,
+    size: pagination.pageSize
+  }),
   immediate: true
 })
 
 const handleReset = () => {
-  searchForm.value = defaultSearchForm()
+  searchForm.value = {}
   onSearch()
 }
 
@@ -206,13 +120,10 @@ const handleAction = async (
 
   try {
     const res = await callAction(action, row)
-    const response = res as any
+    const response = res
     const isSuccessEnvelope =
-      response?.success === true ||
-      response?.resultCode === 200 ||
-      response?.code === 200
-    const operationSucceeded =
-      response?.result === true || response?.data === true
+      response?.success === true || response?.resultCode === 200
+    const operationSucceeded = response?.result === true
 
     if (isSuccessEnvelope && operationSucceeded) {
       message(t('operation.success'), { type: 'success' })

@@ -8,7 +8,7 @@ import { http } from '@/utils/http'
 export const getWorldCupRewardRecordPage = (
   data: WorldCupRewardRecordQueryParams
 ) =>
-  http.request<ApiBaseResponse<BaseListResponse<WorldCupRewardRecord>>>(
+  http.request<BaseResponse<BaseListResponse<WorldCupRewardRecord>>>(
     'post',
     '/api/auth/world-cup/reward-record/page',
     { data }
@@ -17,7 +17,7 @@ export const getWorldCupRewardRecordPage = (
 export const completeWorldCupManualReward = (
   data: WorldCupManualRewardActionRequest
 ) =>
-  http.request<ApiBaseResponse<boolean>>(
+  http.request<BaseResponse<boolean>>(
     'post',
     '/api/auth/world-cup/reward-record/complete',
     { data }
@@ -26,7 +26,7 @@ export const completeWorldCupManualReward = (
 export const pendingWorldCupManualReward = (
   data: WorldCupManualRewardActionRequest
 ) =>
-  http.request<ApiBaseResponse<boolean>>(
+  http.request<BaseResponse<boolean>>(
     'post',
     '/api/auth/world-cup/reward-record/pending',
     { data }
@@ -35,7 +35,7 @@ export const pendingWorldCupManualReward = (
 export const resetWorldCupAutoReward = (
   data: WorldCupManualRewardActionRequest
 ) =>
-  http.request<ApiBaseResponse<boolean>>(
+  http.request<BaseResponse<boolean>>(
     'post',
     '/api/auth/world-cup/reward-record/reset-auto',
     { data }
@@ -44,7 +44,7 @@ export const resetWorldCupAutoReward = (
 export const completeWorldCupAutoReward = (
   data: WorldCupManualRewardActionRequest
 ) =>
-  http.request<ApiBaseResponse<boolean>>(
+  http.request<BaseResponse<boolean>>(
     'post',
     '/api/auth/world-cup/reward-record/complete-auto',
     { data }
