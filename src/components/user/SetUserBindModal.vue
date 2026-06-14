@@ -119,12 +119,12 @@ import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 
 import {
+  type UserPhoneBindInfoResp,
+  type UserSingleBindTypeInfoResp,
   getUserPhoneBindInfo,
   getUserSingleBindTypeInfo,
   updateUserPhone,
-  updateUserSingleBindType,
-  type UserPhoneBindInfoResp,
-  type UserSingleBindTypeInfoResp
+  updateUserSingleBindType
 } from '@/api/user'
 import { AccountBindTypeEnum } from '@/constants/common'
 import { NewUserListTableRow } from '@/views/user/list/types'
