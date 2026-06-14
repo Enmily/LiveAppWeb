@@ -31,5 +31,5 @@ wallet:
     subChannel: 子渠道
     balance: 变动后金币
     userId: 用户ID
-    userIdPlaceholder: 请输入用户ID或靓号
+    userIdPlaceholder: 请输入用户ID
     userIdRequired: 请输入用户ID
