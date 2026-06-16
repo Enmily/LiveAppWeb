@@ -48,7 +48,7 @@ export interface AutoCompensationGrantResult {
   id: number | string
   businessId: string
   status: AutoCompensationStatus
-  reason: string
+  reason?: string | null
 }
 
 export const queryRuAutoCompensationDetails = (
