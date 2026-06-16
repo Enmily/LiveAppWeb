@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type {
   AutoCompensationDetailRow,
+  AutoCompensationGrantResult,
   AutoCompensationQueryParams,
   AutoCompensationStatus
 } from '@/api/wallet/autoCompensation'
@@ -204,6 +205,41 @@ function isGrantable(row: AutoCompensationDetailRow) {
   return grantableStatuses.includes(row.status)
 }
 
+function getGrantFailureMessage(result?: AutoCompensationGrantResult) {
+  return result?.reason
+    ? t('goldTransactionTask.autoCompensationGrantFailedWithReason', {
+        reason: result.reason
+      })
+    : t('goldTransactionTask.autoCompensationGrantFailed')
+}
+
+function showSingleGrantResult(
+  result: AutoCompensationGrantResult | undefined,
+  fallbackMessage: string
+) {
+  if (result?.status === 'SUCCESS') {
+    message(
+      fallbackMessage || t('goldTransactionTask.autoCompensationGrantSuccess'),
+      { type: 'success' }
+    )
+    return
+  }
+
+  if (result?.status === 'GRANTING') {
+    message(t('goldTransactionTask.autoCompensationGrantProcessing'), {
+      type: 'warning'
+    })
+    return
+  }
+
+  if (result?.status === 'FAILED') {
+    message(getGrantFailureMessage(result), { type: 'warning' })
+    return
+  }
+
+  message(fallbackMessage, { type: 'warning' })
+}
+
 function open() {
   visible.value = true
   searchForm.value = filterDefaults()
@@ -304,7 +340,7 @@ async function handleGrant(row: AutoCompensationDetailRow) {
     const res = await grantRuAutoCompensationDetail(row.id)
 
     if (res.resultCode === 1) {
-      message(res.message, { type: 'success' })
+      showSingleGrantResult(res.result, res.message)
       emit('refresh')
       fetchData()
     } else {
@@ -343,10 +379,13 @@ async function handleBatchGrant() {
 
     if (res.resultCode === 1) {
       const result = res.result || []
+      const successCount = result.filter(item => item.status === 'SUCCESS').length
+      const grantingCount = result.filter(
+        item => item.status === 'GRANTING'
+      ).length
       const failedResults = result.filter(item => item.status === 'FAILED')
       const total = result.length || detailIds.length
       const failedCount = failedResults.length
-      const successCount = Math.max(total - failedCount, 0)
       const failureSample = failedResults
         .slice(0, 3)
         .map(item => {
@@ -358,6 +397,7 @@ async function handleBatchGrant() {
       const summary = t('goldTransactionTask.autoCompensationBatchGrantSummary', {
         successCount,
         total,
+        grantingCount,
         failedCount
       })
 
@@ -365,7 +405,12 @@ async function handleBatchGrant() {
         failureSample
           ? `${summary}; ${t('goldTransactionTask.autoCompensationBatchGrantFailureSample', { failureSample })}`
           : summary,
-        { type: failedCount > 0 ? 'warning' : 'success' }
+        {
+          type:
+            grantingCount > 0 || failedCount > 0 || successCount !== total
+              ? 'warning'
+              : 'success'
+        }
       )
 
       emit('refresh')

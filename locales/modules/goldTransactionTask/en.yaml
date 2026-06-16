@@ -12,12 +12,16 @@ goldTransactionTask:
   autoCompensationBatchGrant: Batch Grant
   autoCompensationBatchGrantConfirm: Confirm directly granting selected RU compensation details?
   autoCompensationBatchGrantFailureSample: "Failures: {failureSample}"
-  autoCompensationBatchGrantSummary: "{successCount}/{total} granted, {failedCount} failed"
+  autoCompensationBatchGrantSummary: "{successCount}/{total} granted, {grantingCount} in progress, {failedCount} failed"
   autoCompensationDelete: Delete Compensation
   autoCompensationDeleteConfirm: Confirm deleting this RU compensation detail?
   autoCompensationEditAmount: Edit Amount
+  autoCompensationGrantFailed: Grant failed
+  autoCompensationGrantFailedWithReason: "Grant failed: {reason}"
+  autoCompensationGrantProcessing: Grant is still processing. Please try again later.
   autoCompensationGrant: Grant
   autoCompensationGrantConfirm: Confirm directly granting this RU compensation?
+  autoCompensationGrantSuccess: Grant succeeded
   autoCompensationGrantTitle: Big R Compensation Grant
   autoCompensationIncludeExpired: Include Deleted
   autoCompensationSelectGrantable: Select grantable compensation details
