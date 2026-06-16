@@ -7,6 +7,18 @@ goldTransactionTask:
   agentCommissionRechargeDeduction: 代理佣金充值扣除
   amount: 变动数额
   approveName: 审批人
+  autoCompensationAmountPrompt: 请输入新的游戏币补偿金额
+  autoCompensationAmountRule: 请输入正整数
+  autoCompensationBatchGrant: 批量发放
+  autoCompensationBatchGrantConfirm: 确认直接发放选中的 RU 补偿吗？
+  autoCompensationDelete: 删除补偿
+  autoCompensationDeleteConfirm: 确认删除该 RU 补偿明细吗？
+  autoCompensationEditAmount: 修改金额
+  autoCompensationGrant: 发放
+  autoCompensationGrantConfirm: 确认直接发放该 RU 补偿吗？
+  autoCompensationGrantTitle: 大R补偿发放
+  autoCompensationIncludeExpired: 包含已删除
+  autoCompensationSelectGrantable: 请选择可发放的补偿明细
   availableBalance: 可用余额
   availableBalanceExpireTime: 可用余额过期时间
   availableBalanceValidPeriod: 可用余额有效期
@@ -18,7 +30,9 @@ goldTransactionTask:
   bankAccountRechargeDeduction: 银行账户充值扣除
   batchAdd: 批量发放
   batchAddResult: 结果预览（需确认）
+  batchNo: 批次号
   beforeAmount: 变动前(数额)
+  businessDate: 业务日期
   cancel: 已取消
   cancelAll: 一键取消
   cancelWithdrawBtn: 取消发放
@@ -44,6 +58,7 @@ goldTransactionTask:
   gameCoinTemplate: 游戏币模版
   gameCoinTransactionRecord: 游戏币发放记录
   getUserBalanceError: 获取用户余额时发生错误
+  grantAt: 发放时间
   goldTemplate: 金币模版
   goldTransactionRecord: 货币发放记录
   goldTransactionRecordXlsx: 金币发放记录
@@ -60,7 +75,9 @@ goldTransactionTask:
   issue: 已发放
   issueBtn: 发放
   issueType: 发放类型
+  kitiId: Kiti ID
   lockGameCoinShowPopup: 冻结余额是否弹窗
+  lossGold: 亏损金币
   maxDeductibleAmount: 最大可扣
   mine: 我的
   misIssueDeduction: 误发放扣除
@@ -73,6 +90,7 @@ goldTransactionTask:
   operationReason: 操作原因
   operationTitle: 操作标题
   operationType: 货币增减
+  operation: 操作
   operator: 操作人
   payType: 买入渠道
   pending: 待开始
@@ -103,6 +121,7 @@ goldTransactionTask:
   regionCode: 国家码
   reject: 未通过
   reset: 重置
+  rewardGameCoin: 补偿游戏币
   salary: 薪资
   selectObjectId: 选择对象
   serialNumber: 序号
@@ -120,6 +139,7 @@ goldTransactionTask:
   test: 测试
   testDeduction: 测试扣除
   thatUserDoesNotExist: 该用户不存在
+  tierCode: 档位
   time: 时间
   timeRange: 时间区间
   timeZone: 时区
@@ -130,6 +150,7 @@ goldTransactionTask:
   unLockGameCoinShowPopup: 可用余额是否弹窗
   uploadFailed: 上传失败
   userCompensation: 用户补偿
+  userName: 用户昵称
   userId: 用户/币商/团队 ID
   userIncentive: 用户激励
   userRecharge: u充值
