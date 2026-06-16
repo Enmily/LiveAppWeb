@@ -21,7 +21,7 @@ import { useTable } from '@/hooks/useTable'
 import dayjs from 'dayjs'
 
 type QueryForm = AutoCompensationQueryParams & {
-  businessDateRange: string[]
+  businessDateRange?: string[]
 }
 
 const emit = defineEmits<{
@@ -32,7 +32,15 @@ const visible = ref(false)
 const selectedRows = ref<AutoCompensationDetailRow[]>([])
 const batchGrantLoading = ref(false)
 
-const manageableStatuses: AutoCompensationStatus[] = ['CALCULATED', 'FAILED']
+const editableOrDeletableStatuses: AutoCompensationStatus[] = [
+  'CALCULATED',
+  'FAILED'
+]
+const grantableStatuses: AutoCompensationStatus[] = [
+  'CALCULATED',
+  'FAILED',
+  'GRANTING'
+]
 
 const filterDefaults = (): QueryForm => ({
   businessDateRange: [
@@ -63,7 +71,7 @@ const tableColumns = computed<TableColumnList>(() => [
     type: 'selection',
     width: 48,
     align: 'center',
-    selectable: (row: AutoCompensationDetailRow) => isManageable(row)
+    selectable: (row: AutoCompensationDetailRow) => isGrantable(row)
   },
   {
     label: t('goldTransactionTask.businessDate'),
@@ -140,7 +148,7 @@ const tableColumns = computed<TableColumnList>(() => [
 ])
 
 const selectedGrantableIds = computed(() =>
-  selectedRows.value.filter(isManageable).map(row => row.id)
+  selectedRows.value.filter(isGrantable).map(row => row.id)
 )
 
 const batchGrantDisabled = computed(() => selectedGrantableIds.value.length === 0)
@@ -157,8 +165,7 @@ const transformParams = (
   businessDateStart: params.businessDateRange?.[0],
   businessDateEnd: params.businessDateRange?.[1],
   pageNo: pagination?.currentPage,
-  pageSize: pagination?.pageSize,
-  businessDateRange: []
+  pageSize: pagination?.pageSize
 })
 
 const {
@@ -189,8 +196,12 @@ function rowValueFormatter(prop: 'lossGold' | 'rewardGameCoin') {
     formatNumberWithCommas(row[prop] ?? '')
 }
 
-function isManageable(row: AutoCompensationDetailRow) {
-  return manageableStatuses.includes(row.status)
+function isEditableOrDeletable(row: AutoCompensationDetailRow) {
+  return editableOrDeletableStatuses.includes(row.status)
+}
+
+function isGrantable(row: AutoCompensationDetailRow) {
+  return grantableStatuses.includes(row.status)
 }
 
 function open() {
@@ -217,7 +228,7 @@ function handleSelectionChange(rows: AutoCompensationDetailRow[]) {
 }
 
 async function handleEditAmount(row: AutoCompensationDetailRow) {
-  if (!isManageable(row)) return
+  if (!isEditableOrDeletable(row)) return
 
   try {
     const { value } = await ElMessageBox.prompt(
@@ -248,7 +259,7 @@ async function handleEditAmount(row: AutoCompensationDetailRow) {
 }
 
 async function handleDelete(row: AutoCompensationDetailRow) {
-  if (!isManageable(row)) return
+  if (!isEditableOrDeletable(row)) return
 
   try {
     await ElMessageBox.confirm(
@@ -277,7 +288,7 @@ async function handleDelete(row: AutoCompensationDetailRow) {
 }
 
 async function handleGrant(row: AutoCompensationDetailRow) {
-  if (!isManageable(row)) return
+  if (!isGrantable(row)) return
 
   try {
     await ElMessageBox.confirm(
@@ -506,7 +517,7 @@ defineExpose({ open, close })
                 v-if="hasAuth('btn:updateAmount:autoCompensationRu')"
                 link
                 type="primary"
-                :disabled="!isManageable(row)"
+                :disabled="!isEditableOrDeletable(row)"
                 @click="handleEditAmount(row)"
               >
                 {{ t('goldTransactionTask.autoCompensationEditAmount') }}
@@ -516,7 +527,7 @@ defineExpose({ open, close })
                 v-if="hasAuth('btn:grant:autoCompensationRu')"
                 link
                 type="primary"
-                :disabled="!isManageable(row)"
+                :disabled="!isGrantable(row)"
                 @click="handleGrant(row)"
               >
                 {{ t('goldTransactionTask.autoCompensationGrant') }}
@@ -526,7 +537,7 @@ defineExpose({ open, close })
                 v-if="hasAuth('btn:delete:autoCompensationRu')"
                 link
                 type="danger"
-                :disabled="!isManageable(row)"
+                :disabled="!isEditableOrDeletable(row)"
                 @click="handleDelete(row)"
               >
                 {{ t('goldTransactionTask.autoCompensationDelete') }}
