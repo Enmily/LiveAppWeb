@@ -356,12 +356,13 @@ async function handleBatchGrant() {
           : summary,
         { type: failedCount > 0 ? 'warning' : 'success' }
       )
+
+      emit('refresh')
+      fetchData()
     } else {
       message(res.message, { type: 'warning' })
+      return
     }
-
-    emit('refresh')
-    fetchData()
   } catch (err) {
     if (err !== 'cancel' && err !== 'close') {
       message(t('tips.operateFailed'), { type: 'error' })
