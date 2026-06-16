@@ -11,6 +11,8 @@ goldTransactionTask:
   autoCompensationAmountRule: 请输入正整数
   autoCompensationBatchGrant: 批量发放
   autoCompensationBatchGrantConfirm: 确认直接发放选中的 RU 补偿吗？
+  autoCompensationBatchGrantFailureSample: "失败明细：{failureSample}"
+  autoCompensationBatchGrantSummary: "已发放 {successCount}/{total}，失败 {failedCount}"
   autoCompensationDelete: 删除补偿
   autoCompensationDeleteConfirm: 确认删除该 RU 补偿明细吗？
   autoCompensationEditAmount: 修改金额
@@ -47,8 +49,10 @@ goldTransactionTask:
   customOperationReason: 自定义操作原因
   customPayType: 自定义渠道
   day: 天
+  endDate: 结束日期
   fail: 发放失败
   failData: 失败的数据
+  failReason: 失败原因
   fixedTime: 定时
   frozenBalance: 冻结余额
   frozenBalanceExpireTime: 冻结余额过期时间
@@ -128,6 +132,8 @@ goldTransactionTask:
   singleIssue: 单笔发放
   submitApprovalBtn: 提交审批
   submitterName: 提交人
+  startDate: 开始日期
+  status: 状态
   successData: 成功的数据
   svipPointTemplate: SVIP积分模版
   svipPointTransactionRecord: SVIP积分发放记录

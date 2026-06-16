@@ -17,8 +17,8 @@ export interface AutoCompensationDetailRow {
   regionCode: string
   userId: number | string
   kitiId: number | string
-  kitiName: string
-  digitalDeviceId: string
+  kitiName?: string | null
+  digitalDeviceId?: string | null
   betGold: number | string
   rewardGold: number | string
   lossGold: number | string
@@ -26,8 +26,8 @@ export interface AutoCompensationDetailRow {
   tierCode: string
   rewardGameCoin: number | string
   status: AutoCompensationStatus
-  skipReason: string
-  grantAt: string
+  skipReason?: string | null
+  grantAt: string | null
   createdAt: string
   updatedAt: string
 }
@@ -62,7 +62,7 @@ export const queryRuAutoCompensationDetails = (
 
 export const updateRuAutoCompensationAmount = (
   id: number | string,
-  rewardGameCoin: number
+  rewardGameCoin: number | string
 ) =>
   http.request<BaseResponse<AutoCompensationDetailRow>>(
     'post',
@@ -71,7 +71,7 @@ export const updateRuAutoCompensationAmount = (
   )
 
 export const deleteRuAutoCompensationDetail = (id: number | string) =>
-  http.request<BaseResponse<void>>(
+  http.request<BaseResponse<AutoCompensationDetailRow>>(
     'post',
     `/api/auth/auto-compensation/ru/details/${id}/delete`
   )

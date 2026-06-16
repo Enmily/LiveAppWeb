@@ -115,12 +115,12 @@ const tableColumns = computed<TableColumnList>(() => [
     formatter: rowValueFormatter('rewardGameCoin')
   },
   {
-    label: 'Status',
+    label: t('goldTransactionTask.status'),
     prop: 'status',
     minWidth: 120
   },
   {
-    label: 'Skip Reason',
+    label: t('goldTransactionTask.failReason'),
     prop: 'skipReason',
     minWidth: 160,
     showOverflowTooltip: true
@@ -232,7 +232,7 @@ async function handleEditAmount(row: AutoCompensationDetailRow) {
       }
     )
 
-    const res = await updateRuAutoCompensationAmount(row.id, Number(value))
+    const res = await updateRuAutoCompensationAmount(row.id, value)
 
     if (res.resultCode === 1) {
       message(res.message, { type: 'success' })
@@ -331,12 +331,37 @@ async function handleBatchGrant() {
     const res = await grantRuAutoCompensationBatch(detailIds)
 
     if (res.resultCode === 1) {
-      message(res.message, { type: 'success' })
-      emit('refresh')
-      fetchData()
+      const result = res.result || []
+      const failedResults = result.filter(item => item.status === 'FAILED')
+      const total = result.length || detailIds.length
+      const failedCount = failedResults.length
+      const successCount = Math.max(total - failedCount, 0)
+      const failureSample = failedResults
+        .slice(0, 3)
+        .map(item => {
+          const target = item.businessId || item.id
+          return item.reason ? `${target}: ${item.reason}` : `${target}`
+        })
+        .filter(Boolean)
+        .join('; ')
+      const summary = t('goldTransactionTask.autoCompensationBatchGrantSummary', {
+        successCount,
+        total,
+        failedCount
+      })
+
+      message(
+        failureSample
+          ? `${summary}; ${t('goldTransactionTask.autoCompensationBatchGrantFailureSample', { failureSample })}`
+          : summary,
+        { type: failedCount > 0 ? 'warning' : 'success' }
+      )
     } else {
       message(res.message, { type: 'warning' })
     }
+
+    emit('refresh')
+    fetchData()
   } catch (err) {
     if (err !== 'cancel' && err !== 'close') {
       message(t('tips.operateFailed'), { type: 'error' })
@@ -370,8 +395,8 @@ defineExpose({ open, close })
           v-model="searchForm.businessDateRange"
           type="daterange"
           value-format="YYYY-MM-DD"
-          start-placeholder="Start"
-          end-placeholder="End"
+          :start-placeholder="t('goldTransactionTask.startDate')"
+          :end-placeholder="t('goldTransactionTask.endDate')"
           clearable
         />
       </el-form-item>
@@ -403,7 +428,7 @@ defineExpose({ open, close })
         />
       </el-form-item>
 
-      <el-form-item label="Status">
+      <el-form-item :label="t('goldTransactionTask.status')">
         <el-select
           v-model="searchForm.status"
           clearable

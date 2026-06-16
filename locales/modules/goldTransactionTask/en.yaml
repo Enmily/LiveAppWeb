@@ -11,6 +11,8 @@ goldTransactionTask:
   autoCompensationAmountRule: Enter a positive integer
   autoCompensationBatchGrant: Batch Grant
   autoCompensationBatchGrantConfirm: Confirm directly granting selected RU compensation details?
+  autoCompensationBatchGrantFailureSample: "Failures: {failureSample}"
+  autoCompensationBatchGrantSummary: "{successCount}/{total} granted, {failedCount} failed"
   autoCompensationDelete: Delete Compensation
   autoCompensationDeleteConfirm: Confirm deleting this RU compensation detail?
   autoCompensationEditAmount: Edit Amount
@@ -47,8 +49,10 @@ goldTransactionTask:
   customOperationReason: Custom Operation Reason
   customPayType: Custom Channel
   day: Day
+  endDate: End Date
   fail: Issuance Failed
   failData: Failed Data
+  failReason: Failure Reason
   fixedTime: Fixed Time
   frozenBalance: Frozen Balance
   frozenBalanceExpireTime: Frozen Balance Expire Time
@@ -128,6 +132,8 @@ goldTransactionTask:
   singleIssue: Single Issue
   submitApprovalBtn: Submit Approval
   submitterName: Submitter Name
+  startDate: Start Date
+  status: Status
   successData: Success Data
   svipPointTemplate: SVIP Point Template
   svipPointTransactionRecord: SVIP Point Issue Record
