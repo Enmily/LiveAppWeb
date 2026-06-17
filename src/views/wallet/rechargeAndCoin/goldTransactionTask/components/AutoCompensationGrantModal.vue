@@ -34,14 +34,9 @@ const selectedRows = ref<AutoCompensationDetailRow[]>([])
 const batchGrantLoading = ref(false)
 
 const editableOrDeletableStatuses: AutoCompensationStatus[] = [
-  'CALCULATED',
-  'FAILED'
+  'CALCULATED'
 ]
-const grantableStatuses: AutoCompensationStatus[] = [
-  'CALCULATED',
-  'FAILED',
-  'GRANTING'
-]
+const grantableStatuses: AutoCompensationStatus[] = ['CALCULATED']
 
 const filterDefaults = (): QueryForm => ({
   businessDateRange: [
@@ -50,22 +45,10 @@ const filterDefaults = (): QueryForm => ({
   ],
   batchNo: '',
   userId: '',
-  kitiId: '',
-  status: undefined,
-  includeExpired: false
+  kitiId: ''
 })
 
 const searchForm = ref<QueryForm>(filterDefaults())
-
-const statusOptions: Array<{ label: string; value: AutoCompensationStatus }> = [
-  { label: 'INIT', value: 'INIT' },
-  { label: 'CALCULATED', value: 'CALCULATED' },
-  { label: 'SKIPPED', value: 'SKIPPED' },
-  { label: 'GRANTING', value: 'GRANTING' },
-  { label: 'SUCCESS', value: 'SUCCESS' },
-  { label: 'FAILED', value: 'FAILED' },
-  { label: 'EXPIRED', value: 'EXPIRED' }
-]
 
 const tableColumns = computed<TableColumnList>(() => [
   {
@@ -86,7 +69,7 @@ const tableColumns = computed<TableColumnList>(() => [
     showOverflowTooltip: true
   },
   {
-    label: t('goldTransactionTask.userId'),
+    label: t('goldTransactionTask.autoCompensationUserId'),
     prop: 'userId',
     minWidth: 110
   },
@@ -99,6 +82,18 @@ const tableColumns = computed<TableColumnList>(() => [
     label: t('goldTransactionTask.userName'),
     prop: 'kitiName',
     minWidth: 130,
+    showOverflowTooltip: true
+  },
+  {
+    label: t('goldTransactionTask.familyLeaderIdNum'),
+    prop: 'familyLeaderIdNum',
+    minWidth: 140,
+    showOverflowTooltip: true
+  },
+  {
+    label: t('goldTransactionTask.familyLeaderNickname'),
+    prop: 'familyLeaderNickname',
+    minWidth: 150,
     showOverflowTooltip: true
   },
   {
@@ -124,23 +119,6 @@ const tableColumns = computed<TableColumnList>(() => [
     formatter: rowValueFormatter('rewardGameCoin')
   },
   {
-    label: t('goldTransactionTask.status'),
-    prop: 'status',
-    minWidth: 120
-  },
-  {
-    label: t('goldTransactionTask.failReason'),
-    prop: 'skipReason',
-    minWidth: 160,
-    showOverflowTooltip: true
-  },
-  {
-    label: t('goldTransactionTask.grantAt'),
-    prop: 'grantAt',
-    minWidth: 160,
-    showOverflowTooltip: true
-  },
-  {
     label: t('goldTransactionTask.operation'),
     slot: 'operation',
     fixed: 'right',
@@ -161,8 +139,6 @@ const transformParams = (
   batchNo: params.batchNo,
   userId: params.userId,
   kitiId: params.kitiId,
-  status: params.status,
-  includeExpired: params.includeExpired,
   businessDateStart: params.businessDateRange?.[0],
   businessDateEnd: params.businessDateRange?.[1],
   pageNo: pagination?.currentPage,
@@ -483,27 +459,6 @@ defineExpose({ open, close })
           style="width: 160px"
           @keydown.enter="onSearch"
         />
-      </el-form-item>
-
-      <el-form-item :label="t('goldTransactionTask.status')">
-        <el-select
-          v-model="searchForm.status"
-          clearable
-          style="width: 160px"
-        >
-          <el-option
-            v-for="item in statusOptions"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
-        </el-select>
-      </el-form-item>
-
-      <el-form-item>
-        <el-checkbox v-model="searchForm.includeExpired">
-          {{ t('goldTransactionTask.autoCompensationIncludeExpired') }}
-        </el-checkbox>
       </el-form-item>
 
       <el-form-item>
