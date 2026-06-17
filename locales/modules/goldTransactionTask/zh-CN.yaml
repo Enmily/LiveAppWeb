@@ -11,18 +11,27 @@ goldTransactionTask:
   autoCompensationAmountRule: 请输入正整数
   autoCompensationBatchGrant: 批量发放
   autoCompensationBatchGrantConfirm: 确认直接发放选中的 RU 补偿吗？
-  autoCompensationBatchGrantFailureSample: "失败明细：{failureSample}"
-  autoCompensationBatchGrantSummary: "已发放 {successCount}/{total}，处理中 {grantingCount}，失败 {failedCount}"
+  autoCompensationBatchGrantFailureSample: '失败明细：{failureSample}'
+  autoCompensationBatchGrantSummary: '已发放 {successCount}/{total}，处理中 {grantingCount}，失败 {failedCount}'
   autoCompensationDelete: 删除补偿
   autoCompensationDeleteConfirm: 确认删除该 RU 补偿明细吗？
   autoCompensationEditAmount: 修改金额
   autoCompensationGrantFailed: 发放失败
-  autoCompensationGrantFailedWithReason: "发放失败：{reason}"
+  autoCompensationGrantFailedWithReason: '发放失败：{reason}'
   autoCompensationGrantProcessing: 发放仍在处理中，请稍后再试
   autoCompensationGrant: 发放
   autoCompensationGrantConfirm: 确认直接发放该 RU 补偿吗？
   autoCompensationGrantSuccess: 发放成功
   autoCompensationGrantTitle: 大R补偿发放
+  autoCompensationRetryGrant: 重试发放
+  autoCompensationStatusDefault: 默认（待发放+已发放）
+  autoCompensationStatusInit: 初始化
+  autoCompensationStatusCalculated: 待发放
+  autoCompensationStatusSkipped: 已跳过
+  autoCompensationStatusGranting: 发放中
+  autoCompensationStatusSuccess: 已发放
+  autoCompensationStatusFailed: 发放失败
+  autoCompensationStatusExpired: 已过期
   autoCompensationUserId: 用户id
   autoCompensationIncludeExpired: 包含已删除
   autoCompensationSelectGrantable: 请选择可发放的补偿明细

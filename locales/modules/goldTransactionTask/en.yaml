@@ -11,18 +11,27 @@ goldTransactionTask:
   autoCompensationAmountRule: Enter a positive integer
   autoCompensationBatchGrant: Batch Grant
   autoCompensationBatchGrantConfirm: Confirm directly granting selected RU compensation details?
-  autoCompensationBatchGrantFailureSample: "Failures: {failureSample}"
-  autoCompensationBatchGrantSummary: "{successCount}/{total} granted, {grantingCount} in progress, {failedCount} failed"
+  autoCompensationBatchGrantFailureSample: 'Failures: {failureSample}'
+  autoCompensationBatchGrantSummary: '{successCount}/{total} granted, {grantingCount} in progress, {failedCount} failed'
   autoCompensationDelete: Delete Compensation
   autoCompensationDeleteConfirm: Confirm deleting this RU compensation detail?
   autoCompensationEditAmount: Edit Amount
   autoCompensationGrantFailed: Grant failed
-  autoCompensationGrantFailedWithReason: "Grant failed: {reason}"
+  autoCompensationGrantFailedWithReason: 'Grant failed: {reason}'
   autoCompensationGrantProcessing: Grant is still processing. Please try again later.
   autoCompensationGrant: Grant
   autoCompensationGrantConfirm: Confirm directly granting this RU compensation?
   autoCompensationGrantSuccess: Grant succeeded
   autoCompensationGrantTitle: Big R Compensation Grant
+  autoCompensationRetryGrant: Retry Grant
+  autoCompensationStatusDefault: Default (Pending + Granted)
+  autoCompensationStatusInit: Initialized
+  autoCompensationStatusCalculated: Pending Grant
+  autoCompensationStatusSkipped: Skipped
+  autoCompensationStatusGranting: Granting
+  autoCompensationStatusSuccess: Granted
+  autoCompensationStatusFailed: Grant Failed
+  autoCompensationStatusExpired: Expired
   autoCompensationUserId: User ID
   autoCompensationIncludeExpired: Include Deleted
   autoCompensationSelectGrantable: Select grantable compensation details

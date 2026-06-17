@@ -40,6 +40,7 @@ export interface AutoCompensationQueryParams {
   batchNo?: string
   userId?: number | string
   kitiId?: number | string
+  status?: AutoCompensationStatus | ''
   pageNo?: number
   pageSize?: number
 }
