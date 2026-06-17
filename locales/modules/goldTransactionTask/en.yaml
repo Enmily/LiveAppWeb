@@ -23,6 +23,7 @@ goldTransactionTask:
   autoCompensationGrantConfirm: Confirm directly granting this RU compensation?
   autoCompensationGrantSuccess: Grant succeeded
   autoCompensationGrantTitle: Big R Compensation Grant
+  autoCompensationUserId: User ID
   autoCompensationIncludeExpired: Include Deleted
   autoCompensationSelectGrantable: Select grantable compensation details
   availableBalance: Available Balance
@@ -57,6 +58,8 @@ goldTransactionTask:
   fail: Issuance Failed
   failData: Failed Data
   failReason: Failure Reason
+  familyLeaderIdNum: Family Leader ID
+  familyLeaderNickname: Family Leader Nickname
   fixedTime: Fixed Time
   frozenBalance: Frozen Balance
   frozenBalanceExpireTime: Frozen Balance Expire Time
