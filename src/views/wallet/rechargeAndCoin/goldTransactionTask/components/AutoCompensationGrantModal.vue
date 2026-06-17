@@ -5,6 +5,7 @@ import type {
   AutoCompensationQueryParams,
   AutoCompensationStatus
 } from '@/api/wallet/autoCompensation'
+import { computed, reactive, ref } from 'vue'
 import {
   deleteRuAutoCompensationDetail,
   grantRuAutoCompensationBatch,
@@ -12,14 +13,13 @@ import {
   queryRuAutoCompensationDetails,
   updateRuAutoCompensationAmount
 } from '@/api/wallet/autoCompensation'
-import { computed, ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
+import dayjs from 'dayjs'
 import { formatNumberWithCommas } from '@kiti/utils'
 import { hasAuth } from '@/router/utils'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
-import dayjs from 'dayjs'
 
 type QueryForm = AutoCompensationQueryParams & {
   businessDateRange?: string[]
@@ -32,11 +32,49 @@ const emit = defineEmits<{
 const visible = ref(false)
 const selectedRows = ref<AutoCompensationDetailRow[]>([])
 const batchGrantLoading = ref(false)
+const grantingIds = reactive<Set<number | string>>(new Set())
 
-const editableOrDeletableStatuses: AutoCompensationStatus[] = [
-  'CALCULATED'
-]
-const grantableStatuses: AutoCompensationStatus[] = ['CALCULATED']
+const editableOrDeletableStatuses: AutoCompensationStatus[] = ['CALCULATED']
+const grantableStatuses: AutoCompensationStatus[] = ['CALCULATED', 'FAILED']
+
+const autoCompensationStatusLabelMap = computed<
+  Record<AutoCompensationStatus, string>
+>(() => ({
+  INIT: t('goldTransactionTask.autoCompensationStatusInit'),
+  CALCULATED: t('goldTransactionTask.autoCompensationStatusCalculated'),
+  SKIPPED: t('goldTransactionTask.autoCompensationStatusSkipped'),
+  GRANTING: t('goldTransactionTask.autoCompensationStatusGranting'),
+  SUCCESS: t('goldTransactionTask.autoCompensationStatusSuccess'),
+  FAILED: t('goldTransactionTask.autoCompensationStatusFailed'),
+  EXPIRED: t('goldTransactionTask.autoCompensationStatusExpired')
+}))
+
+const autoCompensationStatusFilterOptions = computed(() => [
+  {
+    label: t('goldTransactionTask.autoCompensationStatusDefault'),
+    value: ''
+  },
+  {
+    label: autoCompensationStatusLabelMap.value.CALCULATED,
+    value: 'CALCULATED'
+  },
+  {
+    label: autoCompensationStatusLabelMap.value.GRANTING,
+    value: 'GRANTING'
+  },
+  {
+    label: autoCompensationStatusLabelMap.value.SUCCESS,
+    value: 'SUCCESS'
+  },
+  {
+    label: autoCompensationStatusLabelMap.value.FAILED,
+    value: 'FAILED'
+  },
+  {
+    label: autoCompensationStatusLabelMap.value.EXPIRED,
+    value: 'EXPIRED'
+  }
+])
 
 const filterDefaults = (): QueryForm => ({
   businessDateRange: [
@@ -45,7 +83,8 @@ const filterDefaults = (): QueryForm => ({
   ],
   batchNo: '',
   userId: '',
-  kitiId: ''
+  kitiId: '',
+  status: ''
 })
 
 const searchForm = ref<QueryForm>(filterDefaults())
@@ -119,6 +158,18 @@ const tableColumns = computed<TableColumnList>(() => [
     formatter: rowValueFormatter('rewardGameCoin')
   },
   {
+    label: t('goldTransactionTask.status'),
+    prop: 'status',
+    slot: 'status',
+    minWidth: 110
+  },
+  {
+    label: t('goldTransactionTask.grantAt'),
+    prop: 'grantAt',
+    minWidth: 160,
+    showOverflowTooltip: true
+  },
+  {
     label: t('goldTransactionTask.operation'),
     slot: 'operation',
     fixed: 'right',
@@ -130,7 +181,9 @@ const selectedGrantableIds = computed(() =>
   selectedRows.value.filter(isGrantable).map(row => row.id)
 )
 
-const batchGrantDisabled = computed(() => selectedGrantableIds.value.length === 0)
+const batchGrantDisabled = computed(
+  () => selectedGrantableIds.value.length === 0
+)
 
 const transformParams = (
   params: QueryForm,
@@ -139,6 +192,7 @@ const transformParams = (
   batchNo: params.batchNo,
   userId: params.userId,
   kitiId: params.kitiId,
+  status: params.status || undefined,
   businessDateStart: params.businessDateRange?.[0],
   businessDateEnd: params.businessDateRange?.[1],
   pageNo: pagination?.currentPage,
@@ -181,6 +235,39 @@ function isGrantable(row: AutoCompensationDetailRow) {
   return grantableStatuses.includes(row.status)
 }
 
+function isGranting(row: AutoCompensationDetailRow) {
+  return grantingIds.has(row.id)
+}
+
+function getGrantButtonLabel(row: AutoCompensationDetailRow) {
+  return row.status === 'FAILED'
+    ? t('goldTransactionTask.autoCompensationRetryGrant')
+    : t('goldTransactionTask.autoCompensationGrant')
+}
+
+function getStatusLabel(status: AutoCompensationStatus) {
+  return autoCompensationStatusLabelMap.value[status] || status || '-'
+}
+
+function getStatusTagType(status: AutoCompensationStatus) {
+  const statusTagTypes: Partial<
+    Record<
+      AutoCompensationStatus,
+      'primary' | 'success' | 'info' | 'warning' | 'danger'
+    >
+  > = {
+    CALCULATED: 'warning',
+    GRANTING: 'primary',
+    SUCCESS: 'success',
+    FAILED: 'danger',
+    EXPIRED: 'info',
+    SKIPPED: 'info',
+    INIT: 'info'
+  }
+
+  return statusTagTypes[status] || 'info'
+}
+
 function getGrantFailureMessage(result?: AutoCompensationGrantResult) {
   return result?.reason
     ? t('goldTransactionTask.autoCompensationGrantFailedWithReason', {
@@ -220,6 +307,7 @@ function open() {
   visible.value = true
   searchForm.value = filterDefaults()
   selectedRows.value = []
+  grantingIds.clear()
   pagination.value.currentPage = 1
   fetchData()
 }
@@ -227,6 +315,7 @@ function open() {
 function close() {
   visible.value = false
   selectedRows.value = []
+  grantingIds.clear()
 }
 
 function handleReset() {
@@ -240,7 +329,9 @@ function handleSelectionChange(rows: AutoCompensationDetailRow[]) {
 }
 
 async function handleEditAmount(row: AutoCompensationDetailRow) {
-  if (!isEditableOrDeletable(row)) return
+  if (!isEditableOrDeletable(row)) {
+    return
+  }
 
   try {
     const { value } = await ElMessageBox.prompt(
@@ -271,7 +362,9 @@ async function handleEditAmount(row: AutoCompensationDetailRow) {
 }
 
 async function handleDelete(row: AutoCompensationDetailRow) {
-  if (!isEditableOrDeletable(row)) return
+  if (!isEditableOrDeletable(row)) {
+    return
+  }
 
   try {
     await ElMessageBox.confirm(
@@ -300,7 +393,11 @@ async function handleDelete(row: AutoCompensationDetailRow) {
 }
 
 async function handleGrant(row: AutoCompensationDetailRow) {
-  if (!isGrantable(row)) return
+  if (!isGrantable(row) || grantingIds.has(row.id)) {
+    return
+  }
+
+  grantingIds.add(row.id)
 
   try {
     await ElMessageBox.confirm(
@@ -326,10 +423,16 @@ async function handleGrant(row: AutoCompensationDetailRow) {
     if (err !== 'cancel' && err !== 'close') {
       message(t('tips.operateFailed'), { type: 'error' })
     }
+  } finally {
+    grantingIds.delete(row.id)
   }
 }
 
 async function handleBatchGrant() {
+  if (batchGrantLoading.value) {
+    return
+  }
+
   const detailIds = selectedGrantableIds.value
 
   if (!detailIds.length) {
@@ -338,6 +441,8 @@ async function handleBatchGrant() {
     })
     return
   }
+
+  batchGrantLoading.value = true
 
   try {
     await ElMessageBox.confirm(
@@ -350,12 +455,13 @@ async function handleBatchGrant() {
       }
     )
 
-    batchGrantLoading.value = true
     const res = await grantRuAutoCompensationBatch(detailIds)
 
     if (res.resultCode === 1) {
       const result = res.result || []
-      const successCount = result.filter(item => item.status === 'SUCCESS').length
+      const successCount = result.filter(
+        item => item.status === 'SUCCESS'
+      ).length
       const grantingCount = result.filter(
         item => item.status === 'GRANTING'
       ).length
@@ -366,16 +472,20 @@ async function handleBatchGrant() {
         .slice(0, 3)
         .map(item => {
           const target = item.businessId || item.id
+
           return item.reason ? `${target}: ${item.reason}` : `${target}`
         })
         .filter(Boolean)
         .join('; ')
-      const summary = t('goldTransactionTask.autoCompensationBatchGrantSummary', {
-        successCount,
-        total,
-        grantingCount,
-        failedCount
-      })
+      const summary = t(
+        'goldTransactionTask.autoCompensationBatchGrantSummary',
+        {
+          successCount,
+          total,
+          grantingCount,
+          failedCount
+        }
+      )
 
       message(
         failureSample
@@ -461,6 +571,20 @@ defineExpose({ open, close })
         />
       </el-form-item>
 
+      <el-form-item :label="t('goldTransactionTask.status')">
+        <el-select
+          v-model="searchForm.status"
+          style="width: 180px"
+        >
+          <el-option
+            v-for="option in autoCompensationStatusFilterOptions"
+            :key="option.value"
+            :label="option.label"
+            :value="option.value"
+          />
+        </el-select>
+      </el-form-item>
+
       <el-form-item>
         <el-space>
           <el-button
@@ -487,7 +611,7 @@ defineExpose({ open, close })
         <el-button
           v-if="hasAuth('btn:grant:autoCompensationRu')"
           type="primary"
-          :disabled="batchGrantDisabled"
+          :disabled="batchGrantDisabled || batchGrantLoading"
           :loading="batchGrantLoading"
           @click="handleBatchGrant"
         >
@@ -511,6 +635,15 @@ defineExpose({ open, close })
           @page-current-change="onPageCurrentChange"
           @page-size-change="onPageSizeChange"
         >
+          <template #status="{ row }">
+            <el-tag
+              :type="getStatusTagType(row.status)"
+              effect="light"
+            >
+              {{ getStatusLabel(row.status) }}
+            </el-tag>
+          </template>
+
           <template #operation="{ row }">
             <el-space>
               <el-button
@@ -527,10 +660,11 @@ defineExpose({ open, close })
                 v-if="hasAuth('btn:grant:autoCompensationRu')"
                 link
                 type="primary"
-                :disabled="!isGrantable(row)"
+                :disabled="!isGrantable(row) || isGranting(row)"
+                :loading="isGranting(row)"
                 @click="handleGrant(row)"
               >
-                {{ t('goldTransactionTask.autoCompensationGrant') }}
+                {{ getGrantButtonLabel(row) }}
               </el-button>
 
               <el-button
