@@ -1,20 +1,35 @@
 wallet:
   goldRechargeOrderList:
+    adminRecharge: Admin Recharge
+    adminRechargeFailed: Admin recharge failed
+    adminRechargeSuccess: Admin recharge succeeded
+    adminRechargeTitle: Admin Recharge
     getRechargeListFailed: Get Recharge List Failed
+    goldRequired: Please enter recharge gold
+    goldPositiveInteger: Recharge gold must be a positive integer
     maxChargeNum: Max Charge Num
     minChargeNum: Min Charge Num
     notPay: Not Pay
     officialRecharge: Official Recharge
     orderStatus: Order Status
     payMoney: Pay Money
+    payMoneyPositive: Recharge amount must be greater than 0
+    payMoneyRequired: Please enter recharge amount
     payNo: Pay No
     payStatus: Pay Status
     paySuccess: Pay Success
     payTime: Pay Time
     platformRechargeAmount: Platform Recharge Amount
+    prompt: Prompt
+    ratioMismatchConfirm: The ratio between amount and gold is not 1350. Force recharge?
+    rechargeAmount: Recharge Amount
     rechargeAmountRange: Amount Range
+    rechargeGold: Recharge Gold
     rechargeTimeRange: Time Range
     refundSuccess: Refund Success
     refundTime: Refund Time
     subChannel: Sub Channel
     balance: Balance
+    userId: User ID
+    userIdPlaceholder: Enter user ID or idNum
+    userIdRequired: Please enter user ID
