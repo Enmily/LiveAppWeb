@@ -1,13 +1,14 @@
 import { http } from '@/utils/http'
 
-export type AutoCompensationStatus =
-  | 'INIT'
-  | 'CALCULATED'
-  | 'SKIPPED'
-  | 'GRANTING'
-  | 'SUCCESS'
-  | 'FAILED'
-  | 'EXPIRED'
+export enum AutoCompensationStatus {
+  INIT = 'INIT',
+  CALCULATED = 'CALCULATED',
+  SKIPPED = 'SKIPPED',
+  GRANTING = 'GRANTING',
+  SUCCESS = 'SUCCESS',
+  FAILED = 'FAILED',
+  EXPIRED = 'EXPIRED'
+}
 
 export interface AutoCompensationDetailRow {
   id: number | string
@@ -40,7 +41,6 @@ export interface AutoCompensationQueryParams {
   batchNo?: string
   userId?: number | string
   kitiId?: number | string
-  status?: AutoCompensationStatus | ''
   pageNo?: number
   pageSize?: number
 }

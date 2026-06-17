@@ -2,17 +2,17 @@
 import type {
   AutoCompensationDetailRow,
   AutoCompensationGrantResult,
-  AutoCompensationQueryParams,
-  AutoCompensationStatus
+  AutoCompensationQueryParams
 } from '@/api/wallet/autoCompensation'
-import { computed, reactive, ref } from 'vue'
 import {
+  AutoCompensationStatus,
   deleteRuAutoCompensationDetail,
   grantRuAutoCompensationBatch,
   grantRuAutoCompensationDetail,
   queryRuAutoCompensationDetails,
   updateRuAutoCompensationAmount
 } from '@/api/wallet/autoCompensation'
+import { computed, reactive, ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import dayjs from 'dayjs'
 import { formatNumberWithCommas } from '@kiti/utils'
@@ -34,47 +34,12 @@ const selectedRows = ref<AutoCompensationDetailRow[]>([])
 const batchGrantLoading = ref(false)
 const grantingIds = reactive<Set<number | string>>(new Set())
 
-const editableOrDeletableStatuses: AutoCompensationStatus[] = ['CALCULATED']
-const grantableStatuses: AutoCompensationStatus[] = ['CALCULATED', 'FAILED']
-
-const autoCompensationStatusLabelMap = computed<
-  Record<AutoCompensationStatus, string>
->(() => ({
-  INIT: t('goldTransactionTask.autoCompensationStatusInit'),
-  CALCULATED: t('goldTransactionTask.autoCompensationStatusCalculated'),
-  SKIPPED: t('goldTransactionTask.autoCompensationStatusSkipped'),
-  GRANTING: t('goldTransactionTask.autoCompensationStatusGranting'),
-  SUCCESS: t('goldTransactionTask.autoCompensationStatusSuccess'),
-  FAILED: t('goldTransactionTask.autoCompensationStatusFailed'),
-  EXPIRED: t('goldTransactionTask.autoCompensationStatusExpired')
-}))
-
-const autoCompensationStatusFilterOptions = computed(() => [
-  {
-    label: t('goldTransactionTask.autoCompensationStatusDefault'),
-    value: ''
-  },
-  {
-    label: autoCompensationStatusLabelMap.value.CALCULATED,
-    value: 'CALCULATED'
-  },
-  {
-    label: autoCompensationStatusLabelMap.value.GRANTING,
-    value: 'GRANTING'
-  },
-  {
-    label: autoCompensationStatusLabelMap.value.SUCCESS,
-    value: 'SUCCESS'
-  },
-  {
-    label: autoCompensationStatusLabelMap.value.FAILED,
-    value: 'FAILED'
-  },
-  {
-    label: autoCompensationStatusLabelMap.value.EXPIRED,
-    value: 'EXPIRED'
-  }
-])
+const editableOrDeletableStatuses: AutoCompensationStatus[] = [
+  AutoCompensationStatus.CALCULATED
+]
+const grantableStatuses: AutoCompensationStatus[] = [
+  AutoCompensationStatus.CALCULATED
+]
 
 const filterDefaults = (): QueryForm => ({
   businessDateRange: [
@@ -83,8 +48,7 @@ const filterDefaults = (): QueryForm => ({
   ],
   batchNo: '',
   userId: '',
-  kitiId: '',
-  status: ''
+  kitiId: ''
 })
 
 const searchForm = ref<QueryForm>(filterDefaults())
@@ -158,18 +122,6 @@ const tableColumns = computed<TableColumnList>(() => [
     formatter: rowValueFormatter('rewardGameCoin')
   },
   {
-    label: t('goldTransactionTask.status'),
-    prop: 'status',
-    slot: 'status',
-    minWidth: 110
-  },
-  {
-    label: t('goldTransactionTask.grantAt'),
-    prop: 'grantAt',
-    minWidth: 160,
-    showOverflowTooltip: true
-  },
-  {
     label: t('goldTransactionTask.operation'),
     slot: 'operation',
     fixed: 'right',
@@ -192,7 +144,6 @@ const transformParams = (
   batchNo: params.batchNo,
   userId: params.userId,
   kitiId: params.kitiId,
-  status: params.status || undefined,
   businessDateStart: params.businessDateRange?.[0],
   businessDateEnd: params.businessDateRange?.[1],
   pageNo: pagination?.currentPage,
@@ -239,35 +190,6 @@ function isGranting(row: AutoCompensationDetailRow) {
   return grantingIds.has(row.id)
 }
 
-function getGrantButtonLabel(row: AutoCompensationDetailRow) {
-  return row.status === 'FAILED'
-    ? t('goldTransactionTask.autoCompensationRetryGrant')
-    : t('goldTransactionTask.autoCompensationGrant')
-}
-
-function getStatusLabel(status: AutoCompensationStatus) {
-  return autoCompensationStatusLabelMap.value[status] || status || '-'
-}
-
-function getStatusTagType(status: AutoCompensationStatus) {
-  const statusTagTypes: Partial<
-    Record<
-      AutoCompensationStatus,
-      'primary' | 'success' | 'info' | 'warning' | 'danger'
-    >
-  > = {
-    CALCULATED: 'warning',
-    GRANTING: 'primary',
-    SUCCESS: 'success',
-    FAILED: 'danger',
-    EXPIRED: 'info',
-    SKIPPED: 'info',
-    INIT: 'info'
-  }
-
-  return statusTagTypes[status] || 'info'
-}
-
 function getGrantFailureMessage(result?: AutoCompensationGrantResult) {
   return result?.reason
     ? t('goldTransactionTask.autoCompensationGrantFailedWithReason', {
@@ -280,7 +202,7 @@ function showSingleGrantResult(
   result: AutoCompensationGrantResult | undefined,
   fallbackMessage: string
 ) {
-  if (result?.status === 'SUCCESS') {
+  if (result?.status === AutoCompensationStatus.SUCCESS) {
     message(
       fallbackMessage || t('goldTransactionTask.autoCompensationGrantSuccess'),
       { type: 'success' }
@@ -288,14 +210,14 @@ function showSingleGrantResult(
     return
   }
 
-  if (result?.status === 'GRANTING') {
+  if (result?.status === AutoCompensationStatus.GRANTING) {
     message(t('goldTransactionTask.autoCompensationGrantProcessing'), {
       type: 'warning'
     })
     return
   }
 
-  if (result?.status === 'FAILED') {
+  if (result?.status === AutoCompensationStatus.FAILED) {
     message(getGrantFailureMessage(result), { type: 'warning' })
     return
   }
@@ -356,6 +278,7 @@ async function handleEditAmount(row: AutoCompensationDetailRow) {
     }
   } catch (err) {
     if (err !== 'cancel' && err !== 'close') {
+      console.error(err)
       message(t('tips.operateFailed'), { type: 'error' })
     }
   }
@@ -387,6 +310,7 @@ async function handleDelete(row: AutoCompensationDetailRow) {
     }
   } catch (err) {
     if (err !== 'cancel' && err !== 'close') {
+      console.error(err)
       message(t('tips.operateFailed'), { type: 'error' })
     }
   }
@@ -421,6 +345,7 @@ async function handleGrant(row: AutoCompensationDetailRow) {
     }
   } catch (err) {
     if (err !== 'cancel' && err !== 'close') {
+      console.error(err)
       message(t('tips.operateFailed'), { type: 'error' })
     }
   } finally {
@@ -460,12 +385,14 @@ async function handleBatchGrant() {
     if (res.resultCode === 1) {
       const result = res.result || []
       const successCount = result.filter(
-        item => item.status === 'SUCCESS'
+        item => item.status === AutoCompensationStatus.SUCCESS
       ).length
       const grantingCount = result.filter(
-        item => item.status === 'GRANTING'
+        item => item.status === AutoCompensationStatus.GRANTING
       ).length
-      const failedResults = result.filter(item => item.status === 'FAILED')
+      const failedResults = result.filter(
+        item => item.status === AutoCompensationStatus.FAILED
+      )
       const total = result.length || detailIds.length
       const failedCount = failedResults.length
       const failureSample = failedResults
@@ -507,6 +434,7 @@ async function handleBatchGrant() {
     }
   } catch (err) {
     if (err !== 'cancel' && err !== 'close') {
+      console.error(err)
       message(t('tips.operateFailed'), { type: 'error' })
     }
   } finally {
@@ -571,32 +499,22 @@ defineExpose({ open, close })
         />
       </el-form-item>
 
-      <el-form-item :label="t('goldTransactionTask.status')">
-        <el-select
-          v-model="searchForm.status"
-          style="width: 180px"
-        >
-          <el-option
-            v-for="option in autoCompensationStatusFilterOptions"
-            :key="option.value"
-            :label="option.label"
-            :value="option.value"
-          />
-        </el-select>
-      </el-form-item>
-
       <el-form-item>
         <el-space>
-          <el-button
+          <CustomButton
+            scene="search"
             type="primary"
             @click="onSearch"
           >
             {{ t('buttons.search') }}
-          </el-button>
+          </CustomButton>
 
-          <el-button @click="handleReset">
+          <CustomButton
+            scene="search"
+            @click="handleReset"
+          >
             {{ t('buttons.reset') }}
-          </el-button>
+          </CustomButton>
         </el-space>
       </el-form-item>
     </el-form>
@@ -608,15 +526,16 @@ defineExpose({ open, close })
       @refresh="fetchData"
     >
       <template #buttons>
-        <el-button
+        <CustomButton
           v-if="hasAuth('btn:grant:autoCompensationRu')"
+          scene="toolbar"
           type="primary"
           :disabled="batchGrantDisabled || batchGrantLoading"
           :loading="batchGrantLoading"
           @click="handleBatchGrant"
         >
           {{ t('goldTransactionTask.autoCompensationBatchGrant') }}
-        </el-button>
+        </CustomButton>
       </template>
 
       <template v-slot="{ size, dynamicColumns }">
@@ -635,47 +554,38 @@ defineExpose({ open, close })
           @page-current-change="onPageCurrentChange"
           @page-size-change="onPageSizeChange"
         >
-          <template #status="{ row }">
-            <el-tag
-              :type="getStatusTagType(row.status)"
-              effect="light"
-            >
-              {{ getStatusLabel(row.status) }}
-            </el-tag>
-          </template>
-
           <template #operation="{ row }">
             <el-space>
-              <el-button
+              <CustomButton
                 v-if="hasAuth('btn:updateAmount:autoCompensationRu')"
-                link
+                scene="operation"
                 type="primary"
                 :disabled="!isEditableOrDeletable(row)"
                 @click="handleEditAmount(row)"
               >
                 {{ t('goldTransactionTask.autoCompensationEditAmount') }}
-              </el-button>
+              </CustomButton>
 
-              <el-button
+              <CustomButton
                 v-if="hasAuth('btn:grant:autoCompensationRu')"
-                link
+                scene="operation"
                 type="primary"
                 :disabled="!isGrantable(row) || isGranting(row)"
                 :loading="isGranting(row)"
                 @click="handleGrant(row)"
               >
-                {{ getGrantButtonLabel(row) }}
-              </el-button>
+                {{ t('goldTransactionTask.autoCompensationGrant') }}
+              </CustomButton>
 
-              <el-button
+              <CustomButton
                 v-if="hasAuth('btn:delete:autoCompensationRu')"
-                link
+                scene="operation"
                 type="danger"
                 :disabled="!isEditableOrDeletable(row)"
                 @click="handleDelete(row)"
               >
                 {{ t('goldTransactionTask.autoCompensationDelete') }}
-              </el-button>
+              </CustomButton>
 
               <span
                 v-if="
