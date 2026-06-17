@@ -18,6 +18,8 @@ export interface AutoCompensationDetailRow {
   userId: number | string
   kitiId: number | string
   kitiName?: string | null
+  familyLeaderIdNum?: number | string | null
+  familyLeaderNickname?: string | null
   digitalDeviceId?: string | null
   betGold: number | string
   rewardGold: number | string
@@ -38,8 +40,6 @@ export interface AutoCompensationQueryParams {
   batchNo?: string
   userId?: number | string
   kitiId?: number | string
-  status?: AutoCompensationStatus
-  includeExpired?: boolean
   pageNo?: number
   pageSize?: number
 }

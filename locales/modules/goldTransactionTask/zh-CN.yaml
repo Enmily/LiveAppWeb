@@ -23,6 +23,7 @@ goldTransactionTask:
   autoCompensationGrantConfirm: 确认直接发放该 RU 补偿吗？
   autoCompensationGrantSuccess: 发放成功
   autoCompensationGrantTitle: 大R补偿发放
+  autoCompensationUserId: 用户id
   autoCompensationIncludeExpired: 包含已删除
   autoCompensationSelectGrantable: 请选择可发放的补偿明细
   availableBalance: 可用余额
@@ -57,6 +58,8 @@ goldTransactionTask:
   fail: 发放失败
   failData: 失败的数据
   failReason: 失败原因
+  familyLeaderIdNum: 家族长idNum
+  familyLeaderNickname: 家族长nickname
   fixedTime: 定时
   frozenBalance: 冻结余额
   frozenBalanceExpireTime: 冻结余额过期时间
