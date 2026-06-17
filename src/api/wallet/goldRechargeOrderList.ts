@@ -1,4 +1,7 @@
-import type { GoldRechargeOrderFilter } from '@/views/wallet/rechargeAndCoin/goldRechargeOrderList/types'
+import type {
+  AdminRechargePayload,
+  GoldRechargeOrderFilter
+} from '@/views/wallet/rechargeAndCoin/goldRechargeOrderList/types'
 import { downloadBlob } from '@kiti/utils'
 import { http } from '@/utils/http'
 
@@ -24,3 +27,10 @@ export const downloadFile = (data: GoldRechargeOrderFilter) =>
     .then(res => {
       downloadBlob(res, '用户充值记录.xls')
     })
+
+export const adminRecharge = (data: AdminRechargePayload) =>
+  http.request<BaseResponse<boolean>>(
+    'post',
+    'kiti-wallet/api/admin/operation/gold/admin-recharge',
+    { data }
+  )

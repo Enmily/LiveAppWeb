@@ -1,20 +1,35 @@
 wallet:
   goldRechargeOrderList:
+    adminRecharge: 后台充值
+    adminRechargeFailed: 后台充值失败
+    adminRechargeSuccess: 后台充值成功
+    adminRechargeTitle: 后台充值
     getRechargeListFailed: 获取充值列表失败
+    goldRequired: 请输入充值金币
+    goldPositiveInteger: 充值金币须为正整数
     maxChargeNum: 最大值
     minChargeNum: 最小值
     notPay: 未支付
     officialRecharge: 官方充值
     orderStatus: 订单状态
     payMoney: 支付金额
+    payMoneyPositive: 充值金额须大于 0
+    payMoneyRequired: 请输入充值金额
     payNo: 付款编号
     payStatus: 支付状态
     paySuccess: 已支付
     payTime: 支付时间
     platformRechargeAmount: 平台充值金额
+    prompt: 提示
+    ratioMismatchConfirm: 当前金额和金币的比例不是1350，请问是否要强制充值
+    rechargeAmount: 充值金额
     rechargeAmountRange: 充值金额区间
+    rechargeGold: 充值金币
     rechargeTimeRange: 充值时间区间
     refundSuccess: 已退款
     refundTime: 退款时间
     subChannel: 子渠道
     balance: 变动后金币
+    userId: 用户ID
+    userIdPlaceholder: 请输入用户ID
+    userIdRequired: 请输入用户ID
