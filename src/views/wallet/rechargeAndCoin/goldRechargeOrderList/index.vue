@@ -11,6 +11,7 @@ import type { GoldRechargeOrderFilter } from './types'
 import { getPageConfig } from './pageConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
+import { hasAuth } from '@/router/utils'
 import { useTable } from '@/hooks/useTable'
 
 defineOptions({
@@ -188,6 +189,7 @@ const handleAdminRecharge = () => {
       >
         <template #buttons>
           <CustomButton
+            v-if="hasAuth('btn:adminRecharge')"
             scene="toolbar"
             type="success"
             @click="handleAdminRecharge"
