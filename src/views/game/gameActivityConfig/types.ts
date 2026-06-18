@@ -120,3 +120,20 @@ export interface SaveCategoryGamePayload {
 export interface DeleteCategoryGamePayload {
   gameId: string
 }
+
+export interface TeamLeaderDetail {
+  leaderNumId: number
+  leaderName: string
+  leaderMobile: string
+  teamId: number
+  teamName: string
+  teamRegion: string
+  teamLevel: number
+  memberCount: number
+  createTime: string
+  status: string
+  deleteTime: string | null
+  dissolveRemainingSeconds: number
+  treasuryGoldAmount: number
+  treasuryGameCoinAmount: number
+}
