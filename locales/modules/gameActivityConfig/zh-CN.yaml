@@ -61,7 +61,6 @@ gameActivityConfig:
   pleaseInputFamilyLeaderId: 请输入家族长短ID，仅支持1个
   pleaseInputMemberIdNums: 请输入成员ID，多个ID用英文逗号隔开
   pleaseInputTeamLeaderNumId: 请输入队长ID，多个ID用逗号隔开
-  pleaseLoadTeamLeaderDetailFirst: 请先输入正确的家族长ID并加载详情
   pleaseSelect: 请选择
   pleaseSelectGame: 请先在列表中选择一个游戏
   pleaseUploadFile: 请上传文件

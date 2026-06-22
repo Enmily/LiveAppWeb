@@ -61,7 +61,6 @@ gameActivityConfig:
   pleaseInputFamilyLeaderId: Please enter family leader short ID (one only)
   pleaseInputMemberIdNums: Please input member ID, multiple IDs separated by commas
   pleaseInputTeamLeaderNumId: Please input captain ID, multiple IDs separated by commas
-  pleaseLoadTeamLeaderDetailFirst: Please enter a valid family leader ID and load details first
   pleaseSelect: Please Select
   pleaseSelectGame: Please select a game from the list first
   pleaseUploadFile: Please Upload File

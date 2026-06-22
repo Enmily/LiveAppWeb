@@ -224,14 +224,12 @@ const handleConfirm = async () => {
     return
   }
 
-  if (isTeamDelete.value && !leaderDetail.value) {
-    message(t('gameActivityConfig.pleaseLoadTeamLeaderDetailFirst'), {
-      type: 'warning'
-    })
-    return
-  }
-
   if (formData.value.operationType === 'delete') {
+    // 团队删除：未成功加载家族详情（ID 错误或不存在）时不弹出确认框
+    if (isTeamDelete.value && !leaderDetail.value) {
+      return
+    }
+
     try {
       await ElMessageBox.confirm(
         h('div', null, [
