@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import type {
-  GameConfigMemberOperation,
-  GameConfigTeamLeaderOperation
+import {
+  type GameConfigMemberOperation,
+  type GameConfigTeamLeaderOperation,
+  type TeamLeaderDetail,
+  TeamLeaderStatus
 } from '../types'
-import { h, ref } from 'vue'
+import { computed, h, onBeforeUnmount, ref, watch } from 'vue'
 import {
   memberOperationsApi,
+  teamLeaderDetailApi,
   teamLeaderOperationsApi
 } from '@/api/game/gameActivityConfig'
 import { ElMessageBox } from 'element-plus'
@@ -28,8 +31,13 @@ const props = defineProps<{
 const visible = ref(false)
 const loading = ref(false)
 const pageLoading = ref(false)
+const detailLoading = ref(false)
 const type = ref<'team' | 'member'>('team')
 const formRef = ref<ElFormInstance>()
+const leaderDetail = ref<TeamLeaderDetail | null>(null)
+const remainingSeconds = ref(0)
+
+let countdownTimer: ReturnType<typeof setInterval> | null = null
 
 type FormModel = {
   id?: number
@@ -63,12 +71,128 @@ const rules: FormRules = {
   time: [{ required: true, message: t('validator.required'), trigger: 'blur' }]
 }
 
+const isTeamDelete = computed(
+  () => type.value === 'team' && formData.value.operationType === 'delete'
+)
+
+const countdownText = computed(() => {
+  const seconds = remainingSeconds.value
+  const h = Math.floor(seconds / 3600)
+  const m = Math.floor((seconds % 3600) / 60)
+  const s = seconds % 60
+
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+})
+
+const statusDisplay = computed(() => {
+  if (!leaderDetail.value) {
+    return ''
+  }
+
+  const { status } = leaderDetail.value
+
+  if (remainingSeconds.value > 0) {
+    return t('gameActivityConfig.teamStatusPendingDissolve', {
+      countdown: countdownText.value
+    })
+  }
+
+  if (status === TeamLeaderStatus.PendingDissolve) {
+    return t('gameActivityConfig.teamStatusPendingDissolveLabel')
+  }
+
+  if (status === TeamLeaderStatus.Normal) {
+    return t('gameActivityConfig.teamStatusNormal')
+  }
+
+  return status
+})
+
+const clearCountdown = () => {
+  if (countdownTimer) {
+    clearInterval(countdownTimer)
+    countdownTimer = null
+  }
+  remainingSeconds.value = 0
+}
+
+const clearLeaderDetail = () => {
+  leaderDetail.value = null
+  clearCountdown()
+}
+
+const startCountdown = (seconds: number) => {
+  clearCountdown()
+  remainingSeconds.value = Math.max(0, seconds)
+  if (remainingSeconds.value <= 0) {
+    return
+  }
+
+  countdownTimer = setInterval(() => {
+    if (remainingSeconds.value > 0) {
+      remainingSeconds.value--
+    } else {
+      clearCountdown()
+    }
+  }, 1000)
+}
+
+const fetchLeaderDetail = async () => {
+  if (!isTeamDelete.value) {
+    return
+  }
+
+  const id = formData.value.teamLeaderNumIds.trim()
+
+  if (!id) {
+    clearLeaderDetail()
+    return
+  }
+
+  if (/[,，\s]/.test(id)) {
+    clearLeaderDetail()
+    message(t('gameActivityConfig.onlyOneTeamLeaderIdAllowed'), {
+      type: 'warning'
+    })
+    return
+  }
+
+  const numId = Number(id)
+
+  if (!Number.isInteger(numId) || numId <= 0) {
+    clearLeaderDetail()
+    return
+  }
+
+  detailLoading.value = true
+  try {
+    const res = await teamLeaderDetailApi({ teamLeaderNumId: numId })
+
+    if (res.resultCode === 1 && res.result) {
+      leaderDetail.value = res.result
+      startCountdown(res.result.dissolveRemainingSeconds ?? 0)
+    } else {
+      clearLeaderDetail()
+      message(res.message || t('gameActivityConfig.teamLeaderIdError'), {
+        type: 'warning'
+      })
+    }
+  } catch (error) {
+    console.error(error)
+    clearLeaderDetail()
+    message(t('gameActivityConfig.loadFailed'), { type: 'error' })
+  } finally {
+    detailLoading.value = false
+  }
+}
+
 const resetForm = () => {
   formRef.value?.resetFields()
 }
 
 const open = async () => {
   visible.value = true
+  clearLeaderDetail()
   formData.value = {
     operationType: '',
     teamLeaderNumId: '',
@@ -80,6 +204,7 @@ const open = async () => {
 
 const close = () => {
   resetForm()
+  clearLeaderDetail()
   formData.value = {
     operationType: '',
     teamLeaderNumId: '',
@@ -99,6 +224,13 @@ const handleConfirm = async () => {
     return
   }
 
+  if (isTeamDelete.value && !leaderDetail.value) {
+    message(t('gameActivityConfig.pleaseLoadTeamLeaderDetailFirst'), {
+      type: 'warning'
+    })
+    return
+  }
+
   if (formData.value.operationType === 'delete') {
     try {
       await ElMessageBox.confirm(
@@ -111,13 +243,24 @@ const handleConfirm = async () => {
               : t('gameActivityConfig.confirmDeleteMember')
           ),
           type.value === 'team'
-            ? h(
-                'p',
-                null,
-                t('gameActivityConfig.teamLeaderNumIds', {
-                  teamLeaderNumIds: formData.value.teamLeaderNumIds
-                })
-              )
+            ? [
+                h(
+                  'p',
+                  null,
+                  t('gameActivityConfig.familyLeaderIdConfirm', {
+                    teamLeaderNumId: formData.value.teamLeaderNumIds
+                  })
+                ),
+                leaderDetail.value
+                  ? h(
+                      'p',
+                      null,
+                      t('gameActivityConfig.familyNameConfirm', {
+                        teamName: leaderDetail.value.teamName
+                      })
+                    )
+                  : null
+              ]
             : [
                 h(
                   'p',
@@ -190,9 +333,32 @@ const handleConfirm = async () => {
   }
 }
 
-// 多个值用回车空格或逗号分隔，处理成用逗号分隔的值返回
 const formatData = (value: string) =>
   value.replace(/\s+/g, ',').replace(/,+/g, ',')
+
+watch(
+  () => formData.value.operationType,
+  () => {
+    clearLeaderDetail()
+  }
+)
+
+watch(
+  () => formData.value.teamLeaderNumIds,
+  () => {
+    if (isTeamDelete.value) {
+      clearLeaderDetail()
+    }
+  }
+)
+
+watch(type, () => {
+  clearLeaderDetail()
+})
+
+onBeforeUnmount(() => {
+  clearCountdown()
+})
 
 defineExpose({
   open,
@@ -203,8 +369,8 @@ defineExpose({
 <template>
   <el-dialog
     v-model="visible"
-    width="700px"
-    title="操作"
+    width="720px"
+    :title="t('gameActivityConfig.operation')"
     draggable
     :close-on-click-modal="false"
     @closed="close"
@@ -246,6 +412,15 @@ defineExpose({
         </el-select>
       </el-form-item>
 
+      <el-alert
+        v-if="isTeamDelete"
+        class="mb-4"
+        type="warning"
+        :closable="false"
+        show-icon
+        :title="t('gameActivityConfig.teamDeleteImmediateTip')"
+      />
+
       <el-form-item
         v-if="type === 'team' && formData.operationType === 'add'"
         :label="t('gameActivityConfig.captainId')"
@@ -258,13 +433,14 @@ defineExpose({
       </el-form-item>
 
       <el-form-item
-        v-if="type === 'team' && formData.operationType === 'delete'"
-        :label="t('gameActivityConfig.captainId')"
+        v-if="isTeamDelete"
+        :label="t('gameActivityConfig.familyLeaderId')"
         prop="teamLeaderNumIds"
       >
         <el-input
           v-model="formData.teamLeaderNumIds"
-          :placeholder="t('gameActivityConfig.teamOperationTips')"
+          :placeholder="t('gameActivityConfig.pleaseInputFamilyLeaderId')"
+          @blur="fetchLeaderDetail"
         />
       </el-form-item>
 
@@ -279,16 +455,74 @@ defineExpose({
         />
       </el-form-item>
 
-      <el-form-item
-        v-if="type === 'team' && formData.operationType === 'add'"
-        :label="t('gameActivityConfig.teamName')"
-        prop="teamNameForAdd"
+      <div
+        v-if="isTeamDelete && leaderDetail"
+        v-loading="detailLoading"
+        class="leader-detail-panel"
       >
-        <el-input
-          v-model="formData.teamNameForAdd"
-          :placeholder="t('common.pleaseInput')"
-        />
-      </el-form-item>
+        <div class="leader-detail-panel__title">
+          {{ t('gameActivityConfig.familyDetail') }}
+        </div>
+
+        <el-descriptions
+          :column="2"
+          border
+          label-width="120px"
+        >
+          <el-descriptions-item
+            :label="t('gameActivityConfig.familyLeaderName')"
+          >
+            {{ leaderDetail.leaderName }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('gameActivityConfig.mobile')">
+            {{ leaderDetail.leaderMobile || '' }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('gameActivityConfig.familyName')">
+            {{ leaderDetail.teamName }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('gameActivityConfig.familyId')">
+            {{ leaderDetail.teamId }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('gameActivityConfig.region')">
+            {{ leaderDetail.teamRegion }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('gameActivityConfig.level')">
+            {{ leaderDetail.teamLevel }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('gameActivityConfig.memberCount')">
+            {{ leaderDetail.memberCount }}
+          </el-descriptions-item>
+
+          <el-descriptions-item :label="t('gameActivityConfig.createTime')">
+            {{ leaderDetail.createTime }}
+          </el-descriptions-item>
+
+          <el-descriptions-item
+            :label="t('gameActivityConfig.status')"
+            :span="2"
+          >
+            {{ statusDisplay }}
+          </el-descriptions-item>
+
+          <el-descriptions-item
+            :label="t('gameActivityConfig.treasuryGoldAmount')"
+          >
+            {{ leaderDetail.treasuryGoldAmount }}
+          </el-descriptions-item>
+
+          <el-descriptions-item
+            :label="t('gameActivityConfig.treasuryGameCoinAmount')"
+          >
+            {{ leaderDetail.treasuryGameCoinAmount }}
+          </el-descriptions-item>
+        </el-descriptions>
+      </div>
 
       <el-form-item
         v-if="type === 'member'"
@@ -328,3 +562,18 @@ defineExpose({
     </template>
   </el-dialog>
 </template>
+
+<style scoped>
+.leader-detail-panel {
+  padding: 12px;
+  margin-bottom: 16px;
+  background: var(--el-fill-color-light);
+  border-radius: 4px;
+}
+
+.leader-detail-panel__title {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+</style>

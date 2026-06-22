@@ -7,6 +7,7 @@ import type {
   GameConfigTeamLeaderOperation,
   IGameTree,
   SaveCategoryGamePayload,
+  TeamLeaderDetail,
   TeamPageListItem,
   TeamPageListParams
 } from '@/views/game/gameActivityConfig/types'
@@ -72,6 +73,13 @@ export const teamLeaderOperationsApi = (data: GameConfigTeamLeaderOperation) =>
   http.request<BaseResponse>('post', '/api/teamManage/teamLeaderOperations', {
     data
   })
+
+export const teamLeaderDetailApi = (data: { teamLeaderNumId: number }) =>
+  http.request<BaseResponse<TeamLeaderDetail>>(
+    'post',
+    '/api/teamManage/teamLeaderDetail',
+    { data }
+  )
 
 export const specifiedGameOptionsApi = () =>
   http.request<BaseResponse<any>>(
