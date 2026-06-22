@@ -225,8 +225,16 @@ const handleConfirm = async () => {
   }
 
   if (formData.value.operationType === 'delete') {
-    // 团队删除：未成功加载家族详情（ID 错误或不存在）时不弹出确认框
+    // 团队删除：未成功加载家族详情时不弹出确认框，但需给出提示
     if (isTeamDelete.value && !leaderDetail.value) {
+      const id = formData.value.teamLeaderNumIds.trim()
+
+      message(
+        id
+          ? t('gameActivityConfig.teamLeaderIdError')
+          : t('gameActivityConfig.pleaseInputFamilyLeaderId'),
+        { type: 'warning' }
+      )
       return
     }
 
