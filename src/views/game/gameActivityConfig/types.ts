@@ -121,6 +121,15 @@ export interface DeleteCategoryGamePayload {
   gameId: string
 }
 
+/** 后端 teamLeaderDetail 接口返回的团队状态（中文文案） */
+export const TeamLeaderStatus = {
+  Normal: '正常',
+  PendingDissolve: '待解散'
+} as const
+
+export type TeamLeaderStatusValue =
+  (typeof TeamLeaderStatus)[keyof typeof TeamLeaderStatus]
+
 export interface TeamLeaderDetail {
   leaderNumId: number
   leaderName: string
@@ -131,7 +140,7 @@ export interface TeamLeaderDetail {
   teamLevel: number
   memberCount: number
   createTime: string
-  status: string
+  status: TeamLeaderStatusValue
   deleteTime: string | null
   dissolveRemainingSeconds: number
   treasuryGoldAmount: number

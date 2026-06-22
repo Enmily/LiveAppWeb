@@ -21,6 +21,7 @@ gameActivityConfig:
   confirmDeleteCategoryGame: 确定移除该游戏吗？
   confirmDeleteMember: 确认删除ID吗？
   confirmDeleteTeam: 确认删除队伍吗？
+  createTime: 创建时间
   delete: 删除
   deleteCategoryGameTip: 'Game ID：{gameId}，{gameName}'
   deleteGame: 删除游戏
@@ -28,14 +29,24 @@ gameActivityConfig:
   downloadTemplate: 下载模版
   end: 结束
   expandRemaining: 展开剩余 {count} 项
+  familyDetail: 家族详情
+  familyId: 家族ID
+  familyLeaderId: 家族长ID
+  familyLeaderIdConfirm: '家族长ID：{teamLeaderNumId}'
+  familyLeaderName: 家族长名称
+  familyName: 家族名称
+  familyNameConfirm: '家族名称：{teamName}'
   exportMenu: 一键导出
   gameCategory: 游戏分类
   gameId: 游戏ID
   gameManage: 游戏管理
   gameName: 游戏名称
   gameSortConfig: 榜单奖励配置
+  level: 等级
   loadFailed: 加载失败，请稍后重试
   me: 中东 ME
+  memberCount: 人数
+  mobile: 手机号
   memberId: 成员ID
   memberIdNums: 成员ID：{memberIdNums}
   memberOperation: 成员操作
@@ -44,25 +55,38 @@ gameActivityConfig:
   noGamesInCategory: 该分类暂无游戏，请点击「新增」
   offline: 下架
   online: 上架
+  onlyOneTeamLeaderIdAllowed: 仅支持输入1个家族长ID
+  operation: 操作
   operationType: 操作类型
+  pleaseInputFamilyLeaderId: 请输入家族长短ID，仅支持1个
   pleaseInputMemberIdNums: 请输入成员ID，多个ID用英文逗号隔开
   pleaseInputTeamLeaderNumId: 请输入队长ID，多个ID用逗号隔开
+  pleaseLoadTeamLeaderDetailFirst: 请先输入正确的家族长ID并加载详情
   pleaseSelect: 请选择
   pleaseSelectGame: 请先在列表中选择一个游戏
   pleaseUploadFile: 请上传文件
   rankRewardInfoRequired: 请上传榜单奖励配置
+  region: 区域
   removeGroup: 删除活动组
   ru: 俄罗区 RU
   rushTime: 冲榜时间（区域时间）
   selectedGameTip: '已选游戏：Game ID：{gameId}，{gameName}'
   specifiedGame: 指定游戏
+  status: 状态
+  teamDeleteImmediateTip: 运营后台删除为立即解散，不受72小时冷静期限制。
+  teamLeaderIdError: 家族长ID错误
   teamLeaderNumId: 队长ID：{teamLeaderNumId}
   teamLeaderNumIds: 队长ID：{teamLeaderNumIds}
   teamManage: 团队管理
   teamName: 团队名称
   teamOperation: 团队操作
   teamOperationTips: 仅支持1个队长ID
+  teamStatusNormal: 正常
+  teamStatusPendingDissolve: '待解散（剩余 {countdown}）'
+  teamStatusPendingDissolveLabel: 待解散
   teamTotalNum: 团队总计数量
+  treasuryGameCoinAmount: 金库游戏币额
+  treasuryGoldAmount: 金库金币额
   tips: 提示
   todayMultiRoomRebateDuration: 今日多人房返利时长
   todayMultiRoomRebateTime: 今日多人房返利时间段（区域时间）

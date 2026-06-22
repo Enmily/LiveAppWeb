@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type {
-  GameConfigMemberOperation,
-  GameConfigTeamLeaderOperation,
-  TeamLeaderDetail
+import {
+  type GameConfigMemberOperation,
+  type GameConfigTeamLeaderOperation,
+  type TeamLeaderDetail,
+  TeamLeaderStatus
 } from '../types'
 import { computed, h, onBeforeUnmount, ref, watch } from 'vue'
 import {
@@ -87,10 +88,24 @@ const statusDisplay = computed(() => {
   if (!leaderDetail.value) {
     return ''
   }
-  if (leaderDetail.value.status === '待解散' && remainingSeconds.value > 0) {
-    return `待解散（剩余 ${countdownText.value}）`
+
+  const { status } = leaderDetail.value
+
+  if (remainingSeconds.value > 0) {
+    return t('gameActivityConfig.teamStatusPendingDissolve', {
+      countdown: countdownText.value
+    })
   }
-  return leaderDetail.value.status
+
+  if (status === TeamLeaderStatus.PendingDissolve) {
+    return t('gameActivityConfig.teamStatusPendingDissolveLabel')
+  }
+
+  if (status === TeamLeaderStatus.Normal) {
+    return t('gameActivityConfig.teamStatusNormal')
+  }
+
+  return status
 })
 
 const clearCountdown = () => {
@@ -136,7 +151,9 @@ const fetchLeaderDetail = async () => {
 
   if (/[,，\s]/.test(id)) {
     clearLeaderDetail()
-    message('仅支持输入1个家族长ID', { type: 'warning' })
+    message(t('gameActivityConfig.onlyOneTeamLeaderIdAllowed'), {
+      type: 'warning'
+    })
     return
   }
 
@@ -156,11 +173,14 @@ const fetchLeaderDetail = async () => {
       startCountdown(res.result.dissolveRemainingSeconds ?? 0)
     } else {
       clearLeaderDetail()
-      message(res.message || '家族长ID错误', { type: 'warning' })
+      message(res.message || t('gameActivityConfig.teamLeaderIdError'), {
+        type: 'warning'
+      })
     }
   } catch (error) {
     console.error(error)
     clearLeaderDetail()
+    message(t('gameActivityConfig.loadFailed'), { type: 'error' })
   } finally {
     detailLoading.value = false
   }
@@ -205,7 +225,9 @@ const handleConfirm = async () => {
   }
 
   if (isTeamDelete.value && !leaderDetail.value) {
-    message('请先输入正确的家族长ID并加载详情', { type: 'warning' })
+    message(t('gameActivityConfig.pleaseLoadTeamLeaderDetailFirst'), {
+      type: 'warning'
+    })
     return
   }
 
@@ -222,9 +244,21 @@ const handleConfirm = async () => {
           ),
           type.value === 'team'
             ? [
-                h('p', null, `家族长ID：${formData.value.teamLeaderNumIds}`),
+                h(
+                  'p',
+                  null,
+                  t('gameActivityConfig.familyLeaderIdConfirm', {
+                    teamLeaderNumId: formData.value.teamLeaderNumIds
+                  })
+                ),
                 leaderDetail.value
-                  ? h('p', null, `家族名称：${leaderDetail.value.teamName}`)
+                  ? h(
+                      'p',
+                      null,
+                      t('gameActivityConfig.familyNameConfirm', {
+                        teamName: leaderDetail.value.teamName
+                      })
+                    )
                   : null
               ]
             : [
@@ -336,7 +370,7 @@ defineExpose({
   <el-dialog
     v-model="visible"
     width="720px"
-    title="操作"
+    :title="t('gameActivityConfig.operation')"
     draggable
     :close-on-click-modal="false"
     @closed="close"
@@ -384,7 +418,7 @@ defineExpose({
         type="warning"
         :closable="false"
         show-icon
-        title="运营后台删除为立即解散，不受72小时冷静期限制。"
+        :title="t('gameActivityConfig.teamDeleteImmediateTip')"
       />
 
       <el-form-item
@@ -400,12 +434,12 @@ defineExpose({
 
       <el-form-item
         v-if="isTeamDelete"
-        label="家族长ID"
+        :label="t('gameActivityConfig.familyLeaderId')"
         prop="teamLeaderNumIds"
       >
         <el-input
           v-model="formData.teamLeaderNumIds"
-          placeholder="请输入家族长短ID，仅支持1个"
+          :placeholder="t('gameActivityConfig.pleaseInputFamilyLeaderId')"
           @blur="fetchLeaderDetail"
         />
       </el-form-item>
@@ -426,57 +460,65 @@ defineExpose({
         v-loading="detailLoading"
         class="leader-detail-panel"
       >
-        <div class="leader-detail-panel__title">家族详情</div>
+        <div class="leader-detail-panel__title">
+          {{ t('gameActivityConfig.familyDetail') }}
+        </div>
 
         <el-descriptions
           :column="2"
           border
           label-width="120px"
         >
-          <el-descriptions-item label="家族长名称">
+          <el-descriptions-item
+            :label="t('gameActivityConfig.familyLeaderName')"
+          >
             {{ leaderDetail.leaderName }}
           </el-descriptions-item>
 
-          <el-descriptions-item label="手机号">
+          <el-descriptions-item :label="t('gameActivityConfig.mobile')">
             {{ leaderDetail.leaderMobile || '' }}
           </el-descriptions-item>
 
-          <el-descriptions-item label="家族名称">
+          <el-descriptions-item :label="t('gameActivityConfig.familyName')">
             {{ leaderDetail.teamName }}
           </el-descriptions-item>
 
-          <el-descriptions-item label="家族ID">
+          <el-descriptions-item :label="t('gameActivityConfig.familyId')">
             {{ leaderDetail.teamId }}
           </el-descriptions-item>
 
-          <el-descriptions-item label="区域">
+          <el-descriptions-item :label="t('gameActivityConfig.region')">
             {{ leaderDetail.teamRegion }}
           </el-descriptions-item>
 
-          <el-descriptions-item label="等级">
+          <el-descriptions-item :label="t('gameActivityConfig.level')">
             {{ leaderDetail.teamLevel }}
           </el-descriptions-item>
 
-          <el-descriptions-item label="人数">
+          <el-descriptions-item :label="t('gameActivityConfig.memberCount')">
             {{ leaderDetail.memberCount }}
           </el-descriptions-item>
 
-          <el-descriptions-item label="创建时间">
+          <el-descriptions-item :label="t('gameActivityConfig.createTime')">
             {{ leaderDetail.createTime }}
           </el-descriptions-item>
 
           <el-descriptions-item
-            label="状态"
+            :label="t('gameActivityConfig.status')"
             :span="2"
           >
             {{ statusDisplay }}
           </el-descriptions-item>
 
-          <el-descriptions-item label="金库金币额">
+          <el-descriptions-item
+            :label="t('gameActivityConfig.treasuryGoldAmount')"
+          >
             {{ leaderDetail.treasuryGoldAmount }}
           </el-descriptions-item>
 
-          <el-descriptions-item label="金库游戏币额">
+          <el-descriptions-item
+            :label="t('gameActivityConfig.treasuryGameCoinAmount')"
+          >
             {{ leaderDetail.treasuryGameCoinAmount }}
           </el-descriptions-item>
         </el-descriptions>

@@ -21,6 +21,7 @@ gameActivityConfig:
   confirmDeleteCategoryGame: Confirm to remove this game?
   confirmDeleteMember: Confirm delete member?
   confirmDeleteTeam: Confirm delete team?
+  createTime: Create Time
   delete: Delete
   deleteCategoryGameTip: 'Game ID: {gameId}, {gameName}'
   deleteGame: Delete Game
@@ -28,14 +29,24 @@ gameActivityConfig:
   downloadTemplate: Download Template
   end: End
   expandRemaining: Expand remaining {count} item(s)
+  familyDetail: Family Details
+  familyId: Family ID
+  familyLeaderId: Family Leader ID
+  familyLeaderIdConfirm: 'Family Leader ID: {teamLeaderNumId}'
+  familyLeaderName: Family Leader Name
+  familyName: Family Name
+  familyNameConfirm: 'Family Name: {teamName}'
   exportMenu: Export Menu
   gameCategory: Game Category
   gameId: Game ID
   gameManage: Game Management
   gameName: Game Name
   gameSortConfig: Game Sort Config
+  level: Level
   loadFailed: Failed to load. Please try again.
   me: ME
+  memberCount: Members
+  mobile: Mobile
   memberId: Member ID
   memberIdNums: 'memberIDs: {memberIdNums}'
   memberOperation: Member Operation
@@ -44,25 +55,38 @@ gameActivityConfig:
   noGamesInCategory: No games in this category. Click "Add" to add one.
   offline: Offline
   online: Online
+  onlyOneTeamLeaderIdAllowed: Only one family leader ID is supported
+  operation: Operation
   operationType: Operation Type
+  pleaseInputFamilyLeaderId: Please enter family leader short ID (one only)
   pleaseInputMemberIdNums: Please input member ID, multiple IDs separated by commas
   pleaseInputTeamLeaderNumId: Please input captain ID, multiple IDs separated by commas
+  pleaseLoadTeamLeaderDetailFirst: Please enter a valid family leader ID and load details first
   pleaseSelect: Please Select
   pleaseSelectGame: Please select a game from the list first
   pleaseUploadFile: Please Upload File
   rankRewardInfoRequired: Please upload rank reward configuration
+  region: Region
   removeGroup: Remove Group
   ru: RU
   rushTime: Rush Time (Area Time)
   selectedGameTip: 'Selected: Game ID: {gameId}, {gameName}'
   specifiedGame: Specified Game
+  status: Status
+  teamDeleteImmediateTip: Admin deletion dissolves the family immediately without the 72-hour cooling-off period.
+  teamLeaderIdError: Invalid family leader ID
   teamLeaderNumId: 'captainID: {teamLeaderNumId}'
   teamLeaderNumIds: 'captainID: {teamLeaderNumIds}'
   teamManage: Team Manage
   teamName: Team Name
   teamOperation: Team Operation
   teamOperationTips: Only 1 captain ID is supported
+  teamStatusNormal: Normal
+  teamStatusPendingDissolve: 'Pending dissolution ({countdown} remaining)'
+  teamStatusPendingDissolveLabel: Pending dissolution
   teamTotalNum: Team Total Number
+  treasuryGameCoinAmount: Treasury Game Coins
+  treasuryGoldAmount: Treasury Gold Coins
   tips: Tips
   todayMultiRoomRebateDuration: Today Multi-Room Rebate Duration
   todayMultiRoomRebateTime: Today Multi-Room Rebate Time (Area Time)
