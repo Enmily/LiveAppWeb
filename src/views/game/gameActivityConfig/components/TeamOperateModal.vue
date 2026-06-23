@@ -76,6 +76,10 @@ const isTeamDelete = computed(
   () => type.value === 'team' && formData.value.operationType === 'delete'
 )
 
+const showLeaderDetailPanel = computed(
+  () => isTeamDelete.value && (!!leaderDetail.value || detailLoading.value)
+)
+
 const countdownText = computed(() => {
   const seconds = remainingSeconds.value
   const h = Math.floor(seconds / 3600)
@@ -477,8 +481,10 @@ defineExpose({
       </el-form-item>
 
       <div
-        v-if="isTeamDelete && leaderDetail"
+        v-if="showLeaderDetailPanel"
         v-loading="detailLoading"
+        element-loading-text="Loading..."
+        element-loading-background="rgba(240, 240, 240, 0.5)"
         class="leader-detail-panel"
       >
         <div class="leader-detail-panel__title">
@@ -486,6 +492,7 @@ defineExpose({
         </div>
 
         <el-descriptions
+          v-if="leaderDetail"
           :column="2"
           border
           label-width="120px"
@@ -586,6 +593,8 @@ defineExpose({
 
 <style scoped>
 .leader-detail-panel {
+  position: relative;
+  min-height: 160px;
   padding: 12px;
   margin-bottom: 16px;
   background: var(--el-fill-color-light);
