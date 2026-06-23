@@ -1,0 +1,72 @@
+worldCupRewardRecord:
+  title: World Cup 奖励记录
+  manualOnly:
+    yes: 仅手动
+    no: 全部
+  search:
+    businessId: 业务 ID
+    periodId: 周期 ID
+    countryId: 国家 ID
+    userId: 用户 ID
+    rewardType: 奖励类型
+    grantMode: 发放方式
+    status: 状态
+    redeemCode: 兑换码
+    manualOnly: 手动记录
+    rankStart: 最小排名
+    rankEnd: 最大排名
+    time: 创建时间
+    startTime: 开始时间
+    endTime: 结束时间
+    placeholders:
+      businessId: 输入业务 ID
+      periodId: 输入周期 ID
+      countryId: 输入国家 ID
+      userId: 输入用户 ID
+      redeemCode: 输入兑换码
+      rankStart: 输入最小排名
+      rankEnd: 输入最大排名
+  table:
+    redeemCode: 兑换码
+    businessId: 业务 ID
+    periodId: 周期 ID
+    countryId: 国家 ID
+    userId: 用户 ID
+    rankIndex: 排名
+    rewardType: 奖励类型
+    rewardRef: 奖励资源
+    amount: 游戏币
+    effectiveDays: 有效天数
+    grantMode: 发放方式
+    status: 状态
+    retryCount: 重试次数
+    manualOperator: 操作人
+    createdAt: 创建时间
+    manualCompletedAt: 手动完成时间
+  rewardType:
+    gameCoin: 游戏币
+    medal: 勋章
+    avatarFrame: 头像框
+    gift: 定制礼物
+    splash: 开屏页
+  grantMode:
+    auto: 自动
+    manual: 手动
+  status:
+    init: 待发放
+    granting: 发放中
+    success: 已发放
+    failed: 发放失败
+    manualPending: 待手动发放
+    manualSuccess: 手动已完成
+  actions:
+    resetAuto: 改为待发放
+    completeAuto: 确认已发放
+    complete: 已完成
+    pending: 改为待发放
+  actionConfirm:
+    resetAuto: 确认将该自动奖励改回待发放状态？请先确认外部服务未实际发放。
+    completeAuto: 确认该自动奖励已经由外部服务实际发放，并将状态改为已发放？
+    title: 操作确认
+    complete: 确认兑换码 {redeemCode} 的线下奖励已发放完成？
+    pending: 将兑换码 {redeemCode} 改回待发放状态？

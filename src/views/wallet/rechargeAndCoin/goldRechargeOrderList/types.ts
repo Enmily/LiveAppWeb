@@ -8,3 +8,9 @@ export interface GoldRechargeOrderFilter {
   chargeTime?: string[]
   refundTime?: string[]
 }
+
+export interface AdminRechargePayload {
+  userId: string
+  gold: number
+  payMoney: number
+}

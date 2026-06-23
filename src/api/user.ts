@@ -109,3 +109,38 @@ export const queryUserByIdNum = (params: { idNum: string }) =>
     '/api/auth/kiti-user/queryByIdNum',
     { params }
   )
+
+export interface UserSingleBindTypeInfoResp {
+  curEmail?: string
+  curOpenId?: string
+  targetEmail?: string
+  targetOpenId?: string
+}
+
+/** 查询当前/目标用户在指定 openType 下的第三方绑定信息 */
+export const getUserSingleBindTypeInfo = (data: {
+  type: AccountBindTypeEnum
+  targetIdNum: string
+  curIdNum: string
+}) =>
+  http.request<BaseResponse<UserSingleBindTypeInfoResp>>(
+    'post',
+    '/api/auth/kiti-user/bind/getUserSingleBindTypeInfo',
+    { data }
+  )
+
+export interface UserPhoneBindInfoResp {
+  curMobile?: string
+  targetMobile?: string
+}
+
+/** 查询当前/目标用户的手机号绑定信息 */
+export const getUserPhoneBindInfo = (data: {
+  targetIdNum: string
+  curIdNum: string
+}) =>
+  http.request<BaseResponse<UserPhoneBindInfoResp>>(
+    'post',
+    '/api/auth/kiti-user/bind/getUserPhoneBindInfo',
+    { data }
+  )

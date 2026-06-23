@@ -432,6 +432,7 @@ menus:
   rechargeAndCoin: Recharge & Coin
   role: Role Manage
   svipExchangeOrder: SVip Exchange Orders
+  worldCupRewardRecord: World Cup Reward Records
   svipLevelConfig: SVip Level Threshold
   svipManage: SVIP Management
   svipPointLog: SVip Point Log
@@ -666,6 +667,7 @@ title:
   add: Add
   edit: Edit
 userList:
+  bindInfoTitle: Binding Info Preview
   confirmRemoveBind: Are you sure to remove this binding?
   detail:
     domain:
@@ -680,7 +682,13 @@ userList:
           ga: GA
         title: Historical Speed Test Results
   enterOldId: Please enter old account ID
+  newAccountEmail: New Account Email
+  newAccountOpenId: New Account OpenID
+  newAccountPhone: New Account Phone
   newIdNum: New Account ID
+  oldAccountEmail: Old Account Email
+  oldAccountOpenId: Old Account OpenID
+  oldAccountPhone: Old Account Phone
   oldId: Old Account ID
   setEmail: Set Email
   setFacebook: Set Facebook Account
