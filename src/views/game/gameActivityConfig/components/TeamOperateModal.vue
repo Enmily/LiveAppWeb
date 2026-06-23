@@ -38,6 +38,7 @@ const leaderDetail = ref<TeamLeaderDetail | null>(null)
 const remainingSeconds = ref(0)
 
 let countdownTimer: ReturnType<typeof setInterval> | null = null
+let fetchLeaderDetailPromise: Promise<void> | null = null
 
 type FormModel = {
   id?: number
@@ -137,6 +138,29 @@ const startCountdown = (seconds: number) => {
   }, 1000)
 }
 
+const loadLeaderDetail = async (numId: number) => {
+  detailLoading.value = true
+  try {
+    const res = await teamLeaderDetailApi({ teamLeaderNumId: numId })
+
+    if (res.resultCode === 1 && res.result) {
+      leaderDetail.value = res.result
+      startCountdown(res.result.dissolveRemainingSeconds ?? 0)
+    } else {
+      clearLeaderDetail()
+      message(res.message || t('gameActivityConfig.teamLeaderIdError'), {
+        type: 'warning'
+      })
+    }
+  } catch (error) {
+    console.error(error)
+    clearLeaderDetail()
+    message(t('gameActivityConfig.loadFailed'), { type: 'error' })
+  } finally {
+    detailLoading.value = false
+  }
+}
+
 const fetchLeaderDetail = async () => {
   if (!isTeamDelete.value) {
     return
@@ -164,26 +188,15 @@ const fetchLeaderDetail = async () => {
     return
   }
 
-  detailLoading.value = true
-  try {
-    const res = await teamLeaderDetailApi({ teamLeaderNumId: numId })
-
-    if (res.resultCode === 1 && res.result) {
-      leaderDetail.value = res.result
-      startCountdown(res.result.dissolveRemainingSeconds ?? 0)
-    } else {
-      clearLeaderDetail()
-      message(res.message || t('gameActivityConfig.teamLeaderIdError'), {
-        type: 'warning'
-      })
-    }
-  } catch (error) {
-    console.error(error)
-    clearLeaderDetail()
-    message(t('gameActivityConfig.loadFailed'), { type: 'error' })
-  } finally {
-    detailLoading.value = false
+  if (fetchLeaderDetailPromise) {
+    await fetchLeaderDetailPromise
+    return
   }
+
+  fetchLeaderDetailPromise = loadLeaderDetail(numId).finally(() => {
+    fetchLeaderDetailPromise = null
+  })
+  await fetchLeaderDetailPromise
 }
 
 const resetForm = () => {
@@ -225,16 +238,18 @@ const handleConfirm = async () => {
   }
 
   if (formData.value.operationType === 'delete') {
-    // 团队删除：未成功加载家族详情时不弹出确认框，但需给出提示
     if (isTeamDelete.value && !leaderDetail.value) {
       const id = formData.value.teamLeaderNumIds.trim()
 
-      message(
-        id
-          ? t('gameActivityConfig.teamLeaderIdError')
-          : t('gameActivityConfig.pleaseInputFamilyLeaderId'),
-        { type: 'warning' }
-      )
+      if (!id) {
+        message(t('gameActivityConfig.pleaseInputFamilyLeaderId'), {
+          type: 'warning'
+        })
+        return
+      }
+
+      await fetchLeaderDetail()
+      // 首次点击仅加载并展示家族详情，再次点击才进入删除确认
       return
     }
 
