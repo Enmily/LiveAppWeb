@@ -134,7 +134,7 @@ const { t } = useI18n()
 const userId = ref('')
 
 const emit = defineEmits<{
-  (e: 'success'): void
+  success: []
 }>()
 const visible = ref(false)
 const formRef = ref<FormInstance>()

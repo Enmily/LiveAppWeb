@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { adminRecharge } from '@/api/wallet/goldRechargeOrderList'
-import type { FormRules } from 'element-plus'
 import { ElMessageBox } from 'element-plus'
-import { ref } from 'vue'
+import type { FormRules } from 'element-plus'
+import { adminRecharge } from '@/api/wallet/goldRechargeOrderList'
 import { message } from '@/utils/message'
+import { ref } from 'vue'
 import { t } from '@/plugins/i18n'
 
 defineOptions({
@@ -14,7 +14,7 @@ const emit = defineEmits<{
   success: []
 }>()
 
-const GOLD_RATE = 1350
+const GOLD_RATE = 1350 // USD兑换金币比例
 
 const visible = ref(false)
 const confirmLoading = ref(false)
@@ -43,11 +43,15 @@ const rules: FormRules = {
     {
       validator: (_rule, value, callback) => {
         if (value === undefined || value === null || value === '') {
-          callback(new Error(t('wallet.goldRechargeOrderList.payMoneyRequired')))
+          callback(
+            new Error(t('wallet.goldRechargeOrderList.payMoneyRequired'))
+          )
           return
         }
         if (Number(value) <= 0) {
-          callback(new Error(t('wallet.goldRechargeOrderList.payMoneyPositive')))
+          callback(
+            new Error(t('wallet.goldRechargeOrderList.payMoneyPositive'))
+          )
           return
         }
         callback()
@@ -68,7 +72,9 @@ const rules: FormRules = {
           return
         }
         if (!Number.isInteger(Number(value)) || Number(value) <= 0) {
-          callback(new Error(t('wallet.goldRechargeOrderList.goldPositiveInteger')))
+          callback(
+            new Error(t('wallet.goldRechargeOrderList.goldPositiveInteger'))
+          )
           return
         }
         callback()
@@ -99,6 +105,7 @@ const close = () => {
 const isRatioMatched = () => {
   const payMoney = Number(form.value.payMoney)
   const gold = Number(form.value.gold)
+
   return Math.round(payMoney * GOLD_RATE) === gold
 }
 
@@ -110,6 +117,7 @@ const submitRecharge = async () => {
       payMoney: Number(form.value.payMoney),
       gold: Number(form.value.gold)
     })
+
     if (res.resultCode === 1) {
       message(t('wallet.goldRechargeOrderList.adminRechargeSuccess'), {
         type: 'success'
@@ -117,9 +125,12 @@ const submitRecharge = async () => {
       close()
       emit('success')
     } else {
-      message(res.message || t('wallet.goldRechargeOrderList.adminRechargeFailed'), {
-        type: 'error'
-      })
+      message(
+        res.message || t('wallet.goldRechargeOrderList.adminRechargeFailed'),
+        {
+          type: 'error'
+        }
+      )
     }
   } catch (error) {
     console.error(error)
@@ -219,6 +230,7 @@ defineExpose({ open })
         preset="close"
         @click="close"
       />
+
       <CustomButton
         preset="confirm"
         :loading="confirmLoading"

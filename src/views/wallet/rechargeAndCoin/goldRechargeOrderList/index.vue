@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import AdminRechargeModal from './components/AdminRechargeModal.vue'
 import { computed, ref, useTemplateRef } from 'vue'
 import {
   downloadFile,
   queryGoldRechargeOrder
 } from '@/api/wallet/goldRechargeOrderList'
 import { filterEmptyParams, optionArrayToMap } from '@kiti/utils'
+import AdminRechargeModal from './components/AdminRechargeModal.vue'
 import type { FormItemValueType } from 'plus-pro-components'
 import type { GoldRechargeOrderFilter } from './types'
 import { getPageConfig } from './pageConfig'
+import { hasAuth } from '@/router/utils'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
-import { hasAuth } from '@/router/utils'
 import { useTable } from '@/hooks/useTable'
 
 defineOptions({
@@ -196,6 +196,7 @@ const handleAdminRecharge = () => {
           >
             {{ t('wallet.goldRechargeOrderList.adminRecharge') }}
           </CustomButton>
+
           <CustomButton
             preset="export"
             :loading="exportConfirmLoading"

@@ -23,8 +23,8 @@ import {
   formatNumberWithCommas,
   optionArrayToMap
 } from '@kiti/utils'
-import BatchUploadModal from './components/BatchUploadModal.vue'
 import AutoCompensationGrantModal from './components/AutoCompensationGrantModal.vue'
+import BatchUploadModal from './components/BatchUploadModal.vue'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import DownloadModal from './components/DownloadModal.vue'
 import GameCoinValidityInfo from './components/GameCoinValidityInfo.vue'
@@ -77,8 +77,7 @@ watch(
 const mineLoading = ref(false)
 const modalForm = ref<typeof SingleIssueModal>()
 const batchUploadModalRef = ref<typeof BatchUploadModal>()
-const autoCompensationGrantModalRef =
-  ref<typeof AutoCompensationGrantModal>()
+const autoCompensationGrantModalRef = ref<typeof AutoCompensationGrantModal>()
 const countries = ref<string[][]>([])
 const exportLoading = ref(false)
 const cancelAllLoading = ref(false)
