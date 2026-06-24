@@ -21,6 +21,10 @@ alwaysApply: false
 
 Separate adjacent `<el-card>` blocks with Tailwind spacing (`mt-2`, `mr-2`, etc.).
 
+## Lazy i18n (`locales/modules/`)
+
+Pages using `locales/modules/<i18nModule>/` must not render `pageConfig` / list children until `loadI18nModule` completes — see `.cursor/rules/i18n.mdc`. Pattern: `i18nReady` ref + `onBeforeMount` + `v-if` on the page root.
+
 ## Index Column Label
 
 In `pageConfig` table columns, when a column uses `type: 'index'`, set `label` to `'#'`.

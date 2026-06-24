@@ -1,0 +1,75 @@
+salarySettlementRecord:
+  title: Settlement Records
+  anchorIdNum: Anchor ID
+  agentIdNum: Agent ID
+  region: Region
+  settleStartTime: Settlement Start Time
+  liveTime: Live Hours
+  anchorLevel: Level
+  anchorHourCommission: Anchor Hourly Rate
+  agentHourCommission: Agent Hourly Rate
+  anchorReceivedPoints: Gift Points
+  subsidyPoints: Subsidy Points
+  productName: Product Name
+  lastAdjust: Last Adjustment
+  onlyAdjusted: Adjusted Only
+  onlyAdjustedYes: 'Yes'
+  onlyAdjustedNo: 'No'
+  loadFailed: Failed to load settlement records
+  regionAndTimeRequired: Please select region and settlement start time
+  searchFirstHint: Select region and settlement start time, then click Search to load records
+  batchNo: Batch No.
+  batchStatusLabel: Batch Status
+  settlePeriod: Settlement Period
+  generate:
+    title: Generate Salary
+    button: Generate Salary
+    signature: Signature
+    signaturePlaceholder: Please enter your name
+    remark: Remark
+    remarkPlaceholder: Optional, e.g. manual generation by ops
+    regionRequired: Please select a region first
+    success: Salary generated. Select settlement start time and search the list
+  apply:
+    button: Send
+    title: Confirm Salary Send
+    codeSentHint: Verification code sent via WeCom. Enter it to confirm
+    verifyCode: Verification Code
+    verifyCodePlaceholder: Enter verification code
+    confirmSend: Confirm Send
+    sendCodeSuccess: Verification code sent
+    success: Salary confirmed and sent successfully
+    searchRequired: Please search records before sending
+  batchStatus:
+    init: Init
+    calculated: Calculated
+    adjusting: Adjusting
+    confirmed: Confirmed
+    applied: Applied
+    canceled: Canceled
+  search:
+    regionAndTimeRequired: Please select region and settlement start time
+  status:
+    calculated: Calculated
+    adjusted: Adjusted
+  adjustLevel:
+    title: Re-enter Level
+    newLevel: New Level
+    newAnchorHourCommission: Anchor Hourly Rate
+    newAgentHourCommission: Agent Hourly Rate
+    newSubsidyPoints: Subsidy Points
+    reason: Reason
+    atLeastOneCommission: Enter at least anchor or agent hourly rate
+  adjustHourly:
+    title: Adjust Hourly Rate
+    newAnchorHourCommission: Anchor Hourly Rate
+    newAgentHourCommission: Agent Hourly Rate
+    reason: Reason
+  adjustSubsidy:
+    title: Adjust Subsidy
+    newSubsidyPoints: Subsidy Points
+    reason: Reason
+  operation:
+    adjustLevel: Re-enter Level
+    adjustHourly: Adjust Hourly Rate
+    adjustSubsidy: Adjust Subsidy

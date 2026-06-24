@@ -1,0 +1,131 @@
+whiteListCenter:
+  tab:
+    filter: Filter Config
+    whitelist: Whitelist Config
+    operationLog: Operation Log
+  filter:
+    listTitle: Filter List
+    addTitle: New Filter
+    editTitle: Edit Filter
+    conditionRelation:
+      ALL: Match all conditions
+      ANY: Match any condition
+    refreshMode:
+      DAILY: Daily
+      MONTHLY: Monthly
+    status:
+      ENABLE: Enabled
+      DISABLE: Disabled
+    platform:
+      ALL: all
+      ANDROID: Android
+      IOS: iOS
+    timeRange:
+      LAST_7_DAYS: Last 7 days
+      LAST_14_DAYS: Last 14 days
+      LAST_30_DAYS: Last 30 days
+      CUSTOM: Custom
+    search:
+      filterId: Filter ID
+      filterName: Filter Name
+      placeholders:
+        filterId: Enter filter ID
+        filterName: Enter filter name
+    table:
+      filterId: Filter ID
+      filterName: Filter Name
+      platform: Platform
+      countryCode: Countries
+      conditionRelation: Condition Relation
+      refreshMode: Refresh Mode
+      status: Status
+      operator: Creator
+      createTime: Created At
+    editModal:
+      filterId: Filter ID
+      filterName: Filter Name
+      platform: Platform
+      country: Countries
+      conditionRelation: Condition Relation
+      conditions: Conditions
+      addCondition: Add
+      deleteCondition: Delete
+      save: Save
+      field: Field
+      operator: Operator
+      value: Value
+      timeRange: Time Range
+      startDate: Start Date
+      endDate: End Date
+      refreshMode: Refresh Frequency
+      status: Status
+      placeholders:
+        filterName: Enter filter name
+        field: Select condition
+        value: Enter value
+    messages:
+      filterNameRequired: Filter name is required
+      conditionsRequired: Add at least one condition
+      fieldRequired: Select a field
+      operatorRequired: Select an operator
+      valueRequired: Value is required
+      timeRangeRequired: Select a time range
+      customDateRequired: Select custom date range
+      confirmDisable: Disable this filter?
+      confirmEnable: Enable this filter?
+  whitelist:
+    listTitle: Whitelist
+    addTitle: Add Whitelist
+    editTitle: Edit Whitelist
+    importTitle: Batch Import
+    detailTitle: Whitelist Detail
+    calendarTitle: Validity Calendar
+    downloadTemplate: Download Template
+    batchDelete: Batch Delete
+    memberList: Members
+    batchDeleteMember: Batch Delete Members
+    search:
+      whitelistId: Whitelist ID
+      whitelistName: Whitelist Name
+      country: Country
+      status: Status
+      placeholders:
+        whitelistId: Enter whitelist ID
+        whitelistName: Enter whitelist name
+    table:
+      whitelistId: Whitelist ID
+      whitelistName: Whitelist Name
+      country: Country
+      status: Status
+      operator: Creator
+      createTime: Created At
+      userId: User ID
+    editModal:
+      whitelistName: Whitelist Name
+      country: Country
+      description: Description
+      placeholders:
+        whitelistName: Enter whitelist name
+        description: Enter description
+    importModal:
+      file: Upload File
+      tip: Upload Excel file — API pending
+    status:
+      enable: Enabled
+      disable: Disabled
+    uiOnlyTip: API pending — UI preview only
+  operationLog:
+    listTitle: Operation Log
+    search:
+      operator: Operator
+      operationTime: Operation Time
+      placeholders:
+        operator: Enter operator
+    table:
+      logId: Log ID
+      operator: Operator
+      operationType: Operation Type
+      operationContent: Content
+      ipAddress: IP Address
+      operationTime: Operation Time
+    uiOnlyTip: API pending — UI preview only

@@ -1,0 +1,40 @@
+---
+description: When UI design/prototype and API docs conflict, stop and confirm before implementing
+alwaysApply: true
+---
+
+# Design vs API — Confirm Before Coding
+
+When implementing a page or feature, you may receive **both** a design mockup/prototype **and** an API document. They often disagree on fields, controls, or enums.
+
+## Mandatory stop
+
+If you find any mismatch, **do not pick one source silently and implement**. Stop and ask the user to confirm:
+
+| Topic | Example conflicts |
+|-------|-------------------|
+| Form fields | Design has 8 fields; API has extra `refreshCron`, `timeRange`, etc. |
+| Control type | Design uses checkbox; API enum suggests radio or multi-select |
+| Enum values | Design says「每月」; API says `WEEKLY` |
+| Optional vs required | Design omits a field; API requires it for some condition types |
+| Removed API fields | User says field was dropped from API but design still shows it |
+
+## What to present
+
+Briefly list each conflict in a table or bullets:
+
+- **Design says:** …
+- **API says:** …
+- **Question:** follow design, follow API, or hybrid?
+
+Only proceed after the user answers (or explicitly says「按接口」/「按设计稿」).
+
+## Default is NOT「follow API」
+
+Preferring the API doc over the design (or vice versa) without confirmation caused extra fields and wrong controls in past work. Neither source wins by default.
+
+When the user explicitly says **按设计稿** / follow the mockup, implement UI field order, labels, and control types from the design. Only keep API-only sub-fields (e.g. conditional `timeRange` on a rule row) when the API requires them for submit — keep them compact and inline, not as extra top-level form sections.
+
+## References
+
+- Filter form: design = platform radio (all/iOS/Android), refresh 每日/每月; API = `platform` empty = unlimited, `refreshMode` MANUAL/DAILY/WEEKLY, conditional `timeRange` on rule fields.

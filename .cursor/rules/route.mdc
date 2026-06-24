@@ -59,7 +59,7 @@ Match `path` / parent `path` style to **sibling routes in the same file** (some 
 | `title` | Required; use `$t('menus.…')` for menu labels |
 | `icon` | Top-level; e.g. `ri:…`, `ep:…` |
 | `rank` | Top-level sort (lower = higher) |
-| `i18nModule` | Lazy locale bundle under `locales/modules/<name>/` |
+| `i18nModule` | Lazy locale bundle under `locales/modules/<name>/`; router guard calls `loadI18nModule`. **Backend menu must set the same field** or page copy shows raw keys — see `.cursor/rules/i18n.mdc` |
 | `roles` / `auths` | Page / button permissions (`hasAuth` in `src/router/utils.ts`) |
 | `keepAlive` | Cache; route `name` must match component `name` |
 
@@ -75,3 +75,4 @@ Full field list: `CustomizeRouteMeta` in `types/router.d.ts`.
 2. **Static** route file: only if it must be in the eager glob — then update the glob in `src/router/index.ts`.
 3. **Dynamic**: backend config drives registration; ensure the view path exists under `src/views/`.
 4. Add `menus.*` (and optional `locales/modules/<i18nModule>/`) per `.cursor/rules/i18n.mdc`.
+5. For lazy `locales/modules/` copy: configure `i18nModule` on the backend menu **and** add `loadI18nModule` fallback in the page `index.vue`.

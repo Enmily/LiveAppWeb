@@ -17,7 +17,8 @@ haipay
 iconfont
 iconify
 idnum
-indexeddb
+lowcode
+lowcodeRulePage
 injectcss
 injectsvg
 intlify

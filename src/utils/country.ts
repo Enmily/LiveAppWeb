@@ -106,20 +106,31 @@ export const buildSingleCountrySelectionPath = (
  *  - 未在 ME/RUS 下挂载的国家码（外部传入的自定义 options）也保持原样。
  */
 export const collapseLeavesToRegionCodes = (leaves: string[]): string[] => {
-  if (!leaves?.length) return []
+  if (!leaves?.length) {
+    return []
+  }
   const set = new Set(leaves)
   const result = [...leaves]
 
   const tryCollapseGroup = (parentValue: string, regionCode: string) => {
     const parent = COUNTRY_OPTIONS.find(item => item.value === parentValue)
     const children = parent?.children
-    if (!children?.length) return
+
+    if (!children?.length) {
+      return
+    }
     const childValues = children.map(c => c.value)
-    if (!childValues.every(v => set.has(v))) return
+
+    if (!childValues.every(v => set.has(v))) {
+      return
+    }
     // 删掉该父级下的所有叶子，再追加大区码；保持 result 里其它 code（如 TR / OTHER）的相对位置
     for (const v of childValues) {
       const idx = result.indexOf(v)
-      if (idx >= 0) result.splice(idx, 1)
+
+      if (idx >= 0) {
+        result.splice(idx, 1)
+      }
     }
     result.push(regionCode)
   }

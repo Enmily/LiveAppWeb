@@ -9,14 +9,16 @@ Follow the project's `sort-imports` ESLint rule strictly. The sorting order for 
 
 1. `none` — side-effect imports (`import 'xxx'`)
 2. `all` — namespace imports (`import * as xxx from 'xxx'`)
-3. `multiple` — named imports (`import { a, b } from 'xxx'`)
-4. `single` — default imports (`import xxx from 'xxx'`)
+3. `multiple` — named imports with **2+** members (`import { a, b } from 'xxx'`), including `import type { a, b } from 'xxx'`
+4. `single` — default imports (`import xxx from 'xxx'`) **or** named imports with **exactly 1** member (`import { a } from 'xxx'`, `import type { A } from 'xxx'`)
+
+> ESLint `sort-imports` classifies by **member count**, not `type` vs value. A lone `import { http }` is `single`, not `multiple` — it must come **after** any `multiple` imports in the file.
 
 ## Within the same member syntax group
 
 - Sort by module path **alphabetically**, case-sensitive (uppercase before lowercase).
 - Named members inside `{ }` must also be sorted alphabetically: `import { a, b, c }` not `import { c, a, b }`.
-- `import type` statements follow the same rules; `type` keyword does not affect sort order — treat them as the same syntax category.
+- `import type` uses the same member-count rules: `import type { A, B }` is `multiple`; `import type { A }` is `single`.
 
 ## Separated groups
 
@@ -26,10 +28,66 @@ Follow the project's `sort-imports` ESLint rule strictly. The sorting order for 
 ## Example
 
 ```ts
-import type { SpeedTableRow, TableColumn } from './types'
-import { computed, onMounted, ref } from 'vue'
-import axios from 'axios'
+import type { SpeedTableRow, TableColumn } from './types' // multiple (2 members)
+import { computed, onMounted, ref } from 'vue' // multiple (3 members)
+import axios from 'axios' // single (default)
 
-import { TEST_DOMAIN_LIST } from '@/api/speed'
-import { formatDateTime } from '../utils/datetime'
+import { TEST_DOMAIN_LIST } from '@/api/speed' // single (1 named member)
+import { formatDateTime } from '../utils/datetime' // single (1 named member)
 ```
+
+API files often mix a multi-member `import type` with a single-member `import { http }` — type block first:
+
+```ts
+import type { FooRecord, FooSearchParams } from '@/views/foo/types'
+import { http } from '@/utils/http'
+```
+
+## Vue SFC imports
+
+In `.vue` `<script setup>`, **default component imports are `single`**:
+
+```ts
+import FooModal from './components/FooModal.vue' // single (default)
+```
+
+They must come **after** any `multiple` imports in the same group. A common mistake:
+
+```ts
+// ❌ Bad — default import (single) before vue named import (multiple)
+import CountryCascader from '@/components/common/CountryCascader.vue'
+import { computed, ref } from 'vue'
+
+// ✅ Good — blank line separates third-party; vue multiple first in its group
+import { computed, ref } from 'vue'
+
+import CountryCascader from '@/components/common/CountryCascader.vue'
+import { message } from '@/utils/message'
+```
+
+Within one group (no blank line): list every `multiple` import first, then `single` imports. Among `single` imports, **named** (`import { x }`) sort by module path before **default** (`import Comp from '...vue'`).
+
+```ts
+// ✅ Good — local group after blank line
+import {
+  type FilterCondition,
+  FilterConditionRelation,
+  type FilterRecord,
+  FilterRefreshMode,
+  FilterStatus,
+  type RuleFieldDict
+} from '../types' // relative paths before @/ alias
+import {
+  createFilter,
+  getFilterDetail,
+  getRuleFields,
+  updateFilter
+} from '@/api/platform/whiteListCenter'
+import { COUNTRY_OPTIONS_WITHOUT_ALL } from '@/constants/common'
+import CountryCascader from '@/components/common/CountryCascader.vue'
+import { useUserStore } from '@/store/modules/user'
+```
+
+Merge type + value from the same module into one `import { type A, B } from './types'` when possible — avoids `import type` / `import { }` ordering conflicts on the same path.
+
+Reference: `src/views/platform/whiteBlackList/components/SpecificCfgEditModal.vue`, `src/views/platform/whiteListCenter/filter/components/FilterEditModal.vue`

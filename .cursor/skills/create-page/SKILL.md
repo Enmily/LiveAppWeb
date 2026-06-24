@@ -12,6 +12,8 @@ Coding standards are defined in `.cursor/rules/` — always follow them.
 
 Parse the user's requirement (code or document) into a structured checklist, then **ask for confirmation** before coding.(In chinese)
 
+**If both a design mockup and an API doc exist:** compare form fields, enums, and control types. On any mismatch, stop and ask the user — see `.cursor/rules/design-api-alignment.mdc`. Do not implement extra API-only fields or drop design-only fields without confirmation.
+
 ```
 - Module name: xxxx (lowerCamelCase)
 - Module title: xxxx
@@ -56,13 +58,17 @@ Follow this exact order. Reference files live under `src/views/platform/whiteBla
 
 Add keys in `locales/en.yaml` and `locales/zh-CN.yaml`. Follow the naming convention in `.cursor/rules/i18n.mdc`.
 
-Also add menu title in both files:
+For page copy, prefer lazy modules: `locales/modules/<i18nModule>/zh-CN.yaml` + `en.yaml`.
+
+Also add menu title in both root files:
 
 ```yaml
 menus:
   moduleName: 'Module Title'
   functionName: 'Function Title'
 ```
+
+When using `locales/modules/`, add **both** route `meta.i18nModule` and page fallback in `index.vue` (`loadI18nModule` + `v-if="i18nReady"`) — see `.cursor/rules/i18n.mdc`.
 
 ### 2. Route
 
