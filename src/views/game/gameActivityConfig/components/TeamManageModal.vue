@@ -143,6 +143,7 @@ watch(
     v-model="visible"
     width="900px"
     draggable
+    modal-class="team-manage-modal-overlay"
     :title="t('gameActivityConfig.teamManage')"
     :close-on-click-modal="false"
     @closed="close"
@@ -225,3 +226,13 @@ watch(
     />
   </el-dialog>
 </template>
+
+<style>
+.team-manage-modal-overlay .el-overlay-dialog {
+  overflow: hidden;
+}
+
+.el-overlay-dialog {
+  overflow: hidden;
+}
+</style>
