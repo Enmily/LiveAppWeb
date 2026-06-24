@@ -1,0 +1,75 @@
+salarySettlementRecord:
+  title: 结薪记录
+  anchorIdNum: 主播 ID
+  agentIdNum: 代理 ID
+  region: 地区
+  settleStartTime: 结算开始时间
+  liveTime: 直播时长
+  anchorLevel: 等级
+  anchorHourCommission: 主播时薪
+  agentHourCommission: 代理时薪
+  anchorReceivedPoints: 收礼积分
+  subsidyPoints: 补薪积分
+  productName: 产品名称
+  lastAdjust: 最后调整
+  onlyAdjusted: 仅看已调整
+  onlyAdjustedYes: 是
+  onlyAdjustedNo: 否
+  loadFailed: 获取结薪记录失败
+  regionAndTimeRequired: 请选择地区和结算开始时间
+  searchFirstHint: 请选择地区和结算开始时间，点击「查询」后加载结薪记录
+  batchNo: 批次号
+  batchStatusLabel: 批次状态
+  settlePeriod: 结算周期
+  generate:
+    title: 生成薪资
+    button: 生成薪资
+    signature: 签名
+    signaturePlaceholder: 请输入您的姓名
+    remark: 备注
+    remarkPlaceholder: 选填，如：运营手动生成薪资
+    regionRequired: 请先选择地区
+    success: 薪资生成成功，请选择结算开始时间后查询列表
+  apply:
+    button: 发送
+    title: 确认发送薪资
+    codeSentHint: 验证码已发送至企业微信，请输入后确认发送
+    verifyCode: 验证码
+    verifyCodePlaceholder: 请输入验证码
+    confirmSend: 确认发送
+    sendCodeSuccess: 验证码已发送
+    success: 薪资确认发送成功
+    searchRequired: 请先查询结薪记录后再发送
+  batchStatus:
+    init: 初始化
+    calculated: 已计算
+    adjusting: 调整中
+    confirmed: 已确认
+    applied: 已发放
+    canceled: 已取消
+  search:
+    regionAndTimeRequired: 请选择地区和结算开始时间
+  status:
+    calculated: 已计算
+    adjusted: 已调整
+  adjustLevel:
+    title: 重新录入等级
+    newLevel: 新等级
+    newAnchorHourCommission: 主播时薪
+    newAgentHourCommission: 代理时薪
+    newSubsidyPoints: 补薪积分
+    reason: 调整原因
+    atLeastOneCommission: 主播时薪与代理时薪至少填写一项
+  adjustHourly:
+    title: 修改时薪
+    newAnchorHourCommission: 主播时薪
+    newAgentHourCommission: 代理时薪
+    reason: 调整原因
+  adjustSubsidy:
+    title: 修改补薪
+    newSubsidyPoints: 补薪积分
+    reason: 调整原因
+  operation:
+    adjustLevel: 重新录入等级
+    adjustHourly: 修改时薪
+    adjustSubsidy: 修改补薪

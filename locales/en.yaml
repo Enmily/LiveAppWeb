@@ -340,12 +340,186 @@ login:
   passwordRuleReg: Password length cannot be less than 6 characters
   username: Username
   usernameReg: Please enter username
+lowcodeRulePage:
+  buttons:
+    addSection: Add Section
+    addChapter: Add Chapter
+    addTable: Add Table
+    addText: Add Text
+    addVersion: Add Version
+    createFromVersion: Create Based on This Version
+    deleteVersion: Delete Version
+    editContent: Edit
+    manageVersion: Versions
+    publish: Publish
+    saveAsNew: Save As New Version
+    saveContent: Save
+    setUsed: Set as Current Version
+    translate: Clone
+    viewContent: View Content
+  contentPanel:
+    sectionFallback: 'Section {index}'
+    sectionTitle: Section Title
+    chapterFallback: 'Chapter {index}'
+    chapterTitle: Chapter Title
+    contentTitle: Content Title
+    contentTitleFallback: Not set
+    versionCreatedAt: 'Created at {time}'
+    versionCreator: 'Creator {creator}'
+    empty: No content yet
+    emptyCreate: Create
+    emptyNoVersionPrefix: No content yet,
+    emptyNoVersionSuffix: a version
+    paragraphContent: Content
+    style: Style
+    title: 'View Content - {name}'
+  contentModal:
+    addTitle: Add Version Content
+    contentName: Version Name
+    editTitle: Edit Version Content
+    lang: Language
+    publishedTip: Published content cannot be edited. Use "Save As New Version" instead.
+    remark: Remark
+    richContent: Rich Text Content
+    saveAsNewTitle: Save As New Version
+    templateContent: Template Config (JSON)
+  history:
+    empty: No history versions
+    readOnlyTip: History versions are view-only. To edit, click
+    title: History Versions
+    currentVersion: Current Version
+    unnamed: Untitled Version
+    unpublished: Unpublished
+  isPublished:
+    draft: Draft
+    published: Published
+  langs:
+    ar: Arabic
+    en: English
+    ru: Russian
+    tr: Turkish
+    zh-CN: Simplified Chinese
+  isUsed:
+    unused: 'No'
+    used: Active
+  messages:
+    deleteSectionConfirm: Are you sure to delete this section?
+    deleteChapterConfirm: Are you sure to delete this chapter?
+    deletePageConfirm: Deleting the rule page will also delete all its version contents. Continue?
+    deleteParagraphConfirm: Are you sure to delete this paragraph?
+    deleteVersionConfirm: Are you sure to delete this version content?
+    invalidJson: The template config content is not valid JSON
+    noContentToPublish: No content to publish
+    paragraphValueRequired: Paragraph content cannot be empty
+    publishConfirm: This version cannot be edited after publishing. Continue?
+    setUsedConfirm: Set this version as the current version?
+    translateTodo: Feature under development
+    versionConflict: Data has been modified by someone else, please refresh and retry
+    versionManageTodo: Version management is under development
+  pageModal:
+    addTitle: Add Rule Page
+    content: Initial Content
+    contentName: Initial Version Name
+    editTitle: Edit Rule Page
+    initialContentTip: Optional. If filled, an initial version will be created and set active.
+    lang: Language
+    pageKey: Page Key
+    pageName: Page Name
+    pageType: Page Type
+    status: Status
+  createFromVersionModal:
+    contentName: Version Name
+    title: Create Based on This Version
+  createVersionModal:
+    contentName: Version Name
+    title: Create Version
+  deleteVersionModal:
+    contentName: Version Name
+    expectedPrefix: 'Please enter the version name to confirm deletion:'
+    placeholder: Please enter the version name above
+    tip: This action cannot be undone. Please enter the version name to confirm.
+    title: Delete Version
+  publishModal:
+    contentName: Publish Name
+    contentNamePlaceholder: Leave empty to use current time, e.g. {example}
+    tip: This version cannot be edited after publishing
+    title: Publish Version
+  translateModal:
+    selectTargetLang: Please select at least one target language
+    targetLangs: Target Languages
+    autoTranslate: Auto translation (not implemented yet)
+    versionName: Version Name
+    title: Clone
+  pageType:
+    richText: Rich Text
+    templateConfig: Template Config
+    image: Image
+  imageEditor:
+    deleteImage: Delete Image
+    insertAfter: Insert After
+    insertBefore: Insert Before
+    moveDown: Move Down
+    moveUp: Move Up
+    replaceImage: Replace Image
+    uploading: Uploading...
+  placeholders:
+    sectionTitle: Please enter section title
+    chapterTitle: Please enter chapter title
+    contentTitle: Please enter content title
+    content: Please enter content
+    contentName: Please enter version name
+    lang: e.g. zh-CN / en
+    pageKey: Enter page key
+    pageName: Please enter page name
+    pageType: Please select page type
+    paragraphContent: Please enter content
+    remark: Please enter remark
+    status: Please select status
+    tableCell: Please enter cell content
+  search:
+    pageKey: Page Key
+    pageName: Page Name
+    pageType: Page Type
+    status: Status
+  status:
+    disabled: Disabled
+    enabled: Enabled
+  styleOptions:
+    default: Default Style
+  table:
+    contentName: Version Name
+    createdAt: Created At
+    id: ID
+    isPublished: Publish Status
+    isUsed: Active Status
+    lang: Language
+    pageKey: Page Key
+    pageName: Page Name
+    pageType: Page Type
+    publishedAt: Published At
+    remark: Remark
+    status: Status
+    updatedAt: Updated At
+  tableMenu:
+    deleteCol: Delete This Column
+    deleteRow: Delete This Row
+    insertColLeft: Insert Column Left
+    insertColRight: Insert Column Right
+    insertRowAbove: Insert Row Above
+    insertRowBelow: Insert Row Below
+  title: Rule Page Low-Code
+  validator:
+    contentNameMatchRequired: Version name does not match
+    contentNameRequired: Please enter version name
+    pageKeyMaxLength: Page key cannot exceed 128 characters
+    pageKeyRequired: Please enter page key
+    pageNameRequired: Please enter page name
+    pageTypeRequired: Please select page type
+  versionTitle: 'Versions - {name}'
 menus:
   abnormal: Abnormal Page
   accountBillList: Points Flow Records
   activityConfig: Activity Config
-  aiAssistant: AI Assistant Config
-  aiAssistantBinding: AI Assistant - User Binding
   anchorDailySalaryList: Anchor Daily Salary List
   anchorGiftInfo: Anchor Gift Info
   anchorList: Anchor List
@@ -433,6 +607,8 @@ menus:
   pushList: Push List
   rechargeAndCoin: Recharge & Coin
   role: Role Manage
+  salarySettlement: Auto Salary Settlement
+  salarySettlementRecord: Settlement Records
   svipExchangeOrder: SVip Exchange Orders
   worldCupRewardRecord: World Cup Reward Records
   svipLevelConfig: SVip Level Threshold
@@ -456,6 +632,7 @@ menus:
   wallet: Payment & Currency
   washTradingRatio: Wash Trading Ratio
   whiteBlackList: White/Black List Management
+  whiteListCenter: Whitelist Center
   withdrawAndPoint: Withdrawal & Points
   withdrawChannelUsdRate: Withdraw channel USD rates
   withdrawalAudit: Withdrawal Audit

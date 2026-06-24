@@ -105,9 +105,7 @@ export default {
           path: '/wallet/withdrawal-and-point/withdraw-channel-usd-rate',
           name: 'WithdrawChannelUsdRate',
           component: () =>
-            import(
-              '@/views/wallet/withdrawalAndPoint/withdrawChannelUsdRate/index.vue'
-            ),
+            import('@/views/wallet/withdrawalAndPoint/withdrawChannelUsdRate/index.vue'),
           meta: {
             title: $t('menus.withdrawChannelUsdRate'),
             showParent: true,
@@ -160,6 +158,25 @@ export default {
           meta: {
             title: $t('menus.purchaseTransfer'),
             i18nModule: 'purchaseTransfer'
+          }
+        }
+      ]
+    },
+    {
+      path: '/wallet/salary-settlement',
+      meta: {
+        title: $t('menus.salarySettlement')
+      },
+      children: [
+        {
+          path: '/wallet/salary-settlement/record',
+          name: 'SalarySettlementRecord',
+          component: () =>
+            import('@/views/wallet/salarySettlement/record/index.vue'),
+          meta: {
+            title: $t('menus.salarySettlementRecord'),
+            showParent: true,
+            i18nModule: 'salarySettlementRecord'
           }
         }
       ]

@@ -1,6 +1,6 @@
 ---
-description: Locale files — t/$t usage, key shape, root vs lazy modules
-globs: "locales/**/*.yaml"
+description: Locale files — t/$t usage, key shape, root vs lazy modules, lazy loading
+globs: "locales/**/*.yaml,src/views/**/index.vue,src/views/**/pageConfig.ts"
 alwaysApply: false
 ---
 
@@ -27,6 +27,59 @@ import { $t } from '@/plugins/i18n'
 | Page copy (eager) | Same two root YAML files under a module key (e.g. `whiteBlackList:`) |
 
 Every user-facing string needs **both** `zh-CN` and `en` (root files and/or both files under `locales/modules/<name>/`).
+
+## Lazy module loading
+
+`locales/modules/<i18nModule>/` is **not** in the initial bundle. `loadI18nModule` in `src/plugins/i18n.ts` fetches YAML and calls `i18n.global.mergeLocaleMessage`.
+
+**Trigger:** `router.beforeEach` in `src/router/index.ts` — only when `to.meta.i18nModule` is set:
+
+```ts
+if (to.meta?.i18nModule) {
+  await loadI18nModule(to.meta.i18nModule)
+}
+```
+
+### Symptom: keys shown instead of translated text
+
+UI shows raw keys like `whiteListCenter.tab.filter` while `buttons.add` / `common.operate` still translate correctly.
+
+**Cause:** Lazy module never merged — usually backend menu missing `i18nModule`, or child components call `getPageConfig()` / `t()` in `setup` before the guard finishes loading.
+
+### Fix (both recommended for new pages)
+
+1. **Backend menu** — set `i18nModule` to the folder name under `locales/modules/` (e.g. `whiteListCenter`). Must match `meta.i18nModule` in `src/router/modules/*.ts`.
+2. **Page fallback** — in `index.vue`, await load **before** rendering children that use `pageConfig` labels:
+
+```ts
+import { onBeforeMount, ref } from 'vue'
+import { loadI18nModule, t } from '@/plugins/i18n'
+
+const i18nReady = ref(false)
+
+onBeforeMount(async () => {
+  await loadI18nModule('whiteListCenter') // same name as locales/modules/<name>/
+  i18nReady.value = true
+})
+```
+
+```vue
+<div v-if="i18nReady" class="xxx-page">
+  <!-- FilterList, pageConfig columns, etc. -->
+</div>
+```
+
+**Why `v-if`:** `getPageConfig()` often runs once in child `setup` and bakes `t('module.key')` into column labels; if i18n loads later, labels stay as keys without re-mount.
+
+References: `src/views/userManage/svipExchangeOrder/index.vue`, `src/views/platform/whiteListCenter/index.vue`.
+
+### New page checklist (lazy i18n)
+
+1. Add `locales/modules/<i18nModule>/zh-CN.yaml` + `en.yaml` (root key = namespace used in `t()`).
+2. Add `menus.*` in root `locales/zh-CN.yaml` and `en.yaml`.
+3. Set `meta.i18nModule: '<i18nModule>'` on the route.
+4. Configure the same `i18nModule` on the **backend menu** record.
+5. Add `loadI18nModule` + `i18nReady` fallback in `index.vue`.
 
 ## Key shape
 

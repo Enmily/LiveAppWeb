@@ -1,0 +1,131 @@
+whiteListCenter:
+  tab:
+    filter: 过滤器配置
+    whitelist: 白名单配置
+    operationLog: 操作日志
+  filter:
+    listTitle: 过滤器列表
+    addTitle: 新建过滤器
+    editTitle: 编辑过滤器
+    conditionRelation:
+      ALL: 满足所有条件
+      ANY: 满足任意一个条件
+    refreshMode:
+      DAILY: 每日
+      MONTHLY: 每月
+    status:
+      ENABLE: 启用
+      DISABLE: 停用
+    platform:
+      ALL: 全部
+      ANDROID: Android
+      IOS: iOS
+    timeRange:
+      LAST_7_DAYS: 近7天
+      LAST_14_DAYS: 近14天
+      LAST_30_DAYS: 近30天
+      CUSTOM: 自定义
+    search:
+      filterId: 过滤器ID
+      filterName: 过滤器名称
+      placeholders:
+        filterId: 请输入过滤器ID
+        filterName: 请输入过滤器名称
+    table:
+      filterId: 过滤器ID
+      filterName: 过滤器名称
+      platform: 生效平台
+      countryCode: 上线国家
+      conditionRelation: 条件关系
+      refreshMode: 刷新频次
+      status: 状态
+      operator: 创建人
+      createTime: 创建时间
+    editModal:
+      filterId: 过滤器ID
+      filterName: 过滤器名称
+      platform: 上线平台
+      country: 上线国家
+      conditionRelation: 过滤条件关系
+      conditions: 过滤条件
+      addCondition: 增加
+      deleteCondition: 删除
+      save: 保存
+      field: 字段
+      operator: 操作符
+      value: 比较值
+      timeRange: 时间范围
+      startDate: 开始日期
+      endDate: 结束日期
+      refreshMode: 刷新频次
+      status: 状态
+      placeholders:
+        filterName: 请输入过滤器名称
+        field: 请选择过滤条件
+        value: 请输入比较值
+    messages:
+      filterNameRequired: 请输入过滤器名称
+      conditionsRequired: 请至少添加一条过滤条件
+      fieldRequired: 请选择字段
+      operatorRequired: 请选择操作符
+      valueRequired: 请输入比较值
+      timeRangeRequired: 请选择时间范围
+      customDateRequired: 请选择自定义起止日期
+      confirmDisable: 确认停用该过滤器？
+      confirmEnable: 确认启用该过滤器？
+  whitelist:
+    listTitle: 白名单列表
+    addTitle: 新增白名单
+    editTitle: 编辑白名单
+    importTitle: 批量导入
+    detailTitle: 白名单详情
+    calendarTitle: 有效期日历
+    downloadTemplate: 下载模板
+    batchDelete: 批量删除
+    memberList: 成员列表
+    batchDeleteMember: 批量删除成员
+    search:
+      whitelistId: 白名单ID
+      whitelistName: 白名单名称
+      country: 国家
+      status: 状态
+      placeholders:
+        whitelistId: 请输入白名单ID
+        whitelistName: 请输入白名单名称
+    table:
+      whitelistId: 白名单ID
+      whitelistName: 白名单名称
+      country: 国家
+      status: 状态
+      operator: 创建人
+      createTime: 创建时间
+      userId: 用户ID
+    editModal:
+      whitelistName: 白名单名称
+      country: 国家
+      description: 描述
+      placeholders:
+        whitelistName: 请输入白名单名称
+        description: 请输入描述
+    importModal:
+      file: 上传文件
+      tip: 请上传 Excel 文件，接口待对接
+    status:
+      enable: 启用
+      disable: 停用
+    uiOnlyTip: 接口待对接，当前为 UI 预览
+  operationLog:
+    listTitle: 操作日志
+    search:
+      operator: 操作人
+      operationTime: 操作时间
+      placeholders:
+        operator: 请输入操作人
+    table:
+      logId: 日志ID
+      operator: 操作人
+      operationType: 操作类型
+      operationContent: 操作内容
+      ipAddress: IP地址
+      operationTime: 操作时间
+    uiOnlyTip: 接口待对接，当前为 UI 预览
