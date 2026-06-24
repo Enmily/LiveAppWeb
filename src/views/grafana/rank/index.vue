@@ -206,7 +206,7 @@ const onExport = () => {
 
   exportRankList(params)
     .then(res => {
-      downloadBlob(res, `Grafana 榜单_${new Date().getTime()}.xlsx`)
+      downloadBlob(res, `Grafana 榜单_${new Date().getTime()}.xls`)
     })
     .catch(err => {
       console.error(err)

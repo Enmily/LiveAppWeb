@@ -23,6 +23,7 @@ import {
   formatNumberWithCommas,
   optionArrayToMap
 } from '@kiti/utils'
+import AutoCompensationGrantModal from './components/AutoCompensationGrantModal.vue'
 import BatchUploadModal from './components/BatchUploadModal.vue'
 import CountryCascader from '@/components/common/CountryCascader.vue'
 import DownloadModal from './components/DownloadModal.vue'
@@ -76,6 +77,7 @@ watch(
 const mineLoading = ref(false)
 const modalForm = ref<typeof SingleIssueModal>()
 const batchUploadModalRef = ref<typeof BatchUploadModal>()
+const autoCompensationGrantModalRef = ref<typeof AutoCompensationGrantModal>()
 const countries = ref<string[][]>([])
 const exportLoading = ref(false)
 const cancelAllLoading = ref(false)
@@ -226,6 +228,10 @@ const handleOpenModal = () => {
   modalForm.value.open()
 }
 
+const handleAutoCompensationGrant = () => {
+  autoCompensationGrantModalRef.value?.open()
+}
+
 const handleExport = async () => {
   exportLoading.value = true
   const params = handleFormatParams(searchForm.value, pagination.value)
@@ -373,6 +379,15 @@ const searchColumns = computed(() =>
             @click="handleMine"
           >
             {{ t('goldTransactionTask.mine') }}
+          </CustomButton>
+
+          <CustomButton
+            v-if="hasAuth('btn:autoCompensation:goldTransactionTask')"
+            scene="toolbar"
+            type="primary"
+            @click="handleAutoCompensationGrant"
+          >
+            {{ t('goldTransactionTask.autoCompensationGrantTitle') }}
           </CustomButton>
 
           <CustomButton
@@ -592,6 +607,11 @@ const searchColumns = computed(() =>
 
     <SingleIssueModal
       ref="modalForm"
+      @refresh="fetchData"
+    />
+
+    <AutoCompensationGrantModal
+      ref="autoCompensationGrantModalRef"
       @refresh="fetchData"
     />
 

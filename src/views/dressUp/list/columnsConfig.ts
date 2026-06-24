@@ -1,4 +1,9 @@
-import { DressTagTypeEnum, DressTypeEnum, UseFlagEnum } from './types'
+import {
+  DressTagTypeEnum,
+  DressTypeEnum,
+  MedalShapeTypeEnum,
+  UseFlagEnum
+} from './types'
 import { ElTag } from 'element-plus'
 import { h } from 'vue'
 import { optionArrayToMap } from '@kiti/utils'
@@ -63,6 +68,17 @@ export const getDressTypeOptions = () => [
   {
     label: t('dressUp.list.types.videoBorder'),
     value: DressTypeEnum.VIDEO_BORDER
+  }
+]
+
+export const getMedalShapeTypeOptions = () => [
+  {
+    label: t('dressUp.list.medalShapeTypes.square'),
+    value: MedalShapeTypeEnum.SQUARE
+  },
+  {
+    label: t('dressUp.list.medalShapeTypes.rectangle'),
+    value: MedalShapeTypeEnum.RECTANGLE
   }
 ]
 

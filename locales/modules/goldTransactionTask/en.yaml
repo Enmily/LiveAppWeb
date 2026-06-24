@@ -7,6 +7,34 @@ goldTransactionTask:
   agentCommissionRechargeDeduction: Agent Commission Recharge Deduction
   amount: Amount
   approveName: Approver Name
+  autoCompensationAmountPrompt: Enter the new game coin compensation amount
+  autoCompensationAmountRule: Enter a positive integer
+  autoCompensationBatchGrant: Batch Grant
+  autoCompensationBatchGrantConfirm: Confirm directly granting selected RU compensation details?
+  autoCompensationBatchGrantFailureSample: 'Failures: {failureSample}'
+  autoCompensationBatchGrantSummary: '{successCount}/{total} granted, {grantingCount} in progress, {failedCount} failed'
+  autoCompensationDelete: Delete Compensation
+  autoCompensationDeleteConfirm: Confirm deleting this RU compensation detail?
+  autoCompensationEditAmount: Edit Amount
+  autoCompensationGrantFailed: Grant failed
+  autoCompensationGrantFailedWithReason: 'Grant failed: {reason}'
+  autoCompensationGrantProcessing: Grant is still processing. Please try again later.
+  autoCompensationGrant: Grant
+  autoCompensationGrantConfirm: Confirm directly granting this RU compensation?
+  autoCompensationGrantSuccess: Grant succeeded
+  autoCompensationGrantTitle: Big R Compensation Grant
+  autoCompensationRetryGrant: Retry Grant
+  autoCompensationStatusDefault: Default (Pending + Granted)
+  autoCompensationStatusInit: Initialized
+  autoCompensationStatusCalculated: Pending Grant
+  autoCompensationStatusSkipped: Skipped
+  autoCompensationStatusGranting: Granting
+  autoCompensationStatusSuccess: Granted
+  autoCompensationStatusFailed: Grant Failed
+  autoCompensationStatusExpired: Expired
+  autoCompensationUserId: User ID
+  autoCompensationIncludeExpired: Include Deleted
+  autoCompensationSelectGrantable: Select grantable compensation details
   availableBalance: Available Balance
   availableBalanceExpireTime: Available Balance Expire Time
   availableBalanceValidPeriod: Available Balance Valid Period
@@ -18,7 +46,9 @@ goldTransactionTask:
   bankAccountRechargeDeduction: Bank Account Recharge Deduction
   batchAdd: Batch Issue
   batchAddResult: Result Preview (Requires Confirmation)
+  batchNo: Batch No.
   beforeAmount: Before Amount
+  businessDate: Business Date
   cancel: Cancelled
   cancelAll: Cancel All
   cancelWithdrawBtn: Cancel Issue
@@ -33,8 +63,12 @@ goldTransactionTask:
   customOperationReason: Custom Operation Reason
   customPayType: Custom Channel
   day: Day
+  endDate: End Date
   fail: Issuance Failed
   failData: Failed Data
+  failReason: Failure Reason
+  familyLeaderIdNum: Family Leader ID
+  familyLeaderNickname: Family Leader Nickname
   fixedTime: Fixed Time
   frozenBalance: Frozen Balance
   frozenBalanceExpireTime: Frozen Balance Expire Time
@@ -44,6 +78,7 @@ goldTransactionTask:
   gameCoinTemplate: Game Coin Template
   gameCoinTransactionRecord: Game Coin Issue Record
   getUserBalanceError: Error occurred while getting user balance
+  grantAt: Grant Time
   goldTemplate: Gold Template
   goldTransactionRecord: Currency Issue Record
   goldTransactionRecordXlsx: Gold Issue Record
@@ -62,6 +97,8 @@ goldTransactionTask:
   issueType: Issue Type
   leaseInputUnlockGameCoin: Please input thaw balance
   lockGameCoinShowPopup: Lock Game Coin Show Popup
+  kitiId: Kiti ID
+  lossGold: Loss Gold
   maxDeductibleAmount: Max Deductible Amount
   mine: My
   misIssueDeduction: Mistaken Issuance Deduction
@@ -74,6 +111,7 @@ goldTransactionTask:
   operationReason: Operation Reason
   operationTitle: Operation Title
   operationType: Operation Type
+  operation: Operation
   operator: Operator
   payType: Buy Channel
   pending: Pending
@@ -103,12 +141,15 @@ goldTransactionTask:
   regionCode: Region Code
   reject: Rejected
   reset: Reset
+  rewardGameCoin: Reward Game Coin
   salary: Salary
   selectObjectId: Select Object
   serialNumber: Serial Number
   singleIssue: Single Issue
   submitApprovalBtn: Submit Approval
   submitterName: Submitter Name
+  startDate: Start Date
+  status: Status
   successData: Success Data
   svipPointTemplate: SVIP Point Template
   svipPointTransactionRecord: SVIP Point Issue Record
@@ -120,6 +161,7 @@ goldTransactionTask:
   test: Test
   testDeduction: Test Deduction
   thatUserDoesNotExist: That user does not exist
+  tierCode: Tier
   time: Time
   timeRange: Time Range
   timeZone: Time Zone
@@ -130,6 +172,7 @@ goldTransactionTask:
   unLockGameCoinShowPopup: Unlock Game Coin Show Popup
   uploadFailed: Upload failed
   userCompensation: User Compensation
+  userName: User Name
   userId: User/Coins/Team ID
   userIncentive: User Incentive
   userRecharge: User Recharge

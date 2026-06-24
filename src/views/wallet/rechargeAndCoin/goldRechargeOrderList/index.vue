@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import AdminRechargeModal from './components/AdminRechargeModal.vue'
+
+import { computed, ref, useTemplateRef } from 'vue'
 import {
   downloadFile,
   queryGoldRechargeOrder
@@ -8,6 +10,7 @@ import { filterEmptyParams, optionArrayToMap } from '@kiti/utils'
 import type { FormItemValueType } from 'plus-pro-components'
 import type { GoldRechargeOrderFilter } from './types'
 import { getPageConfig } from './pageConfig'
+import { hasAuth } from '@/router/utils'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
 import { useTable } from '@/hooks/useTable'
@@ -19,6 +22,7 @@ defineOptions({
 const searchForm = ref<GoldRechargeOrderFilter>({})
 const tableRef = ref()
 const exportConfirmLoading = ref(false)
+const adminRechargeModalRef = useTemplateRef('adminRechargeModalRef')
 const { payTypeOptions, searchColumns, tableColumns } = getPageConfig()
 const handleFormatParams = (params, pagination) => {
   const paramsVal = {
@@ -133,6 +137,10 @@ const handleSearch = () => {
   updateTableColumns()
   onSearch()
 }
+
+const handleAdminRecharge = () => {
+  adminRechargeModalRef.value?.open()
+}
 </script>
 
 <template>
@@ -182,6 +190,15 @@ const handleSearch = () => {
       >
         <template #buttons>
           <CustomButton
+            v-if="hasAuth('btn:adminRecharge')"
+            scene="toolbar"
+            type="success"
+            @click="handleAdminRecharge"
+          >
+            {{ t('wallet.goldRechargeOrderList.adminRecharge') }}
+          </CustomButton>
+
+          <CustomButton
             preset="export"
             :loading="exportConfirmLoading"
             @click="handleDownload"
@@ -213,5 +230,10 @@ const handleSearch = () => {
         </template>
       </PureTableBar>
     </el-card>
+
+    <AdminRechargeModal
+      ref="adminRechargeModalRef"
+      @success="handleSearch"
+    />
   </div>
 </template>
