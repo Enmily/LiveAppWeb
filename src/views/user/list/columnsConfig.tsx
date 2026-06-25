@@ -9,10 +9,15 @@ import { t } from '@/plugins/i18n'
 export const APP_SOURCE_OPTIONS: { label: string; value: AppSource }[] = [
   { label: 'CAVA', value: 'CAVA' },
   { label: 'KITI', value: 'KITI' },
-  { label: 'FAB_AIR', value: 'FAB_AIR' }
+  { label: 'FAB_AIR', value: 'FAB_AIR' },
+  { label: 'SPARK_AIR', value: 'SPARK_AIR' }
 ]
 
-const BINDABLE_APP_SOURCE_OPTIONS: BindableAppSource[] = ['CAVA', 'FAB_AIR']
+const BINDABLE_APP_SOURCE_OPTIONS: BindableAppSource[] = [
+  'CAVA',
+  'FAB_AIR',
+  'SPARK_AIR'
+]
 
 export const isBindableAppSource = (
   appSource?: AppSource | null

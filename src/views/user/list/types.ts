@@ -121,7 +121,7 @@ export interface UserListSearchParams {
   mobile?: string
   notId?: string
 }
-export type AppSource = 'KITI' | 'CAVA' | 'FAB_AIR'
+export type AppSource = 'KITI' | 'CAVA' | 'FAB_AIR' | 'SPARK_AIR'
 
 export type BindableAppSource = Exclude<AppSource, 'KITI'>
 
