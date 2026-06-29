@@ -1,9 +1,10 @@
 <script setup lang="tsx">
 import { type NewUserListSearchParams, type NewUserListTableRow } from './types'
+import { computed, provide, ref } from 'vue'
 import { downloadFile, fetchUserList } from '@/api/userList'
 import { getSearchColumns, getTableColumns } from './columnsConfig'
-import { provide, ref } from 'vue'
 import type { PaginationProps } from '@pureadmin/table'
+import { hasAuth } from '@/router/utils'
 import { isBindableAppSource } from './columnsConfig'
 import { message } from '@/utils/message'
 import { t } from '@/plugins/i18n'
@@ -25,6 +26,11 @@ import SetUserVipModal from '@/components/user/SetUserVipModal.vue'
 defineOptions({
   name: 'UserManageList'
 })
+
+const USER_LIST_ADVANCED_OPERATE_AUTH = 'btn:userList:advancedOperate'
+const canShowAdvancedOperations = computed(() =>
+  hasAuth(USER_LIST_ADVANCED_OPERATE_AUTH)
+)
 
 const tableRef = ref<PureTableInstance>()
 const dealFormRef = ref<InstanceType<typeof DealFormModal>>()
@@ -235,7 +241,7 @@ provide('fetchData', onTableSearch)
       >
         <template #buttons>
           <CustomButton
-            v-if="multipleSelection.length > 0"
+            v-if="canShowAdvancedOperations && multipleSelection.length > 0"
             type="primary"
             @click="handleSetUserVip"
           >
@@ -243,6 +249,7 @@ provide('fetchData', onTableSearch)
           </CustomButton>
 
           <CustomButton
+            v-if="canShowAdvancedOperations"
             type="primary"
             @click="handleBatchSetBasicCountryCode"
           >
@@ -250,6 +257,7 @@ provide('fetchData', onTableSearch)
           </CustomButton>
 
           <CustomButton
+            v-if="canShowAdvancedOperations"
             preset="export"
             type="primary"
             :loading="exportConfirmLoading"
@@ -294,6 +302,7 @@ provide('fetchData', onTableSearch)
                 </CustomButton>
 
                 <CustomButton
+                  v-if="canShowAdvancedOperations"
                   scene="operation"
                   type="primary"
                   @click="handleDealUser(row)"
@@ -301,7 +310,10 @@ provide('fetchData', onTableSearch)
                   {{ t('userList.buttons.handle') }}
                 </CustomButton>
 
-                <el-dropdown trigger="click">
+                <el-dropdown
+                  v-if="canShowAdvancedOperations"
+                  trigger="click"
+                >
                   <CustomButton
                     scene="operation"
                     type="primary"
