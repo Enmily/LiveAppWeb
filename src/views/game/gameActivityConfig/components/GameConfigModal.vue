@@ -345,6 +345,7 @@ defineExpose({
 <template>
   <el-dialog
     v-model="visible"
+    class="game-config-modal"
     width="950px"
     draggable
     :title="modalTitle"
@@ -468,5 +469,25 @@ defineExpose({
   margin-right: 4px;
   color: #f56c6c;
   content: '*';
+}
+</style>
+
+<style>
+.game-config-modal {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  margin: 16px auto;
+}
+
+.game-config-modal .el-dialog__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.game-config-modal .el-dialog__footer {
+  flex-shrink: 0;
 }
 </style>

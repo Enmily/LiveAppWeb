@@ -227,7 +227,7 @@ watch(
   </el-dialog>
 </template>
 
-<style>
+<style lang="scss" scoped>
 .team-manage-modal-overlay .el-overlay-dialog {
   overflow: hidden;
 }
