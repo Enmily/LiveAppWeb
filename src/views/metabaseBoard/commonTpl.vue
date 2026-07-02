@@ -23,17 +23,17 @@ const dashboardId = computed(() => {
 // 生成嵌入URL - 使用后端API获取JWT token
 const generateEmbedUrl = async () => {
   try {
-    const result = await http.request<ApiBaseResponse<CustomizeRouteMeta>>(
+    const result = await http.request<BaseResponse<CustomizeRouteMeta>>(
       'get',
       `/api/metabase/iframe?dashboard=${dashboardId.value}`
     )
 
-    if (result.success && result.data?.iframeUrl) {
-      iframeUrl.value = result.data.iframeUrl
+    if (result.resultCode === 1 && result.result?.iframeUrl) {
+      iframeUrl.value = result.result.iframeUrl
       expiresAt.value =
-        result.data?.expiresAt ??
-        (result.data?.expiresIn
-          ? Date.now() + Number(result.data.expiresIn)
+        result.result?.expiresAt ??
+        (result.result?.expiresIn
+          ? Date.now() + Number(result.result.expiresIn)
           : null)
       if (refreshTimer.value) {
         clearTimeout(refreshTimer.value)
