@@ -83,6 +83,30 @@ const formData = ref<DressUpFormData>({
 // 标签固定类别
 const { getTagDict } = useTags()
 
+type ResourceMap = {
+  [key: string]: string | undefined | ResourceMap
+}
+
+// T793需求，预览动效后台兼容
+const T793_RESOURCE_SOURCE = 'static793'
+const T793_RESOURCE_TARGET = 'dynamic793-origin'
+
+const replaceResourceMapOssHost = (resourceMap: ResourceMap) => {
+  Object.entries(resourceMap).forEach(([key, value]) => {
+    if (typeof value === 'string') {
+      resourceMap[key] = value.replaceAll(
+        T793_RESOURCE_SOURCE,
+        T793_RESOURCE_TARGET
+      )
+      return
+    }
+
+    if (value && typeof value === 'object') {
+      replaceResourceMapOssHost(value)
+    }
+  })
+}
+
 // 内容上传hook
 const {
   uploadRef,
@@ -96,6 +120,7 @@ const {
   getDressType: () => formData.value.dressType,
   showProgress: true,
   onSuccess: result => {
+    replaceResourceMapOssHost(result.resourceMap)
     Object.assign(formData.value, result.resourceMap)
   },
   onError: error => {
