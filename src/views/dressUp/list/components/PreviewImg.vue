@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import X from '~icons/ep/close'
+import { computed } from 'vue'
 
 defineOptions({
   name: 'PreviewImg'
 })
 
-defineProps<{
+const props = defineProps<{
   src: string
   text?: string
   className?: string
@@ -14,17 +15,24 @@ defineProps<{
 defineEmits<{
   remove: []
 }>()
+
+// T793需求，预览动效后台兼容
+const RESOURCE_SOURCE = 'static793'
+const RESOURCE_TARGET = 'dynamic793-origin'
+const imgSrc = computed(() =>
+  props.src.replaceAll(RESOURCE_SOURCE, RESOURCE_TARGET)
+)
 </script>
 
 <template>
   <div
-    v-if="src"
+    v-if="imgSrc"
     class="flex flex-col items-center gap-1 relative"
     :class="className"
   >
     <el-image
-      :src="src"
-      :preview-src-list="[src]"
+      :src="imgSrc"
+      :preview-src-list="[imgSrc]"
       preview-teleported
       fit="contain"
       class="w-28 h-28 rounded"
